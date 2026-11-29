@@ -402,6 +402,14 @@
     btn.addEventListener('click', () => { setDone(date, !ls.get(DKEY, {})[date]); paint(); });
     paint();
   }
+  /* a day's task: the practical text (d.ar / d.tr) and, when the week gives one, the knowledge task (d.ilmi) */
+  function taskText(d, cls) {
+    if (!d.ilmi) return [el('p', cls, L(d))];
+    const part = (lab, txt, k) => { const p = el('p', cls + ' tpart ' + k); p.append(el('span', 'tplab', lab), document.createTextNode(txt)); return p; };
+    return [part(T('pAmali'), L(d), 'amali'), part(T('pIlmi'), L(d.ilmi), 'ilmi')];
+  }
+  /* tracking labels: the week may set its own (track: {seg:{ar,tr}, kept:{ar,tr}}), else the defaults */
+  const TL = (week, k) => (week.track && typeof week.track === 'object' && week.track[k]) ? L(week.track[k]) : T(k === 'seg' ? 'tSeg' : 'tKept');
   const link = (href, label) => { const a = el('a', 'go', label + (AR ? ' ←' : ' →')); a.href = ROOT + (AR ? '' : 'tr/') + href; return a; };
 
   /* yes / no pair stored in the day's log */
@@ -437,13 +445,13 @@
     const li = el('li', 'tday' + (d.date === TODAY ? ' now' : d.date > TODAY ? ' later' : ''));
     const top = el('p', 'tdate', dayName(d.date)); if (d.date === TODAY) top.append(el('span', 'ttag', T('todayTag'))); li.append(top);
     if (d.segment) li.append(el('p', 'tseg', L(d.segment)));
-    li.append(el('p', 'ttext', L(d)));
+    li.append(...taskText(d, 'ttext'));
     if (d.href) li.append(link(d.href, T('open')));
     if (week.track) {
       const k = d.date, f = el('div', 'track'); f.append(el('p', 'trackT', T('trackT')));
       const why = note(k, 'why', T('why'), T('whyPh'));
       const showWhy = () => { const v = log.get(k); why.hidden = !(v.seg === 0 || v.kept === 0 || (v.why || '').trim()); };
-      f.append(yesNo(k, 'seg', T('tSeg'), showWhy), yesNo(k, 'kept', T('tKept'), showWhy), why);
+      f.append(yesNo(k, 'seg', TL(week, 'seg'), showWhy), yesNo(k, 'kept', TL(week, 'kept'), showWhy), why);
       if (week.counter) {
         const row = el('div', 'yn cnt'), g = el('div', 'cntg'), n = el('output', 'cntn');
         const minus = el('button', 'ynb', '−'), plus = el('button', 'ynb', '+'); minus.type = plus.type = 'button';
@@ -590,7 +598,7 @@
             ctx.fillStyle = col; ctx.font = `700 26px ${UF}`; ctx.fillText(mark, R ? W - M - lw - 20 : M + lw + 20, y); }
           y += 40;
         };
-        if (week.track) { yn(T('tSeg'), g.seg); yn(T('tKept'), g.kept); if ((g.why || '').trim()) wrap(T('why') + ': ' + g.why.trim(), { f: BF }, 24, 38, '#34433F'); }
+        if (week.track) { yn(TL(week, 'seg'), g.seg); yn(TL(week, 'kept'), g.kept); if ((g.why || '').trim()) wrap(T('why') + ': ' + g.why.trim(), { f: BF }, 24, 38, '#34433F'); }
         wrap(done ? '✓ ' + T('imgDone') : '○ ' + T('imgNot'), { f: UF, w: 700 }, 24, 38, done ? '#2E8B57' : '#9A8F7A');
         gap(16); rule(); gap(24);
       });
@@ -643,8 +651,8 @@
     /* home: today's card */
     if ($('#todayBand') && today) {
       $('#todaySeg').textContent = L(today.segment); $('#todaySeg').hidden = !today.segment;
-      $('#todayText').textContent = L(today);
-      if (today.href) $('#todayText').after(link(today.href, T('open')));
+      $('#todayText').replaceWith(...taskText(today, 'ttext')); 
+      if (today.href) $('#todayBand .tgo').before(link(today.href, T('open')));
       doneBtn($('#todayDone'), TODAY); $('#todayBand').hidden = false;
     } else if ($('#todayBand')) {
       /* no task today: point to this week's (or the coming week's) task */

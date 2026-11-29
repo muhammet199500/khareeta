@@ -6,7 +6,7 @@
    comes from the new publish. Anything not saved yet is fetched from the network (and saved).
    A request that asks for fresh data (cache: 'no-cache' / 'no-store' / 'reload') still goes to the network first.
    Fonts and pictures: saved copy first. Videos are never saved (too large). */
-const VERSION = '944af92c9184';
+const VERSION = 'b6a7a9d67ad4';
 const CACHE = 'wt-' + VERSION;
 const PRECACHE = [
  "./",
@@ -324,7 +324,7 @@ self.addEventListener('push', e => {
     const lang = s.lang || 'ar';
     if (day && (s.done || {})[today]) return;          // already finished on this device
     const pick = o => o ? (typeof o === 'string' ? o : (o[lang] || o.ar || '')) : '';
-    const body = day ? [pick(day.segment), day[lang] || day.ar].filter(Boolean).join('\n') : (lang === 'tr' ? 'Bugünün ödevine göz atın.' : 'افتح واجب اليوم.');
+    const body = day ? [pick(day.segment), (day.ilmi ? (lang === 'tr' ? 'Uygulama: ' : 'عملي: ') : '') + (day[lang] || day.ar), day.ilmi ? (lang === 'tr' ? 'İlim: ' : 'علمي: ') + pick(day.ilmi) : ''].filter(Boolean).join('\n') : (lang === 'tr' ? 'Bugünün ödevine göz atın.' : 'افتح واجب اليوم.');
     await self.registration.showNotification(s.title || 'واجب اليوم · وتواصوا بالحق', {
       body, tag: 'wt-task', renotify: true, requireInteraction: true,
       vibrate: [900, 300, 900, 300, 900], /* three long vibrations (Android; iPhone uses its own) */

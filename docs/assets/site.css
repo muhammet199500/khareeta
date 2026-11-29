@@ -811,3 +811,12 @@ body:focus { outline: none; }
 /* the big filled buttons in soft beige with a thin gold edge (day and night) */
 .btn:not(.ghost):not(.dark):not(.line), .bar nav a.tasks-nav, .lrow.live .pill, .tasksl { background: var(--cream3); border-color: var(--goldl); color: var(--ongold); }
 .bar nav a.tasks-nav:hover, .tasksl:hover, .btn:not(.ghost):not(.dark):not(.line):hover { background: var(--cream2); border-color: var(--goldl); }
+
+/* a day with two parts: practical (عملي) and knowledge (علمي) */
+.tpart { display: block; padding: 8px 12px; border-radius: 10px; margin: 6px 0 !important; background: rgba(217,178,106,.10); border-inline-start: 4px solid var(--gold); }
+.tpart.ilmi { background: rgba(46,139,87,.10); border-inline-start-color: #2E8B57; }
+.tplab { display: block; font-family: var(--hf); font-weight: 700; font-size: 15px; color: var(--gold); margin-bottom: 2px; }
+.tpart.ilmi .tplab { color: #2E8B57; }
+.today .tpart { background: rgba(255,255,255,.08); }
+.today .tplab { color: #FFE9B0; }
+.today .tpart.ilmi .tplab { color: #9FE0B8; }
