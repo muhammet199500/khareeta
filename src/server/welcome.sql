@@ -8,6 +8,7 @@ create table if not exists public.welcome_codes (
   ct       text not null,
   used_at  timestamptz,
   device   text,
+  device2  text,
   tries    int not null default 0
 );
 alter table public.welcome_codes enable row level security;
@@ -19,7 +20,9 @@ alter table public.welcome_misses enable row level security;
 revoke all on table public.welcome_misses from anon, authenticated;
 
 -- أول طلب للرمز يسجّله مستعملًا ويعيد الاسم المشفّر.
--- المتصفح نفسه (device) يستعيده مرة أخرى إن انقطع الاتصال أو أعاد صاحبه المحاولة.
+-- يعمل الرمز على متصفحين/جهازين (device وdevice2)، ويستعيده كلٌّ منهما متى أعاد المحاولة.
+-- (في الآيفون: التطبيق المثبّت على الشاشة الرئيسية له ذاكرة منفصلة عن Safari.)
+alter table public.welcome_codes add column if not exists device2 text;
 create or replace function public.claim_welcome(p_kid text, p_dev text)
 returns json language plpgsql security definer set search_path = public as $$
 declare r public.welcome_codes;
@@ -28,8 +31,10 @@ begin
     return json_build_object('ok', false, 'busy', true);
   end if;
   update public.welcome_codes
-     set used_at = coalesce(used_at, now()), device = coalesce(device, p_dev)
-   where kid = p_kid and (used_at is null or device = p_dev)
+     set used_at = coalesce(used_at, now()),
+         device  = coalesce(device, p_dev),
+         device2 = case when device is not null and device <> p_dev and device2 is null then p_dev else device2 end
+   where kid = p_kid and (used_at is null or device is null or device = p_dev or device2 = p_dev or device2 is null)
    returning * into r;
   if found then
     return json_build_object('ok', true, 'iv', r.iv, 'ct', r.ct);

@@ -6,7 +6,7 @@ claim (or again from the same browser). The site files hold no codes, no hashes 
 
 - Turn off:      set "on": false in gate.json, then build.
 - New codes:     python3 src/tools/welcome_keys.py NAMES.txt PRIVATE_DIR, then run the SQL it writes.
-- Reset a code:  update welcome_codes set used_at=null, device=null where kid='…' (kid is in PRIVATE_DIR).
+- Reset a code:  update welcome_codes set used_at=null, device=null, device2=null, tries=0 where kid='…' (kid is in PRIVATE_DIR).
 - Revoke a code: delete from welcome_codes where kid='…'.
 
 Content pages are still public on GitHub, so the gate keeps ordinary visitors out; it is not full protection.
