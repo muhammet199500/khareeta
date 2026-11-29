@@ -26,7 +26,7 @@
 | `summaries.py` | محتوى الملخص المطبوع لكل درس |
 | `assets/` | التصميم (CSS) والبرامج (JS) والخطوط |
 | `media/` | الشعار والصور وملفات الملخص (PDF وJPG) |
-| `gate.py` و`gate.json` | **مؤقت:** شاشة الدخول برمز لكل شخص. في `gate.json` بصمات الرموز فقط لا الرموز نفسها. الإيقاف: `"on": false`. إلغاء رمز: حذف مفتاحه (k01…). رموز جديدة: `python3 src/tools/gate_keys.py 3` |
+| `gate.py` و`gate.json` | شاشة الدخول برمز شخصي وترحيب بالاسم. **كل رمز يُفتح مرة واحدة** ومن متصفح واحد، ويعود صاحبه منه متى شاء. يتحقق من الرمز خادم صغير (مشروع Supabase باسم `tevhidim-welcome`، وجدوله `welcome_codes` ودالته في `src/server/welcome.sql`). لا رموز ولا بصمات ولا أسماء في ملفات الموقع. رموز جديدة: `python3 src/tools/welcome_keys.py NAMES.txt PRIVATE_DIR` ثم تنفيذ `welcome-seed.sql` الناتج في محرر SQL. إعادة فتح رمز لصاحبه: `update welcome_codes set used_at=null, device=null where kid=…`. الإيقاف: `"on": false`. مهمة `keepalive` في GitHub Actions تُبقي الخادم نشطًا. |
 | `sozluk.py` | معاني الكلمات التي تظهر عند الضغط عليها في صفحة الدرس المكتوب (تركي وعربي) |
 | `tools/` | أدوات الفحص وتوليد ملفات الملخص |
 

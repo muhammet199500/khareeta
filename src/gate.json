@@ -2,8 +2,8 @@
  "on": true,
  "salt": "fc9529d18c7d4a03",
  "keys": {},
- "api": "",
- "anon": "",
+ "api": "https://juccuedpppkvrzycwlah.supabase.co",
+ "anon": "sb_publishable_IqMoUhGRNw6JTcirtVQYcw_IKCj26Si",
  "wsalt": "5d962a77b071ae4b",
  "iter": 60000
 }
