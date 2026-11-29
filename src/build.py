@@ -1825,7 +1825,13 @@ ANALYTICS = '<script defer src="https://static.cloudflareinsights.com/beacon.min
 
 # switching language replaces the page instead of adding one, so «back» leaves the page
 # instead of bouncing between its Arabic and Turkish versions
-LANG_SWAP = """<script id="langSwap">document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang[hreflang]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();location.replace(a.href)});</script>"""
+# زر اللغة: يبدّل الصفحة نفسها، ويحفظ اختيار اللغة لهذه النافذة (sessionStorage)،
+# فإذا رجع القارئ بزر «الرجوع» إلى صفحة بلغة أخرى انتقلت فورًا إلى نظيرتها باللغة المختارة.
+# لا يمسّ الصفحات المفتوحة برابط مباشر؛ يعمل عند الرجوع والتقدّم فقط.
+LANG_SWAP = """<script id="langSwap">(function(){var K='wt.lang',d=document.documentElement;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang[hreflang]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{sessionStorage.setItem(K,a.getAttribute('hreflang'))}catch(x){}location.replace(a.href)});
+function back(e){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(e&&e.persisted)&&!(n&&n.type==='back_forward'))return;var w;try{w=sessionStorage.getItem(K)}catch(x){return}if(!w||w===d.lang)return;var a=document.querySelector('a.lang[hreflang="'+w+'"]');if(a&&a.href){d.style.visibility='hidden';location.replace(a.href)}}
+back();addEventListener('pageshow',function(e){if(e.persisted)back(e)})})();</script>"""
 
 # تنبيه الميزة الجديدة: نافذة صغيرة تظهر لكل جهاز مرة واحدة بعد شاشة الترحيب، وزرّها يفتح الدرس الأول المسموع.
 # لإعلان ميزة أخرى لاحقًا: غيّر NEWS_KEY والنصوص والرابط.

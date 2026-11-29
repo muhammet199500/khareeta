@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Personal entry codes with a welcome by name.
-Each line of NAMES.txt is one person: «الاسم بالعربية|Türkçe ad» or «…|…|f» for a woman (feminine welcome);
+Each line of NAMES.txt is one person: «الاسم بالعربية|Türkçe ad» or «…|…|f» for a woman (feminine welcome),
+or «…|…|f|key» for a personal welcome text taken from PRIVATE_DIR/../custom-welcome.json;
 the same name twice = two people, two codes.
 PBKDF2-SHA256 of the code gives 64 bytes: the first 32 are the AES-GCM key for the name, the next 16 (hex) are the id.
 Nothing goes into the site: the id and the encrypted name go to the server table welcome_codes, through the SQL
@@ -8,6 +9,7 @@ written to PRIVATE_DIR/welcome-seed.sql (re-running keeps who has already used a
 
     python3 src/tools/welcome_keys.py NAMES.txt PRIVATE_DIR [--renew]
 Codes are 8 digits (12345678). --renew issues new codes to everyone (old ones stop working).
+Photo: PRIVATE_DIR/../voice/out/{line}-img.jpg, if present, is shown on that person's welcome screen (encrypted the same way, {id}-img.bin).
 Voice: PRIVATE_DIR/../voice/out/{line}-{ar|tr}.mp3, if present, is encrypted with the same key into
 src/media/w/<id>-<lang>.bin (id = SHA-256 of key + "audio", so it reveals nothing about the code).
 Codes already issued (PRIVATE_DIR/welcome-codes.json) are kept for the same line number; keep PRIVATE_DIR outside the repo.
@@ -22,12 +24,17 @@ def clean(s): return ' '.join(s.replace('‏', '').replace('‎', '').split())
 def b64(b): return base64.b64encode(b).decode()
 def main(names_path, priv, renew=False):
     rows = []
+    # ترحيب خاص لشخص بعينه: «الاسم|Ad|f|مفتاح»، ونصّه في PRIVATE_DIR/../custom-welcome.json تحت المفتاح نفسه
+    # ({"مفتاح": {"ar": [سطر، سطر، سطر], "tr": [...]}})، فيحل محل نص الترحيب العام
+    cp = os.path.join(os.path.dirname(os.path.abspath(priv)), 'custom-welcome.json')
+    custom = json.load(open(cp, encoding='utf-8')) if os.path.exists(cp) else {}
     for l in open(names_path, encoding='utf-8'):
         l = clean(l)
         if not l: continue
-        ar, _, rest = l.partition('|'); tr, _, sx = rest.partition('|')
+        ar, _, rest = l.partition('|'); tr, _, rest = rest.partition('|'); sx, _, mk = rest.partition('|')
         r = {'ar': clean(ar), 'tr': clean(tr) or clean(ar)}
         if clean(sx) == 'f': r['g'] = 'f'   # «الاسم|Ad|f» = مؤنث
+        if clean(mk): r['m'] = custom[clean(mk)]
         rows.append(r)
     pj = os.path.join(priv, 'welcome-codes.json')
     old = json.load(open(pj, encoding='utf-8')) if os.path.exists(pj) and not renew else []
@@ -55,8 +62,12 @@ def main(names_path, priv, renew=False):
             if os.path.exists(src):
                 iv = secrets.token_bytes(12); name = f'{fid}-{lang}.bin'; keep.add(name)
                 open(os.path.join(wdir, name), 'wb').write(iv + AESGCM(dk[:32]).encrypt(iv, open(src, 'rb').read(), None))
+        img = os.path.join(vdir, f"{out.index(r) + 1}-img.jpg")   # صورة اختيارية تظهر في شاشة الترحيب لصاحبها وحده
+        if os.path.exists(img):
+            iv = secrets.token_bytes(12); name = f'{fid}-img.bin'; keep.add(name); r['p'] = 1
+            open(os.path.join(wdir, name), 'wb').write(iv + AESGCM(dk[:32]).encrypt(iv, open(img, 'rb').read(), None))
         iv = secrets.token_bytes(12)
-        pt = json.dumps({k: r[k] for k in ('ar', 'tr', 'g') if k in r}, ensure_ascii=False).encode()
+        pt = json.dumps({k: r[k] for k in ('ar', 'tr', 'g', 'm', 'p') if k in r}, ensure_ascii=False).encode()
         rows_sql.append(f"('{r['kid']}','{b64(iv)}','{b64(AESGCM(dk[:32]).encrypt(iv, pt, None))}')")
     for fn in os.listdir(wdir):
         if fn.endswith('.bin') and fn not in keep: os.remove(os.path.join(wdir, fn))
