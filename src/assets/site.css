@@ -522,6 +522,9 @@ html[lang=ar] .scard h3 { word-spacing: .22em; }
 .sendrow .btn[hidden] { display: none; }
 .sendmsg { margin: 0; color: var(--badt); font-family: var(--uf); font-size: 14px; }
 .sendmsg:empty { display: none; }
+.sendmsg.info { color: var(--body); }
+.sendpic { display: block; width: 100%; max-width: 420px; margin: 4px auto 0; border: 1.5px solid var(--line); border-radius: 12px; -webkit-touch-callout: default; }
+.sendpic[hidden] { display: none; }
 .sendbox { margin-top: 22px; background: var(--card); border: 2px solid var(--ok); border-radius: 18px; padding: 18px 20px; border-top-style: solid; }
 .final .sendbox { margin-top: 4px; background: var(--okbgB); }
 

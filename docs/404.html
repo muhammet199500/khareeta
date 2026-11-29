@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html translate="no" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate"><style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{var t=localStorage.getItem('wt.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -52,7 +53,7 @@
 </footer>
 <script id="langSwap">(function(){var K='wt.lang',d=document.documentElement;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang[hreflang]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{sessionStorage.setItem(K,a.getAttribute('hreflang'))}catch(x){}location.replace(a.href)});
-function back(e){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(e&&e.persisted)&&!(n&&n.type==='back_forward'))return;var w;try{w=sessionStorage.getItem(K)}catch(x){return}if(!w||w===d.lang)return;var a=document.querySelector('a.lang[hreflang="'+w+'"]');if(a&&a.href){d.style.visibility='hidden';location.replace(a.href)}}
+function back(e){if(window.__langGo)return;var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(e&&e.persisted)&&!(n&&n.type==='back_forward'))return;var w;try{w=sessionStorage.getItem(K)}catch(x){return}if(!w||w===d.lang)return;var a=document.querySelector('a.lang[hreflang="'+w+'"]');if(a&&a.href){d.style.visibility='hidden';location.replace(a.href)}}
 back();addEventListener('pageshow',function(e){if(e.persisted)back(e)})})();</script>
 </body>
 </html>

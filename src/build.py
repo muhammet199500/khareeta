@@ -929,6 +929,8 @@ TS = {
     sendT='أرسِل واجبك للمعلّم', sendTab='أرسِل الواجب', missed='واجب {d} لم يُسجَّل بعد', missedBtn='سجّله الآن', sendHelp='يتحوّل واجب الأسبوع كاملًا إلى ملف PDF باسمك، ترسله للمعلّم بواتساب أو تيليجرام.',
     nameL='اسمك', namePh='اكتب اسمك', sendBtn='أرسِل واجبي', saveBtn='حفظ الملف', noName='اكتب اسمك أولًا.',
     imgDone='أنهى الواجب', imgNot='لم يُنهِ', imgNA='—', imgName='الاسم', imgWeek='من {a} إلى {b}', imgFile='واجبي',
+    shareAgain='الملف جاهز، اضغط هنا للمشاركة', picHelp='هاتفك لا يسمح بمشاركة الملف من هنا. اضغط على الصورة مطوّلًا واحفظها في الصور، ثم أرسلها للمعلّم في واتساب.',
+    dlDone='بدأ تنزيل ملف PDF، وتجده عادةً في مجلد التنزيلات. افتح واتساب وأرفقه من هناك. وإن لم يظهر الملف فاضغط «حفظ الملف».', shareErr='تعذّرت مشاركة الملف. احفظه بزر «حفظ الملف» ثم أرفقه في واتساب.', pdfErr='تعذّر تجهيز ملف الواجب. أعد تحميل الصفحة وحاول مرة أخرى.',
     progDone='أنجزتَ {a} من {b}', progStart='يبدأ {d}', progAll='✓ أنجزتَ واجب الأسبوع كله'),
  'tr': dict(nav='Ödevler', title='Haftanın ödevleri',
     sub='Her gün küçük bir ödev. Bitirdiğinizde «Bitirdim»e dokunun; dokunana kadar gündüz iki saatte bir hatırlatma gelir.',
@@ -948,6 +950,8 @@ TS = {
     sendT='Ödevini hocana gönder', sendTab='Ödevi gönder', missed='{d} ödevi henüz kaydedilmedi', missedBtn='Şimdi kaydet', sendHelp='Haftanın ödevinin tamamı adınla bir PDF dosyasına dönüşür; onu WhatsApp ya da Telegram ile hocana gönderirsin.',
     nameL='Adın', namePh='Adını yaz', sendBtn='Ödevimi gönder', saveBtn='Dosyayı kaydet', noName='Önce adını yaz.',
     imgDone='Ödevi bitirdi', imgNot='Bitirmedi', imgNA='—', imgName='Ad', imgWeek='{a} – {b}', imgFile='odevim',
+    shareAgain='Dosya hazır, paylaşmak için dokun', picHelp='Telefonun dosyayı buradan paylaşmana izin vermiyor. Resme basılı tutup fotoğraflarına kaydet, sonra WhatsApp ile hocana gönder.',
+    dlDone='PDF dosyası indiriliyor; genelde İndirilenler klasöründe olur. WhatsApp\'ı açıp oradan ekle. Dosya görünmezse «Dosyayı kaydet»e dokun.', shareErr='Dosya paylaşılamadı. «Dosyayı kaydet» ile kaydedip WhatsApp\'ta ekle.', pdfErr='Ödev dosyası hazırlanamadı. Sayfayı yenileyip tekrar dene.',
     progDone='{b} günden {a} tamamlandı', progStart='Başlangıç: {d}', progAll='✓ Haftanın bütün ödevlerini bitirdiniz'),
 }
 TS_KEYS = ['doneOff', 'doneOn', 'none', 'empty', 'open', 'rOn', 'rOff', 'rIsOn', 'rHelp', 'rIos', 'rNo', 'rDenied', 'rErr', 'nTitle', 'nDone']
@@ -1322,7 +1326,7 @@ if(g.ar){var a=document.createElement('span');a.className='ar2';a.lang='ar';a.te
 if(g.src){var sm=document.createElement('small');sm.textContent=g.src;pop.appendChild(sm)}document.body.appendChild(pop);
 var r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);pop.style.maxWidth=w+'px';
 var x=r.left+r.width/2-pop.offsetWidth/2+scrollX;x=Math.max(12+scrollX,Math.min(x,innerWidth-pop.offsetWidth-12+scrollX));
-pop.style.left=x+'px';pop.style.top=(r.bottom+8+scrollY)+'px'});
+pop.style.left=x+'px';var h=pop.offsetHeight,y=r.bottom+8;if(y+h>innerHeight-8&&r.top-h-8>8)y=r.top-h-8;pop.style.top=(y+scrollY)+'px'});
 addEventListener('keydown',function(e){if(e.key==='Escape')close()});addEventListener('resize',close)})();</script>"""
 
 GL_CSS = '<style>' + '\n'.join(l for l in SHARH_CSS.splitlines() if l.startswith(('.gl', '.glpop'))) + '</style>'
@@ -1537,6 +1541,37 @@ def page_summary(lang, L):
 """
 
 # ------------------------------------------------------------------ map pages
+# tap-a-word meanings inside the map's cards: the same glossary (sozluk.py) as the written lessons.
+# data.js stays as it is (other pages read it too); the map page gets, right after it, a small table
+# «original card text → the same text with the glossary words marked», applied before the map is drawn.
+_MAP_DOCS = {'LESSON': 'lesson1', 'LESSON2': 'lesson2', 'LESSON3': 'lesson3', **{f'FIQH{i}': f'fiqh{i}' for i in range(1, 8)}}
+def map_gloss(lang):
+    src = open(f'{ROOT}/maps/' + ('data.js' if lang == 'ar' else 'data_tr.js'), encoding='utf-8').read()
+    parts = re.split(r'^window\.([A-Z0-9]+) = \{', src, flags=re.M)
+    marks, gdata = {}, {}
+    for i in range(1, len(parts), 2):
+        doc = _MAP_DOCS.get(parts[i])
+        if not doc: continue
+        m = marks.setdefault(parts[i], {})
+        for f in re.finditer(r'\b(?:body|big): ("(?:[^"\\]|\\.)*")', parts[i + 1]):
+            txt = json.loads(f.group(1))
+            out, gd = gloss_mark(txt, lang, doc)
+            if out != txt: m[txt] = out; gdata.update(gd)
+    marks = {k: v for k, v in marks.items() if v}
+    if not marks: return ''
+    j = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
+    patch = ('<script>(function(){var M=' + j(marks) + ';Object.keys(M).forEach(function(v){var o=window[v],m=M[v];if(!o)return;'
+             '(function walk(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(walk);return}'
+             'if(x.card){["body","big"].forEach(function(k){var s=x.card[k];if(s&&m[s])x.card[k]=m[s]})}'
+             'walk(x.root);walk(x.branches);walk(x.children)})(o)})})();</script>')
+    font = "'Amiri',serif" if lang == 'ar' else "system-ui,-apple-system,'Segoe UI',sans-serif"
+    css = (GL_CSS[:-len('</style>')] + f'\n.glpop{{position:absolute;z-index:60;font:500 16px/1.8 {font};--onband3:rgba(247,243,234,.7)}}'
+           f".glpop b{{font-family:'Amiri',serif}}.glpop .ar2{{font-family:'Amiri',serif}}</style>")
+    # close the meaning when the card scrolls or another node is tapped (map nodes stop their clicks from reaching the page)
+    close = ('<script>(function(){function c(){if(document.querySelector(".glpop"))document.body.click()}addEventListener("scroll",c,true);'
+             'addEventListener("click",function(e){var t=e.target;if(t===document.body||(t.closest&&(t.closest(".gl")||t.closest(".glpop"))))return;c()},true)})()</script>')
+    return patch, css + '<script type="application/json" id="glData">' + j(gdata) + '</script>' + SHARH_JS + close
+
 def page_map(lang):
     src = f'{ROOT}/maps/map-{lang}.html'
     t = open(src, encoding='utf-8').read()
@@ -1628,6 +1663,11 @@ html[lang=ar] body {{ word-spacing: .14em; }}
         t = t.replace('<div id="crumb"></div></div><a id="brand"', tl + '<div id="crumb"></div></div><a id="brand"', 1)
         assert 'class="tasksl"' in t, 'map tasks button failed'
     assert 'id="more"' in t and 'moreMenu' in t and 'class="home"' in t and 'id="brand" href' in t, 'map patch failed'
+    mg = map_gloss(lang)
+    if mg:
+        dsrc = '<script src="data.js"></script>' if lang == 'ar' else '<script src="data_tr.js"></script>'
+        assert t.count(dsrc) == 1
+        t = t.replace(dsrc, dsrc + '\n' + mg[0], 1).replace('</body>', mg[1] + '\n</body>', 1)
     return t
 
 def write_app_files():
@@ -1830,7 +1870,7 @@ ANALYTICS = '<script defer src="https://static.cloudflareinsights.com/beacon.min
 # لا يمسّ الصفحات المفتوحة برابط مباشر؛ يعمل عند الرجوع والتقدّم فقط.
 LANG_SWAP = """<script id="langSwap">(function(){var K='wt.lang',d=document.documentElement;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang[hreflang]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{sessionStorage.setItem(K,a.getAttribute('hreflang'))}catch(x){}location.replace(a.href)});
-function back(e){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(e&&e.persisted)&&!(n&&n.type==='back_forward'))return;var w;try{w=sessionStorage.getItem(K)}catch(x){return}if(!w||w===d.lang)return;var a=document.querySelector('a.lang[hreflang="'+w+'"]');if(a&&a.href){d.style.visibility='hidden';location.replace(a.href)}}
+function back(e){if(window.__langGo)return;var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(e&&e.persisted)&&!(n&&n.type==='back_forward'))return;var w;try{w=sessionStorage.getItem(K)}catch(x){return}if(!w||w===d.lang)return;var a=document.querySelector('a.lang[hreflang="'+w+'"]');if(a&&a.href){d.style.visibility='hidden';location.replace(a.href)}}
 back();addEventListener('pageshow',function(e){if(e.persisted)back(e)})})();</script>"""
 
 # تنبيه الميزة الجديدة: نافذة صغيرة تظهر لكل جهاز مرة واحدة بعد شاشة الترحيب، وزرّها يفتح الدرس الأول المسموع.
@@ -1883,7 +1923,31 @@ def news_tag(lang, root):
 # في صفحة الميزة نفسها لا تظهر النافذة، ويُعدّ التنبيه مقروءًا
 NEWS_SEEN = '<script id="newsPop">try{localStorage.setItem(' + repr(NEWS_KEY) + ',"1")}catch(e){}</script>'
 
+# shared at the very top of every page:
+# - no browser translation offer (the site is already in both languages, and machine translation spoils the terms)
+# - the other-language version as <link rel="alternate">, so the back-button language check below runs before the page is drawn
+# - a soft fade between pages instead of a white flash (browsers that do not know it ignore it)
+# - on Chrome: fetch a page as the finger touches its link, so it opens almost at once (others ignore it)
+EARLY_LANG = ("<script>try{(function(){var n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='back_forward')return;"
+              "var w=sessionStorage.getItem('wt.lang'),d=document.documentElement;if(!w||w===d.lang)return;"
+              "var l=document.querySelector('link[rel=alternate][hreflang=\"'+w+'\"]');if(l){window.__langGo=1;d.style.visibility='hidden';location.replace(l.href+location.hash)}})()}catch(e){}</script>")
+FADE = '<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>'
+SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/*/","/"]},"eagerness":"moderate"}]}</script>'
+_LANG_A = re.compile(r'<a class="lang"[^>]*>')
+def early_tags(text):
+    out = '<meta name="google" content="notranslate">'
+    m = _LANG_A.search(text)
+    if m:
+        h, hl = re.search(r'\bhref="([^"]+)"', m.group(0)), re.search(r'\bhreflang="([^"]+)"', m.group(0))
+        if h and hl: out += f'<link rel="alternate" hreflang="{hl.group(1)}" href="{h.group(1)}">' + EARLY_LANG
+    return out + FADE + SPEC
+
 def w(path, text):
+    if path.endswith('.html') and '<head>' in text and 'name="google" content="notranslate"' not in text:
+        tags = early_tags(text) if path != '404.html' else '<meta name="google" content="notranslate">' + FADE
+        cs = re.search(r'<meta charset="[^"]+">', text)   # the charset must stay first in the head
+        text = text.replace(cs.group(0), cs.group(0) + '\n' + tags, 1) if cs else text.replace('<head>', '<head>\n' + tags, 1)
+        text = re.sub(r'<html(?![^>]*translate=)', '<html translate="no"', text, count=1)
     if path.endswith('.html'):
         if gate.START not in text and '</head>' in text:   # pages with their own template (slides, map)
             text = text.replace('</head>', gate.tags('tr' if path.startswith('tr/') else 'ar', '../' * path.count('/')) + '\n</head>', 1)

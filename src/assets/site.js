@@ -496,17 +496,46 @@
     lab.append(inp); w.append(lab);
     const row = el('div', 'sendrow'), btn = el('button', 'btn', T('sendBtn')), msg = el('p', 'sendmsg'); btn.type = 'button';
     const save = el('a', 'btn line', T('saveBtn')); save.hidden = true;
-    row.append(btn, save); w.append(row, msg);
+    const again = el('button', 'btn', T('shareAgain')); again.type = 'button'; again.hidden = true;
+    const pic = el('img', 'sendpic'); pic.hidden = true; pic.alt = T('sendT');
+    row.append(btn, again, save); w.append(row, msg, pic);
+    /* iPhone: a PDF opened from a blob: link becomes a page whose share button sends that link, not the file
+       (WhatsApp then fails). So on iPhone the fallback is the picture (long-press → save), and in the
+       home-screen app, where downloads open that page, there is no «save file» link at all. */
+    const IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const APP = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    let ready = null, url = null;
+    const say = (t, info) => { msg.textContent = t; msg.classList.toggle('info', !!info); };
+    const fallback = async (img) => {
+      if (IOS) {
+        pic.src = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(img.blob); });
+        pic.hidden = false; save.hidden = APP; say(T('picHelp'), true);
+      } else { save.click(); say(T('dlDone'), true); }
+    };
+    const share = async () => {
+      again.hidden = true;
+      try { await navigator.share({ files: [ready.file] }); say(''); }
+      catch (e) {
+        if (e && e.name === 'AbortError') say('');                      // the student closed the list: not an error
+        else if (e && e.name === 'NotAllowedError') { again.hidden = false; say(''); }   // the tap "expired" while the file was made
+        else { say(T('shareErr')); if (IOS) await fallback(ready.img).catch(() => {}); }
+      }
+    };
+    again.addEventListener('click', () => { if (ready) share(); });
     btn.addEventListener('click', async () => {
-      const name = inp.value.trim(); if (!name) { msg.textContent = T('noName'); inp.focus(); return; }
-      msg.textContent = ''; btn.disabled = true;
+      const name = inp.value.trim(); if (!name) { say(T('noName')); inp.focus(); return; }
+      say(''); btn.disabled = true; again.hidden = true; pic.hidden = true;
       try {
-        const blob = await sheetPdf(await sheetImage(week, name));
+        const img = await sheetImage(week, name), blob = await sheetPdf(img);
         const file = new File([blob], T('imgFile') + '-' + name.replace(/\s+/g, '-') + '.pdf', { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob); save.href = url; save.download = file.name; save.hidden = false;
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: L(week.title) }); } catch (e) {} }
-        else save.click();
-      } catch (e) { msg.textContent = T('rErr'); }
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(blob); save.href = url; save.download = file.name; save.hidden = IOS && APP;
+        ready = { file, img };
+      } catch (e) { say(T('pdfErr')); btn.disabled = false; return; }
+      try {
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [ready.file] })) await share();
+        else await fallback(ready.img);
+      } catch (e) { say(T('shareErr')); }
       btn.disabled = false;
     });
     return w;
