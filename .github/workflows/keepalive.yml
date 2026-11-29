@@ -1,0 +1,18 @@
+# يُبقي قاعدة بيانات رموز الترحيب نشطة: الخطة المجانية في Supabase توقف المشروع بعد أسبوع بلا طلبات.
+name: keepalive
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: src/gate.json
+      - name: ping
+        run: |
+          API=$(python3 -c "import json;print(json.load(open('src/gate.json'))['api'])")
+          KEY=$(python3 -c "import json;print(json.load(open('src/gate.json'))['anon'])")
+          curl -fsS -X POST "$API/rest/v1/rpc/ping" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'
