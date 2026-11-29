@@ -1870,8 +1870,8 @@ ANALYTICS = '<script defer src="https://static.cloudflareinsights.com/beacon.min
 # لا يمسّ الصفحات المفتوحة برابط مباشر؛ يعمل عند الرجوع والتقدّم فقط.
 LANG_SWAP = """<script id="langSwap">(function(){var K='wt.lang',d=document.documentElement;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang[hreflang]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{sessionStorage.setItem(K,a.getAttribute('hreflang'))}catch(x){}location.replace(a.href)});
-function back(e){if(window.__langGo)return;var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(e&&e.persisted)&&!(n&&n.type==='back_forward'))return;var w;try{w=sessionStorage.getItem(K)}catch(x){return}if(!w||w===d.lang)return;var a=document.querySelector('a.lang[hreflang="'+w+'"]');if(a&&a.href){d.style.visibility='hidden';location.replace(a.href)}}
-back();addEventListener('pageshow',function(e){if(e.persisted)back(e)})})();</script>"""
+function back(e){if(window.__langGo)return;var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(e&&e.persisted)&&!(n&&n.type==='back_forward'))return;var w;try{w=sessionStorage.getItem(K)}catch(x){return}if(!w||w===d.lang)return;var a=document.querySelector('a.lang[hreflang="'+w+'"]');if(a&&a.href){d.classList.add('lgo');setTimeout(function(){d.classList.remove('lgo')},5000);location.replace(a.href)}}
+back();addEventListener('pageshow',function(e){if(e.persisted){d.classList.remove('lgo');back(e)}})})();</script>"""
 
 # تنبيه الميزة الجديدة: نافذة صغيرة تظهر لكل جهاز مرة واحدة بعد شاشة الترحيب، وزرّها يفتح الدرس الأول المسموع.
 # لإعلان ميزة أخرى لاحقًا: غيّر NEWS_KEY والنصوص والرابط.
@@ -1930,7 +1930,11 @@ NEWS_SEEN = '<script id="newsPop">try{localStorage.setItem(' + repr(NEWS_KEY) + 
 # - on Chrome: fetch a page as the finger touches its link, so it opens almost at once (others ignore it)
 EARLY_LANG = ("<script>try{(function(){var n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='back_forward')return;"
               "var w=sessionStorage.getItem('wt.lang'),d=document.documentElement;if(!w||w===d.lang)return;"
-              "var l=document.querySelector('link[rel=alternate][hreflang=\"'+w+'\"]');if(l){window.__langGo=1;d.style.visibility='hidden';location.replace(l.href+location.hash)}})()}catch(e){}</script>")
+              "var l=document.querySelector('link[rel=alternate][hreflang=\"'+w+'\"]');if(l){window.__langGo=1;d.classList.add('lgo');setTimeout(function(){d.classList.remove('lgo')},5000);location.replace(l.href+location.hash)}})()}catch(e){}</script>")
+# while a page hands over to its other-language twin: the site's own loading screen (logo and a moving gold line), never a blank page
+LOADER = ('<style>html.lgo{background:#0F2E2A url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}html.lgo body{visibility:hidden}'
+          'html.lgo::after{content:"";position:fixed;top:0;left:0;height:3px;width:35%;background:#D9B26A;animation:lgoB 1.1s ease-in-out infinite}'
+          '@keyframes lgoB{from{transform:translateX(-100%)}to{transform:translateX(300%)}}</style>')
 FADE = '<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>'
 SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/*/","/"]},"eagerness":"moderate"}]}</script>'
 _LANG_A = re.compile(r'<a class="lang"[^>]*>')
@@ -1939,7 +1943,7 @@ def early_tags(text):
     m = _LANG_A.search(text)
     if m:
         h, hl = re.search(r'\bhref="([^"]+)"', m.group(0)), re.search(r'\bhreflang="([^"]+)"', m.group(0))
-        if h and hl: out += f'<link rel="alternate" hreflang="{hl.group(1)}" href="{h.group(1)}">' + EARLY_LANG
+        if h and hl: out += f'<link rel="alternate" hreflang="{hl.group(1)}" href="{h.group(1)}">' + LOADER + EARLY_LANG
     return out + FADE + SPEC
 
 def w(path, text):

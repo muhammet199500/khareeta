@@ -1,8 +1,12 @@
 /* وتواصوا بالحق · offline support.
-   Pages, styles and scripts: network first (so every edit reaches students when they are online),
-   falling back to the saved copy when there is no connection.
+   Pages, styles and scripts: the saved copy of this version is shown at once, so a page never waits
+   on a slow connection. Every page, style and script of a version is saved when that version is installed
+   (PRECACHE), and the copies of one version are never mixed with another: a new publish changes this file,
+   the new version saves its own complete set and deletes the old one, so the next page after that
+   comes from the new publish. Anything not saved yet is fetched from the network (and saved).
+   A request that asks for fresh data (cache: 'no-cache' / 'no-store' / 'reload') still goes to the network first.
    Fonts and pictures: saved copy first. Videos are never saved (too large). */
-const VERSION = '38fda26fb5e9';
+const VERSION = 'c090a0241f06';
 const CACHE = 'wt-' + VERSION;
 const PRECACHE = [
  "./",
@@ -261,21 +265,29 @@ self.addEventListener('fetch', e => {
       (nav ? caches.match(new URL('index.html', self.registration.scope).href) : null))
     .catch(() => null)
     .then(hit => hit || (nav ? offlinePage(url) : Response.error()));
-  const net = fetch(req).then(res => {
+  const fromNetwork = () => fetch(req).then(res => {
     if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
     // a page reached through a redirect cannot be handed back as is: the browser would show an error
     if (nav && res.redirected) return res.blob().then(b => new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers }));
     return res;
   });
-  e.waitUntil(net.catch(() => {}));   // let the saved copy be refreshed even when it was not waited for
   // Network first, but on a slow connection do not keep the student waiting:
   // after WAIT ms the saved copy is shown, and the fresh one is saved for next time.
-  e.respondWith(new Promise(resolve => {
-    let done = false;
-    const finish = r => { if (!done) { done = true; resolve(r); } };
-    const timer = setTimeout(() => caches.match(req, { ignoreSearch: true }).then(hit => { if (hit) finish(hit); }).catch(() => {}), WAIT);
-    net.then(r => { clearTimeout(timer); finish(r); }, () => { clearTimeout(timer); fallback().then(finish); });
-  }));
+  const viaNetwork = () => {
+    const net = fromNetwork();
+    e.waitUntil(net.catch(() => {}));
+    return new Promise(resolve => {
+      let done = false;
+      const finish = r => { if (!done) { done = true; resolve(r); } };
+      const timer = setTimeout(() => caches.match(req, { ignoreSearch: true }).then(hit => { if (hit) finish(hit); }).catch(() => {}), WAIT);
+      net.then(r => { clearTimeout(timer); finish(r); }, () => { clearTimeout(timer); fallback().then(finish); });
+    });
+  };
+  const fresh = req.cache === 'no-cache' || req.cache === 'no-store' || req.cache === 'reload';
+  if (fresh) { e.respondWith(viaNetwork()); return; }
+  // The saved copy of this version is shown at once. It is not refreshed in the background:
+  // all copies of one version stay together, and the next publish replaces them all at once.
+  e.respondWith(caches.match(req, { ignoreSearch: true }).catch(() => null).then(hit => hit || viaNetwork()));
 });
 const WAIT = 2500;
 
