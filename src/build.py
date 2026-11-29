@@ -183,6 +183,9 @@ S = {
     iosSafari='إن كان الموقع مفتوحًا في متصفح آخر فافتحه في Safari أولًا.',
     themeDark='الوضع الليلي', themeLight='الوضع النهاري',
     lsT='استمع إلى الدرس', lsSub='الدرس كاملًا بصوت مقروء.', lsSpeed='السرعة',
+    spT='استمع بصوت الهاتف', spSub='يقرأ هاتفك الدرس بصوته، وتتلوّن الفقرة المقروءة. تُتخطّى الآيات لتقرأها بنفسك، وتستطيع أثناء القراءة الضغط على أي فقرة لتبدأ منها.',
+    spPlay='تشغيل', spPause='إيقاف', spNoVoice='لا يوجد صوت عربي على هذا الجهاز. يمكنك تنزيله من إعدادات الهاتف (تحويل النص إلى كلام).',
+    spUnsup='متصفحك لا يدعم القراءة بالصوت. جرّب متصفحًا آخر.',
     fsDown='تصغير الخط', fsUp='تكبير الخط', fsLabel='حجم الخط', tShare=('صورة للمشاركة', 'صورة الدرس لواتساب وتيليجرام، فيها رمز يفتحه'),
     tSum=('ملخص الدرس للطباعة', 'صفحة واحدة برمز QR يفتح الدرس'),
     tSharh=('متن الكتاب ومعاني كلماته', 'نص الكتاب فقرةً فقرة؛ اضغط على الكلمة يظهر معناها'),
@@ -248,6 +251,9 @@ S = {
     iosSafari='Site başka bir tarayıcıda açıksa önce Safari’de açın.',
     themeDark='Gece modu', themeLight='Gündüz modu',
     lsT='Dersi dinle', lsSub='Dersin tamamı sesli.', lsSpeed='Hız',
+    spT='Telefonun sesiyle dinle', spSub='Telefonunuz dersi kendi sesiyle okur ve okunan paragraf renklenir. Ayetlerin Arapçası atlanır, meali okunur. Okuma sırasında bir paragrafa dokunarak oradan başlatabilirsiniz.',
+    spPlay='Başlat', spPause='Durdur', spNoVoice='Bu cihazda Türkçe ses yok. Telefon ayarlarından (metin okuma) indirebilirsiniz.',
+    spUnsup='Tarayıcınız sesli okumayı desteklemiyor. Başka bir tarayıcı deneyin.',
     fsDown='Yazıyı küçült', fsUp='Yazıyı büyüt', fsLabel='Yazı boyutu', tShare=('Paylaşım görseli', 'WhatsApp ve Telegram için dersi açan QR kodlu görsel'),
     tSum=('Yazdırılabilir ders özeti', 'Dersi açan QR kodlu tek sayfa'),
     tSharh=('Kitabın metni ve kelime anlamları', 'Arapça metin paragraf paragraf, Türkçe anlamıyla; kelimeye dokununca anlamı çıkar'),
@@ -546,12 +552,75 @@ b.querySelectorAll('.sp button').forEach(function(y){y.setAttribute('aria-presse
 def listen_box(lang, L, P):
     """شريط «استمع إلى الدرس» أعلى صفحة النص، إن وُجد التسجيل الصوتي للدرس بهذه اللغة."""
     f = f'listen/{L["slug"]}-{lang}.mp3'
-    if not os.path.exists(os.path.join(ROOT, 'media', f)): return ''
+    if not os.path.exists(os.path.join(ROOT, 'media', f)):
+        return speak_box(lang) if L['slug'] in SPEAK_LESSONS else ''
     s = S[lang]
     sp = ''.join(f'<button type="button" data-r="{r}" aria-pressed="{str(r == 1).lower()}">{DIG(lang, str(r)).replace('.', '٫') if lang == 'ar' else r}×</button>' for r in (0.75, 1, 1.25, 1.5))
     return (LISTEN_CSS + f'<div class="listen"><h2>{E(s["lsT"])}</h2><p>{E(s["lsSub"])}</p>'
             f'<audio controls preload="none" src="{P["media"]}{f}"></audio>'
             f'<div class="sp" role="group" aria-label="{E(s["lsSpeed"])}"><span>{E(s["lsSpeed"])}:</span>{sp}</div></div>' + LISTEN_JS)
+
+# ---- قراءة الهاتف: صوت الهاتف نفسه يقرأ الدرس (مجاني، بلا تسجيل). الدروس المفعّلة:
+SPEAK_LESSONS = {'l2'}
+SPEAK_CSS = """<style>
+.spk .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spk .pp{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:30px;border:0;background:var(--ink);color:var(--card);font:600 16px var(--uf);cursor:pointer}
+.spk .pp svg{width:18px;height:18px}.spk .pp .i2{display:none}.spk .pp[aria-pressed=true] .i1{display:none}.spk .pp[aria-pressed=true] .i2{display:inline}
+.spk .pp:disabled{opacity:.5;cursor:default}
+.spk .msg{margin:10px 0 0;color:#9a3b2f;font-weight:600}
+.spk-fab{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(-50%);z-index:50;display:none;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:30px;border:0;background:var(--ink);color:var(--card);font:600 16px var(--uf);box-shadow:0 8px 24px rgba(15,46,42,.35);cursor:pointer}
+html[dir=rtl] .spk-fab{transform:translateX(50%)}.spk-fab svg{width:18px;height:18px}.spk-fab.on{display:inline-flex}
+.spk-on{background:rgba(217,178,106,.26);border-radius:8px;box-shadow:0 0 0 6px rgba(217,178,106,.26);transition:background .2s}
+</style>"""
+SPEAK_JS = r"""<script>(function(){var B=document.querySelector('.spk');if(!B)return;
+var S=window.speechSynthesis,LG=B.dataset.lang,TAG=LG==='ar'?'ar-SA':'tr-TR',msg=B.querySelector('.msg'),pb=B.querySelector('.pp'),lb=pb.querySelector('.lb');
+function say(t){msg.textContent=t;msg.hidden=false}
+if(!S||!window.SpeechSynthesisUtterance){say(B.dataset.unsup);pb.disabled=true;return}
+var art=document.querySelector('article.prose'),SEL='h2,h3,h4,p,li,dt,dd',SKIP='.spk,.listen,.hint,.fs-ctl,.endcta',
+U=[],qi=0,tok=0,on=false,rate=1,cur=null,voice=null;
+function txt(e){var c=e.cloneNode(true);c.querySelectorAll('.ayah').forEach(function(a){a.replaceWith('\u0001')});
+var t=c.textContent.replace(/\[[^\]\n]{1,40}\]/g,' ').replace(/\(\s*\)/g,' ');
+t=LG==='ar'?t.replace(/ﷺ/g,' صلى الله عليه وسلم '):t.replace(/ﷺ/g,' sallallahu aleyhi ve sellem ').replace(/\bb\.\s/g,'bin ');
+return t.replace(/\s+/g,' ').trim()}
+function units(){U=[].filter.call(art.querySelectorAll(SEL),function(e){return !e.closest(SKIP)&&!e.querySelector(SEL)&&/[^\s\u0001]/.test(txt(e))})}
+function cut(s){var o=[];while(s.length>260){var j=Math.max(s.lastIndexOf('،',240),s.lastIndexOf(',',240));if(j<80)j=s.lastIndexOf(' ',240);if(j<80)j=240;o.push(s.slice(0,j+1));s=s.slice(j+1).trim()}if(s)o.push(s);return o}
+function chunks(t){var o=[];t.split('\u0001').forEach(function(p,k){if(k)o.push(null);(p.match(/[^.!?؟؛]+[.!?؟؛]*|[.!?؟؛]+/g)||[]).forEach(function(x){x=x.trim();if(/[A-Za-zÀ-ɏء-ي0-9٠-٩]/.test(x))o=o.concat(cut(x))})});return o}
+function pick(){var v=S.getVoices(),m=v.filter(function(x){return (x.lang||'').toLowerCase().indexOf(LG)===0});
+voice=m.filter(function(x){return x.localService})[0]||m[0]||null;return v.length>0&&m.length===0}
+function mark(i){if(cur)cur.classList.remove('spk-on');cur=U[i]||null;if(cur){cur.classList.add('spk-on');cur.scrollIntoView({block:'center',behavior:'smooth'})}}
+var fab=B.querySelector('.spk-fab');document.body.appendChild(fab);fab.addEventListener('click',function(){stop(false)});
+function ui(){pb.setAttribute('aria-pressed',on);lb.textContent=on?B.dataset.pause:B.dataset.play;fab.classList.toggle('on',on)}
+function stop(end){tok++;on=false;try{S.cancel()}catch(e){}if(end){qi=0;mark(-1)}ui()}
+function play(i){var my=++tok;try{S.cancel()}catch(e){}on=true;ui();
+(function unit(i){if(my!==tok)return;if(i>=U.length){stop(true);return}qi=i;mark(i);var C=chunks(txt(U[i])),k=0;
+(function next(){if(my!==tok)return;if(k>=C.length){setTimeout(function(){unit(i+1)},250);return}var c=C[k++];
+if(c===null){setTimeout(next,900);return}
+var u=new SpeechSynthesisUtterance(c);u.lang=TAG;if(voice)u.voice=voice;u.rate=rate;
+u.onend=function(){if(my===tok)next()};
+u.onerror=function(e){if(my!==tok||e.error==='interrupted'||e.error==='canceled')return;
+if(/not-allowed|unavailable/.test(e.error||'')){stop(false);say(B.dataset.novoice);return}next()};
+S.speak(u)})()})(i)}
+pb.addEventListener('click',function(){if(on){stop(false);return}msg.hidden=true;
+if(pick()){say(B.dataset.novoice);return}
+try{var w=new SpeechSynthesisUtterance(' ');w.volume=0;S.speak(w)}catch(e){}
+units();play(qi<U.length?qi:0)});
+if(S.addEventListener)S.addEventListener('voiceschanged',pick);
+art.addEventListener('click',function(e){if(!on||e.target.closest('button,a,input,.spk'))return;var el=e.target.closest(SEL),i=U.indexOf(el);if(i>=0)play(i)});
+B.querySelectorAll('.sp button').forEach(function(x){x.addEventListener('click',function(){rate=+x.dataset.r;
+B.querySelectorAll('.sp button').forEach(function(y){y.setAttribute('aria-pressed',y===x)});if(on)play(qi)})});
+window.addEventListener('pagehide',function(){try{S.cancel()}catch(e){}});
+})();</script>"""
+
+def speak_box(lang):
+    s = S[lang]
+    sp = ''.join(f'<button type="button" data-r="{r}" aria-pressed="{str(r == 1).lower()}">{DIG(lang, str(r)).replace('.', '٫') if lang == 'ar' else r}×</button>' for r in (0.75, 1, 1.25, 1.5))
+    i1 = '<svg class="i1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
+    i2 = '<svg class="i2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
+    return (LISTEN_CSS + SPEAK_CSS + f'<div class="listen spk" data-lang="{lang}" data-play="{E(s["spPlay"])}" data-pause="{E(s["spPause"])}" '
+            f'data-novoice="{E(s["spNoVoice"])}" data-unsup="{E(s["spUnsup"])}"><h2>{E(s["spT"])}</h2><p>{E(s["spSub"])}</p>'
+            f'<div class="row"><button type="button" class="pp" aria-pressed="false">{i1}{i2}<span class="lb">{E(s["spPlay"])}</span></button></div>'
+            f'<div class="sp" role="group" aria-label="{E(s["lsSpeed"])}"><span>{E(s["lsSpeed"])}:</span>{sp}</div>'
+            f'<p class="msg" role="status" hidden></p><button type="button" class="spk-fab">{i2.replace(' class="i2"', '')}{E(s["spPause"])}</button></div>' + SPEAK_JS)
 
 def fs_ctl(lang):
     s = S[lang]; a = 'أ' if lang == 'ar' else 'A'
