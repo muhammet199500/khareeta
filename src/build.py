@@ -1915,7 +1915,7 @@ def news_tag(lang, root):
     btns = ''.join(f'<button type="button" lang="{l}" data-l="{l}"{" class=me" if l == lang else ""}>{n}</button>' for l, n in langs)
     pick = (f'<div class="nb" role="dialog" aria-modal="true" aria-label="{E(T["t"])}"{rtl}><button type="button" class="x" aria-label="{E(T["close"])}">×</button>'
             f'<div class="pi">{NEWS_PLAY}</div><p class="nt">{E(T["t"])}</p><p class="ns">{E(T["s"])}</p><div class="lg">{btns}</div>'
-            f'<p class="ab">{E(NEWS_LINE)}</p><button type="button" class="lt">{E(T["later"])}</button></div>')
+            f'<button type="button" class="lt">{E(T["later"])}</button></div>')
     med = root + 'media/news/news1-'
     return ('<script id="newsPop">(function(){var K=' + repr(NEWS_KEY) + ',U=Date.parse(' + repr(NEWS_UNTIL) + '),M=' + repr(med) + ',d=document.documentElement;'
             'if(!(Date.now()<U))return;var seen=0;try{seen=localStorage.getItem(K)}catch(e){}'
