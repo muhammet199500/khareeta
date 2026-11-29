@@ -9,3 +9,4 @@ android/*.idsig
 android/build/
 android/app-release-*
 android/twa-manifest-backup*
+src/voice-exam/ref.js
