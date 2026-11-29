@@ -24,7 +24,9 @@ T = dict(
             u='هذا الرقم استُعمل من قبل على جهاز آخر، وهو لمرة واحدة. اطلب رقمًا جديدًا من صاحب المشروع.',
             n='تعذّر الاتصال الآن. تأكد من الإنترنت وأعد المحاولة.',
             hi='بارك الله فيك يا {n}،', body='أنت من أوائل من كُتب لهم أن يدخلوا هذا المشروع، فاحرص أن تكون ممّن يبنونه.',
-            ask='مشروعٌ نرجو من الله أن يجعله صرحًا يخدم المسلمين، ويترك لنا أثرًا في الأرض تنتفع به الأجيال.', go='ابدأ'),
+            ask='مشروعٌ نرجو من الله أن يجعله صرحًا يخدم المسلمين، ويترك لنا أثرًا في الأرض تنتفع به الأجيال.', go='ابدأ',
+            # للمؤنث (g = 'f' في بيانات صاحبة الرقم)
+            hiF='بارك الله فيكِ يا {n}،', bodyF='أنتِ من أوائل من كُتب لهم أن يدخلوا هذا المشروع، فاحرصي أن تكوني ممّن يبنونه.', goF='ابدئي'),
     tr=dict(title='Hoş geldin', prompt='Sana özel giriş numaranı yaz.', b='Giriş', e='Numara geçersiz. Kontrol edip tekrar dene.',
             u='Bu numara daha önce başka bir cihazda kullanıldı; tek kullanımlıktır. Proje sahibinden yeni bir numara iste.',
             n='Şu an bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.',
@@ -104,8 +106,8 @@ i.value=pre;setTimeout(function(){(pre?bt:i).focus({preventScroll:true})},1800);
 function open(){if(L!==PL){try{var root=new URL(U,location.href).pathname,p=location.pathname,rel=p.slice(root.length);location.href=L==='tr'?root+'tr/'+rel:root+rel.replace(/^tr\//,'');return}catch(e){}}
  d.classList.remove('gated');g.classList.add('out');setTimeout(function(){g.remove()},600)}
 go.addEventListener('click',open);
-function hello(n,buf){var T=TT[L],p=g.querySelector('.gt'),W2=[],k=0;if(L==='ar')n=n.replace(/^أبو /,'أبا ');
- [T.hi.replace('{n}',n),T.body,T.ask].forEach(function(s,li){var l=document.createElement('span');l.className='gln'+(li?'':' ghi');s.split(' ').forEach(function(w){var sp=document.createElement('span');sp.className='gwd';sp.textContent=w;W2.push(sp);l.appendChild(sp);l.appendChild(document.createTextNode(' '))});p.appendChild(l)});
+function hello(n,buf,sx){var T=TT[L],F=sx==='f',p=g.querySelector('.gt'),W2=[],k=0;if(L==='ar')n=n.replace(/^أبو /,'أبا ');go.textContent=(F&&T.goF)||T.go;
+ [((F&&T.hiF)||T.hi).replace('{n}',n),(F&&T.bodyF)||T.body,T.ask].forEach(function(s,li){var l=document.createElement('span');l.className='gln'+(li?'':' ghi');s.split(' ').forEach(function(w){var sp=document.createElement('span');sp.className='gwd';sp.textContent=w;W2.push(sp);l.appendChild(sp);l.appendChild(document.createTextNode(' '))});p.appendChild(l)});
  var st=buf?Math.max(.12,buf.duration*.9/W2.length):.14,t0=buf?.2:.5;W2.forEach(function(sp,j){sp.style.animationDelay=(t0+j*st).toFixed(2)+'s'});
  go.style.animationDelay=(t0+W2.length*st+.4).toFixed(2)+'s';g.querySelector('.gask').hidden=true;lb.hidden=true;g.querySelector('.ghello').hidden=false;g.classList.add('glow');fw(g);say(buf);setTimeout(function(){go.focus({preventScroll:true})},300)}
 f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;er.textContent='';var c=(i.value||'').replace(/[\u0660-\u0669]/g,function(x){return x.charCodeAt(0)-1632}).replace(/[\u06f0-\u06f9]/g,function(x){return x.charCodeAt(0)-1776}).replace(/[^0-9]/g,''),T=TT[L];
@@ -113,7 +115,7 @@ if(c.length!==8){er.textContent=T.e;i.select();return}busy=1;bt.disabled=true;va
 der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
  var np=(W&&W.k===D.kid&&W.n)?Promise.resolve(W.n):claim(D).then(function(R){if(R&&R.ok)return dec(D,R).then(function(n){W={k:D.kid,n:n};try{localStorage.setItem(LW,JSON.stringify(W))}catch(e){}return n});throw (R&&R.used)?'u':((R&&R.busy)?0:'e')});
  return np.then(function(n){return Promise.race([vp,new Promise(function(r){setTimeout(function(){r(null)},5000)})]).then(function(b){return{n:n,b:b}})})})
-.then(function(o){hello(o.n[L]||o.n.ar,o.b)},function(x){er.textContent=x==='u'?TT[L].u:(x==='e'?TT[L].e:TT[L].n);i.select()}).then(function(){busy=0;bt.disabled=false})})})})();</script>"""
+.then(function(o){hello(o.n[L]||o.n.ar,o.b,o.n.g)},function(x){er.textContent=x==='u'?TT[L].u:(x==='e'?TT[L].e:TT[L].n);i.select()}).then(function(){busy=0;bt.disabled=false})})})})();</script>"""
 
 
 def tags(lang, u):

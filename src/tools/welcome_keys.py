@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Personal entry codes with a welcome by name.
-Each line of NAMES.txt is one person: «الاسم بالعربية|Türkçe ad» (same name twice = two people, two codes).
+Each line of NAMES.txt is one person: «الاسم بالعربية|Türkçe ad» or «…|…|f» for a woman (feminine welcome);
+the same name twice = two people, two codes.
 PBKDF2-SHA256 of the code gives 64 bytes: the first 32 are the AES-GCM key for the name, the next 16 (hex) are the id.
 Nothing goes into the site: the id and the encrypted name go to the server table welcome_codes, through the SQL
 written to PRIVATE_DIR/welcome-seed.sql (re-running keeps who has already used a code).
@@ -24,7 +25,10 @@ def main(names_path, priv, renew=False):
     for l in open(names_path, encoding='utf-8'):
         l = clean(l)
         if not l: continue
-        ar, _, tr = l.partition('|'); rows.append({'ar': clean(ar), 'tr': clean(tr) or clean(ar)})
+        ar, _, rest = l.partition('|'); tr, _, sx = rest.partition('|')
+        r = {'ar': clean(ar), 'tr': clean(tr) or clean(ar)}
+        if clean(sx) == 'f': r['g'] = 'f'   # «الاسم|Ad|f» = مؤنث
+        rows.append(r)
     pj = os.path.join(priv, 'welcome-codes.json')
     old = json.load(open(pj, encoding='utf-8')) if os.path.exists(pj) and not renew else []
     used = {r['code'] for r in old}
@@ -52,7 +56,7 @@ def main(names_path, priv, renew=False):
                 iv = secrets.token_bytes(12); name = f'{fid}-{lang}.bin'; keep.add(name)
                 open(os.path.join(wdir, name), 'wb').write(iv + AESGCM(dk[:32]).encrypt(iv, open(src, 'rb').read(), None))
         iv = secrets.token_bytes(12)
-        pt = json.dumps({'ar': r['ar'], 'tr': r['tr']}, ensure_ascii=False).encode()
+        pt = json.dumps({k: r[k] for k in ('ar', 'tr', 'g') if k in r}, ensure_ascii=False).encode()
         rows_sql.append(f"('{r['kid']}','{b64(iv)}','{b64(AESGCM(dk[:32]).encrypt(iv, pt, None))}')")
     for fn in os.listdir(wdir):
         if fn.endswith('.bin') and fn not in keep: os.remove(os.path.join(wdir, fn))
