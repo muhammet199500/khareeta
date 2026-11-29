@@ -6,7 +6,7 @@ Nothing goes into the site: the id and the encrypted name go to the server table
 written to PRIVATE_DIR/welcome-seed.sql (re-running keeps who has already used a code).
 
     python3 src/tools/welcome_keys.py NAMES.txt PRIVATE_DIR [--renew]
-Codes are 8 digits (1234-5678). --renew issues new codes to everyone (old ones stop working).
+Codes are 8 digits (12345678). --renew issues new codes to everyone (old ones stop working).
 Voice: PRIVATE_DIR/../voice/out/{line}-{ar|tr}.mp3, if present, is encrypted with the same key into
 src/media/w/<id>-<lang>.bin (id = SHA-256 of key + "audio", so it reveals nothing about the code).
 Codes already issued (PRIVATE_DIR/welcome-codes.json) are kept for the same line number; keep PRIVATE_DIR outside the repo.
@@ -16,7 +16,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ITER = 200000
 def norm(c): return ''.join(ch for ch in c if ch.isdigit())
-def newcode(): return f'{secrets.randbelow(10**4):04d}-{secrets.randbelow(10**4):04d}'
+def newcode(): return f'{secrets.randbelow(10**8):08d}'
 def clean(s): return ' '.join(s.replace('‏', '').replace('‎', '').split())
 def b64(b): return base64.b64encode(b).decode()
 def main(names_path, priv, renew=False):
