@@ -5,44 +5,59 @@ PBKDF2-SHA256 of the code gives 64 bytes: the first 32 are the AES-GCM key for t
 Nothing goes into the site: the id and the encrypted name go to the server table welcome_codes, through the SQL
 written to PRIVATE_DIR/welcome-seed.sql (re-running keeps who has already used a code).
 
-    python3 src/tools/welcome_keys.py NAMES.txt PRIVATE_DIR
+    python3 src/tools/welcome_keys.py NAMES.txt PRIVATE_DIR [--renew]
+Codes are 8 digits (1234-5678). --renew issues new codes to everyone (old ones stop working).
+Voice: PRIVATE_DIR/../voice/out/{line}-{ar|tr}.mp3, if present, is encrypted with the same key into
+src/media/w/<id>-<lang>.bin (id = SHA-256 of key + "audio", so it reveals nothing about the code).
 Codes already issued (PRIVATE_DIR/welcome-codes.json) are kept for the same line number; keep PRIVATE_DIR outside the repo.
 """
 import sys, os, json, secrets, hashlib, base64, csv
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
-ITER = 60000
-def norm(c): return ''.join(ch for ch in c.upper() if ch.isalnum())
+ITER = 200000
+def norm(c): return ''.join(ch for ch in c if ch.isdigit())
+def newcode(): return f'{secrets.randbelow(10**4):04d}-{secrets.randbelow(10**4):04d}'
 def clean(s): return ' '.join(s.replace('‏', '').replace('‎', '').split())
 def b64(b): return base64.b64encode(b).decode()
-def main(names_path, priv):
+def main(names_path, priv, renew=False):
     rows = []
     for l in open(names_path, encoding='utf-8'):
         l = clean(l)
         if not l: continue
         ar, _, tr = l.partition('|'); rows.append({'ar': clean(ar), 'tr': clean(tr) or clean(ar)})
     pj = os.path.join(priv, 'welcome-codes.json')
-    old = json.load(open(pj, encoding='utf-8')) if os.path.exists(pj) else []
+    old = json.load(open(pj, encoding='utf-8')) if os.path.exists(pj) and not renew else []
     used = {r['code'] for r in old}
     out = []
     for i, r in enumerate(rows):
         c = old[i]['code'] if i < len(old) else None
         while not c or (c in used and (i >= len(old))):
-            c = ''.join(secrets.choice(ABC) for _ in range(4)) + '-' + ''.join(secrets.choice(ABC) for _ in range(4))
+            c = newcode()
         used.add(c); out.append(dict(r, code=c))
     gp = os.path.join(ROOT, 'gate.json'); g = json.load(open(gp, encoding='utf-8'))
+    if renew: g['wsalt'] = secrets.token_hex(8); g['iter'] = ITER
     ws = g.setdefault('wsalt', secrets.token_hex(8)); it = g.setdefault('iter', ITER)
+    vdir = os.path.join(os.path.dirname(os.path.abspath(priv)), 'voice', 'out'); wdir = os.path.join(ROOT, 'media', 'w')
+    os.makedirs(wdir, exist_ok=True); keep = set()
     g['keys'] = {k: v for k, v in g.get('keys', {}).items() if not k.startswith('w')}
     json.dump(g, open(gp, 'w', encoding='utf-8'), indent=1)
     rows_sql = []
     for r in out:
         dk = hashlib.pbkdf2_hmac('sha256', norm(r['code']).encode(), (ws + ':v2').encode(), it, 64)
         r['kid'] = dk[32:48].hex()
+        fid = hashlib.sha256(dk[:32] + b'audio').hexdigest()[:24]
+        for lang in ('ar', 'tr'):
+            src = os.path.join(vdir, f"{out.index(r) + 1}-{lang}.mp3")
+            if os.path.exists(src):
+                iv = secrets.token_bytes(12); name = f'{fid}-{lang}.bin'; keep.add(name)
+                open(os.path.join(wdir, name), 'wb').write(iv + AESGCM(dk[:32]).encrypt(iv, open(src, 'rb').read(), None))
         iv = secrets.token_bytes(12)
         pt = json.dumps({'ar': r['ar'], 'tr': r['tr']}, ensure_ascii=False).encode()
         rows_sql.append(f"('{r['kid']}','{b64(iv)}','{b64(AESGCM(dk[:32]).encrypt(iv, pt, None))}')")
-    sql = ('insert into public.welcome_codes (kid, iv, ct) values\n' + ',\n'.join(rows_sql) +
+    for fn in os.listdir(wdir):
+        if fn.endswith('.bin') and fn not in keep: os.remove(os.path.join(wdir, fn))
+    kids = ','.join(f"'{r['kid']}'" for r in out)
+    sql = (f'delete from public.welcome_codes where kid not in ({kids});\n' + 'insert into public.welcome_codes (kid, iv, ct) values\n' + ',\n'.join(rows_sql) +
            '\non conflict (kid) do update set iv = excluded.iv, ct = excluded.ct;\n')
     os.makedirs(priv, exist_ok=True)
     json.dump(out, open(pj, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -51,4 +66,4 @@ def main(names_path, priv):
         w = csv.writer(f); w.writerow(['#', 'الاسم', 'Türkçe', 'الرمز', 'الرابط العربي', 'Türkçe bağlantı'])
         for i, r in enumerate(out, 1): w.writerow([i, r['ar'], r['tr'], r['code'], f"https://tevhidim.com/?c={r['code']}", f"https://tevhidim.com/tr/?c={r['code']}"])
     print(len(out), 'codes')
-if __name__ == '__main__': main(sys.argv[1], sys.argv[2])
+if __name__ == '__main__': main(sys.argv[1], sys.argv[2], '--renew' in sys.argv)

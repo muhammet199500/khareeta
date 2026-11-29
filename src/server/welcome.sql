@@ -13,12 +13,20 @@ create table if not exists public.welcome_codes (
 alter table public.welcome_codes enable row level security;
 revoke all on table public.welcome_codes from anon, authenticated;
 
+-- محاولات برموز غير موجودة، لإبطاء من يجرّب الأرقام عشوائيًا.
+create table if not exists public.welcome_misses (at timestamptz not null default now());
+alter table public.welcome_misses enable row level security;
+revoke all on table public.welcome_misses from anon, authenticated;
+
 -- أول طلب للرمز يسجّله مستعملًا ويعيد الاسم المشفّر.
 -- المتصفح نفسه (device) يستعيده مرة أخرى إن انقطع الاتصال أو أعاد صاحبه المحاولة.
 create or replace function public.claim_welcome(p_kid text, p_dev text)
 returns json language plpgsql security definer set search_path = public as $$
 declare r public.welcome_codes;
 begin
+  if (select count(*) from public.welcome_misses where at > now() - interval '10 minutes') > 300 then
+    return json_build_object('ok', false, 'busy', true);
+  end if;
   update public.welcome_codes
      set used_at = coalesce(used_at, now()), device = coalesce(device, p_dev)
    where kid = p_kid and (used_at is null or device = p_dev)
@@ -30,6 +38,8 @@ begin
   if found then
     return json_build_object('ok', false, 'used', true);
   end if;
+  insert into public.welcome_misses default values;
+  delete from public.welcome_misses where at < now() - interval '1 day';
   return json_build_object('ok', false);
 end $$;
 
