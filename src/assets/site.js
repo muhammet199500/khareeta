@@ -386,6 +386,8 @@
       const c = await caches.open('wt-settings'); await c.put(SETTINGS, new Response(JSON.stringify(v), { headers: { 'Content-Type': 'application/json' } }));
     } catch (e) {}
   }
+  /* reminders left in the notification shade: close those chosen by `which` (finished today, left over from another day, or reminders turned off) */
+  async function shade(which) { try { const r = await navigator.serviceWorker.ready; (await r.getNotifications({ tag: 'wt-task' })).forEach(n => { if (which(n)) n.close(); }); } catch (e) {} }
   async function mergeFromSW() { const v = await readSW(); if (v.done) ls.set(DKEY, Object.assign(ls.get(DKEY, {}), v.done)); }
 
   function setDone(date, on) {
@@ -393,7 +395,7 @@
     const id = ls.get(IDKEY, null);
     if (id && date === TODAY) post(on ? '/done' : '/undone', { id, date }).catch(() => {});
     writeSW();
-    if (on && date === TODAY && 'serviceWorker' in navigator) navigator.serviceWorker.ready.then(r => r.getNotifications({ tag: 'wt-task' })).then(l => l.forEach(x => x.close())).catch(() => {});
+    if (on && date === TODAY) shade(() => true);
   }
   const log = { get: k => (ls.get(LKEY, {})[k] || {}), set(k, patch) { const all = ls.get(LKEY, {}); all[k] = Object.assign(all[k] || {}, patch); ls.set(LKEY, all); } };
   const fmt = new Intl.DateTimeFormat(AR ? 'ar-u-nu-arab' : 'tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -637,6 +639,7 @@
 
   async function load() {
     await mergeFromSW();
+    shade(n => ls.get(DKEY, {})[TODAY] || !n.data || n.data.date !== TODAY);
     let data; try { data = await (await fetch(TASKS, { cache: 'no-cache' })).json(); } catch (e) { data = { weeks: [] }; }
     const weeks = (data.weeks || []).filter(w => (w.days || []).length);
     const all = weeks.flatMap(w => w.days.map(d => Object.assign({ week: w }, d)));
@@ -782,6 +785,7 @@
     const sub = await current(); if (sub) await sub.unsubscribe().catch(() => {});
     const id = ls.get(IDKEY, null); if (id) post('/unsubscribe', { id }).catch(() => {});
     try { localStorage.removeItem(IDKEY); } catch (e) {}
+    shade(() => true);
     await writeSW({ id: null });
   }
   const BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>';

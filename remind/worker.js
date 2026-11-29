@@ -127,7 +127,7 @@ export default {
     if (url.pathname === '/test') {
       /* the secret word is a Cloudflare secret named TEST_SECRET; it is never in the code or the repo */
       const key = env.TEST_SECRET;
-      if (typeof key !== 'string' || key.length < 12) return json({ error: 'not configured' }, origin, 503);
+      if (typeof key !== 'string' || key.length < 16) return json({ error: 'not configured' }, origin, 503);
       if (!(await sameSecret(b.secret || '', key))) { await new Promise(r => setTimeout(r, 1500)); return json({ error: 'forbidden' }, origin, 403); }
       if (!validId(b.id)) return json({ error: 'bad id' }, origin, 400);
       const sub = await env.REMIND.get('s:' + b.id, 'json');

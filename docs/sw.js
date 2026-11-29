@@ -6,7 +6,7 @@
    comes from the new publish. Anything not saved yet is fetched from the network (and saved).
    A request that asks for fresh data (cache: 'no-cache' / 'no-store' / 'reload') still goes to the network first.
    Fonts and pictures: saved copy first. Videos are never saved (too large). */
-const VERSION = '95b89ee211c4';
+const VERSION = '5187b87b572a';
 const CACHE = 'wt-' + VERSION;
 const PRECACHE = [
  "./",
@@ -251,6 +251,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin || isMedia(url) || req.headers.has('range')) return;
+  if (/\/_[^/]*$/.test(url.pathname)) return;           // private pages (_test.html): always from the network, never saved
 
   if (isStatic(url)) {
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {
@@ -317,7 +318,7 @@ self.addEventListener('push', e => {
   e.waitUntil((async () => {
     const s = await settings(), today = todayISO();
     /* a test push: the owner's test page left a fresh mark here just before asking for it */
-    if (s.test && Date.now() - s.test < 120000) {
+    if (s.test && Date.now() - s.test < 60000) {
       delete s.test; await saveSettings(s);
       const tl = s.lang === 'tr';
       await self.registration.showNotification(tl ? 'Bildirim denemesi · Ve Tevâsav bi’l-Hak' : 'تجربة الإشعار · وتواصوا بالحق', {
@@ -371,7 +372,7 @@ self.addEventListener('notificationclick', e => {
      until the student presses «I finished» here or on the page. Swiping it away still removes it. */
   e.waitUntil((async () => {
     const s = await settings();
-    if ((s.done || {})[date]) return;
+    if ((s.done || {})[date] || date !== todayISO()) return;     // finished, or left over from another day
     await self.registration.showNotification(n.title, { body: n.body, tag: n.tag, renotify: false, silent: true, requireInteraction: true,
       lang: n.lang, dir: n.dir, icon: n.icon, badge: n.badge, data: n.data, actions: n.actions });
   })().catch(() => {}));

@@ -994,17 +994,17 @@ button{{font:inherit;font-size:17px;font-weight:600;background:#D9B26A;color:#0F
     var msg = $('msg'), btn = $('go'); msg.textContent = '';
     if (!state()) {{ msg.textContent = 'فعّل التذكير أولًا من صفحة الواجبات.'; return; }}
     if (!$('sec').value) {{ msg.textContent = 'اكتب كلمة السر.'; return; }}
-    btn.disabled = true; msg.textContent = 'جارٍ الإرسال…';
+    btn.disabled = true; msg.textContent = 'جارٍ الإرسال…'; var sent = false;
     try {{
       await navigator.serviceWorker.ready; await mark(true);
       var r = await fetch(API + '/test', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify({{ id: myId(), secret: $('sec').value }}) }});
       var d = await r.json().catch(function () {{ return {{}}; }});
-      if (r.ok) msg.textContent = 'أُرسل. انتظر بضع ثوانٍ ثم انظر إلى الشاشة المنسدلة.';
+      if (r.ok) {{ sent = true; msg.textContent = 'أُرسل. انتظر بضع ثوانٍ ثم انظر إلى الشاشة المنسدلة.'; }}
       else {{
-        await mark(false);
         msg.textContent = r.status === 403 ? 'كلمة السر غير صحيحة.' : r.status === 503 ? 'لم تُضبط كلمة السر في Cloudflare بعد.' : r.status === 410 || r.status === 404 ? 'اشتراك هذا الجهاز انتهى. أوقف التذكير ثم فعّله من جديد في صفحة الواجبات.' : 'تعذّر الإرسال (' + r.status + ').';
       }}
-    }} catch (e) {{ try {{ await mark(false); }} catch (x) {{}} msg.textContent = 'تعذّر الاتصال. تحقق من الإنترنت.'; }}
+    }} catch (e) {{ msg.textContent = 'تعذّر الاتصال. تحقق من الإنترنت.'; }}
+    if (!sent) {{ try {{ await mark(false); }} catch (x) {{}} }}
     btn.disabled = false;
   }});
 }})();
@@ -2012,6 +2012,9 @@ def early_tags(text):
     return out + FADE + SPEC
 
 def w(path, text):
+    if os.path.basename(path).startswith('_'):      # private page: written as is (no entry gate, analytics, popups or language switch)
+        p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, 'w', encoding='utf-8').write(text); return
     if path.endswith('.html') and '<head>' in text and 'name="google" content="notranslate"' not in text:
         tags = early_tags(text) if path != '404.html' else '<meta name="google" content="notranslate">' + FADE
         cs = re.search(r'<meta charset="[^"]+">', text)   # the charset must stay first in the head
