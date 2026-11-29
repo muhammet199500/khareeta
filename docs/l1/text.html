@@ -129,7 +129,17 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
 </div></section>
 
 <section class="band"><div class="wrap"><div class="doc">
-  <article class="prose"><div class="fs-ctl" role="group" aria-label="حجم الخط"><button type="button" data-fs="-1" aria-label="تصغير الخط" title="تصغير الخط">أ<small>−</small></button><button type="button" data-fs="1" aria-label="تكبير الخط" title="تكبير الخط">أ<small>+</small></button></div><p class="hint">الكلمات التي تحتها نقاط: اضغط عليها ليظهر معناها.</p><h2 id="s1">أهداف الدرس</h2>
+  <article class="prose"><style>
+.listen{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.listen h2{font-family:var(--uf);font-size:17px;margin:0 0 2px;color:var(--ink)}
+.listen p{font-family:var(--uf);font-size:14px;color:var(--muted);margin:0 0 10px}
+.listen audio{width:100%;display:block}
+.listen .sp{display:flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--uf);font-size:14px;color:var(--muted);flex-wrap:wrap}
+.listen .sp button{min-height:36px;min-width:52px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.listen .sp button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+</style><div class="listen"><h2>استمع إلى الدرس</h2><p>الدرس كاملًا بصوت مقروء.</p><audio controls preload="none" src="../media/listen/l1-ar.mp3"></audio><div class="sp" role="group" aria-label="السرعة"><span>السرعة:</span><button type="button" data-r="0.75" aria-pressed="false">٠٫٧٥×</button><button type="button" data-r="1" aria-pressed="true">١×</button><button type="button" data-r="1.25" aria-pressed="false">١٫٢٥×</button><button type="button" data-r="1.5" aria-pressed="false">١٫٥×</button></div></div><script>(function(){var b=document.querySelector('.listen');if(!b)return;var a=b.querySelector('audio');
+b.querySelectorAll('.sp button').forEach(function(x){x.addEventListener('click',function(){a.playbackRate=+x.dataset.r;
+b.querySelectorAll('.sp button').forEach(function(y){y.setAttribute('aria-pressed',y===x)})})})})();</script><div class="fs-ctl" role="group" aria-label="حجم الخط"><button type="button" data-fs="-1" aria-label="تصغير الخط" title="تصغير الخط">أ<small>−</small></button><button type="button" data-fs="1" aria-label="تكبير الخط" title="تكبير الخط">أ<small>+</small></button></div><p class="hint">الكلمات التي تحتها نقاط: اضغط عليها ليظهر معناها.</p><h2 id="s1">أهداف الدرس</h2>
 <p>بعد نهاية هذا الدرس ينبغي أن يكون الطالب قادرًا على أن:</p>
 <ol>
 <li>يعرّف <button type="button" class="gl" data-k="a_taghut" aria-expanded="false">الطاغوت</button> لغةً <button type="button" class="gl" data-k="a_istilah" aria-expanded="false">واصطلاحًا</button>، ويعرّف <button type="button" class="gl" data-k="a_itiqad" aria-expanded="false">الاعتقاد</button>.</li>

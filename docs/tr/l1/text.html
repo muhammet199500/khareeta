@@ -129,7 +129,17 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
 </div></section>
 
 <section class="band"><div class="wrap"><div class="doc">
-  <article class="prose"><div class="fs-ctl" role="group" aria-label="Yazı boyutu"><button type="button" data-fs="-1" aria-label="Yazıyı küçült" title="Yazıyı küçült">A<small>−</small></button><button type="button" data-fs="1" aria-label="Yazıyı büyüt" title="Yazıyı büyüt">A<small>+</small></button></div><p class="hint">Altı noktalı kelimelere dokunun: anlamı görünür.</p><h2 id="s1">Dersin hedefleri</h2>
+  <article class="prose"><style>
+.listen{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.listen h2{font-family:var(--uf);font-size:17px;margin:0 0 2px;color:var(--ink)}
+.listen p{font-family:var(--uf);font-size:14px;color:var(--muted);margin:0 0 10px}
+.listen audio{width:100%;display:block}
+.listen .sp{display:flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--uf);font-size:14px;color:var(--muted);flex-wrap:wrap}
+.listen .sp button{min-height:36px;min-width:52px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.listen .sp button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+</style><div class="listen"><h2>Dersi dinle</h2><p>Dersin tamamı sesli.</p><audio controls preload="none" src="../../media/listen/l1-tr.mp3"></audio><div class="sp" role="group" aria-label="Hız"><span>Hız:</span><button type="button" data-r="0.75" aria-pressed="false">0.75×</button><button type="button" data-r="1" aria-pressed="true">1×</button><button type="button" data-r="1.25" aria-pressed="false">1.25×</button><button type="button" data-r="1.5" aria-pressed="false">1.5×</button></div></div><script>(function(){var b=document.querySelector('.listen');if(!b)return;var a=b.querySelector('audio');
+b.querySelectorAll('.sp button').forEach(function(x){x.addEventListener('click',function(){a.playbackRate=+x.dataset.r;
+b.querySelectorAll('.sp button').forEach(function(y){y.setAttribute('aria-pressed',y===x)})})})})();</script><div class="fs-ctl" role="group" aria-label="Yazı boyutu"><button type="button" data-fs="-1" aria-label="Yazıyı küçült" title="Yazıyı küçült">A<small>−</small></button><button type="button" data-fs="1" aria-label="Yazıyı büyüt" title="Yazıyı büyüt">A<small>+</small></button></div><p class="hint">Altı noktalı kelimelere dokunun: anlamı görünür.</p><h2 id="s1">Dersin hedefleri</h2>
 <p>Bu dersin sonunda şunları yapabilmelisiniz:</p>
 <ol>
 <li><button type="button" class="gl" data-k="tagut" aria-expanded="false">Tâğutu</button> sözlük ve <button type="button" class="gl" data-k="istilah" aria-expanded="false">ıstılah</button> anlamlarıyla tanımlamak; <button type="button" class="gl" data-k="itikad" aria-expanded="false">itikadı</button> tanımlamak.</li>

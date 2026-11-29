@@ -2,7 +2,7 @@
    Pages, styles and scripts: network first (so every edit reaches students when they are online),
    falling back to the saved copy when there is no connection.
    Fonts and pictures: saved copy first. Videos are never saved (too large). */
-const VERSION = 'e2445b90e96b';
+const VERSION = '442c71cb45dc';
 const CACHE = 'wt-' + VERSION;
 const PRECACHE = [
  "./",

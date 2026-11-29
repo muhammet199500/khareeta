@@ -182,6 +182,7 @@ S = {
     ios3='اضغط «إضافة»، وستجد الموقع بأيقونته بين تطبيقاتك: يفتح بملء الشاشة ويعمل بلا إنترنت.',
     iosSafari='إن كان الموقع مفتوحًا في متصفح آخر فافتحه في Safari أولًا.',
     themeDark='الوضع الليلي', themeLight='الوضع النهاري',
+    lsT='استمع إلى الدرس', lsSub='الدرس كاملًا بصوت مقروء.', lsSpeed='السرعة',
     fsDown='تصغير الخط', fsUp='تكبير الخط', fsLabel='حجم الخط', tShare=('صورة للمشاركة', 'صورة الدرس لواتساب وتيليجرام، فيها رمز يفتحه'),
     tSum=('ملخص الدرس للطباعة', 'صفحة واحدة برمز QR يفتح الدرس'),
     tSharh=('متن الكتاب ومعاني كلماته', 'نص الكتاب فقرةً فقرة؛ اضغط على الكلمة يظهر معناها'),
@@ -246,6 +247,7 @@ S = {
     ios3='«Ekle»ye dokunun; site simgesiyle uygulamalarınız arasına eklenir, tam ekran açılır ve internetsiz çalışır.',
     iosSafari='Site başka bir tarayıcıda açıksa önce Safari’de açın.',
     themeDark='Gece modu', themeLight='Gündüz modu',
+    lsT='Dersi dinle', lsSub='Dersin tamamı sesli.', lsSpeed='Hız',
     fsDown='Yazıyı küçült', fsUp='Yazıyı büyüt', fsLabel='Yazı boyutu', tShare=('Paylaşım görseli', 'WhatsApp ve Telegram için dersi açan QR kodlu görsel'),
     tSum=('Yazdırılabilir ders özeti', 'Dersi açan QR kodlu tek sayfa'),
     tSharh=('Kitabın metni ve kelime anlamları', 'Arapça metin paragraf paragraf, Türkçe anlamıyla; kelimeye dokununca anlamı çıkar'),
@@ -527,6 +529,29 @@ def done_btn(lang, n, k, cls='donebtn'):
     s = S[lang]; x = s['doneWhat'][k]
     off, on = s['doneOff'].format(x=x), s['doneOn'].format(x=x)
     return f'<button class="{cls}" type="button" data-done="{n}:{k}" data-off="{E(off)}" data-on="{E(on)}" title="{E(s["doneUndo"])}" aria-pressed="false">{E(off)}</button>'
+
+LISTEN_CSS = """<style>
+.listen{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.listen h2{font-family:var(--uf);font-size:17px;margin:0 0 2px;color:var(--ink)}
+.listen p{font-family:var(--uf);font-size:14px;color:var(--muted);margin:0 0 10px}
+.listen audio{width:100%;display:block}
+.listen .sp{display:flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--uf);font-size:14px;color:var(--muted);flex-wrap:wrap}
+.listen .sp button{min-height:36px;min-width:52px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.listen .sp button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+</style>"""
+LISTEN_JS = """<script>(function(){var b=document.querySelector('.listen');if(!b)return;var a=b.querySelector('audio');
+b.querySelectorAll('.sp button').forEach(function(x){x.addEventListener('click',function(){a.playbackRate=+x.dataset.r;
+b.querySelectorAll('.sp button').forEach(function(y){y.setAttribute('aria-pressed',y===x)})})})})();</script>"""
+
+def listen_box(lang, L, P):
+    """شريط «استمع إلى الدرس» أعلى صفحة النص، إن وُجد التسجيل الصوتي للدرس بهذه اللغة."""
+    f = f'listen/{L["slug"]}-{lang}.mp3'
+    if not os.path.exists(os.path.join(ROOT, 'media', f)): return ''
+    s = S[lang]
+    sp = ''.join(f'<button type="button" data-r="{r}" aria-pressed="{str(r == 1).lower()}">{DIG(lang, str(r)).replace('.', '٫') if lang == 'ar' else r}×</button>' for r in (0.75, 1, 1.25, 1.5))
+    return (LISTEN_CSS + f'<div class="listen"><h2>{E(s["lsT"])}</h2><p>{E(s["lsSub"])}</p>'
+            f'<audio controls preload="none" src="{P["media"]}{f}"></audio>'
+            f'<div class="sp" role="group" aria-label="{E(s["lsSpeed"])}"><span>{E(s["lsSpeed"])}:</span>{sp}</div></div>' + LISTEN_JS)
 
 def fs_ctl(lang):
     s = S[lang]; a = 'أ' if lang == 'ar' else 'A'
@@ -1183,7 +1208,7 @@ def page_text(lang, L):
     tocl = ''.join(f'<li><a href="#{i}">{E(t)}</a></li>' for i, t in toc)
     return head(lang, f'{L[lang]} · {s["tText"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=('\n' + GL_CSS) if gdata else '', image=share_img(lang, L)) + bar(lang, depth, P['other']('text.html')) + f'<main id="main" data-lesson="{n}" data-page="text">\n' + phead(lang, L, L[lang], s['textSub'], s['tText'][0]) + f'''
 <section class="band"><div class="wrap"><div class="doc">
-  <article class="prose">{fs_ctl(lang)}{gl}{body}
+  <article class="prose">{listen_box(lang, L, P)}{fs_ctl(lang)}{gl}{body}
     <div class="endcta"><p>{E(s['textEnd'])}</p><div style="display:flex;gap:8px;flex-wrap:wrap">{done_btn(lang, n, 'text')}<a class="btn" href="qa.html">{E(s['tQA'][0])}</a><a class="btn ghost" href="quiz.html">{E(s['tQuiz'][0])}</a></div></div>
   </article>
   <aside class="toc"><details open><summary>{E(s['toc'])} <span aria-hidden="true">▾</span></summary><ol>{tocl}</ol></details></aside>
