@@ -99,7 +99,7 @@ self.addEventListener('push', e => {
     const lang = s.lang || 'ar';
     if (day && (s.done || {})[today]) return;          // already finished on this device
     const pick = o => o ? (typeof o === 'string' ? o : (o[lang] || o.ar || '')) : '';
-    const body = day ? [pick(day.segment), (day.ilmi ? (lang === 'tr' ? 'Uygulama: ' : 'عملي: ') : '') + (day[lang] || day.ar), day.ilmi ? (lang === 'tr' ? 'İlim: ' : 'علمي: ') + pick(day.ilmi) : ''].filter(Boolean).join('\n') : (lang === 'tr' ? 'Bugünün ödevine göz atın.' : 'افتح واجب اليوم.');
+    const body = day ? [pick(day.segment), day[lang] || day.ar].filter(Boolean).join('\n') : (lang === 'tr' ? 'Bugünün ödevine göz atın.' : 'افتح واجب اليوم.');
     await self.registration.showNotification(s.title || 'واجب اليوم · وتواصوا بالحق', {
       body, tag: 'wt-task', renotify: true, requireInteraction: true,
       vibrate: [900, 300, 900, 300, 900], /* three long vibrations (Android; iPhone uses its own) */
