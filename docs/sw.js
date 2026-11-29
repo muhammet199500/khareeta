@@ -6,7 +6,7 @@
    comes from the new publish. Anything not saved yet is fetched from the network (and saved).
    A request that asks for fresh data (cache: 'no-cache' / 'no-store' / 'reload') still goes to the network first.
    Fonts and pictures: saved copy first. Videos are never saved (too large). */
-const VERSION = '944af92c9184';
+const VERSION = '95b89ee211c4';
 const CACHE = 'wt-' + VERSION;
 const PRECACHE = [
  "./",
@@ -316,6 +316,20 @@ const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pa
 self.addEventListener('push', e => {
   e.waitUntil((async () => {
     const s = await settings(), today = todayISO();
+    /* a test push: the owner's test page left a fresh mark here just before asking for it */
+    if (s.test && Date.now() - s.test < 120000) {
+      delete s.test; await saveSettings(s);
+      const tl = s.lang === 'tr';
+      await self.registration.showNotification(tl ? 'Bildirim denemesi · Ve Tevâsav bi’l-Hak' : 'تجربة الإشعار · وتواصوا بالحق', {
+        body: tl ? 'Bu bildirimi görüyorsanız hatırlatma bu cihazda çalışıyor.' : 'إذا ظهر لك هذا الإشعار فالتذكير يعمل على هذا الجهاز.',
+        tag: 'wt-test', renotify: true, requireInteraction: true, vibrate: [400, 200, 400],
+        lang: tl ? 'tr' : 'ar', dir: tl ? 'ltr' : 'rtl',
+        icon: new URL('media/icon-192.png', self.registration.scope).href,
+        badge: new URL('media/icon-192.png', self.registration.scope).href,
+        data: { test: true },
+      });
+      return;
+    }
     let tasks = null;
     const url = new URL('tasks.json', self.registration.scope).href;
     try { const r = await fetch(url, { cache: 'no-cache' }); if (r.ok) { tasks = await r.clone().json(); caches.open(CACHE).then(c => c.put(url, r)); } } catch (err) {}
@@ -338,8 +352,10 @@ self.addEventListener('push', e => {
 });
 
 self.addEventListener('notificationclick', e => {
-  e.notification.close();
-  const { page, date } = e.notification.data || {};
+  const n = e.notification;
+  n.close();
+  const { page, date, test } = n.data || {};
+  if (test) return;
   if (e.action === 'done') {
     e.waitUntil((async () => {
       const s = await settings(); s.done = Object.assign(s.done || {}, { [date]: 1 }); await saveSettings(s);
@@ -351,4 +367,12 @@ self.addEventListener('notificationclick', e => {
     for (const c of list) if (c.url.startsWith(page) && 'focus' in c) return c.focus();
     return self.clients.openWindow(page);
   }));
+  /* tapping a reminder only opens the page: it stays in the notification shade (quietly, no new sound)
+     until the student presses «I finished» here or on the page. Swiping it away still removes it. */
+  e.waitUntil((async () => {
+    const s = await settings();
+    if ((s.done || {})[date]) return;
+    await self.registration.showNotification(n.title, { body: n.body, tag: n.tag, renotify: false, silent: true, requireInteraction: true,
+      lang: n.lang, dir: n.dir, icon: n.icon, badge: n.badge, data: n.data, actions: n.actions });
+  })().catch(() => {}));
 });

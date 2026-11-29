@@ -393,6 +393,7 @@
     const id = ls.get(IDKEY, null);
     if (id && date === TODAY) post(on ? '/done' : '/undone', { id, date }).catch(() => {});
     writeSW();
+    if (on && date === TODAY && 'serviceWorker' in navigator) navigator.serviceWorker.ready.then(r => r.getNotifications({ tag: 'wt-task' })).then(l => l.forEach(x => x.close())).catch(() => {});
   }
   const log = { get: k => (ls.get(LKEY, {})[k] || {}), set(k, patch) { const all = ls.get(LKEY, {}); all[k] = Object.assign(all[k] || {}, patch); ls.set(LKEY, all); } };
   const fmt = new Intl.DateTimeFormat(AR ? 'ar-u-nu-arab' : 'tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });

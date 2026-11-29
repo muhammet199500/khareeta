@@ -960,6 +960,56 @@ def tasks_attrs(lang):
     t = TS[lang]
     return f'data-remind="{REMIND_URL}" data-tasks="{up(0 if lang == "ar" else 1)}tasks.json" data-ts="{E(json.dumps(t, ensure_ascii=False))}"'
 
+def page_test():
+    """Owner-only page: sends one test notification to this device. Hidden (not linked, not in the sitemap,
+    not saved offline, noindex); the secret word lives in Cloudflare as TEST_SECRET. Arabic only on purpose."""
+    return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>تجربة الإشعار</title>
+<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F2E2A;color:#C6D6D0;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif}}
+main{{width:100%;max-width:420px;padding:28px 22px;box-sizing:border-box}}h1{{color:#F3DFA8;font-size:24px;margin:0 0 6px}}p{{line-height:1.8;margin:0 0 14px}}
+input{{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1px solid #3a5a54;background:#143b36;color:#fff;margin-bottom:14px}}
+button{{font:inherit;font-size:17px;font-weight:600;background:#D9B26A;color:#0F2E2A;border:0;border-radius:30px;padding:12px 28px;cursor:pointer;width:100%}}button:disabled{{opacity:.5}}
+#msg{{min-height:3em;margin-top:16px;color:#F3DFA8}}#st{{font-size:15px;opacity:.85}}</style></head>
+<body><main><h1>تجربة الإشعار</h1><p id="st"></p>
+<input id="sec" type="password" autocomplete="off" placeholder="كلمة السر" aria-label="كلمة السر">
+<button id="go" type="button">أرسل لي إشعارًا تجريبيًا</button><p id="msg" role="status"></p></main>
+<script>
+(function () {{
+  var API = '{REMIND_URL}', IDKEY = 'wt.remind.id', SETTINGS = new URL('__wt_settings.json', location.href).href;
+  var $ = function (i) {{ return document.getElementById(i); }};
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {{}});
+  function myId() {{ try {{ return JSON.parse(localStorage.getItem(IDKEY)); }} catch (e) {{ return null; }} }}
+  function state() {{
+    var ok = 'Notification' in window && Notification.permission === 'granted' && myId();
+    $('st').textContent = ok ? 'هذا الجهاز مشترك في التذكير، ويمكن تجربته.' : 'هذا الجهاز غير مشترك بعد. افتح صفحة الواجبات وفعّل التذكير ووافق على الإذن، ثم ارجع هنا.';
+    return !!ok;
+  }}
+  async function mark(on) {{
+    var c = await caches.open('wt-settings'), r = await c.match(SETTINGS), v = r ? await r.json() : {{}};
+    if (on) v.test = Date.now(); else delete v.test;
+    await c.put(SETTINGS, new Response(JSON.stringify(v), {{ headers: {{ 'Content-Type': 'application/json' }} }}));
+  }}
+  state();
+  $('go').addEventListener('click', async function () {{
+    var msg = $('msg'), btn = $('go'); msg.textContent = '';
+    if (!state()) {{ msg.textContent = 'فعّل التذكير أولًا من صفحة الواجبات.'; return; }}
+    if (!$('sec').value) {{ msg.textContent = 'اكتب كلمة السر.'; return; }}
+    btn.disabled = true; msg.textContent = 'جارٍ الإرسال…';
+    try {{
+      await navigator.serviceWorker.ready; await mark(true);
+      var r = await fetch(API + '/test', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify({{ id: myId(), secret: $('sec').value }}) }});
+      var d = await r.json().catch(function () {{ return {{}}; }});
+      if (r.ok) msg.textContent = 'أُرسل. انتظر بضع ثوانٍ ثم انظر إلى الشاشة المنسدلة.';
+      else {{
+        await mark(false);
+        msg.textContent = r.status === 403 ? 'كلمة السر غير صحيحة.' : r.status === 503 ? 'لم تُضبط كلمة السر في Cloudflare بعد.' : r.status === 410 || r.status === 404 ? 'اشتراك هذا الجهاز انتهى. أوقف التذكير ثم فعّله من جديد في صفحة الواجبات.' : 'تعذّر الإرسال (' + r.status + ').';
+      }}
+    }} catch (e) {{ try {{ await mark(false); }} catch (x) {{}} msg.textContent = 'تعذّر الاتصال. تحقق من الإنترنت.'; }}
+    btn.disabled = false;
+  }});
+}})();
+</script></body></html>'''
+
 def page_tasks(lang):
     s, t = S[lang], TS[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
     other = 'tr/tasks.html' if lang == 'ar' else '../tasks.html'
@@ -1695,6 +1745,7 @@ def write_app_files():
             rel = os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, '/')
             if rel.startswith('media/') and rel[6:] not in keep_media: continue
             if rel in ('sw.js', '404.html', '.nojekyll') or rel.startswith('.'): continue
+            if os.path.basename(rel).startswith('_'): continue   # private pages (e.g. _test.html) are never listed or saved offline
             files.append(rel)
     files.sort()
     h = hashlib.sha1()
@@ -2000,6 +2051,7 @@ def build():
     for X in SERIES:
         if X['status'] == 'live': w(X['page'], page_series('ar', X)); w('tr/' + X['page'], page_series('tr', X))
     w('tasks.html', page_tasks('ar')); w('tr/tasks.html', page_tasks('tr'))
+    w('_test.html', page_test())
     w('privacy.html', page_privacy('ar')); w('tr/privacy.html', page_privacy('tr'))
     w('cards.html', page_cards('ar')); w('tr/cards.html', page_cards('tr'))
     w('quiz-all.html', page_quiz_all('ar')); w('tr/quiz-all.html', page_quiz_all('tr'))

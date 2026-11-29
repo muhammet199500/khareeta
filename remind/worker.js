@@ -87,6 +87,18 @@ async function remindAll(env, now = new Date()) {
   return { sent, removed };
 }
 
+/* test push (for the owner only): same empty push as the daily reminders, sent at once to one device */
+async function sendPush(v, sub) {
+  return fetch(sub.endpoint, { method: 'POST', headers: { TTL: '120', Urgency: 'high', 'Content-Length': '0', Authorization: await vapidHeader(v, sub.endpoint) } });
+}
+async function sameSecret(a, b) {
+  const enc = new TextEncoder();
+  const [x, y] = await Promise.all([crypto.subtle.digest('SHA-256', enc.encode(String(a))), crypto.subtle.digest('SHA-256', enc.encode(String(b)))]);
+  const p = new Uint8Array(x), q = new Uint8Array(y); let d = 0;
+  for (let i = 0; i < p.length; i++) d |= p[i] ^ q[i];
+  return d === 0;
+}
+
 /* only the browsers' own push services: Google (Chrome, Edge on Android…), Mozilla, Apple, Microsoft */
 const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^android\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /(^|\.)push\.apple\.com$/, /(^|\.)notify\.windows\.com$/];
 const pushHost = e => { try { const u = new URL(e); return u.protocol === 'https:' && PUSH_HOSTS.some(r => r.test(u.hostname)); } catch (x) { return false; } };
@@ -111,6 +123,18 @@ export default {
       const meta = { tz: String(b.tz || 'Europe/Istanbul').slice(0, 64), lang: b.lang === 'tr' ? 'tr' : 'ar', done: (old.metadata || {}).done || '' };
       await env.REMIND.put('s:' + id, JSON.stringify({ endpoint: s.endpoint, keys: s.keys || {} }), { metadata: meta });
       return json({ id }, origin);
+    }
+    if (url.pathname === '/test') {
+      /* the secret word is a Cloudflare secret named TEST_SECRET; it is never in the code or the repo */
+      const key = env.TEST_SECRET;
+      if (typeof key !== 'string' || key.length < 12) return json({ error: 'not configured' }, origin, 503);
+      if (!(await sameSecret(b.secret || '', key))) { await new Promise(r => setTimeout(r, 1500)); return json({ error: 'forbidden' }, origin, 403); }
+      if (!validId(b.id)) return json({ error: 'bad id' }, origin, 400);
+      const sub = await env.REMIND.get('s:' + b.id, 'json');
+      if (!sub || !sub.endpoint) return json({ error: 'unknown id' }, origin, 404);
+      const res = await sendPush(await vapid(env), sub);
+      if (res.status === 404 || res.status === 410) return json({ error: 'expired' }, origin, 410);
+      return json({ ok: res.ok, status: res.status }, origin, res.ok ? 200 : 502);
     }
     if (!validId(b.id)) return json({ error: 'bad id' }, origin, 400);
     const cur = await env.REMIND.getWithMetadata('s:' + b.id, 'json');
