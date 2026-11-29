@@ -1758,6 +1758,56 @@ ANALYTICS = '<script defer src="https://static.cloudflareinsights.com/beacon.min
 # instead of bouncing between its Arabic and Turkish versions
 LANG_SWAP = """<script id="langSwap">document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang[hreflang]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();location.replace(a.href)});</script>"""
 
+# تنبيه الميزة الجديدة: نافذة صغيرة تظهر لكل جهاز مرة واحدة بعد شاشة الترحيب، وزرّها يفتح الدرس الأول المسموع.
+# لإعلان ميزة أخرى لاحقًا: غيّر NEWS_KEY والنصوص والرابط.
+NEWS_KEY = 'wt.news.listen1'
+NEWS_PAGE = 'l1/text.html'
+NEWS_TXT = {
+    'ar': ('أضفنا ميزة جديدة للموقع، ادخل وجرّبها.', 'جرّبها', 'إغلاق'),
+    'tr': ('Siteye yeni bir özellik ekledik, girip deneyin.', 'Deneyin', 'Kapat'),
+}
+NEWS_LINE = 'أبو عائشة لديكم، لا خوف عليكم 😊'   # تبقى بالعربية في النسختين
+NEWS_CSS = ('#news{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:18px;'
+            'background:rgba(15,46,42,.5);opacity:0;transition:opacity .25s}#news.on{opacity:1}'
+            '#news .nb{width:100%;max-width:440px;background:var(--card,#FCFAF4);color:var(--ink,#0F2E2A);border:1px solid var(--line,#DCD0B6);'
+            'border-radius:22px;padding:28px 22px 20px;box-shadow:0 20px 50px rgba(15,46,42,.3);font-family:var(--uf,sans-serif);text-align:center;'
+            'transform:scale(.94);transition:transform .25s}#news.on .nb{transform:none}'
+            '#news .bell{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;'
+            'background:var(--ink,#0F2E2A);color:var(--goldl,#D9B26A)}#news .bell svg{width:40px;height:40px;transform-origin:50% 8%;animation:nring 1.6s ease-in-out .4s 2}'
+            '@keyframes nring{0%,50%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(8deg)}40%{transform:rotate(-5deg)}}'
+            '#news .nt{margin:0 0 16px;font-size:21px;font-weight:600;line-height:1.6}'
+            '#news .ab{margin:0;padding:14px 12px;border-radius:14px;background:var(--parch2,#EFE7D6);border:1.5px solid var(--goldl,#D9B26A);'
+            'font-family:\'IBM Plex Sans Arabic\',sans-serif;direction:rtl;color:var(--gold,#85601C);font-weight:600;font-size:19px;line-height:1.6}'
+            '#news .nr{display:flex;gap:10px;margin-top:20px}#news a,#news button{flex:1;min-height:52px;border-radius:30px;font:600 17px var(--uf,sans-serif);'
+            'display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}'
+            '#news a{background:var(--ink,#0F2E2A);color:var(--card,#FCFAF4);border:0}'
+            '#news button{background:transparent;color:var(--ink,#0F2E2A);border:1.5px solid var(--line,#DCD0B6)}'
+            '@media (prefers-reduced-motion:reduce){#news .bell svg{animation:none}}')
+NEWS_BELL = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>')
+
+def news_tag(lang, root):
+    t, go, close = NEWS_TXT[lang]
+    href = root + ('tr/' if lang == 'tr' else '') + NEWS_PAGE
+    rtl = ' dir="rtl"' if lang == 'ar' else ''
+    box = (f'<div class="nb" role="dialog" aria-modal="true" aria-label="{E(go)}"{rtl}><div class="bell">{NEWS_BELL}</div>'
+           f'<p class="nt">{E(t)}</p><p class="ab">{E(NEWS_LINE)}</p>'
+           f'<div class="nr"><a href="{href}">{E(go)}</a><button type="button">{E(close)}</button></div></div>')
+    return ('<script id="newsPop">(function(){var K=' + repr(NEWS_KEY) + ';try{if(localStorage.getItem(K))return}catch(e){return}'
+            'var d=document.documentElement;function show(){try{if(localStorage.getItem(K))return;localStorage.setItem(K,"1")}catch(e){return}'
+            'var st=document.createElement("style");st.textContent=' + repr(NEWS_CSS) + ';document.head.appendChild(st);'
+            'var n=document.createElement("div");n.id="news";n.innerHTML=' + repr(box) + ';document.body.appendChild(n);'
+            'requestAnimationFrame(function(){n.classList.add("on")});'
+            'function off(){n.classList.remove("on");setTimeout(function(){n.remove()},300)}'
+            'n.querySelector("button").onclick=off;n.onclick=function(e){if(e.target===n)off()};'
+            'document.addEventListener("keydown",function(e){if(e.key==="Escape")off()})}'
+            'function wait(){if(d.classList.contains("gated")){new MutationObserver(function(m,o){if(!d.classList.contains("gated")){o.disconnect();setTimeout(show,900)}})'
+            '.observe(d,{attributes:true,attributeFilter:["class"]})}else setTimeout(show,700)}'
+            'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wait);else wait()})();</script>')
+
+# في صفحة الميزة نفسها لا تظهر النافذة، ويُعدّ التنبيه مقروءًا
+NEWS_SEEN = '<script id="newsPop">try{localStorage.setItem(' + repr(NEWS_KEY) + ',"1")}catch(e){}</script>'
+
 def w(path, text):
     if path.endswith('.html'):
         if gate.START not in text and '</head>' in text:   # pages with their own template (slides, map)
@@ -1765,6 +1815,10 @@ def w(path, text):
         text = gate.strip_if_free(path, text)
         if '</body>' in text and 'id="langSwap"' not in text:
             text = text.replace('</body>', LANG_SWAP + '\n</body>', 1)
+        if '</body>' in text and 'site.css' in text and 'id="newsPop"' not in text and path != '404.html':
+            lang = 'tr' if path.startswith('tr/') else 'ar'
+            seen = path in (NEWS_PAGE, 'tr/' + NEWS_PAGE)
+            text = text.replace('</body>', (NEWS_SEEN if seen else news_tag(lang, '../' * path.count('/'))) + '\n</body>', 1)
     if path.endswith('.html') and '</head>' in text and 'cloudflareinsights' not in text:
         text = text.replace('</head>', ANALYTICS + '\n</head>', 1)
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
