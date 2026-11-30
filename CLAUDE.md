@@ -4,7 +4,7 @@
 
 ## قبل أي عمل
 
-اقرأ مجلد [`guide/`](guide/README.md): فيه دليل إنتاج الدرس (`lesson-production.md`)، ودليل الأسلوب والمصطلحات (`style-and-terms.md`)، وخريطة كل سلسلة في `series/`. وتفاصيل ترتيب المستودع في [`README.md`](README.md).
+اقرأ أولًا [`guide/strategic-directive.md`](guide/strategic-directive.md): التوجيه الاستراتيجي الدائم لصاحب المشروع، وهو مقدَّم على أي عادة. ثم اقرأ مجلد [`guide/`](guide/README.md): فيه دليل إنتاج الدرس (`lesson-production.md`)، ودليل الأسلوب والمصطلحات (`style-and-terms.md`)، وخريطة كل سلسلة في `series/`. وتفاصيل ترتيب المستودع في [`README.md`](README.md).
 
 ## قواعد ثابتة
 
