@@ -1,0 +1,144 @@
+{
+ "total": 28,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "ar: لا أخطاء بحث في أي محرك",
+   "ok": true
+  },
+  {
+   "name": "ar/exact4: hit@20 ≥ 60 من 60",
+   "ok": true,
+   "detail": "الفعلي 60"
+  },
+  {
+   "name": "ar/exact4: hit@1 ≥ 56",
+   "ok": true,
+   "detail": "الفعلي 56"
+  },
+  {
+   "name": "ar/exact4_tashkeel: hit@20 ≥ 20 من 20",
+   "ok": true,
+   "detail": "الفعلي 20"
+  },
+  {
+   "name": "ar/exact4_tashkeel: hit@1 ≥ 19",
+   "ok": true,
+   "detail": "الفعلي 19"
+  },
+  {
+   "name": "ar/two_words: hit@20 ≥ 30 من 30",
+   "ok": true,
+   "detail": "الفعلي 30"
+  },
+  {
+   "name": "ar/two_words: hit@1 ≥ 28",
+   "ok": true,
+   "detail": "الفعلي 28"
+  },
+  {
+   "name": "ar/dropped_word: hit@20 ≥ 21 من 30",
+   "ok": true,
+   "detail": "الفعلي 21"
+  },
+  {
+   "name": "ar/dropped_word: hit@1 ≥ 17",
+   "ok": true,
+   "detail": "الفعلي 17"
+  },
+  {
+   "name": "ar/morph_variant: hit@20 ≥ 12 من 20",
+   "ok": true,
+   "detail": "الفعلي 12"
+  },
+  {
+   "name": "ar/morph_variant: hit@1 ≥ 10",
+   "ok": true,
+   "detail": "الفعلي 10"
+  },
+  {
+   "name": "ar/title3: hit@20 ≥ 20 من 20",
+   "ok": true,
+   "detail": "الفعلي 20"
+  },
+  {
+   "name": "ar/title3: hit@1 ≥ 20",
+   "ok": true,
+   "detail": "الفعلي 20"
+  },
+  {
+   "name": "ar: لا نتيجة سلبية تدّعي عبارة متتالية",
+   "ok": true,
+   "detail": "الادعاءات 0"
+  },
+  {
+   "name": "tr: لا أخطاء بحث في أي محرك",
+   "ok": true
+  },
+  {
+   "name": "tr/exact4: hit@20 ≥ 60 من 60",
+   "ok": true,
+   "detail": "الفعلي 60"
+  },
+  {
+   "name": "tr/exact4: hit@1 ≥ 60",
+   "ok": true,
+   "detail": "الفعلي 60"
+  },
+  {
+   "name": "tr/exact4_CAPS: hit@20 ≥ 20 من 20",
+   "ok": true,
+   "detail": "الفعلي 20"
+  },
+  {
+   "name": "tr/exact4_CAPS: hit@1 ≥ 20",
+   "ok": true,
+   "detail": "الفعلي 20"
+  },
+  {
+   "name": "tr/two_words: hit@20 ≥ 30 من 30",
+   "ok": true,
+   "detail": "الفعلي 30"
+  },
+  {
+   "name": "tr/two_words: hit@1 ≥ 27",
+   "ok": true,
+   "detail": "الفعلي 27"
+  },
+  {
+   "name": "tr/dropped_word: hit@20 ≥ 25 من 30",
+   "ok": true,
+   "detail": "الفعلي 25"
+  },
+  {
+   "name": "tr/dropped_word: hit@1 ≥ 22",
+   "ok": true,
+   "detail": "الفعلي 22"
+  },
+  {
+   "name": "tr/morph_variant: hit@20 ≥ 15 من 20",
+   "ok": true,
+   "detail": "الفعلي 15"
+  },
+  {
+   "name": "tr/morph_variant: hit@1 ≥ 15",
+   "ok": true,
+   "detail": "الفعلي 15"
+  },
+  {
+   "name": "tr/title3: hit@20 ≥ 20 من 20",
+   "ok": true,
+   "detail": "الفعلي 20"
+  },
+  {
+   "name": "tr/title3: hit@1 ≥ 20",
+   "ok": true,
+   "detail": "الفعلي 20"
+  },
+  {
+   "name": "tr: لا نتيجة سلبية تدّعي عبارة متتالية",
+   "ok": true,
+   "detail": "الادعاءات 0"
+  }
+ ]
+}

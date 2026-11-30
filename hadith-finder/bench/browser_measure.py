@@ -15,6 +15,7 @@ ap.add_argument("--old-url")
 ap.add_argument("--state-queries", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--reps", type=int, default=3)
+ap.add_argument("--targets", default="new,old")
 ap.add_argument("--rates", default="1,4,6")
 ap.add_argument("--chrome", default="/usr/bin/google-chrome")
 A = ap.parse_args()
@@ -29,7 +30,7 @@ def run_once(b, ctx, url, lang, rate, query, expect_title=None, old=False):
     cdp = ctx.new_cdp_session(pg); cdp.send("Emulation.setCPUThrottlingRate", {"rate": rate})
     pg.goto(url, wait_until="commit")
     if old:
-        pg.wait_for_function("document.getElementById('status').textContent.length > 0 && !document.getElementById('status').textContent.includes('جارٍ') && !document.getElementById('status').textContent.includes('yükleniyor')", timeout=180000)
+        pg.wait_for_function("(() => { const s = document.getElementById('status'); return !!s && s.textContent.length > 0 && !s.textContent.includes('جارٍ') && !s.textContent.includes('yükleniyor'); })()", timeout=180000)
     else:
         pg.wait_for_function("window.__hf && window.__hf.t.ready", timeout=180000)
     t_ready = pg.evaluate("performance.now()")
@@ -75,7 +76,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={"width": 390, "height": 844}); ctx.add_init_script(LT); ctx.add_init_script("try{localStorage.setItem('hs-lang','%s')}catch(e){}" % lang)
         q = SQ[lang]["q"]
         r = run_once(b, ctx, A.url, lang, 1, q); expected[lang] = r["first_title"]; ctx.close()
-    for target, url, old in [("new", A.url, False)] + ([("old", A.old_url, True)] if A.old_url else []):
+    for target, url, old in [t for t in [("new", A.url, False), ("old", A.old_url, True)] if t[0] in A.targets.split(",") and t[1]]:
         for mode in (["worker", "noworker"] if not old else ["single-file"]):
             for lang in ("ar", "tr"):
                 for rate in rates:
@@ -93,5 +94,6 @@ with sync_playwright() as p:
                         cfg = {"target": target, "mode": mode, "lang": lang, "cpu_rate": rate, "cache": temp}
                         out["runs"].append({**cfg, **summ, "samples": rows})
                         print(json.dumps({**cfg, **summ}, ensure_ascii=False), flush=True)
+                        json.dump(out, open(A.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)  # حفظ تدريجي
     b.close()
 json.dump(out, open(A.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
