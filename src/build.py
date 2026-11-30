@@ -299,7 +299,7 @@ DIG = lambda lang, n: ''.join('٠١٢٣٤٥٦٧٨٩'[int(c)] if c.isdigit() else
 # A series has sections; a section has lessons. Only «حقيقة لا إله إلا الله» has lessons so far:
 # its section «صفة الكفر بالطاغوت» holds LESSONS (pages l1/ … l5/ stay where they are, so old links keep working).
 # status: 'live' (has lessons) · 'prep' (being prepared) · 'soon' (coming later). To add a series, add a dict here.
-CATS = [('aqeedah', 'العقيدة', 'Akide'), ('fiqh', 'الفقه', 'Fıkıh'), ('hadith', 'الحديث', 'Hadis')]
+CATS = [('aqeedah', 'العقيدة', 'Akide'), ('fiqh', 'الفقه', 'Fıkıh'), ('hadith', 'الحديث', 'Hadis'), ('kabair', 'الكبائر', 'Büyük Günahlar')]
 SERIES = [
     dict(slug='la-ilaha', cat='aqeedah', status='live', page='la-ilaha.html',
          ar='حقيقة لا إله إلا الله', tr='Lâ ilâhe illallah’ın Hakikati', byAr='', byTr='', quizAll=True,
@@ -326,6 +326,8 @@ SERIES = [
          ]),
     dict(slug='usul-thalatha', cat='aqeedah', status='prep', ar='الأصول الثلاثة', tr='Üç Esas (el-Usûlu’s-Selâse)',
          byAr='للشيخ محمد بن عبد الوهاب رحمه الله', byTr='Şeyh Muhammed b. Abdülvehhab'),
+    dict(slug='kabair', cat='kabair', status='prep', ar='شرح كتاب الكبائر', tr='Kitâbu’l-Kebâir Şerhi',
+         byAr='للإمام الذهبي رحمه الله', byTr='İmam Zehebî'),
     dict(slug='riyad', cat='hadith', status='soon', ar='رياض الصالحين', tr='Riyâzu’s-Sâlihîn',
          byAr='للإمام النووي رحمه الله', byTr='İmam Nevevî'),
     dict(slug='wajeez', cat='aqeedah', status='soon', ar='شرح كتاب الوجيز في عقيدة السلف', tr='el-Vecîz fî Akîdeti’s-Selef Şerhi', byAr='', byTr=''),
@@ -1101,10 +1103,10 @@ def page_library(lang):
   <div class="cont"><span class="ic">{I['text']}</span><div><p class="where" id="contW"></p><h3 id="contT"></h3><p class="lprog" id="contP" hidden></p></div><a class="btn" id="contA" href="#">{E(lb['contB'])}</a></div>
 </div></section>
 
-<section class="band tight" id="latest"><div class="wrap">
-  <h2>{E(lb['latestT'])}</h2>
+<section class="band tight" id="latest"><div class="wrap"><details class="ldd" id="latestDD">
+  <summary><h2>{E(lb['latestT'])}</h2><span class="cnt">{DIG(lang, len(rows))}</span><span class="chev" aria-hidden="true"></span></summary>
   <ol class="list">{''.join(rows)}</ol>
-</div></section>
+</details></div></section>
 
 <section class="band tight" id="inBand" hidden><div class="wrap">
   <h2>{E(lb['inT'])}</h2><p class="sub" id="inCount"></p>

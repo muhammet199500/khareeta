@@ -811,3 +811,15 @@ body:focus { outline: none; }
 /* the big filled buttons in soft beige with a thin gold edge (day and night) */
 .btn:not(.ghost):not(.dark):not(.line), .bar nav a.tasks-nav, .lrow.live .pill, .tasksl { background: var(--cream3); border-color: var(--goldl); color: var(--ongold); }
 .bar nav a.tasks-nav:hover, .tasksl:hover, .btn:not(.ghost):not(.dark):not(.line):hover { background: var(--cream2); border-color: var(--goldl); }
+
+/* ---- home: «latest lessons» as a list that opens on tap ---- */
+.ldd > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; padding: 6px 0; -webkit-tap-highlight-color: transparent; }
+.ldd > summary::-webkit-details-marker { display: none; }
+.ldd > summary h2 { margin: 0; }
+.ldd > summary .cnt { font-family: var(--uf); font-size: 14px; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; display: inline-grid; place-items: center; background: var(--line); color: var(--ink, inherit); }
+.ldd > summary .chev { margin-inline-start: auto; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: transform .2s; }
+.ldd > summary .chev::before { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.ldd[open] > summary .chev { transform: rotate(180deg); }
+.ldd > summary:focus-visible { outline: 2px solid var(--gold, #D9B26A); outline-offset: 4px; border-radius: 8px; }
+.ldd > .list { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .ldd > summary .chev { transition: none; } }

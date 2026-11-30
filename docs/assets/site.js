@@ -340,8 +340,12 @@
   if (moreB) moreB.addEventListener('click', () => { hshown += SHOW * 2; paintHits(); });
   let cat = '';
   const q = $('#libQ');
+  /* «latest lessons» is a closed list: it opens when tapped, and opens by itself while searching */
+  const dd = $('#latestDD');
+  if (dd) dd.addEventListener('toggle', () => { if (!norm(q.value || '')) dd.dataset.u = dd.open ? '1' : ''; });
   function apply() {
     const t = norm(q.value || '');
+    if (dd) dd.open = t ? true : dd.dataset.u === '1';
     /* while searching, the results come right under the search box: the other cards step aside */
     const lib = document.querySelector('main.lib'); if (lib) lib.classList.toggle('searching', !!t);
     let shown = 0;
