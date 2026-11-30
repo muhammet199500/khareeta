@@ -186,54 +186,108 @@
   /* ---- standalone quiz ---- */
   const qz = $('#quiz');
   if (qz && window.LESSONS) {
-    /* one lesson's quiz, or — on the section's whole quiz — questions drawn from every published lesson, shuffled */
+    /* one lesson's quiz, or — on the section's whole quiz — questions drawn from every published lesson, shuffled.
+       A button switches the quiz between Arabic and Turkish in place: same question, same answer, same score. */
     const ALL = qz.dataset.lesson === 'all';
-    window.LESSONS.forEach((x, i) => { if (x.n == null) x.n = i + 1; if (!x.series) x.series = 'taghut'; });
-    const L = ALL ? window.LESSONS[0] : (window.LESSONS.find(x => x.n === +qz.dataset.lesson) || window.LESSONS[+qz.dataset.lesson - 1]), U = L.ui;
+    const HERE = AR ? 'ar' : 'tr', DATA = { [HERE]: window.LESSONS };
+    const norm = A => A.forEach((x, i) => { if (x.n == null) x.n = i + 1; if (!x.series) x.series = 'taghut'; });
+    norm(window.LESSONS);
+    let lang = HERE;
+    const LS = () => DATA[lang];
+    const li0 = ALL ? 0 : Math.max(0, window.LESSONS.findIndex(x => x.n === +qz.dataset.lesson));
+    /* questions are kept as references (lesson index, question index), so either language can show the same one */
     const pick = () => {
-      /* the section's whole quiz: lessons of «صفة الكفر بالطاغوت» only */
-      const pool = window.LESSONS.filter(x => x.series === (qz.dataset.series || 'taghut')).reduce((a, x) => a.concat(x.quiz || []), []);
+      const pool = [];
+      window.LESSONS.forEach((x, li) => { if (x.series === (qz.dataset.series || 'taghut')) (x.quiz || []).forEach((_, k) => pool.push([li, k])); });
       for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
       return pool.slice(0, Math.min(+qz.dataset.count || 15, pool.length));
     };
-    let Q = ALL ? pick() : L.quiz;
-    const LET = U.letters || ['A', 'B', 'C', 'D'];
-    let qi = 0, score = 0, wrong = [], done = false;
+    let Q = ALL ? pick() : (window.LESSONS[li0].quiz || []).map((_, k) => [li0, k]);
+    const item = r => LS()[r[0]].quiz[r[1]];
+    const U = () => LS()[li0].ui;
+    const isAr = () => lang === 'ar';
+    const dg = n => isAr() ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+    let qi = 0, score = 0, wrong = [], done = false, chosen = -1;
     const card = $('#qcard'), res = $('#qres');
     function render() {
-      done = false;
-      const it = Q[qi];
-      $('#qprog').textContent = U.qOf(U.digits(qi + 1), U.digits(Q.length));
-      $('#qscoreNow').textContent = AR ? ('الصحيح: ' + num(score)) : ('Doğru: ' + score);
+      const u = U(), it = item(Q[qi]), LET = u.letters || ['A', 'B', 'C', 'D'];
+      $('#qprog').textContent = u.qOf(u.digits(qi + 1), u.digits(Q.length));
+      $('#qscoreNow').textContent = (isAr() ? 'الصحيح: ' : 'Doğru: ') + dg(score);
       $('#qbar').style.width = (100 * qi / Q.length) + '%';
       $('#qtext').textContent = it.q;
       $('#qopts').innerHTML = it.o.map((t, i) => `<button class="qopt" data-i="${i}"><span class="ql">${LET[i]}</span><span>${t}</span></button>`).join('');
       $$('#qopts .qopt').forEach(b => b.onclick = () => answer(+b.dataset.i));
       $('#qfb').innerHTML = ''; $('#qnext').hidden = true; card.hidden = false; res.hidden = true;
+      if (done) show();
+    }
+    function show() {
+      const u = U(), it = item(Q[qi]), ok = chosen === it.a;
+      $$('#qopts .qopt').forEach((b, k) => { b.disabled = true; if (k === it.a) b.classList.add('right'); else if (k === chosen) b.classList.add('bad'); });
+      $('#qfb').innerHTML = `<p class="${ok ? 'ok' : 'no'}">${ok ? u.correct : u.wrong}</p><p>${it.x}</p>`;
+      const n = $('#qnext'); n.textContent = qi + 1 < Q.length ? u.next : u.finish; n.hidden = false;
     }
     function answer(i) {
-      if (done) return; done = true;
-      const it = Q[qi], ok = i === it.a; if (ok) score++; else wrong.push(qi);
-      $$('#qopts .qopt').forEach((b, k) => { b.disabled = true; if (k === it.a) b.classList.add('right'); else if (k === i) b.classList.add('bad'); });
-      $('#qfb').innerHTML = `<p class="${ok ? 'ok' : 'no'}">${ok ? U.correct : U.wrong}</p><p>${it.x}</p>`;
-      const n = $('#qnext'); n.textContent = qi + 1 < Q.length ? U.next : U.finish; n.hidden = false; n.focus();
+      if (done) return; done = true; chosen = i;
+      if (i === item(Q[qi]).a) score++; else wrong.push(qi);
+      $('#qscoreNow').textContent = (isAr() ? 'الصحيح: ' : 'Doğru: ') + dg(score);
+      show(); $('#qnext').focus();
     }
-    $('#qnext').onclick = () => { if (qi + 1 < Q.length) { qi++; render(); qz.scrollIntoView({ block: 'start' }); } else finish(); };
-    function finish() {
+    $('#qnext').onclick = () => { if (qi + 1 < Q.length) { qi++; done = false; chosen = -1; render(); qz.scrollIntoView({ block: 'start' }); } else finish(true); };
+    let finished = false;
+    function finish(save) {
+      finished = true;
+      const u = U();
       card.hidden = true; res.hidden = false;
       $('#qbar').style.width = '100%';
       const pct = score / Q.length, r = 52, c = 2 * Math.PI * r;
-      $('#qring').innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#D9B26A" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * pct} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="#F7F3EA" font-family="sans-serif">${AR ? num(Math.round(pct * 100)) + '٪' : '%' + Math.round(pct * 100)}</text>`;
-      $('#qscore').textContent = U.score(U.digits(score), U.digits(Q.length));
-      $('#qmsg').textContent = score === Q.length ? U.great : score >= Q.length - 2 ? U.good : U.review;
-      $('#qwrong').innerHTML = wrong.map(k => `<li><b>${U.digits(k + 1)}.</b> ${Q[k].q}<br><span class="ans">✓ ${Q[k].o[Q[k].a]}</span></li>`).join('');
+      $('#qring').innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#D9B26A" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * pct} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="#F7F3EA" font-family="sans-serif">${isAr() ? dg(Math.round(pct * 100)) + '٪' : '%' + Math.round(pct * 100)}</text>`;
+      $('#qscore').textContent = u.score(u.digits(score), u.digits(Q.length));
+      $('#qmsg').textContent = score === Q.length ? u.great : score >= Q.length - 2 ? u.good : u.review;
+      $('#qwrong').innerHTML = wrong.map(k => { const w = item(Q[k]); return `<li><b>${u.digits(k + 1)}.</b> ${w.q}<br><span class="ans">✓ ${w.o[w.a]}</span></li>`; }).join('');
       $('#qwrongT').hidden = !wrong.length;
+      if (!save) return;
       const n = qz.dataset.lesson, prev = (P.get()[n] || {}).best;
       if (!prev || score / Q.length >= prev[0] / prev[1]) P.mark(n, null, { best: [score, Q.length] });
       paint();
       res.querySelector('button, a').focus();
     }
-    $('#qretry').onclick = () => { if (ALL) Q = pick(); qi = 0; score = 0; wrong = []; render(); };
+    $('#qretry').onclick = () => { if (ALL) Q = pick(); qi = 0; score = 0; wrong = []; done = false; chosen = -1; finished = false; render(); };
+
+    /* the language switch */
+    const lb = $('#qlang');
+    let L10N = {}; try { L10N = JSON.parse(qz.dataset.l10n || '{}'); } catch (e) {}
+    const ds = document.querySelector('script[src$="data.js"], script[src$="data_tr.js"]');
+    if (lb && ds && L10N.ar && L10N.tr) {
+      const src = ds.getAttribute('src');
+      const otherSrc = AR ? src.replace(/data\.js$/, 'tr/data_tr.js') : src.replace(/data_tr\.js$/, '../data.js');
+      const OTHER = AR ? 'tr' : 'ar';
+      async function load() {
+        if (DATA[OTHER]) return true;
+        try {
+          const t = await fetch(otherSrc).then(r => { if (!r.ok) throw 0; return r.text(); });
+          const w = {}; new Function('window', t)(w);
+          const A = w.LESSONS || [w.LESSON]; norm(A);
+          /* only switch if both languages hold the same questions */
+          const same = A.length === window.LESSONS.length && window.LESSONS.every((x, i) => (x.quiz || []).length === (A[i].quiz || []).length && (x.quiz || []).every((q, k) => q.a === A[i].quiz[k].a));
+          if (!same) return false;
+          DATA[OTHER] = A; return true;
+        } catch (e) { return false; }
+      }
+      const setChrome = () => {
+        const T = L10N[lang], o = lang === 'ar' ? 'tr' : 'ar';
+        qz.lang = lang; qz.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        lb.textContent = L10N[o].name; lb.lang = o;
+        const set = (id, v) => { const e = document.getElementById(id); if (e && v) e.textContent = v; };
+        set('qwrongT', T.wrongT); set('qretry', T.retry); set('qtoqa', T.toQA); set('qback', T.back); set('qbackHome', T.backHome);
+      };
+      lb.hidden = false;
+      lb.onclick = async () => {
+        const to = lang === 'ar' ? 'tr' : 'ar';
+        if (!DATA[to]) { lb.disabled = true; const ok = await load(); lb.disabled = false; if (!ok) { lb.hidden = true; return; } }
+        lang = to; setChrome();
+        if (finished) finish(false); else render();
+      };
+    }
     render();
   }
 })();

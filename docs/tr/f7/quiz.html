@@ -130,7 +130,8 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
 </div></section>
 
 <section class="band"><div class="wrap narrow">
-  <div class="quiz" id="quiz" data-lesson="107" aria-live="polite">
+  <div class="quiz" id="quiz" data-lesson="107" data-l10n="{&quot;ar&quot;: {&quot;wrongT&quot;: &quot;أسئلة تحتاج مراجعة&quot;, &quot;retry&quot;: &quot;أعد الاختبار&quot;, &quot;toQA&quot;: &quot;راجع الأسئلة والأجوبة&quot;, &quot;back&quot;: &quot;رجوع إلى صفحة الدرس&quot;, &quot;backHome&quot;: &quot;الرجوع إلى الصفحة الرئيسية&quot;, &quot;name&quot;: &quot;العربية&quot;}, &quot;tr&quot;: {&quot;wrongT&quot;: &quot;Tekrar edilmesi gereken sorular&quot;, &quot;retry&quot;: &quot;Testi tekrarla&quot;, &quot;toQA&quot;: &quot;Soru-cevaba bak&quot;, &quot;back&quot;: &quot;Ders sayfasına dön&quot;, &quot;backHome&quot;: &quot;Ana sayfaya dön&quot;, &quot;name&quot;: &quot;Türkçe&quot;}}" aria-live="polite">
+    <div class="qlang"><button type="button" id="qlang" lang="ar" hidden>العربية</button></div>
     <div id="qcard">
       <p class="qprog"><span id="qprog"></span><span id="qscoreNow"></span></p>
       <div class="bar2"><i id="qbar"></i></div>
@@ -145,7 +146,7 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
       <p id="qmsg" style="color:var(--mint);margin:0"></p>
       <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--goldl)">Tekrar edilmesi gereken sorular</p>
       <ul class="review" id="qwrong"></ul>
-      <div class="acts"><button class="donebtn" type="button" data-done="107:quiz" data-off="Testi bitirdim" data-on="✓ Testi bitirdiniz" title="Geri almak için tekrar dokunun" aria-pressed="false">Testi bitirdim</button><button class="btn" id="qretry">Testi tekrarla</button><a class="btn ghost" href="qa.html">Soru-cevaba bak</a><a class="btn ghost" href="index.html">Ders sayfasına dön</a></div>
+      <div class="acts"><button class="donebtn" type="button" data-done="107:quiz" data-off="Testi bitirdim" data-on="✓ Testi bitirdiniz" title="Geri almak için tekrar dokunun" aria-pressed="false">Testi bitirdim</button><button class="btn" id="qretry">Testi tekrarla</button><a class="btn ghost" id="qtoqa" href="qa.html">Soru-cevaba bak</a><a class="btn ghost" id="qback" href="index.html">Ders sayfasına dön</a></div>
     </div>
   </div>
 </div></section>

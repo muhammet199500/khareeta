@@ -1456,8 +1456,8 @@ def page_quiz(lang, L):
     data = '../data.js' if lang == 'ar' else '../data_tr.js'
     return head(lang, f'{s["quizT"]} · {L[lang]}', depth, image=share_img(lang, L)) + bar(lang, depth, P['other']('quiz.html')) + f'<main id="main" data-lesson="{L["n"]}" data-page="quiz">\n' + phead(lang, L, s['quizT'], f'{L[lang]} · ' + s['quizS'], s['quizT']) + f'''
 <section class="band"><div class="wrap narrow">
-  <div class="quiz" id="quiz" data-lesson="{L['n']}" aria-live="polite">
-    <div id="qcard">
+  <div class="quiz" id="quiz" data-lesson="{L['n']}"{quiz_lang(lang)[0]} aria-live="polite">
+    {quiz_lang(lang)[1]}<div id="qcard">
       <p class="qprog"><span id="qprog"></span><span id="qscoreNow"></span></p>
       <div class="bar2"><i id="qbar"></i></div>
       <p class="qtext" id="qtext"></p>
@@ -1471,7 +1471,7 @@ def page_quiz(lang, L):
       <p id="qmsg" style="color:var(--mint);margin:0"></p>
       <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--goldl)">{E(s['wrongT'])}</p>
       <ul class="review" id="qwrong"></ul>
-      <div class="acts">{done_btn(lang, L['n'], 'quiz')}<button class="btn" id="qretry">{E(s['retry'])}</button><a class="btn ghost" href="qa.html">{E(s['toQA'])}</a><a class="btn ghost" href="index.html">{E(s['backLesson'])}</a></div>
+      <div class="acts">{done_btn(lang, L['n'], 'quiz')}<button class="btn" id="qretry">{E(s['retry'])}</button><a class="btn ghost" id="qtoqa" href="qa.html">{E(s['toQA'])}</a><a class="btn ghost" id="qback" href="index.html">{E(s['backLesson'])}</a></div>
     </div>
   </div>
 </div></section>
@@ -1875,6 +1875,12 @@ def page_cards(lang):
 <script type="application/json" id="cardData">{data}</script>
 ''' + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
+def quiz_lang(lang):
+    """the in-quiz language switch: a button for the other language, and both languages' result-screen labels"""
+    o = 'tr' if lang == 'ar' else 'ar'
+    l10n = {k: dict(wrongT=S[k]['wrongT'], retry=S[k]['retry'], toQA=S[k]['toQA'], back=S[k]['backLesson'], backHome=QALL[k]['backHome'], name='العربية' if k == 'ar' else 'Türkçe') for k in ('ar', 'tr')}
+    return f' data-l10n="{E(json.dumps(l10n, ensure_ascii=False))}"', f'<div class="qlang"><button type="button" id="qlang" lang="{o}" hidden>{"Türkçe" if o == "tr" else "العربية"}</button></div>\n    '
+
 def page_quiz_all(lang):
     s, qa = S[lang], QALL[lang]; depth = 0 if lang == 'ar' else 1
     other = 'tr/quiz-all.html' if lang == 'ar' else '../quiz-all.html'
@@ -1887,8 +1893,8 @@ def page_quiz_all(lang):
   <a class="btn ghost back" href="{MAIN_PAGE}#lessons">{back}</a>
 </div></section>
 <section class="band"><div class="wrap narrow">
-  <div class="quiz" id="quiz" data-lesson="all" data-count="15" aria-live="polite">
-    <div id="qcard">
+  <div class="quiz" id="quiz" data-lesson="all" data-count="15"{quiz_lang(lang)[0]} aria-live="polite">
+    {quiz_lang(lang)[1]}<div id="qcard">
       <p class="qprog"><span id="qprog"></span><span id="qscoreNow"></span></p>
       <div class="bar2"><i id="qbar"></i></div>
       <p class="qtext" id="qtext"></p>
@@ -1902,7 +1908,7 @@ def page_quiz_all(lang):
       <p id="qmsg" style="color:var(--mint);margin:0"></p>
       <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--goldl)">{E(s['wrongT'])}</p>
       <ul class="review" id="qwrong"></ul>
-      <div class="acts"><button class="btn" id="qretry">{E(s['retry'])}</button><a class="btn ghost" href="{MAIN_PAGE}#lessons">{E(qa['backHome'])}</a></div>
+      <div class="acts"><button class="btn" id="qretry">{E(s['retry'])}</button><a class="btn ghost" id="qbackHome" href="{MAIN_PAGE}#lessons">{E(qa['backHome'])}</a></div>
     </div>
   </div>
 </div></section>
