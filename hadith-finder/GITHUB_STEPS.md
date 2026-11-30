@@ -31,11 +31,12 @@ Settings ← Actions ← General:
 - Workflow permissions: **Read repository contents** (القراءة فقط).
 - Allow actions: اجعلها **GitHub-owned actions فقط** (ما نستعمله كله من GitHub: checkout وsetup-python وsetup-node).
 
-## 6) Cloudflare (ملاحظة اكتشفتها)
-ظهر على طلب الدمج التجريبي فحص باسم «Workers Builds: khareeta» من Cloudflare، أي أن Cloudflare يبني تلقائيًا فروعًا غير `main`.
-- الأرجح أنه لا ينشر إلى الإنتاج من فرع تجريبي، **لكني لا أرى لوحة Cloudflare ولا أستطيع الجزم**.
-- افتح Cloudflare ← Workers ← khareeta ← Settings ← Builds ← Branch control، وتأكد أن «Non-production branch builds» لا تنفّذ أمر نشر (deploy) للإنتاج، أو عطّلها إن لم تحتجها.
-- هذا يخص عامل التذكيرات (remind/worker.js) لا صفحات الموقع.
+## 6) Cloudflare (موثَّق في تقرير E01؛ لا أغيّر شيئًا فيه)
+ظهر على كل طلب دمج فحصان من Cloudflare: «Workers Builds: khareeta» و«Workers Builds: tevhidim-search». كلاهما يفشل على فرعنا التجريبي، والتفصيل والأدلة في `reports/E01-phase1-engineering-report.md` (القسم 4).
+- **ليسا من فحوصنا الإلزامية** (`tests` و`docs-in-sync` فقط). لا تجعل أي فحص من Cloudflare إلزاميًا في قاعدة حماية `main`.
+- الموقع الحي (GitHub Pages) لا يتأثر. `khareeta` يفشل على الفروع غير الرئيسية وينجح على `main`. أما `tevhidim-search` فيفشل على `main` أيضًا (لأن مجلد `search-worker/` غير موجود إلا في فرع `draft/search-worker`)، فيظهر على كل دفع إلى `main` فحص أحمر غير مؤثر في الموقع.
+- ما أحتاجه منك (قراءة فقط، لا تغيير): افتح لوحة Cloudflare ← Workers ← كل من `khareeta` و`tevhidim-search` ← Builds، وافتح آخر بناء فاشل، وانسخ لي **أسطر الخطأ** (لا الأسرار). السجلات لا تظهر لي من الخارج.
+- قرار لاحق لك: هل تُعطَّل «Builds for non-production branches» في المشروعين؟ (انظر القسم 4 في التقرير للمخاطر والبدائل).
 
 ## 7) لاحقًا (لا تفعله الآن)
 - M9 حماية الفرع تكتمل بعد الخطوات أعلاه.
