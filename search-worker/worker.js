@@ -97,11 +97,15 @@ async function fetchUpstream(url, headers) {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(8000),
       redirect: "error", // لا نُتبع تحويلًا أبدًا (حماية التوكن)
-      headers: { Accept: "application/json", ...headers },
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "tevhidim-search/1.0 (+https://tevhidim.com)",
+        ...headers,
+      },
     });
     return { res };
   } catch (e) {
-    return { status: e?.name === "TimeoutError" ? 504 : 502 };
+    return { status: e?.name === "TimeoutError" ? 504 : 502, reason: e?.name === "TimeoutError" ? "timeout" : "fetch_failed" };
   }
 }
 
@@ -161,13 +165,13 @@ async function handleHadeeth(url, env, request) {
   const hit = await cacheGet(env, key);
   if (hit) return reply(hit, 200, origin);
   const up = await fetchUpstream(`${HADEETH_URL}?language=${lang}&id=${id}`, {});
-  if (!up.res) return json({ error: "upstream" }, up.status, origin);
-  if (!up.res.ok) return json({ error: "upstream" }, 502, origin);
+  if (!up.res) return json({ error: "upstream", reason: up.reason }, up.status, origin);
+  if (!up.res.ok) return json({ error: "upstream", reason: "status", upstream_status: up.res.status }, 502, origin);
   let data;
   try {
     data = await up.res.json();
   } catch {
-    return json({ error: "upstream" }, 502, origin);
+    return json({ error: "upstream", reason: "not_json" }, 502, origin);
   }
   const item = pickHadeeth(data, lang);
   if (!item) return json({ error: "not_found" }, 404, origin);
