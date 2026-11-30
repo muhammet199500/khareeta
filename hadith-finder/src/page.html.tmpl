@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>باحث الأحاديث</title>
+<style>
+{{FONTS}}
+:root{color-scheme:light;--ink:#0F2E2A;--parch:#F5F6F2;--parch2:#EEF1EA;--card:#FFFFFF;--gold:#8A6420;--goldl:#C9A355;--body:#3A4844;--line:#E0E4DB;--muted:#6B7570;--green:#2F6B57;--green2:#E6F1EB;--greent:#1F5446;--head:#FBF8EE;--hl:#B03A2E;--hlbg:rgba(176,58,46,.07);--ok:#2E8B57;--okbg:#E6F4EB;--okt:#1F5446;--warn:#C9741A;--warnbg:#FFF1E0;--warnt:#8A4B10;--goldbg:#FFF8E6;--hf:'Reem Kufi','IBM Plex Sans Arabic',Tahoma,sans-serif;--uf:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--bf:'Noto Naskh Arabic','Amiri',Tahoma,serif;--af:'Amiri','Noto Naskh Arabic',serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#E9E4D6;--parch:#0F1C19;--parch2:#16251F;--card:#14241F;--gold:#C9A355;--goldl:#C9A355;--body:#C9D2CB;--line:#2A3E36;--muted:#9DABA2;--green:#4C9C80;--green2:#173126;--greent:#9FE3C2;--head:#12211C;--hl:#F08A7A;--hlbg:rgba(240,138,122,.1);--okbg:#14301F;--okt:#8FE0B5;--warnbg:#33260F;--warnt:#F0B27A;--goldbg:#2A2412}}
+html[lang=tr]{--hf:'EB Garamond',Georgia,serif;--uf:'Source Sans 3','Segoe UI',Arial,sans-serif;--bf:'Source Sans 3','Segoe UI',Arial,'Noto Naskh Arabic',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--parch);color:var(--body);font:18px/1.85 var(--bf);overflow-x:clip}
+html[lang=tr] body{font-size:17px;line-height:1.75}
+h1,h2,h3{font-family:var(--uf);margin:0}
+.ui{font-family:var(--uf)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+/* شريط أخضر رفيع ثم ترويسة كريمية فاتحة */
+.strip{background:var(--green);color:#fff;font-family:var(--uf);font-size:13.5px;line-height:1.7}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
+.strip a{color:#fff;text-decoration:none;opacity:.92}.strip a:hover{opacity:1;text-decoration:underline}
+.strip button.lang{border:1.5px solid rgba(255,255,255,.7);color:#fff;background:transparent;border-radius:20px;min-height:28px;padding:0 14px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:'Amiri',serif}
+html[lang=ar] .strip button.lang{font-family:'Source Sans 3','Segoe UI',sans-serif}
+html[lang=tr] .strip button.lang{font-size:15px}
+.strip button.lang:hover{background:#fff;color:var(--green)}
+.head{background:var(--head);border-bottom:1px solid var(--line)}
+.head .wrap{display:flex;align-items:center;gap:14px;min-height:78px;padding-top:8px;padding-bottom:8px}
+.head img{width:54px;height:54px;object-fit:contain;flex:none}
+.head .tt{display:flex;flex-direction:column;line-height:1.35}
+.head h1{font-family:var(--hf);font-size:27px;font-weight:600;color:var(--ink)}
+html[lang=ar] .head h1{word-spacing:.22em}
+.head .tag{font-family:var(--uf);font-size:12.5px;color:var(--gold)}
+.crumbs{font-family:var(--uf);font-size:13.5px;color:var(--muted);padding:14px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--green);text-decoration:underline}.crumbs .sep{opacity:.5}
+.lead{margin:12px 0 0;font-size:16.5px;line-height:1.8;color:var(--body)}
+.srchbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0 0;box-shadow:0 1px 3px rgba(15,46,42,.05)}
+.srch{display:flex;align-items:center;gap:8px;background:var(--parch);border:1.5px solid var(--line);border-radius:30px;padding:0 6px 0 16px;min-height:52px}
+html[dir=rtl] .srch{padding:0 16px 0 6px}
+.srch:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(47,107,87,.18)}
+.srch input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:17px;line-height:1.6;font-family:inherit;padding:10px 0;outline:0}
+.srch button{border:0;background:var(--green);color:#fff;border-radius:26px;min-height:40px;padding:0 24px;font-size:16px;font-weight:700;font-family:var(--uf);cursor:pointer}
+.srch button:hover{filter:brightness(1.08)}
+.hint{margin:8px 4px 0;font-family:var(--uf);font-size:13.5px;color:var(--muted)}
+main{padding:6px 0 26px}
+.rh{font-family:var(--uf);font-size:19px;font-weight:700;color:var(--gold);margin:22px 2px 10px}
+.rh small{font-size:14px;font-weight:400;color:var(--muted);margin-inline-start:10px}
+.count{margin:0 2px 10px;font-size:14.5px;color:var(--muted);font-family:var(--uf)}
+.sechd{margin:22px 2px 8px;font-size:17px;line-height:1.7;color:var(--ink);font-weight:700;font-family:var(--uf)}
+.sechd small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;margin:0 0 14px;box-shadow:0 1px 3px rgba(15,46,42,.05)}
+.card.weak{background:var(--parch2)}
+.card h3{font-size:18.5px;line-height:1.65;color:var(--ink);font-weight:700;margin:0 0 8px}
+.card.weak h3{font-size:16.5px}
+.card h3 .no{color:var(--gold);font-weight:700;margin-inline-end:6px}
+.htext{margin:4px 0 10px;color:var(--ink);white-space:pre-line}
+.htext.ar{font-family:var(--af);font-size:1.15em;line-height:2.05}
+mark{background:var(--hlbg);color:var(--hl);font-weight:700;padding:0 2px;border-radius:3px}
+.sub{margin:0 0 8px;font-size:14.5px;color:var(--muted);white-space:pre-line}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;font-family:var(--uf)}
+.badge{border:1px solid var(--line);border-radius:20px;padding:0 11px;font-size:13.5px;line-height:1.85;color:var(--muted);background:var(--parch)}
+.badge.grade{font-weight:700}
+.badge.grade.g-ok{color:var(--okt);border-color:var(--ok);background:var(--okbg)}
+.badge.grade.g-warn{color:var(--warnt);border-color:var(--warn);background:var(--warnbg)}
+.badge.grade.g-n{color:var(--gold);border-color:var(--goldl);background:var(--goldbg)}
+.badge.warn{color:var(--ink);border-color:var(--gold);background:var(--goldbg)}
+details{margin:6px 0 0;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;color:var(--green);font-weight:700;font-size:15px;font-family:var(--uf)}
+.expl{margin:6px 0 0;white-space:pre-line;font-size:16px}
+.src{margin:10px 0 0;font-size:13.5px;color:var(--muted);font-family:var(--uf);border-top:1px solid var(--line);padding-top:8px}
+.src a,.empty a,footer a{color:var(--green);font-weight:600}
+.more{display:block;margin:14px auto;border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:30px;min-height:44px;padding:0 26px;font-size:15.5px;font-weight:700;font-family:var(--uf);cursor:pointer}
+.more:hover{background:var(--green);color:#fff}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.empty p{margin:0 0 8px}
+.load{text-align:center;color:var(--muted);padding:30px 0;font-family:var(--uf)}
+.note{max-width:860px;width:calc(100% - 2*max(4vw,14px));margin:4px auto 12px;background:var(--goldbg);border:1px solid var(--line);border-inline-start:4px solid var(--goldl);border-radius:10px;padding:12px 16px;font-size:15px;line-height:1.75;color:var(--body)}
+.note b{color:var(--ink)}
+footer{border-top:1px solid var(--line);background:var(--head);padding:18px 0 26px;font-size:13.5px;line-height:1.85;font-family:var(--uf);color:var(--muted)}
+footer .wrap{display:flex;flex-direction:column;gap:8px}
+footer .f1{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600}
+footer .f1 img{width:28px;height:28px;object-fit:contain}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
+.srch input:focus-visible{outline:0}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap">
+  <a id="s-site" href="https://tevhidim.com/" lang="ar" dir="rtl">وتواصوا بالحق</a>
+  <button class="lang" id="langbtn" type="button"></button>
+</div></div>
+<header class="head"><div class="wrap">
+  <img src="{{LOGO}}" alt="وتواصوا بالحق">
+  <div class="tt"><h1 id="t-title"></h1><span class="tag" id="t-tag"></span></div>
+</div></header>
+<div class="wrap">
+  <nav class="crumbs" aria-label="breadcrumb"><a id="c-home" href="https://tevhidim.com/"></a><span class="sep">›</span><span id="c-tools"></span><span class="sep">›</span><span id="c-cur" aria-current="page"></span></nav>
+  <p class="lead" id="t-sub"></p>
+  <div class="srchbox">
+    <form class="srch" id="form" role="search" autocomplete="off">
+      <label class="sr" for="q" id="t-label"></label>
+      <input id="q" type="search" dir="auto" enterkeyhint="search" maxlength="300" spellcheck="false">
+      <button type="submit" id="t-go"></button>
+    </form>
+    <p class="hint" id="t-hint"></p>
+  </div>
+</div>
+<main class="wrap">
+  <div id="status" class="load" aria-live="polite"></div>
+  <div id="out"></div>
+</main>
+<aside class="note" id="note"></aside>
+<footer><div class="wrap"><div class="f1"><img src="{{LOGO}}" alt=""><span id="f-name" lang="ar" dir="rtl">وتواصوا بالحق</span></div><div id="foot"></div></div></footer>
+
+<script id="src-core" type="text/plain">{{CORE}}</script>
+<script id="src-engine" type="text/plain">{{ENGINE}}</script>
+<script>{{CORE}}</script>
+<script>
+(function () {
+  "use strict";
+  var S = {
+    ar: {
+      title: "باحث الأحاديث", nHome: "الرئيسية", nSeries: "السلاسل", nTools: "الأدوات", tag: "أداة · نسخة تجريبية", hint: "الكلمات المطابقة تُظلَّل بالأحمر في النتائج.", rh: "نتائج البحث", sub: "اكتب كلمات من حديثٍ سمعتَه لتعرف: هل هو في موسوعة الأحاديث المترجمة؟ وما درجته ومصدره؟", langLabel: "تغيير اللغة إلى التركية",
+      label: "كلمات من الحديث", go: "بحث", lang: "Türkçe", ph: "مثال: إنما الأعمال بالنيات",
+      note: "<b>تنبيه:</b> النصوص من موسوعة الأحاديث المترجمة (HadeethEnc.com) كما نُشرت دون أي تعديل، وقد يكون لفظ الحديث فيها مختصرًا. المجموعة <b>مختارة وليست كل كتب السنة</b>، فعدم ظهور الحديث لا يعني أنه غير صحيح. وهذا الموقع لا يصدر فتاوى ولا أحكامًا على الأحاديث. ولا تظهر هنا إلا بعض أقسام كل حديث (النص والشرح والدرجة والتخريج)، فافتح الحديث في HadeethEnc.com لتراه كاملًا.",
+      loading: "جارٍ تحميل الفهرس…", noDS: "متصفحك قديم ولا يستطيع فتح الفهرس. جرّب متصفحًا أحدث.", fail: "تعذّر تحميل الفهرس. أعد فتح الصفحة.",
+      ready: "اكتب كلمتين أو أكثر من الحديث (يكفي جزء من العبارة).", tooShort: "اكتب كلمة أو كلمتين على الأقل.", cut: function (n) { return "استعملنا أول " + n + " كلمة من عبارتك فقط. اكتب جزءًا أقصر من الحديث للحصول على نتائج أدق."; },
+      w1_title: "الكلمة في عنوان الحديث", w1_text: "الكلمة في نص الحديث", w1_explanation: "الكلمة وردت في الشرح فقط",
+      partial: function (m, o) { return "تطابق " + m + " من " + o + " كلمات فقط، وليست العبارة كاملة؛ تحقّق من النص قبل الاعتماد عليه"; },
+      partialHead: "لم نجد العبارة كاملة. هذه أحاديث تطابق أغلب كلماتك:", explHead: "وردت كلماتك في شرح أحاديث أخرى", explSub: "هذه ليست نص الحديث نفسه، ولا نعرض درجتها هنا. لا تعتمد عليها دليلًا على وجود الحديث.",
+      found: function (n, shown) { return n + " نتيجة" + (n > shown ? " (يظهر " + shown + ")" : ""); },
+      w_title: "العبارة في عنوان الحديث", w_text: "العبارة في نص الحديث", w_explanation: "وردت في شرح هذا الحديث فقط",
+      w_scatter: "الكلمات متفرقة وليست عبارة متتالية، فتحقّق قبل الاعتماد عليه",
+      grade: "الدرجة", takhrij: "التخريج", expl: "الشرح", more: "عرض المزيد", open: "افتح في HadeethEnc.com", src: "المصدر",
+      emptyT: "لم نجد حديثًا بهذه الكلمات في هذه المجموعة.", scopeTr: "", emptyP: "جرّب كلمات أقل أو من أول الحديث. وللبحث في كتب السنة كلها يمكنك الذهاب إلى موقع الدرر السنية:",
+      dorar: "ابحث عن هذه العبارة في الدرر السنية", notr: "",
+      foot: function (m) { return "الأحاديث وشروحها ودرجاتها وتخريجها: <a href=\"https://hadeethenc.com\" target=\"_blank\" rel=\"noopener noreferrer\">HadeethEnc.com</a> — إصدار الترجمة العربية <bdi dir=\"ltr\">v" + m.ar.version + " (" + m.ar.updated + ")</bdi>، والتركية <bdi dir=\"ltr\">v" + m.tr.version + " (" + m.tr.updated + ")</bdi>. " + m.count + " حديثًا بالعربية، منها " + m.count_tr + " لها ترجمة تركية. نسخة تجريبية."; }
+    },
+    tr: {
+      title: "Hadis Arayıcı", nHome: "Ana sayfa", nSeries: "Seriler", nTools: "Araçlar", tag: "Araç · deneme sürümü", hint: "Eşleşen kelimeler sonuçlarda kırmızı ile işaretlenir.", rh: "Arama sonuçları", langLabel: "Dili Arapçaya çevir", sub: "Duyduğunuz hadisten birkaç kelime yazın: Tercüme edilmiş hadis ansiklopedisinde var mı? Derecesi ve kaynağı nedir?",
+      label: "Hadisten kelimeler", go: "Ara", lang: "العربية", ph: "Örnek: ameller niyetlere göre",
+      note: "<b>Uyarı:</b> Metinler, Tercüme Edilmiş Hadisler Ansiklopedisi'nden (HadeethEnc.com) hiçbir değişiklik yapılmadan aktarılmıştır; hadisin lafzı orada kısaltılmış olabilir. Koleksiyon <b>seçmedir, tüm hadis kitaplarını kapsamaz</b>; bir hadisin burada çıkmaması onun sahih olmadığı anlamına gelmez. Bu site fetva veya hadis hükmü vermez. Burada her hadisin yalnızca bazı bölümleri (metin, açıklama, derece, tahric) gösterilir; tamamı için hadisi HadeethEnc.com'da açın.",
+      loading: "Dizin yükleniyor…", noDS: "Tarayıcınız dizini açamıyor. Daha yeni bir tarayıcı deneyin.", fail: "Dizin yüklenemedi. Sayfayı yeniden açın.",
+      ready: "Hadisten iki kelime veya daha fazlasını yazın (ifadenin bir kısmı yeterli).", tooShort: "En az bir iki kelime yazın.", cut: function (n) { return "İfadenizin yalnızca ilk " + n + " kelimesi kullanıldı. Daha kısa bir bölüm yazarsanız sonuçlar daha isabetli olur."; },
+      w1_title: "Kelime hadisin başlığında geçiyor", w1_text: "Kelime hadis metninde geçiyor", w1_explanation: "Kelime yalnızca şerhte geçiyor",
+      partial: function (m, o) { return o + " kelimenin yalnızca " + m + " tanesi eşleşti; ifadenin tamamı değil. Güvenmeden önce metni kontrol edin"; },
+      partialHead: "İfadenin tamamı bulunamadı. Kelimelerinizin çoğuyla eşleşen hadisler:", explHead: "Kelimeleriniz başka hadislerin şerhinde geçiyor", explSub: "Bunlar hadisin kendi metni değildir; dereceleri burada gösterilmez. Hadisin var olduğuna delil sayılmaz.",
+      found: function (n, shown) { return n + " sonuç" + (n > shown ? " (" + shown + " gösteriliyor)" : ""); },
+      w_title: "İfade hadisin başlığında geçiyor", w_text: "İfade hadis metninde geçiyor", w_explanation: "Yalnızca bu hadisin şerhinde geçiyor",
+      w_scatter: "Kelimeler ardışık bir ifade değil, dağınık geçiyor; güvenmeden önce kontrol edin",
+      grade: "Derece", takhrij: "Tahric", expl: "Açıklama", more: "Daha fazla göster", open: "HadeethEnc.com'da aç", src: "Kaynak",
+      emptyT: "Bu koleksiyonda bu kelimelerle bir hadis bulamadık.", scopeTr: "Türkçe arama yalnızca Türkçe çevirisi olan hadisleri kapsar (%N%). Diğerlerini bulmak için Arapça kelimelerle de deneyin.", emptyP: "Daha az veya hadisin başından kelimeler deneyin. Tüm hadis kitaplarında aramak için Dürer-i Seniyye sitesine gidebilirsiniz:",
+      dorar: "Bu ifadeyi Dürer'de ara", notr: "Bu hadisin Türkçe çevirisi henüz yok; Arapça gösteriliyor.",
+      foot: function (m) { return "Hadisler, açıklamaları, dereceleri ve tahricleri: <a href=\"https://hadeethenc.com\" target=\"_blank\" rel=\"noopener noreferrer\">HadeethEnc.com</a> — Arapça çeviri sürümü v" + m.ar.version + " (" + m.ar.updated + "), Türkçe v" + m.tr.version + " (" + m.tr.updated + "). Arapçada " + m.count + " hadis, bunların " + m.count_tr + " tanesinin Türkçe çevirisi var. Deneme sürümü."; }
+    }
+  };
+  S.ar.loadingOther = "جارٍ تحميل بيانات اللغة الأخرى…"; S.tr.loadingOther = "Diğer dilin verisi yükleniyor…";
+  S.ar.fail = "تعذّر تحميل بيانات الباحث. هذا لا يعني أن الحديث غير موجود. تحقّق من الاتصال وأعد المحاولة."; S.tr.fail = "Arayıcı verisi yüklenemedi. Bu, hadisin bulunmadığı anlamına gelmez. Bağlantınızı kontrol edip yeniden deneyin.";
+  S.ar.retry = "إعادة المحاولة"; S.tr.retry = "Yeniden dene";
+  S.ar.upd = "تحقق من التحديثات"; S.tr.upd = "Güncellemeleri denetle";
+  var C = window.HadithCore, lang = "ar", meta = null, last = null, PAGE = 20, runSeq = 0, loaded = { ar: false, tr: false };
+  var $ = function (id) { return document.getElementById(id); };
+  var out = $("out"), status = $("status"), q = $("q");
+  var HF = window.__hf = { mode: null, t: {}, load: {}, events: [], longtasks: 0, longms: 0, responses: 0, inflight: 0 };
+  function mark(n) { HF.t[n] = Math.round(performance.now()); }
+  try { new PerformanceObserver(function (l) { HF.longtasks += l.getEntries().length; l.getEntries().forEach(function (e) { HF.longms += e.duration; }); }).observe({ entryTypes: ["longtask"] }); } catch (e) {}
+
+  // ---------- المحرك: Worker أو الخيط الرئيسي (?noworker=1) بالشيفرة نفسها ----------
+  var worker = null, mainEng = null, seq = 0, pending = new Map();
+  function onMsg(m) { var p = pending.get(m.id); if (!p) return; pending.delete(m.id); if (m.ok) p.res(m.result); else p.rej(new Error(m.error)); }
+  function failAll(msg) { pending.forEach(function (p) { p.rej(new Error(msg)); }); pending.clear(); }
+  function startEngine(useWorker) {
+    if (useWorker) {
+      var glue = "var E=makeEngine(self.HadithCore,function(m){self.postMessage(m);});self.onmessage=function(e){E.handle(e.data);};";
+      var blob = new Blob([$("src-core").textContent, "\n", $("src-engine").textContent, "\n", glue], { type: "text/javascript" });
+      worker = new Worker(URL.createObjectURL(blob));
+      worker.onmessage = function (e) { onMsg(e.data); };
+      worker.onerror = function () { failAll("worker"); };
+      HF.mode = "worker";
+    } else {
+      if (worker) { worker.terminate(); worker = null; }
+      if (typeof window.makeEngine !== "function") { var s = document.createElement("script"); s.textContent = $("src-engine").textContent; document.head.appendChild(s); }
+      mainEng = window.makeEngine(C, function (m) { Promise.resolve().then(function () { onMsg(m); }); });
+      HF.mode = "main";
+    }
+  }
+  function call(cmd, payload) {
+    return new Promise(function (res, rej) {
+      var id = ++seq, m = { id: id, cmd: cmd }; for (var k in payload) m[k] = payload[k];
+      pending.set(id, { res: res, rej: rej });
+      if (worker) worker.postMessage(m); else mainEng.handle(m);
+    });
+  }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function setLang(l) {
+    lang = l; var s = S[l];
+    document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    $("t-title").textContent = s.title; $("t-sub").textContent = s.sub; $("t-label").textContent = s.label;
+    $("t-go").textContent = s.go; $("langbtn").textContent = s.lang; $("langbtn").setAttribute("aria-label", s.langLabel); q.placeholder = s.ph;
+    document.title = s.title + " · " + s.nTools;
+    $("t-hint").textContent = s.hint; $("c-home").textContent = s.nHome; $("c-tools").textContent = s.nTools; $("c-cur").textContent = s.title; $("t-tag").textContent = s.tag;
+    $("note").innerHTML = s.note; // نص ثابت من الكود، ليس من البيانات
+    footer();
+    try { localStorage.setItem("hs-lang", l); } catch (e) {}
+    if (meta) { if (last) renderAfterDocs(); else { status.className = "load"; status.textContent = s.ready; } }
+  }
+  function footer() {
+    if (!meta) return; var s = S[lang], f = $("foot"); f.innerHTML = s.foot(meta); // أرقام الإصدار فقط من البيان، وتُتحقق عند البناء
+    ["ar", "tr"].forEach(function (k) { var u = meta[k].check_url; if (!/^https:\/\/hadeethenc\.com\/[a-z\/.0-9v-]+$/.test(u || "")) return;
+      var a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = s.upd + " (" + k.toUpperCase() + ")";
+      f.appendChild(document.createTextNode(" ")); f.appendChild(a); });
+  }
+  // الصنف اللوني يُشتقّ من نص الدرجة المعروض بلغة الواجهة نفسها؛ ما لا نتعرف عليه يبقى محايدًا
+  function gcls(g, l) {
+    g = String(g || ""); if (g.length > 60 || g.indexOf("\n") >= 0) return "g-n";
+    var a, h;
+    if (l === "tr") { a = /sah[iî]h/i.test(g); h = /hasen|hasan/i.test(g); } else { a = /صحيح|صحيحان|صحيحة/.test(g); h = /حسن/.test(g); }
+    return a && !h ? "g-ok" : h && !a ? "g-warn" : "g-n";
+  }
+  window.__hf.gcls = gcls;
+  function hl(e, text) { // عقد نصية و<mark> فقط، لا HTML
+    text = String(text);
+    if (!last || !last.match) { e.textContent = text; return e; }
+    var parts = text.split(/(\s+)/), buf = "";
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (p && !/^\s+$/.test(p) && last.match(p)) {
+        if (buf) { e.appendChild(document.createTextNode(buf)); buf = ""; }
+        var m = document.createElement("mark"); m.textContent = p; e.appendChild(m);
+      } else buf += p;
+    }
+    if (buf) e.appendChild(document.createTextNode(buf));
+    return e;
+  }
+  function safeLink(d, l) {
+    if (d.link && new RegExp("^https://hadeethenc\\.com/" + l + "/browse/hadith/[0-9]{1,7}$").test(d.link)) return d.link;
+    return /^[0-9]{1,7}$/.test(d.id) ? "https://hadeethenc.com/" + l + "/browse/hadith/" + d.id : null;
+  }
+
+  // e = {id, ar, tr}. weak = ورد في شرح الحديث فقط: لا نعرض درجته ولا نصه ونفتح الشرح
+  function card(e, hit, weak, n) {
+    var s = S[lang], ar = e.ar, tr = e.tr, useTr = lang === "tr" && !!tr, main = useTr ? tr : (ar || tr);
+    if (!main) return null;
+    var gc = gcls(main.grade, useTr ? "tr" : "ar"), c = el("article", weak ? "card weak" : "card " + gc);
+    c.setAttribute("data-id", e.id);
+    if (weak) c.setAttribute("data-state", "in-explanation");
+    else if (hit.partial) c.setAttribute("data-state", "approximate");
+    var h = el("h3", ""); h.appendChild(el("span", "no", (n + 1) + " -")); hl(h, main.title);
+    if (!useTr) { h.setAttribute("lang", "ar"); h.setAttribute("dir", "rtl"); }
+    c.appendChild(h);
+    var b = el("div", "badges");
+    if (!weak) {
+      var g = el("span", "badge grade " + gc, s.grade + ": " + main.grade); g.setAttribute("dir", "auto"); b.appendChild(g);
+      var tk = el("span", "badge", s.takhrij + ": " + main.takhrij); tk.setAttribute("dir", "auto"); b.appendChild(tk);
+    }
+    var wk = hit.partial ? null : hit.single ? "w1_" + hit.where : hit.phrase ? "w_" + hit.where : "w_scatter";
+    b.appendChild(el("span", weak ? "badge where" : hit.partial || !hit.phrase && !hit.single ? "badge where warn" : "badge where", hit.partial ? s.partial(hit.matched, hit.of) : s[wk]));
+    c.appendChild(b);
+    if (!weak) {
+      var t = hl(el("p", "htext" + (useTr ? "" : " ar")), main.hadith_text);
+      if (!useTr) { t.setAttribute("lang", "ar"); t.setAttribute("dir", "rtl"); }
+      c.appendChild(t);
+      if (useTr) { var arText = ar ? ar.hadith_text : tr.hadith_text_ar; if (arText) { var a = el("p", "sub", arText); a.setAttribute("lang", "ar"); a.setAttribute("dir", "rtl"); c.appendChild(a); } }
+      if (lang === "tr" && !tr) { var nt = el("p", "sub", s.notr); nt.setAttribute("data-state", "translation-unavailable"); c.appendChild(nt); }
+    }
+    if (main.explanation) {
+      var dt = el("details"); if (weak) dt.open = true;
+      dt.appendChild(el("summary", "", s.expl)); var ex = hl(el("p", "expl"), main.explanation);
+      if (!useTr) { ex.setAttribute("dir", "rtl"); ex.setAttribute("lang", "ar"); }
+      dt.appendChild(ex); c.appendChild(dt);
+    }
+    var href = safeLink(main, useTr ? "tr" : "ar"), src = el("p", "src");
+    src.appendChild(document.createTextNode(s.src + ": HadeethEnc.com"));
+    if (href) {
+      src.appendChild(document.createTextNode(" · "));
+      var a2 = document.createElement("a"); a2.href = href; a2.target = "_blank"; a2.rel = "noopener noreferrer"; a2.textContent = s.open; src.appendChild(a2);
+    }
+    c.appendChild(src);
+    return c;
+  }
+
+  var moreBtn = null, shown = 0;
+  function addCards(from, to) {
+    var s = S[lang], hits = last.hits;
+    for (var i = from; i < to; i++) {
+      var e = last.docs.get(hits[i].id); if (!e) continue;
+      if (i === 0 && last.partial) { var ph = el("p", "sechd ui", s.partialHead); ph.setAttribute("data-state", "approximate"); out.appendChild(ph); }
+      if (i === last.nMain && last.nMain < hits.length) { var hd = el("p", "sechd ui", s.explHead); hd.setAttribute("data-state", "in-explanation"); hd.appendChild(el("small", "", s.explSub)); out.appendChild(hd); }
+      var cd = card(e, hits[i], i >= last.nMain, i); if (cd) out.appendChild(cd);
+    }
+  }
+  function setCount() { var s = S[lang]; if (last && last.cnt) last.cnt.textContent = s.found(last.hits.length, shown); status.className = "sr"; status.textContent = s.found(last.hits.length, shown); }
+  function placeMore() {
+    if (moreBtn) { moreBtn.remove(); moreBtn = null; }
+    var hits = last.hits; if (shown >= hits.length) return;
+    moreBtn = el("button", "more ui", S[lang].more); moreBtn.type = "button";
+    moreBtn.onclick = function () {
+      var my = last, from = shown, to = Math.min(shown + PAGE, hits.length);
+      ensureDocs(from, to).then(function () { if (my !== last) return; shown = to; setCount(); addCards(from, to); placeMore(); var c = out.querySelectorAll(".card"); if (c[from]) { var f = c[from].querySelector("h3"); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); } } }).catch(loadFailed);
+    };
+    out.appendChild(moreBtn);
+  }
+
+  function needFor() { return lang === "ar" ? ["ar"] : (last.qlang === "ar" ? ["ar", "tr"] : ["tr"]); }
+  // يجلب مستندات المعروض فقط من المحرك (ويحمّل اللغة الأخرى إن لزم)
+  function ensureDocs(from, to) {
+    var need = needFor(), ids = [];
+    for (var i = from; i < to; i++) { var id = last.hits[i].id, e = last.docs.get(id); if (!e || need.some(function (l) { return !e.got[l]; })) ids.push(id); }
+    if (!ids.length) return Promise.resolve();
+    var my = last;
+    if (need.some(function (l) { return !loaded[l]; })) { status.className = "load"; status.textContent = S[lang].loadingOther; }
+    return call("docs", { ids: ids, need: need }).then(function (rows) {
+      need.forEach(function (l) { loaded[l] = true; });
+      rows.forEach(function (r) { var e = my.docs.get(r.id) || { id: r.id, ar: null, tr: null, got: {} }; need.forEach(function (l) { e[l] = r[l]; e.got[l] = true; }); my.docs.set(r.id, e); });
+    });
+  }
+  function loadFailed(err) {
+    HF.events.push({ e: "load-failed", msg: String(err && err.message || err) });
+    out.textContent = ""; out.setAttribute("data-state", "data-load-failed"); out.removeAttribute("data-q");
+    var s = S[lang], b = el("div", "empty"); b.setAttribute("role", "alert"); b.setAttribute("data-state", "data-load-failed");
+    b.appendChild(el("p", "ui", s.fail));
+    var r = el("button", "more ui", s.retry); r.type = "button"; r.onclick = function () { out.textContent = ""; out.removeAttribute("data-state"); if (!meta) boot(); else run(); };
+    b.appendChild(r); out.appendChild(b); status.className = "load"; status.textContent = "";
+  }
+
+  function renderAfterDocs() {
+    var my = last; ensureDocs(0, Math.min(shown || PAGE, my.hits.length)).then(function () { if (my === last) render(); }).catch(loadFailed);
+  }
+  function render() {
+    var s = S[lang]; out.textContent = ""; moreBtn = null; out.removeAttribute("data-state");
+    if (!last) return;
+    var hits = last.hits;
+    if (!hits.length) {
+      var e = el("div", "empty"); e.setAttribute("role", "status"); e.setAttribute("data-state", "not-found");
+      e.appendChild(el("p", "ui", s.emptyT));
+      if (last.truncated) e.appendChild(el("p", "", s.cut(C.MAXQ)));
+      if (lang === "tr" && last.qlang !== "ar" && meta) e.appendChild(el("p", "", s.scopeTr.replace("%N%", String(meta.count_tr) + " / " + String(meta.count))));
+      e.appendChild(el("p", "", s.emptyP));
+      var a = document.createElement("a"); a.href = "https://dorar.net/hadith/search?q=" + encodeURIComponent(last.q);
+      a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = s.dorar; e.appendChild(a); out.appendChild(e);
+      out.setAttribute("data-state", "not-found"); out.setAttribute("data-q", last.q); status.className = "load"; status.textContent = ""; return;
+    }
+    shown = Math.min(shown > 0 ? shown : PAGE, hits.length);
+    var rh = el("h2", "rh", s.rh); last.cnt = el("small", "", ""); rh.appendChild(last.cnt); out.appendChild(rh); setCount();
+    if (last.truncated) out.appendChild(el("p", "hint", s.cut(C.MAXQ)));
+    addCards(0, shown); placeMore();
+    out.setAttribute("data-state", "results"); out.setAttribute("data-q", last.q); mark("render");
+  }
+
+  function run() {
+    var s = S[lang], text = q.value.replace(/\s+/g, " ").trim(), my = ++runSeq;
+    if (!meta) return;
+    if (text.length < 2) { last = null; out.textContent = ""; out.removeAttribute("data-state"); out.removeAttribute("data-q"); status.className = "load"; status.textContent = text ? s.tooShort : s.ready; return; }
+    var qlang = C.isArabicQuery(text) ? "ar" : "tr", t0 = performance.now();
+    if (!loaded[qlang]) { status.className = "load"; status.textContent = s.loadingOther; }
+    HF.inflight++;
+    call("search", { q: text, lang: qlang }).then(function (r) {
+      HF.responses++; // يُحصي كل استجابة بحث وصلت (حتى القديمة) لأجل الاختبارات
+      if (my !== runSeq) return; // استجابة قديمة: تجاهل
+      loaded[qlang] = true;
+      last = { q: text, qlang: qlang, hits: r.hits, nMain: r.nMain, partial: r.partial, truncated: r.truncated, match: C.makeMatcher(r.sets, qlang === "ar" ? C.tokAr : C.tokTr), docs: new Map() };
+      HF.lastSearchMs = Math.round(performance.now() - t0); shown = 0;
+      var cur = last; return ensureDocs(0, Math.min(PAGE, r.hits.length)).then(function () { if (my === runSeq && cur === last) { render(); HF.lastTotalMs = Math.round(performance.now() - t0); } });
+    }).catch(function (e) { if (my === runSeq) loadFailed(e); }).then(function () { HF.inflight--; });
+  }
+
+  function init() { return call("init", { url: new URL("manifest.json", location.href).href }); }
+  function boot() {
+    status.className = "load"; status.textContent = S[lang].loading; mark("boot");
+    var first = false;
+    try { startEngine(!/[?&]noworker=1/.test(location.search) && !!window.Worker); } catch (e) { startEngine(false); }
+    init().catch(function (e) { if (HF.mode === "worker") { startEngine(false); return init(); } throw e; }).then(function (man) {
+      mark("manifest");
+      var f = man.files; meta = { ar: f.ar, tr: f.tr, count: f.ar.count, count_tr: f.tr.count };
+      setLang(lang);
+      // نحمّل لغة الواجهة فقط عند البدء؛ والأخرى عند الحاجة
+      return call("load", { lang: lang }).then(function (r) { loaded[lang] = true; HF.load[lang] = r.timing; mark("ready"); });
+    }).then(function () {
+      status.className = "load"; status.textContent = S[lang].ready;
+      var u = new URLSearchParams(location.search).get("q"); if (u) { q.value = u.slice(0, 300); run(); }
+    }).catch(loadFailed);
+  }
+
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); run(); q.blur(); });
+  var tm; q.addEventListener("input", function () { clearTimeout(tm); tm = setTimeout(run, 300); });
+  $("langbtn").addEventListener("click", function () { setLang(lang === "ar" ? "tr" : "ar"); });
+  var l0 = "ar"; try { l0 = localStorage.getItem("hs-lang") || ""; } catch (e) {}
+  if (l0 !== "ar" && l0 !== "tr") l0 = /^tr/i.test(navigator.language || "") ? "tr" : "ar";
+  lang = l0; setLang(l0); boot();
+})();
+</script>
+</body>
+</html>
