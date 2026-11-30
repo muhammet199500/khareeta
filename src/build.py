@@ -1996,6 +1996,42 @@ def news_tag(lang, root):
 
 NEWS_SEEN = ''
 
+# إعلان ميزة (بدل نافذة فيديو «جديد الموقع»): نافذة تظهر مرة واحدة لكل جهاز بعد شاشة الترحيب، فيها زرّ «جرّبها الآن»
+# يفتح اختبار الدرس الأول بلغة الصفحة، و«لاحقًا». لإعلان ميزة أخرى: غيّر FEAT_KEY والنصوص والرابط، ويبقى news_tag للفيديو.
+FEAT_KEY = 'wt.news.qlang1'
+FEAT_UNTIL = '2026-12-31T23:59:59+03:00'
+FEAT_TXT = {
+    'ar': dict(t='جديد: غيّر لغة الأسئلة وأنت تجيب',
+               s='في الاختبار، والأسئلة والأجوبة، وبطاقات المراجعة زرٌّ جديد يبدّل السؤال بين العربية والتركية، ويبقى سؤالك وجوابك ودرجتك كما هي.',
+               go='جرّبها الآن', later='لاحقًا', close='إغلاق', href='l1/quiz.html'),
+    'tr': dict(t='Yeni: Cevaplarken soruların dilini değiştir',
+               s='Testte, soru-cevapta ve tekrar kartlarında yeni bir düğme var: soruyu Arapça ile Türkçe arasında değiştirir; sorun, cevabın ve puanın olduğu gibi kalır.',
+               go='Hemen dene', later='Sonra', close='Kapat', href='tr/l1/quiz.html'),
+}
+FEAT_ICON = ('<svg viewBox="0 0 48 48" aria-hidden="true"><text x="13" y="27" text-anchor="middle" font-size="19" font-family="Amiri,serif" fill="currentColor">ع</text>'
+             '<text x="35" y="33" text-anchor="middle" font-size="16" font-weight="700" font-family="\'Source Sans 3\',sans-serif" fill="currentColor">Tr</text>'
+             '<path d="M20 15h10l-3-3M28 37H18l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+FEAT_CSS = NEWS_CSS + '#news .pi.fe svg{width:46px;height:46px;margin:0}#news .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:30px;background:var(--ink,#0F2E2A);color:var(--card,#FCFAF4);font:700 18px var(--uf,sans-serif);text-decoration:none}#news .ns.fs{line-height:1.7;margin-bottom:18px}'
+
+def feat_tag(lang, root):
+    T = FEAT_TXT[lang]; rtl = ' dir="rtl"' if lang == 'ar' else ''
+    box = (f'<div class="nb" role="dialog" aria-modal="true" aria-label="{E(T["t"])}"{rtl}><button type="button" class="x" aria-label="{E(T["close"])}">×</button>'
+           f'<div class="pi fe">{FEAT_ICON}</div><p class="nt">{E(T["t"])}</p><p class="ns fs">{E(T["s"])}</p>'
+           f'<a class="go" href="{root}{T["href"]}">{E(T["go"])}</a><button type="button" class="lt">{E(T["later"])}</button></div>')
+    return ('<script id="newsPop">(function(){var K=' + repr(FEAT_KEY) + ',U=Date.parse(' + repr(FEAT_UNTIL) + '),d=document.documentElement;'
+            'if(!(Date.now()<U))return;try{if(localStorage.getItem(K))return}catch(e){}'
+            'function show(){if(!document.getElementById("newsCss")){var st=document.createElement("style");st.id="newsCss";st.textContent=' + repr(FEAT_CSS) + ';document.head.appendChild(st)}'
+            'try{localStorage.setItem(K,"1")}catch(e){}var n=document.createElement("div");n.id="news";n.innerHTML=' + repr(box) + ';document.body.appendChild(n);'
+            'requestAnimationFrame(function(){n.classList.add("on")});'
+            'function off(){n.classList.remove("on");document.removeEventListener("keydown",esc);setTimeout(function(){n.remove()},280)}'
+            'function esc(e){if(e.key==="Escape")off()}document.addEventListener("keydown",esc);'
+            'n.onclick=function(e){if(e.target===n)off()};n.querySelector(".x").onclick=off;n.querySelector(".lt").onclick=off;'
+            'var g=n.querySelector(".go");if(location.pathname.slice(-' + str(len("l1/quiz.html")) + ')===' + repr("l1/quiz.html") + ')g.onclick=function(e){e.preventDefault();off()}}'
+            'function start(){setTimeout(show,700)}'
+            'function wait(){if(d.classList.contains("gated")){new MutationObserver(function(m,o){if(!d.classList.contains("gated")){o.disconnect();setTimeout(start,900)}})'
+            '.observe(d,{attributes:true,attributeFilter:["class"]})}else start()}'
+            'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wait);else wait()})();</script>')
+
 # shared at the very top of every page:
 # - no browser translation offer (the site is already in both languages, and machine translation spoils the terms)
 # - the other-language version as <link rel="alternate">, so the back-button language check below runs before the page is drawn
@@ -2037,7 +2073,7 @@ def w(path, text):
         if '</body>' in text and 'site.css' in text and 'id="newsPop"' not in text and path != '404.html':
             lang = 'tr' if path.startswith('tr/') else 'ar'
             seen = bool(NEWS_PAGE) and path in (NEWS_PAGE, 'tr/' + NEWS_PAGE)
-            text = text.replace('</body>', (NEWS_SEEN if seen else news_tag(lang, '../' * path.count('/'))) + '\n</body>', 1)
+            text = text.replace('</body>', (NEWS_SEEN if seen else feat_tag(lang, '../' * path.count('/'))) + '\n</body>', 1)
     if path.endswith('.html') and '</head>' in text and 'cloudflareinsights' not in text:
         text = text.replace('</head>', ANALYTICS + '\n</head>', 1)
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)

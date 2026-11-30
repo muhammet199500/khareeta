@@ -1147,3 +1147,23 @@ document.addEventListener('click', e => {
   }, { passive: true });
   ['pointercancel', 'scroll'].forEach(ev => document.addEventListener(ev, stop, { passive: true, capture: true }));
 })();
+
+/* ---- new feature hint: once per device, a small note beside the language button of the quiz, Q&A and review cards ---- */
+(function () {
+  const K = 'wt.tip.qlang1';
+  try { if (localStorage.getItem(K)) return; } catch (e) { return; }
+  const b = document.querySelector('#qlang:not([hidden]), #qaLang, #cards .qlang button');
+  if (!b) return;
+  const AR = document.documentElement.lang === 'ar';
+  const t = document.createElement('div');
+  t.className = 'qtip'; t.setAttribute('role', 'note');
+  t.innerHTML = '<span class="qtip-new"></span><span class="qtip-t"></span><button type="button" class="qtip-x">×</button>';
+  t.querySelector('.qtip-new').textContent = AR ? 'جديد' : 'Yeni';
+  t.querySelector('.qtip-t').textContent = AR ? 'اضغط «Türkçe» لترى السؤال نفسه بالتركية، دون أن تخسر مكانك.' : '«العربية» düğmesine bas, aynı soruyu Arapça gör; kaldığın yer kaybolmaz.';
+  t.querySelector('.qtip-x').setAttribute('aria-label', AR ? 'إغلاق' : 'Kapat');
+  const done = () => { try { localStorage.setItem(K, '1'); } catch (e) {} t.remove(); b.classList.remove('qtip-on'); };
+  t.querySelector('.qtip-x').addEventListener('click', done);
+  b.addEventListener('click', done);
+  const box = b.closest('.qlang, .qa-tools');
+  box.after(t); b.classList.add('qtip-on');
+})();
