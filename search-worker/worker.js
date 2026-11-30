@@ -92,11 +92,11 @@ function cachePut(env, ctx, key, text) {
   }
 }
 
-async function fetchUpstream(url, headers) {
+async function fetchUpstream(url, headers, redirect = "error") {
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(8000),
-      redirect: "error", // لا نُتبع تحويلًا أبدًا (حماية التوكن)
+      redirect, // الافتراضي "error": لا نتبع تحويلًا أبدًا لأي طلب يحمل توكن (حماية التوكن)
       headers: {
         Accept: "application/json",
         "User-Agent": "tevhidim-search/1.0 (+https://tevhidim.com)",
@@ -105,7 +105,7 @@ async function fetchUpstream(url, headers) {
     });
     return { res };
   } catch (e) {
-    return { status: e?.name === "TimeoutError" ? 504 : 502, reason: e?.name === "TimeoutError" ? "timeout" : "fetch_failed" };
+    return { status: e?.name === "TimeoutError" ? 504 : 502, reason: e?.name === "TimeoutError" ? "timeout" : "fetch_failed", detail: String(e?.message || "").slice(0, 100) };
   }
 }
 
@@ -164,8 +164,9 @@ async function handleHadeeth(url, env, request) {
   const key = `https://cache.local/hadeeth?id=${id}&l=${lang}`;
   const hit = await cacheGet(env, key);
   if (hit) return reply(hit, 200, origin);
-  const up = await fetchUpstream(`${HADEETH_URL}?language=${lang}&id=${id}`, {});
-  if (!up.res) return json({ error: "upstream", reason: up.reason }, up.status, origin);
+  // طلب الأحاديث لا يحمل أي سرّ، فيجوز اتباع تحويل المصدر
+  const up = await fetchUpstream(`${HADEETH_URL}?language=${lang}&id=${id}`, {}, "follow");
+  if (!up.res) return json({ error: "upstream", reason: up.reason, detail: up.detail }, up.status, origin);
   if (!up.res.ok) return json({ error: "upstream", reason: "status", upstream_status: up.res.status }, 502, origin);
   let data;
   try {
