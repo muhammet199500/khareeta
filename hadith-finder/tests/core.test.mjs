@@ -96,3 +96,4 @@ test("ترتيب العبارة: العبارة المتتالية أعلى من
   assert.equal(r[0].phrase, true);
   assert.equal(r[1].phrase, false);
 });
+test("اختبار سلبي مقصود (سيُحذف)", () => { assert.equal(1, 2); });
