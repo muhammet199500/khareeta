@@ -1,0 +1,12 @@
+# Worker مستقل للبحث (لا علاقة له بـ khareeta للتذكيرات في الجذر).
+# عند الربط في Cloudflare: Root directory = search-worker
+name = "tevhidim-search"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+keep_vars = true   # لا تمسح لوحة Cloudflare متغيراتٍ ضُبطت هناك عند كل نشر
+
+[vars]
+
+DORAR_ENABLED = "false"
+# التوكن يُضاف سرًّا في لوحة Cloudflare باسم DORAR_TOKEN، ولا يُكتب في أي ملف.
