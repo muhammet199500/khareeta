@@ -155,19 +155,63 @@
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
 
-  /* ---- Q & A: reveal answers ---- */
-  const qcards = $$('.qcard');
-  if (qcards.length) {
+  /* ---- Q & A: reveal answers; a button switches the questions between Arabic and Turkish in place ---- */
+  if ($$('.qcard').length) {
+    const TT = {
+      ar: { show: 'أظهر الجواب', hide: 'أخفِ الجواب', all: 'أظهر كل الأجوبة', none: 'أخفِ كل الأجوبة', name: 'العربية' },
+      tr: { show: 'Cevabı göster', hide: 'Cevabı gizle', all: 'Bütün cevapları göster', none: 'Bütün cevapları gizle', name: 'Türkçe' }
+    };
+    let qlang = AR ? 'ar' : 'tr';
+    const cards = () => $$('.qcard');
     const setOne = (c, open) => {
       const a = c.querySelector('.qa-a'), b = c.querySelector('.rev');
-      a.hidden = !open; b.textContent = open ? T.hide : T.show; b.setAttribute('aria-expanded', open);
+      a.hidden = !open; b.textContent = open ? TT[qlang].hide : TT[qlang].show; b.setAttribute('aria-expanded', open);
     };
-    qcards.forEach(c => { setOne(c, false); c.querySelector('.rev').addEventListener('click', () => setOne(c, c.querySelector('.qa-a').hidden)); });
+    const bind = () => cards().forEach(c => c.querySelector('.rev').addEventListener('click', () => setOne(c, c.querySelector('.qa-a').hidden)));
+    cards().forEach(c => setOne(c, false)); bind();
     const all = $('#qaAll');
+    const allLabel = () => { if (all) all.textContent = cards().some(c => c.querySelector('.qa-a').hidden) ? TT[qlang].all : TT[qlang].none; };
     if (all) all.addEventListener('click', () => {
-      const open = qcards.some(c => c.querySelector('.qa-a').hidden);
-      qcards.forEach(c => setOne(c, open)); all.textContent = open ? T.none : T.all;
+      const open = cards().some(c => c.querySelector('.qa-a').hidden);
+      cards().forEach(c => setOne(c, open)); allLabel();
     });
+    const tools = $('.qa-tools'), link = $('a.lang[hreflang]');
+    if (tools && link) {
+      const wrap = cards()[0].closest('.wrap') || document.body;
+      const snap = () => ({ hint: ($('.hint', wrap) || {}).innerHTML, count: ($('.count', tools) || {}).innerHTML, groups: $$('.qgroup', wrap).map(g => g.innerHTML) });
+      const V = { [qlang]: snap() };
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn line qalang'; btn.id = 'qaLang';
+      const label = () => { const o = qlang === 'ar' ? 'tr' : 'ar'; btn.textContent = TT[o].name; btn.lang = o; };
+      label(); tools.appendChild(btn);
+      async function load(to) {
+        if (V[to]) return true;
+        try {
+          const h = await fetch(link.href).then(r => { if (!r.ok) throw 0; return r.text(); });
+          const d = new DOMParser().parseFromString(h, 'text/html');
+          const gs = $$('.qgroup', d), mine = $$('.qgroup', wrap);
+          /* only switch when both pages hold the same questions, group by group */
+          if (gs.length !== mine.length || gs.some((g, i) => $$('.qcard', g).length !== $$('.qcard', mine[i]).length)) return false;
+          V[to] = { hint: ($('.hint', d) || {}).innerHTML, count: ($('.qa-tools .count', d) || {}).innerHTML, groups: gs.map(g => g.innerHTML) };
+          return true;
+        } catch (e) { return false; }
+      }
+      btn.addEventListener('click', async () => {
+        const to = qlang === 'ar' ? 'tr' : 'ar';
+        btn.disabled = true; const ok = await load(to); btn.disabled = false;
+        if (!ok) { btn.hidden = true; return; }
+        /* keep the student's place: which answers are open, and the question at the top of the screen */
+        const cs = cards(), open = cs.map(c => !c.querySelector('.qa-a').hidden);
+        const k = Math.max(0, cs.findIndex(c => c.getBoundingClientRect().bottom > 80)), top = cs[k].getBoundingClientRect().top;
+        qlang = to; const v = V[to];
+        const hint = $('.hint', wrap); if (hint && v.hint != null) hint.innerHTML = v.hint;
+        const cnt = $('.count', tools); if (cnt && v.count != null) cnt.innerHTML = v.count;
+        $$('.qgroup', wrap).forEach((g, i) => { g.innerHTML = v.groups[i]; });
+        wrap.lang = to; wrap.dir = to === 'ar' ? 'rtl' : 'ltr';
+        bind(); cards().forEach((c, i) => setOne(c, !!open[i])); allLabel(); label();
+        const c2 = cards()[k]; if (c2) window.scrollBy(0, c2.getBoundingClientRect().top - top);
+      });
+    }
   }
 
   /* ---- table of contents: highlight the section in view ---- */
@@ -939,7 +983,9 @@ document.addEventListener('click', e => {
   const $ = s => document.querySelector(s);
   const AR = document.documentElement.lang === 'ar';
   const num = n => AR ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
-  const D = JSON.parse(el.textContent), T = D.t, KEY = 'wt.cards.v1';
+  let D = JSON.parse(el.textContent), T = D.t, cl = AR ? 'ar' : 'tr';
+  const KEY = 'wt.cards.v1';
+  const dg = n => cl === 'ar' ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
   const DAYS = [0, 1, 3, 7, 16, 35];                   /* how long each box waits, in days */
   const pad = n => String(n).padStart(2, '0');
   const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -967,7 +1013,7 @@ document.addEventListener('click', e => {
     let nw = 0, learn = 0, known = 0;
     all.forEach(c => { const b = (rec[c.id] || [0])[0]; if (!b) nw++; else if (b < 3) learn++; else known++; });
     bStat.hidden = false;
-    bStat.textContent = `${T.statKnown}: ${num(known)} · ${T.statLearn}: ${num(learn)} · ${T.statNew}: ${num(nw)}`;
+    bStat.textContent = `${T.statKnown}: ${dg(known)} · ${T.statLearn}: ${dg(learn)} · ${T.statNew}: ${dg(nw)}`;
   }
   function start(ahead) {
     queue = shuffle(all.filter(c => ahead || due(c)));
@@ -976,14 +1022,18 @@ document.addEventListener('click', e => {
     bDone.hidden = true; bBox.hidden = false;
     render();
   }
-  function render() {
-    const c = queue[0];
-    $('#cProg').textContent = `${num(Math.min(seen + 1, total))} / ${num(total)}`;
-    $('#cLeft').textContent = T.left.replace('{n}', num(queue.length));
+  /* a card's words in the language shown now (the cards are the same in both languages, matched by id) */
+  const TX = { [cl]: null }, txt = c => (TX[cl] && TX[cl][c.id]) || c;
+  function render(keep) {
+    const c = queue[0], w = txt(c);
+    $('#cProg').textContent = `${dg(Math.min(seen + 1, total))} / ${dg(total)}`;
+    $('#cLeft').textContent = T.left.replace('{n}', dg(queue.length));
     $('#cBar').style.width = (100 * seen / total) + '%';
     $('#cTag').textContent = (D.lessons[c.n] || '') + ' · ' + (c.j ? T.jamiaTag : T.qaTag);
-    $('#cQ').innerHTML = c.q;
-    $('#cA').innerHTML = c.a; $('#cA').hidden = true;
+    $('#cQ').innerHTML = w.q;
+    $('#cA').innerHTML = w.a;
+    if (keep) return;
+    $('#cA').hidden = true;
     $('#cShow').hidden = false; $('#cOk').hidden = true; $('#cAgain').hidden = true;
     $('#cShow').focus();
   }
@@ -999,7 +1049,9 @@ document.addEventListener('click', e => {
     ls.set(rec); stats();
     if (!queue.length) finish(false); else render();
   }
+  let lastNone = false;
   function finish(nothingDue) {
+    lastNone = nothingDue;
     bBox.hidden = true; bDone.hidden = false;
     $('#cDoneT').textContent = nothingDue ? T.noneT : T.doneT;
     $('#cDoneS').textContent = nothingDue ? T.noneS : T.doneS;
@@ -1007,6 +1059,44 @@ document.addEventListener('click', e => {
     a.hidden = !nothingDue && !all.some(c => !due(c));
     a.textContent = nothingDue ? T.ahead : T.ahead;
     stats();
+  }
+  /* the language switch: same card, same place in the round, same answer shown or hidden */
+  const host = document.getElementById('cards'), ds = document.querySelector('script[src$="data.js"], script[src$="data_tr.js"]'), link = document.querySelector('a.lang[hreflang]');
+  if (host && link) {
+    const wrapB = document.createElement('div'); wrapB.className = 'qlang';
+    const lb = document.createElement('button'); lb.type = 'button'; wrapB.appendChild(lb); host.prepend(wrapB);
+    const NAME = { ar: 'العربية', tr: 'Türkçe' };
+    const label = () => { const o = cl === 'ar' ? 'tr' : 'ar'; lb.textContent = NAME[o]; lb.lang = o; };
+    const PAGES = { [cl]: { D: D } };
+    const own = {}; all.forEach(c => { own[c.id] = { q: c.q, a: c.a }; }); TX[cl] = own;
+    async function load(to) {
+      if (TX[to]) return true;
+      try {
+        const h = await fetch(link.href).then(r => { if (!r.ok) throw 0; return r.text(); });
+        const doc = new DOMParser().parseFromString(h, 'text/html'), od = JSON.parse(doc.getElementById('cardData').textContent);
+        const m = {}; od.cards.forEach(c => { m[c.id] = { q: c.q, a: c.a }; });
+        if (ds) {
+          const src = ds.getAttribute('src'), os = to === 'tr' ? src.replace(/data\.js$/, 'tr/data_tr.js') : src.replace(/data_tr\.js$/, '../data.js');
+          const t = await fetch(os).then(r => r.ok ? r.text() : ''); const w = {}; if (t) new Function('window', t)(w);
+          (w.LESSONS || []).forEach((L, i) => { const n = L.n || i + 1; if (L.jamia) m['j' + n] = { q: od.t.jamiaQ, a: L.jamia }; });
+        }
+        /* only switch when every card has its twin */
+        if (!all.every(c => m[c.id])) return false;
+        TX[to] = m; PAGES[to] = { D: od }; return true;
+      } catch (e) { return false; }
+    }
+    label();
+    lb.addEventListener('click', async () => {
+      const to = cl === 'ar' ? 'tr' : 'ar';
+      lb.disabled = true; const ok = await load(to); lb.disabled = false;
+      if (!ok) { wrapB.hidden = true; return; }
+      cl = to; D = PAGES[to].D; T = D.t;
+      host.lang = to; host.dir = to === 'ar' ? 'rtl' : 'ltr';
+      $('#cShow').textContent = T.show; $('#cOk').textContent = '✓ ' + T.ok; $('#cAgain').textContent = '↻ ' + T.again; $('#cAhead').textContent = T.ahead;
+      label(); stats();
+      if (!bBox.hidden && queue.length) render(true);
+      else if (!bDone.hidden) { $('#cDoneT').textContent = lastNone ? T.noneT : T.doneT; $('#cDoneS').textContent = lastNone ? T.noneS : T.doneS; }
+    });
   }
   $('#cShow').addEventListener('click', reveal);
   $('#cOk').addEventListener('click', () => answer(true));
