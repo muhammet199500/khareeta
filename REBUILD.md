@@ -25,7 +25,7 @@ git status --short docs/      # يجب ألّا يظهر أي فرق
 ## 3) اختبارات الباحث (لا تحتاج بيانات حديث)
 ```
 python3 -I -m unittest discover -s hadith-finder/tests -p "test_*.py"
-node --test hadith-finder/tests/
+node --test "hadith-finder/tests/*.test.mjs"
 ```
 هذه الاختبارات تستعمل بيانات اصطناعية مكتوبة للاختبار، وليس فيها نص من HadeethEnc.
 

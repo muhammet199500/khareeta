@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--extra", action="append", default=[], help="اسم=مسار")
     ap.add_argument("--label", default=datetime.date.today().isoformat())
     a = ap.parse_args()
+    a.repo, a.out = os.path.abspath(a.repo), os.path.abspath(a.out)
 
     name = "tevhidim-backup-" + a.label
     stage = os.path.join(a.out, name)

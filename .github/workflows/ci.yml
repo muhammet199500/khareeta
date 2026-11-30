@@ -1,0 +1,41 @@
+# فحوص آلية على كل طلب دمج. لا تنشر شيئًا ولا تستعمل أي سر.
+name: ci
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: إصدارات الأدوات
+        run: python3 --version && node --version
+      - name: اختبارات بايثون (أداة التحقق من المصدر)
+        run: python3 -I -m unittest discover -s hadith-finder/tests -p "test_*.py"
+      - name: اختبارات نواة البحث
+        run: node --test "hadith-finder/tests/*.test.mjs"
+  docs-in-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: تثبيت المكتبات المثبّتة
+        run: python3 -m pip install -r requirements.txt
+      - name: بناء الموقع
+        run: python3 src/build.py
+      - name: التحقق أن docs/ يطابق src/
+        run: |
+          if [ -n "$(git status --porcelain docs/)" ]; then
+            echo "docs/ لا يطابق الناتج من src/ — الفروق:"; git status --porcelain docs/ | head -50; exit 1
+          fi
+          echo "docs/ مطابق"
