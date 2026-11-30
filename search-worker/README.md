@@ -24,9 +24,12 @@
 node --test search-worker/worker.test.mjs
 ```
 
+## الربط مع Cloudflare
+
+رُبط المشروع `tevhidim-search` بهذا المستودع (Root directory = `search-worker`) وفرع الإنتاج الحالي له هو `draft/search-worker` (تجريبي) حتى موافقة صاحب الموقع.
+
 ## قبل التفعيل (بحاجة لقرار صاحب الموقع)
 
-1. إنشاء مشروع Worker جديد في Cloudflare من هذا المستودع، مع `Root directory = search-worker`.
-2. (موصى به) ربط `CACHE` بـ Workers KV و`LIMITER` بـ Rate Limiting؛ فواجهة Cache API لا تعمل على نطاق workers.dev.
-3. بعد قبول طلب الدرر: إضافة `DORAR_TOKEN` سرًّا من اللوحة، ثم ضبط `DORAR_ENABLED = "true"` في `wrangler.toml`، وتجربة طلب حقيقي واحد للتأكد من أسماء الحقول.
-4. لا يُنشر شيء في الموقع قبل موافقته.
+1. (موصى به) ربط `CACHE` بـ Workers KV و`LIMITER` بـ Rate Limiting؛ فواجهة Cache API لا تعمل على نطاق workers.dev.
+2. بعد قبول طلب الدرر: إضافة `DORAR_TOKEN` سرًّا من اللوحة، ثم ضبط `DORAR_ENABLED = "true"` في `wrangler.toml`، وتجربة طلب حقيقي واحد للتأكد من أسماء الحقول.
+3. لا يُنشر شيء في الموقع قبل موافقته.
