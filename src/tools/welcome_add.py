@@ -6,6 +6,7 @@
 
 ENTRIES.txt: سطر لكل شخص بالشكل «الاسم بالعربية|Ad|f»، والحرف f اختياري للمؤنث (مثل welcome_keys.py).
 VOICE_DIR : voice/{رقم السطر}-{ar|tr}.mp3 (يُشفَّر كل ملف بمفتاح مشتق من رمز صاحبه).
+            يكفي صوت لغة واحدة؛ اللغة التي ليس لها ملف يظهر ترحيبها مكتوبًا بلا صوت.
 OUT_DIR   : مجلد خاص خارج المستودع، يُكتب فيه:
             added-codes.json  الرموز (سرّية)
             added-seed.sql    إدراج فقط (on conflict do nothing) ينفّذه صاحب المشروع في Supabase
@@ -46,10 +47,12 @@ def main(names_path, vdir, out_dir):
         files = {}
         for lang in ('ar', 'tr'):
             src = os.path.join(vdir, f'{i}-{lang}.mp3')
-            if not os.path.exists(src): sys.exit(f'مفقود: {src}')
+            if not os.path.exists(src):
+                print(f'لا صوت {lang} للسطر {i}: يظهر ترحيبه مكتوبًا بلا صوت'); continue
             name = f'{fid}-{lang}.bin'
             if os.path.exists(os.path.join(wdir, name)): sys.exit(f'تعارض في اسم الملف {name}؛ أعد التشغيل')
             files[name] = (src, dk[:32])
+        if not files: sys.exit(f'لا صوت أصلًا للسطر {i}')
         iv = secrets.token_bytes(12)
         pt = json.dumps({k: r[k] for k in ('ar', 'tr', 'g') if k in r}, ensure_ascii=False).encode()
         sql_rows.append(f"('{r['kid']}','{b64(iv)}','{b64(AESGCM(dk[:32]).encrypt(iv, pt, None))}')")
