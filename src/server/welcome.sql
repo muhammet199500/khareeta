@@ -64,6 +64,7 @@ create table if not exists public.surprises (
   tr         jsonb,
   img        text,
   aud        jsonb,
+  mk         text,        -- مفتاح تشفير صورة/صوت هذه الرسالة؛ الملفات في المستودع مشفّرة ولا مفتاح فيه
   created_at timestamptz not null default now(),
   seen_at    timestamptz
 );
@@ -73,7 +74,7 @@ revoke all on table public.surprises from anon, authenticated;
 
 create or replace function public.get_surprise(p_kid text)
 returns json language sql security definer set search_path = public as $$
-  select json_build_object('id', id, 'ar', ar, 'tr', tr, 'img', img, 'aud', aud)
+  select json_build_object('id', id, 'ar', ar, 'tr', tr, 'img', img, 'aud', aud, 'mk', mk)
     from public.surprises where kid = p_kid and seen_at is null order by created_at limit 1
 $$;
 

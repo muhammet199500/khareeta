@@ -44,10 +44,11 @@ function claim(D){return fetch(A+'/rest/v1/rpc/claim_welcome',{method:'POST',hea
 function key(D){return crypto.subtle.importKey('raw',D.raw,{name:'AES-GCM'},false,['decrypt'])}
 function dec(D,R){return key(D).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(R.iv)},k,b64(R.ct))}).then(function(p){return JSON.parse(new TextDecoder().decode(p))})}
 function hd(){return AK.indexOf('sb_')?{'apikey':AK,'Authorization':'Bearer '+AK,'Content-Type':'application/json'}:{'apikey':AK,'Content-Type':'application/json'}}
-var SK='tvh_sc';function sset(){try{localStorage.setItem(SK,String(Date.now()))}catch(e){}}
-function chk(){var t=0;try{t=+localStorage.getItem(SK)||0}catch(e){}if(Date.now()-t<36e5)return Promise.resolve(null);
- return fetch(A+'/rest/v1/rpc/get_surprise',{method:'POST',headers:hd(),body:JSON.stringify({p_kid:W.k})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(S){if(!S||!S.id){sset();return null}return S}).catch(function(){return null})}
-function ack(id){fetch(A+'/rest/v1/rpc/ack_surprise',{method:'POST',headers:hd(),body:JSON.stringify({p_kid:W.k,p_id:id})}).then(function(r){if(r.ok)sset()}).catch(function(){})}
+var SK='tvh_sc',SS='tvh_ss';function sset(o){try{localStorage.setItem(SK,String(Date.now()-(o||0)))}catch(e){}}
+function chk(){var t=0;try{t=+localStorage.getItem(SK)||0}catch(e){}if(Math.abs(Date.now()-t)<36e5)return Promise.resolve(null);
+ return fetch(A+'/rest/v1/rpc/get_surprise',{method:'POST',headers:hd(),body:JSON.stringify({p_kid:W.k})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(S){var sn='';try{sn=localStorage.getItem(SS)||''}catch(e){}if(!S||!S.id||S.id===sn||!Array.isArray(S.ar)||!S.ar.length){sset();return null}if(S.tr&&!(Array.isArray(S.tr)&&S.tr.length))S.tr=null;return S}).catch(function(){sset(3e6);return null})}
+function ack(id){try{localStorage.setItem(SS,id)}catch(e){}fetch(A+'/rest/v1/rpc/ack_surprise',{method:'POST',keepalive:true,headers:hd(),body:JSON.stringify({p_kid:W.k,p_id:id})}).then(function(r){if(r.ok)sset()}).catch(function(){})}
+function mdec(f,mk){return fetch(U+'media/s/'+f).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){return crypto.subtle.importKey('raw',b64(mk),{name:'AES-GCM'},false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))})})}
 var AC=null;function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
 function voice(D,l){var a=new Uint8Array(37);a.set(new Uint8Array(D.raw));a.set(enc.encode('audio'),32);
  return crypto.subtle.digest('SHA-256',a).then(function(h){return fetch(U+'media/w/'+hx(h).slice(0,24)+'-'+l+'.bin')}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
@@ -96,13 +97,14 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
  var cap=function(q){return Promise.race([q,new Promise(function(r){setTimeout(function(){r(null)},5000)})])};
  return np.then(function(n){return Promise.all([cap(vp),n.p?cap(photo(D).catch(function(){return null})):null]).then(function(r){return{n:n,b:r[0],i:r[1]}})})})
 .then(function(o){hello(o.n[L]||o.n.ar,o.b,o.n.g,o.n.m&&(o.n.m[L]||o.n.m.ar),o.i)},function(x){er.textContent=x==='u'?TT[L].u:(x==='e'?TT[L].e:TT[L].n);i.select()}).then(function(){busy=0;bt.disabled=false})})
-function show(S){var n=(W&&W.n)||{},T=TT[L],nm=n[L]||n.ar||'',ln=S[L]||S.ar||[],au=S.aud&&(S.aud[L]||S.aud.ar);if(L==='ar')nm=nm.replace(/^أبو /,'أبا ');
- if(!S[L]){g.lang='ar';g.dir='rtl'}g.querySelector('.gask').hidden=true;lb.hidden=true;
+function show(S){var n=(W&&W.n)||{},T=TT[L],nm=n[L]||n.ar||'',ln=(S[L]||S.ar||[]).map(String),au=S.aud&&(S.aud[L]||S.aud.ar),mk=typeof S.mk==='string'?S.mk:'';if(L==='ar')nm=nm.replace(/^أبو /,'أبا ');
+ if(!S[L]){g.lang='ar';g.dir='rtl'}d.classList.add('gated');g.querySelector('.gask').hidden=true;lb.hidden=true;
  ln=ln.map(function(s){return s.replace('{n}',nm)});
- var vp=au?fetch(U+'media/s/'+au).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(m){var X=ac();if(!X)throw 0;return new Promise(function(ok,no){X.decodeAudioData(m,ok,no)})}).catch(function(){return null}):Promise.resolve(null);
+ var vp=(au&&mk)?mdec(au,mk).then(function(m){var X=ac();if(!X)throw 0;return new Promise(function(ok,no){X.decodeAudioData(m,ok,no)})}).catch(function(){return null}):Promise.resolve(null);
+ var ip=(S.img&&mk)?mdec(S.img,mk).then(function(m){return URL.createObjectURL(new Blob([m],{type:'image/jpeg'}))}).catch(function(){return null}):Promise.resolve(null);
  var cap=function(q){return Promise.race([q,new Promise(function(r){setTimeout(function(){r(null)},5000)})])};
- cap(vp).then(function(b){hello(nm,b,n.g,ln,S.img?U+'media/s/'+S.img:null);go.textContent=T.sgo||T.go;go.addEventListener('click',function(){ack(S.id)})})}
-if(S)show(S)}
+ Promise.all([cap(vp),cap(ip)]).then(function(r){try{hello(nm,r[0],n.g,ln,r[1]);go.textContent=T.sgo||T.go;go.addEventListener('click',function(){ack(S.id)})}catch(e){d.classList.remove('gated');g.remove()}})}
+if(S){try{show(S)}catch(e){d.classList.remove('gated');g.remove()}}}
 document.addEventListener('DOMContentLoaded',function(){if(!SP){boot();return}chk().then(function(S){if(S)boot(S)})})})();</script><!--/gate-->
 <title>Mestler, Sarık ve Sargı Üzerine Mesh · Taharet Kitabı · el-Fıkhu’l-Müyesser</title>
 <meta name="description" content="Mestler ve çoraplar üzerine meshin hükmü ve delili, beş şartı, şekli, süresi ve başlangıcı, onu bozanlar; sonra sargı, sarık ve kadın başörtüsü üzerine mesh.">

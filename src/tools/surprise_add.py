@@ -9,7 +9,8 @@ MESSAGE.json: {"ar":["سطر","سطر","سطر"], "tr":[...], "img":"x.jpg", "au
               النص يحمل {n} فيضع المتصفح اسم صاحبه. img/aud اختياريان، وللشخص أن يملك aud/img خاصة به في PEOPLE.
             "first": true في PEOPLE لمن لم يدخل برمزه بعد: يُستبدل ترحيبه الأول نفسه بالرسالة (update ... where used_at is null)،
               لأنه لا معرّف في متصفحه بعد، ولا يُدرج له سطر في surprises (حتى لا تتكرر له الرسالة).
-MEDIA_DIR   : مجلد فيه ملفات img/aud المذكورة؛ تُنسخ إلى src/media/s/ بأسماء عشوائية (ملفات غير مشفّرة، يسمعها من يعرف رابطها).
+MEDIA_DIR   : مجلد فيه ملفات img/aud المذكورة؛ تُشفَّر بمفتاح عشوائي لكل رسالة وتُنسخ إلى src/media/s/ بأسماء عشوائية،
+              ويُحفظ المفتاح في سطر الرسالة في Supabase (لا في المستودع)، فلا يقرأ الملفات إلا من تصله الرسالة.
 OUT_DIR     : مجلد خاص يُكتب فيه surprise-seed.sql (إدراج فقط). لا يُكتب أي رمز في المستودع.
 """
 import sys, os, json, hashlib, secrets, shutil, base64
@@ -20,15 +21,16 @@ def main(people_p, msg_p, out, media=None):
     g = json.load(open(os.path.join(ROOT, 'gate.json'), encoding='utf-8'))
     people = json.load(open(people_p, encoding='utf-8')); msg = json.load(open(msg_p, encoding='utf-8'))
     sdir = os.path.join(ROOT, 'media', 's'); os.makedirs(sdir, exist_ok=True)
-    cache, rows, firsts = {}, [], []
-    def pub(name):
+    rows, firsts = [], []
+    if os.path.realpath(out).startswith(os.path.realpath(os.path.dirname(ROOT)) + os.sep):
+        sys.exit('OUT_DIR داخل المستودع؛ اختر مجلدًا خاصًّا خارجه')
+    def pub(name, key):
         if not name: return None
-        if name not in cache:
-            src = os.path.join(media or '.', name)
-            if not os.path.exists(src): sys.exit(f'مفقود: {src}')
-            cache[name] = secrets.token_hex(8) + os.path.splitext(name)[1].lower()
-            shutil.copyfile(src, os.path.join(sdir, cache[name]))
-        return cache[name]
+        src = os.path.join(media or '.', name)
+        if not os.path.exists(src): sys.exit(f'مفقود: {src}')
+        fn = secrets.token_hex(8) + '.bin'; iv = secrets.token_bytes(12)
+        open(os.path.join(sdir, fn), 'wb').write(iv + AESGCM(key).encrypt(iv, open(src, 'rb').read(), None))
+        return fn
     for p in people:
         code = ''.join(c for c in p['code'] if c.isdigit())
         if len(code) != 8: sys.exit('رمز غير صالح لـ ' + p.get('ar', '?'))
@@ -44,12 +46,14 @@ def main(people_p, msg_p, out, media=None):
             continue
         m = {**msg, **{k: p[k] for k in ('ar_lines', 'tr_lines', 'img', 'aud') if k in p}}
         ar = m.get('ar_lines', msg['ar']); tr = m.get('tr_lines', msg.get('tr'))
-        aud = {l: pub(f) for l, f in (m.get('aud') or {}).items() if f}
-        rows.append("(%s,%s,%s,%s,%s,%s)" % (q('s' + secrets.token_hex(6)), q(kid), q(json.dumps(ar, ensure_ascii=False)) + '::jsonb',
+        mkey = secrets.token_bytes(32) if (m.get('img') or m.get('aud')) else None
+        aud = {l: pub(f, mkey) for l, f in (m.get('aud') or {}).items() if f}
+        rows.append("(%s,%s,%s,%s,%s,%s,%s)" % (q('s' + secrets.token_hex(6)), q(kid), q(json.dumps(ar, ensure_ascii=False)) + '::jsonb',
                     (q(json.dumps(tr, ensure_ascii=False)) + '::jsonb') if tr else 'null',
-                    q(pub(m.get('img'))) if m.get('img') else 'null', (q(json.dumps(aud)) + '::jsonb') if aud else 'null'))
+                    q(pub(m.get('img'), mkey)) if m.get('img') else 'null', (q(json.dumps(aud)) + '::jsonb') if aud else 'null',
+                    q(base64.b64encode(mkey).decode()) if mkey else 'null'))
     os.makedirs(out, exist_ok=True)
-    sql = ('insert into public.surprises (id, kid, ar, tr, img, aud) values\n' + ',\n'.join(rows) + ';\n') if rows else ''
+    sql = ('insert into public.surprises (id, kid, ar, tr, img, aud, mk) values\n' + ',\n'.join(rows) + ';\n') if rows else ''
     open(os.path.join(out, 'surprise-seed.sql'), 'w', encoding='utf-8').write(sql + '\n'.join(firsts) + ('\n' if firsts else ''))
     print(len(rows), 'رسائل لمن دخل،', len(firsts), 'ترحيبًا أول؛ لم يُكتب رمز في المستودع')
 if __name__ == '__main__':
