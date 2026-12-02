@@ -64,7 +64,7 @@ CSS = """<style>html.gated body>*:not(#gate){display:none!important}html.gated{o
 @media (prefers-reduced-motion:reduce){#gate,#gate *{animation-duration:.01s!important;animation-delay:0s!important}}</style>"""
 
 JS = r"""<script>(function(){var FN=%(fn)s,U=%(u)s,TT=%(t)s,PL=%(pl)s,LT='tvh_t',d=document.documentElement,pre='',TK='',L=PL;
-try{var q=new URL(location.href);pre=(q.searchParams.get('c')||'').slice(0,20);if(pre){q.searchParams.delete('c');history.replaceState(null,'',q.pathname+q.search+q.hash)}}catch(e){}
+try{var q=new URL(location.href),hm=/(?:^#|&)c=([^&]{1,24})/.exec(q.hash);pre=hm?decodeURIComponent(hm[1]):(q.searchParams.get('c')||'').slice(0,20);if(pre){q.searchParams.delete('c');history.replaceState(null,'',q.pathname+q.search)}}catch(e){}
 function post(o){return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){if(r.status>=500)throw 0;return r.json()})}
 try{localStorage.removeItem('tvh_w');localStorage.removeItem('tvh_d')}catch(e){}
 try{TK=localStorage.getItem(LT)||''}catch(e){}
@@ -104,7 +104,7 @@ function open(){if(L!==PL){try{var root=new URL(U,location.href).pathname,p=loca
  d.classList.remove('gated');g.classList.add('out');setTimeout(function(){g.remove()},600)}
 go.addEventListener('click',open);
 function hello(n,buf,sx,M,I){var T=TT[L],F=sx==='f',p=g.querySelector('.gt'),W2=[],k=0;if(I){var im=document.createElement('img');im.className='gpic';im.alt='';im.src=I;p.parentNode.insertBefore(im,p)}if(L==='ar')n=n.replace(/^أبو /,'أبا ');go.textContent=(F&&T.goF)||T.go;
- (M&&M.length?M:[((F&&T.hiF)||T.hi).replace('{n}',n),(F&&T.bodyF)||T.body,T.ask]).forEach(function(s,li){var l=document.createElement('span');l.className='gln'+(li?'':' ghi');s.split(' ').forEach(function(w){var sp=document.createElement('span');sp.className='gwd';sp.textContent=w;W2.push(sp);l.appendChild(sp);l.appendChild(document.createTextNode(' '))});p.appendChild(l)});
+ (typeof M==='string'&&(M=M.split(/\n+/).filter(Boolean)),M&&M.length?M:[((F&&T.hiF)||T.hi).replace('{n}',function(){return n}),(F&&T.bodyF)||T.body,T.ask]).forEach(function(s,li){var l=document.createElement('span');l.className='gln'+(li?'':' ghi');s.split(' ').forEach(function(w){var sp=document.createElement('span');sp.className='gwd';sp.textContent=w;W2.push(sp);l.appendChild(sp);l.appendChild(document.createTextNode(' '))});p.appendChild(l)});
  var st=buf?Math.max(.12,buf.duration*.9/W2.length):.14,t0=buf?.2:.5;W2.forEach(function(sp,j){sp.style.animationDelay=(t0+j*st).toFixed(2)+'s'});
  go.style.animationDelay=(t0+W2.length*st+.4).toFixed(2)+'s';g.querySelector('.gask').hidden=true;lb.hidden=true;g.querySelector('.ghello').hidden=false;g.classList.add('glow');fw(g);say(buf);setTimeout(function(){go.focus({preventScroll:true})},300)}
 i.addEventListener('input',function(){var v=i.value.replace(/[^0-9A-Za-z٠-٩۰-۹]/g,'').toUpperCase().slice(0,12);i.value=v.replace(/(.{4})(?=.)/g,'$1-')});
@@ -121,7 +121,9 @@ def tags(lang, u):
     """Head tags for a page; u = path from the page up to the site root of this language's media."""
     if not GATE.get('on'):
         return ''
-    fn = os.environ.get('GATE_FN') or GATE.get('fn') or GATE['api'].rstrip('/') + '/functions/v1/welcome'
+    fn = os.environ.get('GATE_FN') or GATE.get('fn')
+    if not fn:
+        raise SystemExit('gate.json needs "fn": the full address of the welcome function (the gate is on but has no server).')
     js = JS % dict(fn=json.dumps(fn), u=json.dumps(u), t=json.dumps(T, ensure_ascii=False), pl=json.dumps(lang))
     return START + CSS + js + END
 
