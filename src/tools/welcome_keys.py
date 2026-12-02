@@ -11,7 +11,8 @@ written to PRIVATE_DIR/welcome-seed.sql (re-running keeps who has already used a
 Codes are 8 digits (12345678). --renew issues new codes to everyone (old ones stop working).
 Photo: PRIVATE_DIR/../voice/out/{line}-img.jpg, if present, is shown on that person's welcome screen (encrypted the same way, {id}-img.bin).
 Voice: PRIVATE_DIR/../voice/out/{line}-{ar|tr}.mp3, if present, is encrypted with the same key into
-src/media/w/<id>-<lang>.bin (id = SHA-256 of key + "audio", so it reveals nothing about the code).
+PRIVATE_DIR/w-held/<id>-<lang>.bin. Security (2026-12-02): these files are NEVER written into the site; they wait
+there until a server-side delivery replaces the old public folder.
 Codes already issued (PRIVATE_DIR/welcome-codes.json) are kept for the same line number; keep PRIVATE_DIR outside the repo.
 """
 import sys, os, json, secrets, hashlib, base64, csv
@@ -48,7 +49,7 @@ def main(names_path, priv, renew=False):
     gp = os.path.join(ROOT, 'gate.json'); g = json.load(open(gp, encoding='utf-8'))
     if renew: g['wsalt'] = secrets.token_hex(8); g['iter'] = ITER
     ws = g.setdefault('wsalt', secrets.token_hex(8)); it = g.setdefault('iter', ITER)
-    vdir = os.path.join(os.path.dirname(os.path.abspath(priv)), 'voice', 'out'); wdir = os.path.join(ROOT, 'media', 'w')
+    vdir = os.path.join(os.path.dirname(os.path.abspath(priv)), 'voice', 'out'); wdir = os.path.join(os.path.abspath(priv), 'w-held')  # security: never inside the site (2026-12-02)
     os.makedirs(wdir, exist_ok=True); keep = set()
     g['keys'] = {k: v for k, v in g.get('keys', {}).items() if not k.startswith('w')}
     json.dump(g, open(gp, 'w', encoding='utf-8'), indent=1)

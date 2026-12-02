@@ -2089,7 +2089,13 @@ def build():
     shutil.copytree(f'{ROOT}/assets', f'{OUT}/assets')
     shutil.copy(f'{DECKS}/ar1/deck.css', f'{OUT}/assets/deck-ar.css')
     shutil.copy(f'{DECKS}/tr1/deck.css', f'{OUT}/assets/deck-tr.css')
-    shutil.copytree(f'{ROOT}/media', f'{OUT}/media', dirs_exist_ok=True)
+    # Personal welcome files (media/w) are never published: skip them, remove any left in docs/media,
+    # and stop the build if any personal file is still there.
+    shutil.copytree(f'{ROOT}/media', f'{OUT}/media', dirs_exist_ok=True,
+                    ignore=lambda d, names: ['w'] if os.path.abspath(d) == os.path.abspath(f'{ROOT}/media') else [])
+    shutil.rmtree(f'{OUT}/media/w', ignore_errors=True)
+    leaked = [os.path.join(dp, f) for dp, _, fs in os.walk(f'{OUT}/media') for f in fs if f.endswith('.bin')]
+    if leaked: raise SystemExit('Personal welcome files must not be published: ' + ', '.join(leaked[:5]))
     w('data.js', open(f'{ROOT}/maps/data.js', encoding='utf-8').read().replace('tag: "تنبيه للمعلم"', 'tag: "تنبيه"'))
     os.makedirs(f'{OUT}/tr', exist_ok=True)
     w('tr/data_tr.js', open(f'{ROOT}/maps/data_tr.js', encoding='utf-8').read().replace('tag: "Öğretmene not"', 'tag: "Not"'))

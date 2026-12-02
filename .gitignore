@@ -10,3 +10,8 @@ android/build/
 android/app-release-*
 android/twa-manifest-backup*
 src/voice-exam/ref.js
+
+# أمان: ملفات الترحيب الشخصية لا تُرفع أبدًا
+src/media/w/
+docs/media/w/
+*.bin

@@ -26,7 +26,7 @@ def b64(b): return base64.b64encode(b).decode()
 def main(names_path, vdir, out_dir):
     g = json.load(open(os.path.join(ROOT, 'gate.json'), encoding='utf-8'))
     ws, it = g['wsalt'], g['iter']          # للقراءة فقط
-    wdir = os.path.join(ROOT, 'media', 'w')
+    wdir = os.path.join(out_dir, 'w-held')  # أمان (2026-12-02): لا تُكتب ملفات شخصية داخل الموقع أبدًا
     os.makedirs(wdir, exist_ok=True)
     rows = []
     for l in open(names_path, encoding='utf-8'):
