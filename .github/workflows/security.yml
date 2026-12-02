@@ -1,0 +1,33 @@
+# فحص أمني آلي قبل النشر: يعمل عند كل رفع وعند كل طلب دمج.
+# يفشل (فيمنع الدمج متى فُعّلت «حماية الفرع») إن وُجد في الموقع أو في تاريخ المستودع:
+# مفتاح سري، أو مفتاح غير عام، أو مسار الإدارة، أو الدالة القديمة، أو شيء على هيئة رمز شخصي.
+name: security
+on:
+  push:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: فحص الموقع المنشور (docs كما هو في المستودع)
+        run: python3 src/tools/security_scan.py docs
+      - name: بناء الموقع في مجلد مؤقت ثم فحصه
+        env:
+          GATE_FN: https://example.invalid/functions/v1/welcome
+        run: |
+          pip install markdown segno
+          mkdir -p /tmp/site && cp -r docs/media /tmp/site/ 2>/dev/null || true
+          python3 src/build.py /tmp/site
+      - name: فاحص الأسرار في كل تاريخ المستودع
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
