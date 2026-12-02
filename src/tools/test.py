@@ -19,6 +19,8 @@ async def main():
             ctx = await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, is_mobile=(w < 500), has_touch=(w < 500))
             # pass the entry gate like a person who has already used their code
             await ctx.add_init_script("try{localStorage.setItem('tvh_w','{\"k\":\"test\"}')}catch(e){}")
+            # the one-time-message check talks to Supabase; the test has no network for it, so answer "no message"
+            await ctx.route('**/rpc/get_surprise', lambda route: route.fulfill(status=200, content_type='application/json', body='null'))
             for path in PAGES:
                 pg = await ctx.new_page()
                 errs = []

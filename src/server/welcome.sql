@@ -54,3 +54,35 @@ create or replace function public.ping() returns int language sql stable as $$ s
 revoke all on function public.claim_welcome(text, text) from public;
 grant execute on function public.claim_welcome(text, text) to anon;
 grant execute on function public.ping() to anon;
+
+-- رسالة لمرة واحدة لمن دخل سابقًا برمزه: تظهر له عند فتح الموقع ثم لا تتكرر.
+-- لا اسم هنا: النص يحمل {n} ويضع المتصفح اسم صاحبه من ذاكرته. المفتاح kid هو معرّف الرمز نفسه.
+create table if not exists public.surprises (
+  id         text primary key,
+  kid        text not null,
+  ar         jsonb not null,
+  tr         jsonb,
+  img        text,
+  aud        jsonb,
+  created_at timestamptz not null default now(),
+  seen_at    timestamptz
+);
+create index if not exists surprises_kid_idx on public.surprises (kid) where seen_at is null;
+alter table public.surprises enable row level security;
+revoke all on table public.surprises from anon, authenticated;
+
+create or replace function public.get_surprise(p_kid text)
+returns json language sql security definer set search_path = public as $$
+  select json_build_object('id', id, 'ar', ar, 'tr', tr, 'img', img, 'aud', aud)
+    from public.surprises where kid = p_kid and seen_at is null order by created_at limit 1
+$$;
+
+create or replace function public.ack_surprise(p_kid text, p_id text)
+returns void language sql security definer set search_path = public as $$
+  update public.surprises set seen_at = now() where kid = p_kid and id = p_id and seen_at is null
+$$;
+
+revoke all on function public.get_surprise(text) from public;
+revoke all on function public.ack_surprise(text, text) from public;
+grant execute on function public.get_surprise(text) to anon;
+grant execute on function public.ack_surprise(text, text) to anon;
