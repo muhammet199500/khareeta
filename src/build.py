@@ -2137,7 +2137,31 @@ def build():
     urls = ''.join(f'  <url><loc>{SITE}{p[:-10] if p.endswith("index.html") else p}</loc></url>\n' for p in pages)
     w('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     w('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+    security_check(OUT)
     print('built', OUT)
+
+
+def security_check(out):
+    """Stop the build if the public site would carry a secret, an admin path, the old gate, or a personal code."""
+    import base64, re
+    bad = []
+    jwt = re.compile(r'eyJ[A-Za-z0-9_-]{8,}\.(eyJ[A-Za-z0-9_-]{8,})\.[A-Za-z0-9_-]{8,}')
+    code = re.compile(r'\b(?!XXXX-XXXX-XXXX\b)[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}\b')
+    words = ('sb_secret_', 'service_role', '/rpc/claim_welcome', 'welcome-admin', 'X-Admin-Token', 'welcome_codes', 'SUPABASE_SERVICE_ROLE_KEY')
+    for dp, _, fs in os.walk(out):
+        for f in fs:
+            if not f.endswith(('.html', '.js', '.json', '.css', '.txt', '.xml', '.webmanifest', '.md')): continue
+            path = os.path.join(dp, f); t = open(path, encoding='utf-8', errors='ignore').read()
+            for w_ in words:
+                if w_ in t: bad.append(f'{path}: {w_}')
+            for m in jwt.finditer(t):
+                try:
+                    pl = json.loads(base64.urlsafe_b64decode(m.group(1) + '=' * (-len(m.group(1)) % 4)))
+                except Exception:
+                    pl = {}
+                if pl.get('role') != 'anon': bad.append(f'{path}: a key that is not the public key')
+            if code.search(t): bad.append(f'{path}: something shaped like a personal entry code')
+    if bad: raise SystemExit('Security check failed; nothing may be published:\n  ' + '\n  '.join(bad[:20]))
 
 if __name__ == '__main__':
     build()

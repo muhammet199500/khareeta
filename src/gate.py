@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Entry gate with a personal welcome: the site (and the app, which shows the site) asks for a code.
-Each code works once. The browser derives an id and a key from the code (PBKDF2), asks the server
-(Supabase function claim_welcome) to claim the id, and gets back the encrypted name only on the first
-claim (or again from the same browser). The site files hold no codes, no hashes and no names.
+"""Entry gate with a personal welcome: the site (and the app, which shows the site) asks for a personal code.
+Version 3 (server-checked): the code is sent to the server function `welcome`, which checks it against a keyed
+hash, limits tries per source, and returns a random session token plus the person's name. Audio and photo come
+as 60-second signed links from a private bucket. The browser keeps only the session token; on each visit it asks
+the server whether the session is still valid, so a revoked device is shut out at its next visit.
+The site files hold no codes, no hashes, no names and no secret keys (the build checks this).
 
-- Turn off:      set "on": false in gate.json, then build.
-- New codes:     python3 src/tools/welcome_keys.py NAMES.txt PRIVATE_DIR, then run the SQL it writes.
-- Reset a code:  update welcome_codes set used_at=null, device=null, device2=null, tries=0 where kid='…' (kid is in PRIVATE_DIR).
-- Revoke a code: delete from welcome_codes where kid='…'.
+- Turn off:        set "on": false in gate.json, then build.
+- Issue / revoke:  through the admin function `welcome-admin` (secret token kept off the site and out of the repo).
 
 Content pages are still public on GitHub, so the gate keeps ordinary visitors out; it is not full protection.
 """
@@ -20,15 +20,17 @@ FREE = ('privacy.html', '404.html')   # stay public: the store listing links to 
 START, END = '<!--gate-->', '<!--/gate-->'
 
 T = dict(
-    ar=dict(title='أهلًا بك', prompt='اكتب رقم الدخول الخاص بك.', b='دخول', e='الرقم غير صحيح. تأكد منه وأعد المحاولة.',
-            u='هذا الرقم استُعمل من قبل على جهاز آخر، وهو لمرة واحدة. اطلب رقمًا جديدًا من صاحب المشروع.',
+    ar=dict(title='أهلًا بك', prompt='اكتب رمز الدخول الخاص بك.', b='دخول', e='الرمز غير صحيح. تأكد منه وأعد المحاولة.',
+            u='هذا الرمز استُعمل على كل الأجهزة المسموح بها. اطلب من صاحب المشروع أن يضيف جهازك.',
+            l='محاولات كثيرة في وقت قصير. انتظر بضع دقائق ثم أعد المحاولة.',
             n='تعذّر الاتصال الآن. تأكد من الإنترنت وأعد المحاولة.',
             hi='بارك الله فيك يا {n}،', body='أنت من أوائل من كُتب لهم أن يدخلوا هذا المشروع، فاحرص أن تكون ممّن يبنونه.',
             ask='مشروعٌ نرجو من الله أن يجعله صرحًا يخدم المسلمين، ويترك لنا أثرًا في الأرض تنتفع به الأجيال.', go='ابدأ',
             # للمؤنث (g = 'f' في بيانات صاحبة الرقم)
             hiF='بارك الله فيكِ يا {n}،', bodyF='أنتِ من أوائل من كُتب لهم أن يدخلوا هذا المشروع، فاحرصي أن تكوني ممّن يبنونه.', goF='ابدئي'),
-    tr=dict(title='Hoş geldin', prompt='Sana özel giriş numaranı yaz.', b='Giriş', e='Numara geçersiz. Kontrol edip tekrar dene.',
-            u='Bu numara daha önce başka bir cihazda kullanıldı; tek kullanımlıktır. Proje sahibinden yeni bir numara iste.',
+    tr=dict(title='Hoş geldin', prompt='Sana özel giriş kodunu yaz.', b='Giriş', e='Kod geçersiz. Kontrol edip tekrar dene.',
+            u='Bu kod izin verilen bütün cihazlarda kullanıldı. Cihazını eklemesi için proje sahibine yaz.',
+            l='Kısa sürede çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar dene.',
             n='Şu an bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.',
             hi='Allah seni mübarek kılsın, {n}.', body='Bu projeye ilk girme nasibine erenlerdensin; onu inşa edenlerden olmaya gayret et.',
             ask="Allah'ın onu Müslümanlara hizmet eden sağlam bir yapı kılmasını ve bizden geriye, nesillerin faydalanacağı bir eser bırakmasını umuyoruz.", go='Başla'),
@@ -61,28 +63,18 @@ CSS = """<style>html.gated body>*:not(#gate){display:none!important}html.gated{o
 @keyframes gLogo{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes gW{to{opacity:1;filter:none;transform:none}}
 @media (prefers-reduced-motion:reduce){#gate,#gate *{animation-duration:.01s!important;animation-delay:0s!important}}</style>"""
 
-JS = r"""<script>(function(){var A=%(api)s,AK=%(anon)s,WS=%(ws)s,IT=%(it)s,U=%(u)s,TT=%(t)s,PL=%(pl)s,LW='tvh_w',LD='tvh_d',d=document.documentElement,pre='',W=null,DV='',L=PL;
+JS = r"""<script>(function(){var FN=%(fn)s,U=%(u)s,TT=%(t)s,PL=%(pl)s,LT='tvh_t',d=document.documentElement,pre='',TK='',L=PL;
 try{var q=new URL(location.href);pre=(q.searchParams.get('c')||'').slice(0,20);if(pre){q.searchParams.delete('c');history.replaceState(null,'',q.pathname+q.search+q.hash)}}catch(e){}
-var enc=new TextEncoder();function hx(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
-function rnd(){return hx(crypto.getRandomValues(new Uint8Array(16)))}
-try{W=JSON.parse(localStorage.getItem(LW)||'null')}catch(e){}
-try{DV=localStorage.getItem(LD)||'';if(!DV){DV=rnd();localStorage.setItem(LD,DV)}}catch(e){DV=rnd()}
-if(W&&W.k&&!pre)return;d.classList.add('gated');
+function post(o){return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){if(r.status>=500)throw 0;return r.json()})}
+try{localStorage.removeItem('tvh_w');localStorage.removeItem('tvh_d')}catch(e){}
+try{TK=localStorage.getItem(LT)||''}catch(e){}
+function drop(){try{localStorage.removeItem(LT)}catch(e){}TK=''}
+if(TK&&!pre){post({action:'session',token:TK}).then(function(R){if(R&&R.revoked){drop();location.reload()}}).catch(function(){});return}
+d.classList.add('gated');
 try{if(PL==='ar'&&/^tr/i.test(navigator.language||''))L='tr'}catch(e){}
-function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
-function der(c){return crypto.subtle.importKey('raw',enc.encode(c),'PBKDF2',false,['deriveBits']).then(function(km){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(WS+':v2'),iterations:IT},km,512)}).then(function(b){return{kid:hx(b.slice(32,48)),raw:b.slice(0,32)}})}
-function claim(D){return fetch(A+'/rest/v1/rpc/claim_welcome',{method:'POST',headers:AK.indexOf('sb_')?{'apikey':AK,'Authorization':'Bearer '+AK,'Content-Type':'application/json'}:{'apikey':AK,'Content-Type':'application/json'},body:JSON.stringify({p_kid:D.kid,p_dev:DV})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-function key(D){return crypto.subtle.importKey('raw',D.raw,{name:'AES-GCM'},false,['decrypt'])}
-function dec(D,R){return key(D).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(R.iv)},k,b64(R.ct))}).then(function(p){return JSON.parse(new TextDecoder().decode(p))})}
 var AC=null;function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
-function voice(D,l){var a=new Uint8Array(37);a.set(new Uint8Array(D.raw));a.set(enc.encode('audio'),32);
- return crypto.subtle.digest('SHA-256',a).then(function(h){return fetch(U+'media/w/'+hx(h).slice(0,24)+'-'+l+'.bin')}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
- .then(function(b){return key(D).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))})})
+function voice(url){if(!url)return Promise.resolve(null);return fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
  .then(function(m){var X=ac();if(!X)throw 0;return new Promise(function(ok,no){X.decodeAudioData(m,ok,no)})})}
-function photo(D){var a=new Uint8Array(37);a.set(new Uint8Array(D.raw));a.set(enc.encode('audio'),32);
- return crypto.subtle.digest('SHA-256',a).then(function(h){return fetch(U+'media/w/'+hx(h).slice(0,24)+'-img.bin')}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
- .then(function(b){return key(D).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))})})
- .then(function(m){return URL.createObjectURL(new Blob([m],{type:'image/jpeg'}))})}
 function say(buf){var X=ac();if(!X||!buf)return;var go=function(){var s=X.createBufferSource();s.buffer=buf;s.connect(X.destination);s.start(X.currentTime+.05)};
  if(X.state==='running'){go();return}X.resume().then(function(){if(X.state==='running')go()}).catch(function(){});
  setTimeout(function(){if(X.state!=='running'){var u=function(){document.removeEventListener('pointerdown',u,true);X.resume().then(go)};document.addEventListener('pointerdown',u,true)}},250)}
@@ -102,7 +94,7 @@ function fw(g){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  P=P.filter(function(p){return s-p.t<p.l});x.globalCompositeOperation='source-over';
  if(s<14)requestAnimationFrame(f);else x.clearRect(0,0,Wd,Ht)})(t0)}
 document.addEventListener('DOMContentLoaded',function(){var g=document.createElement('div');g.id='gate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
-g.innerHTML='<canvas aria-hidden="true"></canvas><button type="button" class="glang"></button><div class="gin"><svg viewBox="0 0 360 520" aria-hidden="true"><path d="M10 520V215C10 120 85 52 180 10C275 52 350 120 350 215V520"/><path class="i" d="M30 520V222C30 136 96 74 180 34C264 74 330 136 330 222V520"/></svg><img class="glogo" alt="" src="'+U+'media/logo.webp"><div class="gask"><h1></h1><p class="gp"></p><form autocomplete="off"><input name="c" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="12345678"><button type="submit"></button></form><p class="gerr" aria-live="polite"></p></div><div class="ghello" hidden><p class="gt"></p><button class="ggo" type="button"></button></div></div>';
+g.innerHTML='<canvas aria-hidden="true"></canvas><button type="button" class="glang"></button><div class="gin"><svg viewBox="0 0 360 520" aria-hidden="true"><path d="M10 520V215C10 120 85 52 180 10C275 52 350 120 350 215V520"/><path class="i" d="M30 520V222C30 136 96 74 180 34C264 74 330 136 330 222V520"/></svg><img class="glogo" alt="" src="'+U+'media/logo.webp"><div class="gask"><h1></h1><p class="gp"></p><form autocomplete="off"><input name="c" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX"><button type="submit"></button></form><p class="gerr" aria-live="polite"></p></div><div class="ghello" hidden><p class="gt"></p><button class="ggo" type="button"></button></div></div>';
 document.body.appendChild(g);var f=g.querySelector('form'),i=f.elements.c,er=g.querySelector('.gerr'),bt=f.querySelector('button'),go=g.querySelector('.ggo'),busy=0,lb=g.querySelector('.glang');
 function setL(l){L=l;var T=TT[l];g.lang=l;g.dir=l==='ar'?'rtl':'ltr';g.querySelector('h1').textContent=T.title;g.querySelector('.gp').textContent=T.prompt;bt.textContent=T.b;go.textContent=T.go;er.textContent='';
  var o=l==='ar'?'tr':'ar';lb.textContent=o==='tr'?'Türkçe':'العربية';lb.lang=o}
@@ -115,21 +107,22 @@ function hello(n,buf,sx,M,I){var T=TT[L],F=sx==='f',p=g.querySelector('.gt'),W2=
  (M&&M.length?M:[((F&&T.hiF)||T.hi).replace('{n}',n),(F&&T.bodyF)||T.body,T.ask]).forEach(function(s,li){var l=document.createElement('span');l.className='gln'+(li?'':' ghi');s.split(' ').forEach(function(w){var sp=document.createElement('span');sp.className='gwd';sp.textContent=w;W2.push(sp);l.appendChild(sp);l.appendChild(document.createTextNode(' '))});p.appendChild(l)});
  var st=buf?Math.max(.12,buf.duration*.9/W2.length):.14,t0=buf?.2:.5;W2.forEach(function(sp,j){sp.style.animationDelay=(t0+j*st).toFixed(2)+'s'});
  go.style.animationDelay=(t0+W2.length*st+.4).toFixed(2)+'s';g.querySelector('.gask').hidden=true;lb.hidden=true;g.querySelector('.ghello').hidden=false;g.classList.add('glow');fw(g);say(buf);setTimeout(function(){go.focus({preventScroll:true})},300)}
-f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;er.textContent='';var c=(i.value||'').replace(/[\u0660-\u0669]/g,function(x){return x.charCodeAt(0)-1632}).replace(/[\u06f0-\u06f9]/g,function(x){return x.charCodeAt(0)-1776}).replace(/[^0-9]/g,''),T=TT[L];
-if(c.length!==8){er.textContent=T.e;i.select();return}busy=1;bt.disabled=true;var X=ac();if(X&&X.state!=='running')X.resume().catch(function(){});
-der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
- var np=(W&&W.k===D.kid&&W.n)?Promise.resolve(W.n):claim(D).then(function(R){if(R&&R.ok)return dec(D,R).then(function(n){W={k:D.kid,n:n};try{localStorage.setItem(LW,JSON.stringify(W))}catch(e){}return n});throw (R&&R.used)?'u':((R&&R.busy)?0:'e')});
- var cap=function(q){return Promise.race([q,new Promise(function(r){setTimeout(function(){r(null)},5000)})])};
- return np.then(function(n){return Promise.all([cap(vp),n.p?cap(photo(D).catch(function(){return null})):null]).then(function(r){return{n:n,b:r[0],i:r[1]}})})})
-.then(function(o){hello(o.n[L]||o.n.ar,o.b,o.n.g,o.n.m&&(o.n.m[L]||o.n.m.ar),o.i)},function(x){er.textContent=x==='u'?TT[L].u:(x==='e'?TT[L].e:TT[L].n);i.select()}).then(function(){busy=0;bt.disabled=false})})})})();</script>"""
+i.addEventListener('input',function(){var v=i.value.replace(/[^0-9A-Za-z٠-٩۰-۹]/g,'').toUpperCase().slice(0,12);i.value=v.replace(/(.{4})(?=.)/g,'$1-')});
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;er.textContent='';var c=(i.value||'').replace(/[٠-٩]/g,function(x){return x.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(x){return x.charCodeAt(0)-1776}).replace(/[^0-9A-Za-z]/g,'').toUpperCase(),T=TT[L];
+if(c.length!==12){er.textContent=T.e;i.select();return}busy=1;bt.disabled=true;var X=ac();if(X&&X.state!=='running')X.resume().catch(function(){});
+var cap=function(q){return Promise.race([q,new Promise(function(r){setTimeout(function(){r(null)},5000)})])};
+post({action:'claim',code:c,token:TK||null}).then(function(R){if(!R||!R.ok)throw (R&&R.limited)?'l':((R&&R.full)?'u':((R&&R.busy)?0:'e'));
+ TK=R.token;try{localStorage.setItem(LT,TK)}catch(e){}var P=R.p||{};
+ return cap(voice(P.audio&&P.audio[L]).catch(function(){return null})).then(function(b){return{p:P,b:b}})})
+.then(function(o){var P=o.p,N=P.name||{};hello(N[L]||N.ar||'',o.b,P.g,P.m&&(P.m[L]||P.m.ar),P.photo||null)},function(x){er.textContent=x==='u'?TT[L].u:(x==='l'?TT[L].l:(x==='e'?TT[L].e:TT[L].n));i.select()}).then(function(){busy=0;bt.disabled=false})})})})();</script>"""
 
 
 def tags(lang, u):
     """Head tags for a page; u = path from the page up to the site root of this language's media."""
     if not GATE.get('on'):
         return ''
-    js = JS % dict(api=json.dumps(GATE['api']), anon=json.dumps(GATE['anon']), ws=json.dumps(GATE['wsalt']),
-                   it=json.dumps(GATE.get('iter', 60000)), u=json.dumps(u), t=json.dumps(T, ensure_ascii=False), pl=json.dumps(lang))
+    fn = os.environ.get('GATE_FN') or GATE.get('fn') or GATE['api'].rstrip('/') + '/functions/v1/welcome'
+    js = JS % dict(fn=json.dumps(fn), u=json.dumps(u), t=json.dumps(T, ensure_ascii=False), pl=json.dumps(lang))
     return START + CSS + js + END
 
 
