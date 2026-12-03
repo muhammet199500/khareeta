@@ -33,10 +33,24 @@ create table if not exists public.welcome_devices (
 );
 create index if not exists welcome_devices_person on public.welcome_devices(person_id);
 
--- Failed attempts per caller address (keyed hash; no raw addresses are stored).
-create table if not exists public.welcome_attempts (src text not null, at timestamptz not null default now());
-create index if not exists welcome_attempts_src_at on public.welcome_attempts(src, at);
-create index if not exists welcome_attempts_at on public.welcome_attempts(at);
+-- Rate limit: ONE row per caller address (keyed hash; no raw addresses are stored) with its failures in the current
+-- 15-minute window. Every failure is counted here, always: limiting never depends on how many rows are kept elsewhere.
+create table if not exists public.welcome_rate (
+  src text primary key,
+  window_start timestamptz not null default now(),
+  fails int not null default 0
+);
+create index if not exists welcome_rate_window on public.welcome_rate(window_start);
+
+-- All failures together, in ONE row, for the owner's alert. A single row updated in place: concurrent failures queue
+-- on its lock, so the count is exact and the alert is raised once per window.
+create table if not exists public.welcome_global (
+  id boolean primary key default true check (id),
+  window_start timestamptz not null default now(),
+  fails int not null default 0,
+  alerted boolean not null default false
+);
+insert into public.welcome_global (id) values (true) on conflict (id) do nothing;
 
 -- Alerts the owner reads with `welcome_admin.py status` (e.g. many failures across all addresses).
 create table if not exists public.welcome_alerts (at timestamptz not null default now(), kind text not null, n int);
@@ -44,10 +58,11 @@ create table if not exists public.welcome_alerts (at timestamptz not null defaul
 alter table public.welcome_config enable row level security;
 alter table public.welcome_people enable row level security;
 alter table public.welcome_devices enable row level security;
-alter table public.welcome_attempts enable row level security;
+alter table public.welcome_rate enable row level security;
+alter table public.welcome_global enable row level security;
 alter table public.welcome_alerts enable row level security;
-revoke all on public.welcome_config, public.welcome_people, public.welcome_devices, public.welcome_attempts, public.welcome_alerts
-  from public, anon, authenticated;
+revoke all on public.welcome_config, public.welcome_people, public.welcome_devices, public.welcome_rate, public.welcome_global,
+  public.welcome_alerts from public, anon, authenticated;
 
 -- Private bucket for welcome audio and photos (no storage policies: only the server reaches it).
 -- If a bucket with this name already exists (e.g. from an older version), it is FORCED private with these limits.
@@ -68,15 +83,17 @@ begin
                   or (coalesce(qual, '') || coalesce(with_check, '')) !~* 'bucket_id')) then  -- no bucket filter = reaches every bucket
     bad := bad || ' storage-policy-may-reach-welcome;'; end if;
   if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
-             where n.nspname = 'public' and c.relname in ('welcome_config','welcome_people','welcome_devices','welcome_attempts','welcome_alerts')
+             where n.nspname = 'public' and c.relname in ('welcome_config','welcome_people','welcome_devices','welcome_rate','welcome_global','welcome_alerts')
                and not c.relrowsecurity) then bad := bad || ' rls-off;'; end if;
-  if exists (select 1 from information_schema.role_table_grants
-             where table_schema = 'public' and table_name like 'welcome\_%' and grantee in ('anon','authenticated','PUBLIC')) then
-    bad := bad || ' grants-to-public-roles;'; end if;
+  if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace, unnest(array['anon','authenticated']) as ro(r)
+             where n.nspname = 'public' and c.relkind = 'r' and c.relname like 'welcome\_%'
+               and has_table_privilege(ro.r, c.oid, 'select,insert,update,delete')) then
+    bad := bad || ' table-open-to-public-roles;'; end if;
   if (select count(*) from information_schema.columns where table_schema = 'public' and (table_name, column_name) in
       (('welcome_config','admin_token_hash'),('welcome_config','paused'),('welcome_people','code_hash'),('welcome_people','max_devices'),
        ('welcome_people','audio_ar'),('welcome_people','audio_tr'),('welcome_people','photo'),('welcome_devices','token_hash'),
-       ('welcome_devices','expires_at'),('welcome_devices','last_seen'),('welcome_attempts','src'),('welcome_alerts','kind'))) <> 12 then
+       ('welcome_devices','expires_at'),('welcome_devices','last_seen'),('welcome_rate','src'),('welcome_rate','fails'),
+       ('welcome_global','fails'),('welcome_global','alerted'),('welcome_alerts','kind'))) <> 15 then
     bad := bad || ' columns-missing (an older welcome_* table with another shape?);'; end if;
   if bad <> '' then raise exception 'welcome v3 schema check failed:%', bad; end if;
 end $$;
