@@ -52,6 +52,7 @@ const text = (v: unknown, max: number, required = false) => {
   if (t.length > max || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(t)) throw new Error("bad text");
   return t || null;
 };
+const BAD_INPUT = new Set(["required", "type", "bad text", "bad id", "gender"]);
 const uuid = (v: unknown) => {
   if (typeof v !== "string" || !/^[0-9a-f-]{36}$/.test(v)) throw new Error("bad id");
   return v;
@@ -154,7 +155,9 @@ Deno.serve(async (req) => {
       return out({ ok: true });
     }
     return out({ ok: false }, 400);
-  } catch {
+  } catch (e) {
+    // Bad input from the admin tool is a 400; anything else is a 500. No details either way.
+    if (e instanceof Error && BAD_INPUT.has(e.message)) return out({ ok: false, bad_input: true }, 400);
     return out({ ok: false, error: true }, 500);
   }
 });
