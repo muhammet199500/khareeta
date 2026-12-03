@@ -1,9 +1,3 @@
 {
- "on": true,
- "salt": "fc9529d18c7d4a03",
- "keys": {},
- "api": "https://juccuedpppkvrzycwlah.supabase.co",
- "anon": "sb_publishable_IqMoUhGRNw6JTcirtVQYcw_IKCj26Si",
- "wsalt": "5a85405b4c91bbaf",
- "iter": 200000
+ "on": true
 }
