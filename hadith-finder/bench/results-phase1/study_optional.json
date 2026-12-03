@@ -1,0 +1,104 @@
+{
+ "ar": {
+  "not_imported": {
+   "word_meanings": {
+    "non_empty": 3447,
+    "of": 3582,
+    "raw_KB": 818,
+    "gzip_KB": 259
+   },
+   "benefits": {
+    "non_empty": 3581,
+    "of": 3582,
+    "raw_KB": 2332,
+    "gzip_KB": 629
+   }
+  },
+  "imported_for_comparison": {
+   "title": {
+    "non_empty": 3582,
+    "of": 3582,
+    "raw_KB": 465,
+    "gzip_KB": 132
+   },
+   "hadith_text": {
+    "non_empty": 3582,
+    "of": 3582,
+    "raw_KB": 2410,
+    "gzip_KB": 545
+   },
+   "explanation": {
+    "non_empty": 3582,
+    "of": 3582,
+    "raw_KB": 3813,
+    "gzip_KB": 1032
+   },
+   "grade": {
+    "non_empty": 3582,
+    "of": 3582,
+    "raw_KB": 34,
+    "gzip_KB": 2
+   },
+   "takhrij": {
+    "non_empty": 3582,
+    "of": 3582,
+    "raw_KB": 110,
+    "gzip_KB": 9
+   }
+  }
+ },
+ "tr": {
+  "not_imported": {
+   "benefits": {
+    "non_empty": 842,
+    "of": 2150,
+    "raw_KB": 640,
+    "gzip_KB": 205
+   },
+   "benefits_ar": {
+    "non_empty": 2150,
+    "of": 2150,
+    "raw_KB": 1634,
+    "gzip_KB": 446
+   },
+   "explanation_ar": {
+    "non_empty": 2150,
+    "of": 2150,
+    "raw_KB": 2119,
+    "gzip_KB": 586
+   }
+  },
+  "imported_for_comparison": {
+   "title": {
+    "non_empty": 2150,
+    "of": 2150,
+    "raw_KB": 440,
+    "gzip_KB": 152
+   },
+   "hadith_text": {
+    "non_empty": 2150,
+    "of": 2150,
+    "raw_KB": 1223,
+    "gzip_KB": 364
+   },
+   "explanation": {
+    "non_empty": 2150,
+    "of": 2150,
+    "raw_KB": 2044,
+    "gzip_KB": 657
+   },
+   "grade": {
+    "non_empty": 2150,
+    "of": 2150,
+    "raw_KB": 31,
+    "gzip_KB": 1
+   },
+   "takhrij": {
+    "non_empty": 2150,
+    "of": 2150,
+    "raw_KB": 75,
+    "gzip_KB": 4
+   }
+  }
+ }
+}

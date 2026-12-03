@@ -1,0 +1,99 @@
+{
+ "node": "v22.23.5",
+ "core_sha256": "97e1cac06756ccf20a9c81e639ca33ba81edb9d0d5943d3ae16afb122c689f11",
+ "lang": {
+  "ar": {
+   "file": "hadith-ar.v1.8.0.json",
+   "sha256": "903f9a3dff49bbbfad3c04986332f10b4863535137f59ddecb7a2584bac1c69b",
+   "rawMB": 7.14,
+   "gzipMB": 1.68,
+   "brotliMB": 1.21,
+   "parse_ms": 47,
+   "build_ms": 588,
+   "heap_data_MB": 16.6,
+   "heap_index_MB": 29.3,
+   "vocab": 47945,
+   "latency": [
+    {
+     "q": "إنما الأعمال بالنيات",
+     "p50_ms": 0.11,
+     "p95_ms": 0.63
+    },
+    {
+     "q": "الدين النصيحة",
+     "p50_ms": 0.04,
+     "p95_ms": 11.03
+    },
+    {
+     "q": "من غشنا فليس منا",
+     "p50_ms": 0.24,
+     "p95_ms": 0.5
+    },
+    {
+     "q": "كلمتان خفيفتان على اللسان",
+     "p50_ms": 0.35,
+     "p95_ms": 0.41
+    },
+    {
+     "q": "الصلاة",
+     "p50_ms": 4.8,
+     "p95_ms": 7.2
+    },
+    {
+     "q": "الله",
+     "p50_ms": 4.94,
+     "p95_ms": 6.89
+    },
+    {
+     "q": "من",
+     "p50_ms": 9.71,
+     "p95_ms": 10.61
+    },
+    {
+     "q": "xyzzy",
+     "p50_ms": 0,
+     "p95_ms": 0.3
+    }
+   ]
+  },
+  "tr": {
+   "file": "hadith-tr.v1.71.0.json",
+   "sha256": "54f858282e9a835070791075b63f4505f4818ccb7e619a45c39c64714cce892e",
+   "rawMB": 5.38,
+   "gzipMB": 1.43,
+   "brotliMB": 0.99,
+   "parse_ms": 40,
+   "build_ms": 475,
+   "heap_data_MB": 9.6,
+   "heap_index_MB": 24,
+   "vocab": 40556,
+   "latency": [
+    {
+     "q": "ameller niyetlere göre",
+     "p50_ms": 0.24,
+     "p95_ms": 0.53
+    },
+    {
+     "q": "din nasihattir",
+     "p50_ms": 0.04,
+     "p95_ms": 0.12
+    },
+    {
+     "q": "namaz",
+     "p50_ms": 1.97,
+     "p95_ms": 8.6
+    },
+    {
+     "q": "Allah",
+     "p50_ms": 5.57,
+     "p95_ms": 6.4
+    },
+    {
+     "q": "xyzzy",
+     "p50_ms": 0,
+     "p95_ms": 0.02
+    }
+   ]
+  }
+ }
+}
