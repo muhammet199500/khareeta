@@ -6,6 +6,10 @@
 
 اقرأ أولًا [`guide/strategic-directive.md`](guide/strategic-directive.md): التوجيه الاستراتيجي الدائم لصاحب المشروع، وهو مقدَّم على أي عادة. ثم اقرأ مجلد [`guide/`](guide/README.md): فيه دليل إنتاج الدرس (`lesson-production.md`)، ودليل الأسلوب والمصطلحات (`style-and-terms.md`)، وخريطة كل سلسلة في `series/`. وتفاصيل ترتيب المستودع في [`README.md`](README.md).
 
+## مشاريع مستقبلية معتمدة ومؤجلة
+
+- **استوديو Tevhidim للإنتاج الإعلامي الذكي (Tevhidim AI Media Studio) V0.1** — الحالة: **APPROVED — DEFERRED — AWAITING AUTHORIZATION** (اعتُمد ٢٠٢٦-١٢-٠٤). وثيقته التأسيسية الكاملة في مستودع الحوكمة **الخاص** `muhammet199500/tevhidim-governance` على المسار `docs/future-projects/ai-media-studio/TEVHIDIM_AI_MEDIA_STUDIO_V0.1.md`. اقرأها قبل أي عمل يتصل بإنتاج الوسائط آليًا. لا برمجة ولا تحميل أدوات ولا تثبيت مكتبات ولا مساس بالموقع لأجله حتى يأمر صاحب المشروع صراحةً ببدء «المرحلة صفر».
+
 ## قواعد ثابتة
 
 - **كل ما يُضاف بالعربية يُضاف مثله بالتركية.** لا يُنشر شيء بلغة واحدة.
