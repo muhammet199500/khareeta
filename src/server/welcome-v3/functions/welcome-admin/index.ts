@@ -1,5 +1,5 @@
 // Admin endpoint (v3, server-to-server only).
-// Actions: issue, revoke, devices, reset_devices, rotate_admin, pause, resume.
+// Actions: issue, list, status, revoke, delete, devices, reset_devices, rotate_admin, pause, resume.
 // Auth: X-Admin-Token, compared by hash inside the database. The token lives only in the private folder.
 // A new code is made here, returned ONCE, and only its keyed hash is stored. Nothing is logged.
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
@@ -110,6 +110,27 @@ Deno.serve(async (req) => {
       const { error } = await db.rpc("welcome_admin_revoke", { p_id: uuid(b.id) });
       if (error) throw error;
       return out({ ok: true });
+    }
+    if (b?.action === "list") {
+      const { data, error } = await db.rpc("welcome_admin_list");
+      if (error) throw error;
+      return out({ ok: true, people: data });
+    }
+    if (b?.action === "status") {
+      const { data, error } = await db.rpc("welcome_admin_status");
+      if (error) throw error;
+      return out({ ok: true, status: data });
+    }
+    if (b?.action === "delete") {
+      // Remove the person, their devices and their audio/photo files for good.
+      const { data, error } = await db.rpc("welcome_admin_delete", { p_id: uuid(b.id) });
+      if (error) throw error;
+      const paths = ((data?.paths ?? []) as unknown[]).filter((p): p is string => typeof p === "string" && p.length > 0);
+      if (paths.length) {
+        const rm = await db.storage.from("welcome").remove(paths);
+        if (rm.error) return out({ ok: false, files_left: paths.length }, 500);
+      }
+      return out({ ok: true, files_removed: paths.length });
     }
     if (b?.action === "devices") {
       const { data, error } = await db.rpc("welcome_admin_devices", { p_id: uuid(b.id) });

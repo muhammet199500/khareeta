@@ -64,7 +64,7 @@ CSS = """<style>html.gated body>*:not(#gate){display:none!important}html.gated{o
 @media (prefers-reduced-motion:reduce){#gate,#gate *{animation-duration:.01s!important;animation-delay:0s!important}}</style>"""
 
 JS = r"""<script>(function(){var FN=%(fn)s,U=%(u)s,TT=%(t)s,PL=%(pl)s,LT='tvh_t',d=document.documentElement,pre='',TK='',L=PL;
-try{var q=new URL(location.href),hm=/(?:^#|&)c=([^&]{1,24})/.exec(q.hash);pre=hm?decodeURIComponent(hm[1]):(q.searchParams.get('c')||'').slice(0,20);if(pre){q.searchParams.delete('c');history.replaceState(null,'',q.pathname+q.search)}}catch(e){}
+try{var q=new URL(location.href),hm=/(?:^#|&)c=([^&]{1,24})/.exec(q.hash);pre=hm?decodeURIComponent(hm[1]):'';if(hm||q.searchParams.has('c')){q.searchParams.delete('c');history.replaceState(null,'',q.pathname+q.search)}}catch(e){}
 function post(o){return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){if(r.status>=500)throw 0;return r.json()})}
 try{localStorage.removeItem('tvh_w');localStorage.removeItem('tvh_d')}catch(e){}
 try{TK=localStorage.getItem(LT)||''}catch(e){}

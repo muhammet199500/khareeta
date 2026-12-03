@@ -6,16 +6,21 @@ Setup (once, on the owner's computer — never inside the repository):
   WELCOME_ADMIN_TOKEN_FILE  = path of a private file that holds the admin token (one line)
 
 Commands:
-  issue PEOPLE.csv PRIVATE_DIR     issue a code per row; codes are written ONLY to PRIVATE_DIR/codes-<time>.csv
+  init-admin NEW_TOKEN_FILE        first setup or lost admin token: make a token locally, save it to NEW_TOKEN_FILE,
+                                   and print the one SQL line to run in the Supabase SQL editor (it holds only a hash)
+  issue PEOPLE.csv PRIVATE_DIR     issue a code per row; each code is written AT ONCE to PRIVATE_DIR/codes-<time>.csv
                                    columns: name_ar,name_tr,gender(m/f),msg_ar,msg_tr,audio_ar,audio_tr,photo
                                    (audio files: .mp3, photo: .jpg; empty cells are fine)
+  list                             everyone: id, names, date, revoked, active devices (no codes)
+  status                           paused?, counts, failures in the last 15 minutes, alerts of the last 7 days
   revoke ID                        shut a person out at once (all devices)
+  delete ID                        remove a person completely, with their audio and photo files
   devices ID                       list that person's devices (dates only)
   reset-devices ID                 sign out all devices (the person enters the code again)
   rotate-admin NEW_TOKEN_FILE      make a new admin token, write it to NEW_TOKEN_FILE (the old one stops working)
   pause | resume                   stop / restart all new entries (emergency switch)
 """
-import base64, csv, io, json, os, stat, sys, time, urllib.request
+import base64, csv, hashlib, json, os, secrets, socket, stat, sys, time, urllib.error, urllib.request
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
@@ -42,14 +47,24 @@ def call(body):
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         return {'ok': False, 'status': e.code}
+    except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError, ValueError) as e:
+        return {'ok': False, 'network': type(e).__name__}
 
 
-def write_private(path, text):
+def new_private_file(path):
+    """Check and create the private file BEFORE anything changes on the server (refuses an existing file)."""
     path = private_path(path)
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, stat.S_IRUSR | stat.S_IWUSR)
-    with os.fdopen(fd, 'w', encoding='utf-8') as f:
-        f.write(text)
-    return path
+    if not os.path.isdir(os.path.dirname(path)):
+        die('folder does not exist: ' + os.path.dirname(path))
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, stat.S_IRUSR | stat.S_IWUSR)
+    except FileExistsError:
+        die('file already exists (choose a new name): ' + path)
+    return path, os.fdopen(fd, 'w', encoding='utf-8')
+
+
+def write_now(f, text):
+    f.write(text); f.flush(); os.fsync(f.fileno())
 
 
 def b64file(p):
@@ -58,22 +73,41 @@ def b64file(p):
 
 def issue(people_csv, outdir):
     outdir = private_path(outdir)
+    if not os.path.isdir(outdir):
+        die('private folder does not exist: ' + outdir)
     rows = list(csv.DictReader(open(people_csv, encoding='utf-8')))
-    buf = io.StringIO(); w = csv.writer(buf); w.writerow(['name_ar', 'name_tr', 'id', 'code'])
-    for r in rows:
-        body = {'action': 'issue', 'name_ar': r['name_ar'], 'name_tr': r['name_tr'], 'gender': r.get('gender') or 'm',
-                'msg_ar': r.get('msg_ar') or None, 'msg_tr': r.get('msg_tr') or None}
-        for k, col in (('ar', 'audio_ar'), ('tr', 'audio_tr'), ('photo', 'photo')):
-            if r.get(col):
-                body[k] = b64file(r[col])
-        res = call(body)
-        if not res.get('ok'):
-            print('FAILED:', r['name_ar'], res)
-            continue
-        w.writerow([r['name_ar'], r['name_tr'], res['id'], res['code']])
-        print('issued:', r['name_ar'])
-    path = write_private(os.path.join(outdir, time.strftime('codes-%Y%m%d-%H%M%S.csv')), buf.getvalue())
+    path, f = new_private_file(os.path.join(outdir, time.strftime('codes-%Y%m%d-%H%M%S.csv')))
+    w = csv.writer(f)
+    w.writerow(['name_ar', 'name_tr', 'id', 'code']); f.flush()
+    with f:
+        for r in rows:
+            body = {'action': 'issue', 'name_ar': r['name_ar'], 'name_tr': r['name_tr'], 'gender': r.get('gender') or 'm',
+                    'msg_ar': r.get('msg_ar') or None, 'msg_tr': r.get('msg_tr') or None}
+            for k, col in (('ar', 'audio_ar'), ('tr', 'audio_tr'), ('photo', 'photo')):
+                if r.get(col):
+                    body[k] = b64file(r[col])
+            res = call(body)
+            if res.get('network'):
+                print('STOPPED (network problem) at:', r['name_ar'], '— codes issued so far are saved in', path)
+                print('The person at which it stopped may or may not have been issued: check with "list" before retrying.')
+                return
+            if not res.get('ok'):
+                print('FAILED:', r['name_ar'], res)
+                continue
+            w.writerow([r['name_ar'], r['name_tr'], res['id'], res['code']]); f.flush(); os.fsync(f.fileno())
+            print('issued:', r['name_ar'])
     print('codes saved (private):', path, '— back this file up somewhere safe.')
+
+
+def init_admin(token_file):
+    path, f = new_private_file(token_file)
+    token = secrets.token_hex(32)
+    with f:
+        write_now(f, token + '\n')
+    h = hashlib.sha256(token.encode()).hexdigest()
+    print('admin token saved (private):', path)
+    print('Run this ONE line in the Supabase SQL editor of the project (it contains only a hash, not the token):')
+    print(f"select public.welcome_admin_set_token('{h}');")
 
 
 def main(a):
@@ -82,13 +116,21 @@ def main(a):
     cmd = a[0]
     if cmd == 'issue' and len(a) == 3:
         issue(a[1], a[2])
-    elif cmd in ('revoke', 'devices', 'reset-devices') and len(a) == 2:
+    elif cmd == 'init-admin' and len(a) == 2:
+        init_admin(a[1])
+    elif cmd in ('list', 'status') and len(a) == 1:
+        print(json.dumps(call({'action': cmd}), ensure_ascii=False, indent=1))
+    elif cmd in ('revoke', 'delete', 'devices', 'reset-devices') and len(a) == 2:
         print(json.dumps(call({'action': cmd.replace('-', '_'), 'id': a[1]}), ensure_ascii=False, indent=1))
     elif cmd == 'rotate-admin' and len(a) == 2:
-        res = call({'action': 'rotate_admin'})
-        if not res.get('ok'):
-            die(str(res))
-        print('new admin token saved (private):', write_private(a[1], res['token'] + '\n'))
+        path, f = new_private_file(a[1])          # checked and created BEFORE the server changes anything
+        with f:
+            res = call({'action': 'rotate_admin'})
+            if not res.get('ok'):
+                f.close(); os.remove(path)
+                die(str(res) + ' — nothing changed')
+            write_now(f, res['token'] + '\n')
+        print('new admin token saved (private):', path)
         print('now point WELCOME_ADMIN_TOKEN_FILE to it and delete the old file.')
     elif cmd in ('pause', 'resume'):
         print(json.dumps(call({'action': cmd})))

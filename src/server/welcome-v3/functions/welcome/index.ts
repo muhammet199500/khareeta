@@ -30,20 +30,23 @@ function headers(origin: string): Record<string, string> {
   };
 }
 
-// Caller address for rate limiting, taken only from headers the platform sets.
-// IPv6 addresses are grouped by their /64 network, which one customer usually controls whole.
-function source(req: Request): string {
-  const cf = req.headers.get("cf-connecting-ip");
-  const xff = (req.headers.get("x-forwarded-for") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-  const ip = (cf ?? xff[xff.length - 1] ?? "?").trim().toLowerCase();
-  if (!ip.includes(":")) return ip;
-  const full = ip.includes("::")
-    ? (() => {
-      const [a, b] = ip.split("::");
-      const L = a ? a.split(":") : [], R = b ? b.split(":") : [];
-      return [...L, ...Array(8 - L.length - R.length).fill("0"), ...R];
-    })()
-    : ip.split(":");
+// Caller address for rate limiting, taken only from headers the platform sets (Cloudflare's header first).
+// Handles "IPv4:port", "[IPv6]:port" and IPv4-mapped IPv6 ("::ffff:1.2.3.4"); IPv6 is grouped by its /64 network,
+// which one customer usually controls whole. With no usable address, all such callers share one bucket ("unknown").
+export function source(cfHeader: string | null, xffHeader: string | null): string {
+  const xff = (xffHeader ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  let ip = ((cfHeader ?? "").trim() || xff[xff.length - 1] || "").toLowerCase();
+  const br = ip.match(/^\[([0-9a-f:.]+)\](?::\d+)?$/);
+  if (br) ip = br[1];
+  const v4port = ip.match(/^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/);
+  if (v4port) ip = v4port[1];
+  if (ip.includes(":") && ip.includes(".")) ip = ip.slice(ip.lastIndexOf(":") + 1); // ::ffff:1.2.3.4 → 1.2.3.4
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(ip)) return ip;
+  if (!/^[0-9a-f:]+$/.test(ip) || !ip.includes(":") || (ip.match(/::/g) ?? []).length > 1) return "unknown";
+  const [a, b] = ip.includes("::") ? ip.split("::") : [ip, null];
+  const L = a ? a.split(":") : [], R = b ? b.split(":") : [];
+  const full = b === null ? L : [...L, ...Array(Math.max(0, 8 - L.length - R.length)).fill("0"), ...R];
+  if (full.length !== 8) return "unknown";
   return full.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":") + "::/64";
 }
 
@@ -80,7 +83,7 @@ Deno.serve(async (req) => {
       if (!code) return out({ ok: false });
       const c = normCode(code);
       const [codeHash, srcHash] = await Promise.all([
-        keyedHash("code", c.length === 12 ? c : "invalid:" + c), keyedHash("src", source(req)),
+        keyedHash("code", c.length === 12 ? c : "invalid:" + c), keyedHash("src", source(req.headers.get("cf-connecting-ip"), req.headers.get("x-forwarded-for"))),
       ]);
       const { data, error } = await db.rpc("welcome_claim3", { p_code_hash: codeHash, p_src: srcHash, p_token: str(b.token, 128) });
       if (error) throw error;

@@ -1,0 +1,9 @@
+# Edge Function settings for the welcome gate (v3).
+# The platform's own key check is OFF for both functions on purpose: the browser sends no Supabase key,
+# `welcome` does its own checks (keyed hashes, rate limits), and `welcome-admin` checks X-Admin-Token itself.
+# With the default (on), the platform would answer 401 before the code runs and the gate would break.
+[functions.welcome]
+verify_jwt = false
+
+[functions.welcome-admin]
+verify_jwt = false

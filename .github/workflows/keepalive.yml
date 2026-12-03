@@ -1,4 +1,6 @@
-# يُبقي قاعدة بيانات رموز الترحيب نشطة: الخطة المجانية في Supabase توقف المشروع بعد أسبوع بلا طلبات.
+# يُبقي قاعدة بيانات شاشة الترحيب نشطة: الخطة المجانية في Supabase توقف المشروع بعد أسبوع بلا طلبات.
+# الإصدار الثالث: طلب «فحص جلسة» بقيمة لا تطابق أي جهاز، فيمر بقاعدة البيانات ويُرفض، ولا يغيّر شيئًا.
+# عنوان الدالة في متغيّر المستودع WELCOME_FN (Settings → Secrets and variables → Actions → Variables).
 name: keepalive
 on:
   schedule:
@@ -8,11 +10,10 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: src/gate.json
       - name: ping
+        env:
+          FN: ${{ vars.WELCOME_FN }}
         run: |
-          API=$(python3 -c "import json;print(json.load(open('src/gate.json'))['api'])")
-          KEY=$(python3 -c "import json;print(json.load(open('src/gate.json'))['anon'])")
-          curl -fsS -X POST "$API/rest/v1/rpc/ping" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'
+          test -n "$FN" || { echo "WELCOME_FN is not set"; exit 1; }
+          R=$(curl -fsS -X POST "$FN" -H "Content-Type: application/json" -d '{"action":"session","token":"keepalive-ping"}')
+          echo "$R" | grep -q '"revoked":true' || { echo "unexpected answer"; exit 1; }

@@ -1,22 +1,21 @@
--- tevhidim-test only. Welcome v3 hardening (after the independent security review of 2026-12-02).
--- 1) Codes and caller addresses arrive already hashed: the edge function hashes them (HMAC-SHA256)
---    with a server secret that lives in the function's environment, never in this database.
---    A copy of the database alone is therefore not enough to test guesses offline.
--- 2) Only failed attempts count against an address; one lock per address stops parallel bursts.
---    Many failures across all addresses leave an alert row (no global lock-out, so nobody can
---    shut everyone out on purpose).
--- 3) Devices expire after 60 days without a visit. When a person's slots are full, a device that
---    has not been seen for 7+ days is replaced (Safari clears site data after 7 days without a visit).
--- 4) The session check answers only "valid" or "revoked": no name, no media links.
--- 5) Admin helpers: delete (to undo a half-finished issue), list devices, reset devices,
---    set a new admin token hash, pause/resume the gate.
+-- Welcome gate v3: server functions. Only the service role (the edge functions) may call them.
 
+-- Clean-up of the v2 test version, harmless on a clean project.
+drop function if exists public.welcome_claim(text, text, text);
+drop function if exists public.welcome_session(text);
+drop function if exists public.welcome_admin_issue(text, text, text, text, text);
+drop function if exists public._w_hash(text);
+drop function if exists public._w_norm(text);
+drop function if exists public._w_new_code();
+alter table public.welcome_config drop column if exists pepper;
 alter table public.welcome_config add column if not exists paused boolean not null default false;
-create table if not exists public.welcome_alerts (at timestamptz not null default now(), kind text not null, n int);
-alter table public.welcome_alerts enable row level security;
-revoke all on public.welcome_alerts from public, anon, authenticated;
 alter table public.welcome_devices alter column expires_at set default now() + interval '60 days';
 
+-- Entry with a personal code. Code and caller address arrive already keyed-hashed by the edge function.
+--  * only failed attempts count; 10 failures per address in 15 minutes → limited; one lock per address stops bursts;
+--  * 300 failures across all addresses in 15 minutes → one alert row (no global lock-out, so nobody can shut everyone out);
+--  * the same device asking again keeps its session; when all device slots are full, a device unseen for 7+ days
+--    is replaced (Safari clears site data after 7 days without a visit).
 create or replace function public.welcome_claim3(p_code_hash text, p_src text, p_token text)
 returns json language plpgsql security definer set search_path = public, extensions as $$
 declare n int; g int; r public.welcome_people; d public.welcome_devices; tok text; old uuid;
@@ -59,6 +58,7 @@ begin
   return json_build_object('ok', true, 'token', tok, 'p', public._w_profile(r));
 end $$;
 
+-- Session check on each visit: answers only valid / revoked (no name, no media).
 create or replace function public.welcome_session3(p_token text)
 returns json language plpgsql security definer set search_path = public, extensions as $$
 declare d public.welcome_devices;
@@ -69,6 +69,19 @@ begin
   if not found then return json_build_object('ok', false, 'revoked', true); end if;
   update public.welcome_devices set last_seen = now(), expires_at = now() + interval '60 days' where id = d.id;
   return json_build_object('ok', true);
+end $$;
+
+-- ---------- admin (called only by the welcome-admin edge function) ----------
+create or replace function public.welcome_admin_check(p_token text)
+returns boolean language sql stable security definer set search_path = public, extensions as $$
+  select coalesce(length(p_token) >= 32 and (select admin_token_hash from public.welcome_config) = public._w_tok_hash(p_token), false)
+$$;
+
+create or replace function public.welcome_admin_set_token(p_hash text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if coalesce(p_hash, '') !~ '^[0-9a-f]{64}$' then raise exception 'bad hash'; end if;
+  update public.welcome_config set admin_token_hash = p_hash where true;   -- one row; the API refuses UPDATE without WHERE
 end $$;
 
 create or replace function public.welcome_admin_issue3(p_code_hash text, p_name_ar text, p_name_tr text, p_gender text, p_msg_ar text, p_msg_tr text)
@@ -82,6 +95,23 @@ begin
   return i;
 end $$;
 
+create or replace function public.welcome_admin_media(p_id uuid, p_kind text, p_path text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if p_kind = 'ar' then update public.welcome_people set audio_ar = p_path where id = p_id;
+  elsif p_kind = 'tr' then update public.welcome_people set audio_tr = p_path where id = p_id;
+  elsif p_kind = 'photo' then update public.welcome_people set photo = p_path where id = p_id;
+  else raise exception 'bad kind'; end if;
+end $$;
+
+create or replace function public.welcome_admin_revoke(p_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  update public.welcome_people set revoked_at = now() where id = p_id and revoked_at is null;
+  update public.welcome_devices set revoked_at = now() where person_id = p_id and revoked_at is null;
+end $$;
+
+-- Remove a person completely; returns the object names so the edge function deletes the files too.
 create or replace function public.welcome_admin_delete(p_id uuid)
 returns json language plpgsql security definer set search_path = public as $$
 declare r public.welcome_people;
@@ -106,19 +136,33 @@ begin
   get diagnostics n = row_count; return n;
 end $$;
 
-create or replace function public.welcome_admin_set_token(p_hash text)
-returns void language plpgsql security definer set search_path = public as $$
-begin
-  if coalesce(p_hash, '') !~ '^[0-9a-f]{64}$' then raise exception 'bad hash'; end if;
-  update public.welcome_config set admin_token_hash = p_hash;
-end $$;
-
 create or replace function public.welcome_admin_pause(p_on boolean)
 returns void language sql security definer set search_path = public as $$
-  update public.welcome_config set paused = p_on
+  update public.welcome_config set paused = p_on where true
 $$;
 
--- Least privilege, again for the new functions: only the server role may call them.
+-- The owner's list: who exists, their ids (needed for revoke/delete), and how many active devices. No codes.
+create or replace function public.welcome_admin_list()
+returns json language sql stable security definer set search_path = public as $$
+  select coalesce(json_agg(json_build_object('id', p.id, 'name_ar', p.name_ar, 'name_tr', p.name_tr,
+         'created', p.created_at::date, 'revoked', p.revoked_at is not null,
+         'devices', (select count(*) from public.welcome_devices d where d.person_id = p.id and d.revoked_at is null and d.expires_at > now()))
+         order by p.created_at), '[]'::json)
+  from public.welcome_people p
+$$;
+
+create or replace function public.welcome_admin_status()
+returns json language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'paused', (select paused from public.welcome_config),
+    'people', (select count(*) from public.welcome_people where revoked_at is null),
+    'revoked', (select count(*) from public.welcome_people where revoked_at is not null),
+    'failures_15min', (select count(*) from public.welcome_attempts where at > now() - interval '15 minutes'),
+    'alerts_7days', (select coalesce(json_agg(json_build_object('at', at, 'kind', kind, 'n', n) order by at desc), '[]'::json)
+                     from public.welcome_alerts where at > now() - interval '7 days'))
+$$;
+
+-- Least privilege for every welcome function.
 do $$ declare f record; begin
   for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace
            where n.nspname = 'public' and (p.proname like 'welcome\_%' or p.proname like '\_w\_%') loop

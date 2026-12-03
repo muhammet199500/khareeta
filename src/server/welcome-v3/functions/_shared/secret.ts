@@ -1,25 +1,15 @@
 // Server secret for hashing codes and caller addresses (HMAC-SHA256). It lives only in the function
-// environment: WELCOME_PEPPER if the owner set one, otherwise a value derived from the project's
-// server key (also only in the environment). The database stores hashes only and never this secret.
+// environment as WELCOME_PEPPER (at least 32 characters) — set in the Supabase dashboard, with a backup copy kept
+// in the owner's private folder. Without it the functions refuse to work, so a changed server key can never
+// silently invalidate every code. The database stores hashes only and never this secret.
 const enc = new TextEncoder();
 let key: CryptoKey | null = null;
-
-async function hmacKey(raw: Uint8Array): Promise<CryptoKey> {
-  return await crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-}
 
 async function pepperKey(): Promise<CryptoKey> {
   if (key) return key;
   const own = Deno.env.get("WELCOME_PEPPER");
-  if (own && own.length >= 32) {
-    key = await hmacKey(enc.encode(own));
-  } else {
-    const base = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    if (!base) throw new Error("no server secret");
-    const k = await hmacKey(enc.encode(base));
-    const derived = new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode("tevhidim-welcome-pepper-v1")));
-    key = await hmacKey(derived);
-  }
+  if (!own || own.length < 32) throw new Error("WELCOME_PEPPER is not set");
+  key = await crypto.subtle.importKey("raw", enc.encode(own), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return key;
 }
 
