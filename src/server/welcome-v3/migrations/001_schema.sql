@@ -50,6 +50,33 @@ revoke all on public.welcome_config, public.welcome_people, public.welcome_devic
   from public, anon, authenticated;
 
 -- Private bucket for welcome audio and photos (no storage policies: only the server reaches it).
+-- If a bucket with this name already exists (e.g. from an older version), it is FORCED private with these limits.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('welcome', 'welcome', false, 2097152, array['audio/mpeg','image/jpeg'])
-on conflict (id) do nothing;
+on conflict (id) do update set public = false, file_size_limit = 2097152, allowed_mime_types = array['audio/mpeg','image/jpeg'];
+
+-- Safety check: stop with an error (nothing is assumed) if the design is not what this file promises.
+-- Matters most on a project that already had welcome_* objects from an older version.
+do $$
+declare bad text := '';
+begin
+  if exists (select 1 from storage.buckets where id = 'welcome' and public) then bad := bad || ' bucket-public;'; end if;
+  if exists (select 1 from pg_policies where schemaname = 'public' and tablename like 'welcome\_%') then
+    bad := bad || ' table-policies-exist;'; end if;
+  if exists (select 1 from pg_policies where schemaname = 'storage' and tablename = 'objects'
+             and ((coalesce(qual, '') || coalesce(with_check, '')) ~* '(welcome|bucket_id\s*(<>|!=|is\s+not|not\s+in))'
+                  or (coalesce(qual, '') || coalesce(with_check, '')) !~* 'bucket_id')) then  -- no bucket filter = reaches every bucket
+    bad := bad || ' storage-policy-may-reach-welcome;'; end if;
+  if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+             where n.nspname = 'public' and c.relname in ('welcome_config','welcome_people','welcome_devices','welcome_attempts','welcome_alerts')
+               and not c.relrowsecurity) then bad := bad || ' rls-off;'; end if;
+  if exists (select 1 from information_schema.role_table_grants
+             where table_schema = 'public' and table_name like 'welcome\_%' and grantee in ('anon','authenticated','PUBLIC')) then
+    bad := bad || ' grants-to-public-roles;'; end if;
+  if (select count(*) from information_schema.columns where table_schema = 'public' and (table_name, column_name) in
+      (('welcome_config','admin_token_hash'),('welcome_config','paused'),('welcome_people','code_hash'),('welcome_people','max_devices'),
+       ('welcome_people','audio_ar'),('welcome_people','audio_tr'),('welcome_people','photo'),('welcome_devices','token_hash'),
+       ('welcome_devices','expires_at'),('welcome_devices','last_seen'),('welcome_attempts','src'),('welcome_alerts','kind'))) <> 12 then
+    bad := bad || ' columns-missing (an older welcome_* table with another shape?);'; end if;
+  if bad <> '' then raise exception 'welcome v3 schema check failed:%', bad; end if;
+end $$;

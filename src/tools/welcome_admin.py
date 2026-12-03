@@ -71,11 +71,47 @@ def b64file(p):
     return base64.b64encode(open(p, 'rb').read()).decode() if p else None
 
 
+COLUMNS = ['name_ar', 'name_tr', 'gender', 'msg_ar', 'msg_tr', 'audio_ar', 'audio_tr', 'photo']
+FILES = {'audio_ar': ('.mp3',), 'audio_tr': ('.mp3',), 'photo': ('.jpg', '.jpeg')}
+FILE_MAX = 2_000_000
+
+
+def read_people(people_csv):
+    """Read and check the whole sheet BEFORE anything is issued. Accepts Excel's 'CSV UTF-8' (with BOM) and ; or , ."""
+    text = open(people_csv, encoding='utf-8-sig').read()
+    first = text.splitlines()[0] if text else ''
+    delim = ';' if first.count(';') > first.count(',') else ','
+    rd = csv.DictReader(text.splitlines(), delimiter=delim)
+    cols = [c.strip() for c in (rd.fieldnames or [])]
+    if 'name_ar' not in cols or 'name_tr' not in cols or set(cols) - set(COLUMNS):
+        die('the first line of the sheet must be exactly these column names: ' + ','.join(COLUMNS))
+    rows, problems = [], []
+    for i, raw in enumerate(rd, start=2):
+        r = {(k or '').strip(): (v or '').strip() for k, v in raw.items()}
+        if not r.get('name_ar') or not r.get('name_tr'):
+            problems.append(f'line {i}: name_ar and name_tr are required')
+        if (r.get('gender') or 'm') not in ('m', 'f'):
+            problems.append(f'line {i}: gender must be m or f')
+        for col, exts in FILES.items():
+            fp = r.get(col)
+            if fp:
+                if not os.path.isfile(fp):
+                    problems.append(f'line {i}: file not found: {fp}')
+                elif not fp.lower().endswith(exts):
+                    problems.append(f'line {i}: {col} must be ' + ' or '.join(exts))
+                elif os.path.getsize(fp) > FILE_MAX:
+                    problems.append(f'line {i}: {col} is larger than 2 MB')
+        rows.append(r)
+    if problems:
+        die('nothing was issued. Fix the sheet first:\n  ' + '\n  '.join(problems))
+    return rows
+
+
 def issue(people_csv, outdir):
     outdir = private_path(outdir)
     if not os.path.isdir(outdir):
         die('private folder does not exist: ' + outdir)
-    rows = list(csv.DictReader(open(people_csv, encoding='utf-8')))
+    rows = read_people(people_csv)
     path, f = new_private_file(os.path.join(outdir, time.strftime('codes-%Y%m%d-%H%M%S.csv')))
     w = csv.writer(f)
     w.writerow(['name_ar', 'name_tr', 'id', 'code']); f.flush()
@@ -121,14 +157,23 @@ def main(a):
     elif cmd in ('list', 'status') and len(a) == 1:
         print(json.dumps(call({'action': cmd}), ensure_ascii=False, indent=1))
     elif cmd in ('revoke', 'delete', 'devices', 'reset-devices') and len(a) == 2:
-        print(json.dumps(call({'action': cmd.replace('-', '_'), 'id': a[1]}), ensure_ascii=False, indent=1))
+        res = call({'action': cmd.replace('-', '_'), 'id': a[1]})
+        if res.get('found') is False or res.get('status') == 404:
+            die('no person with this id — check it with "list"')
+        if res.get('files_left'):
+            print('WARNING: the person was removed but these files could not be deleted; send this list to the helper:')
+        print(json.dumps(res, ensure_ascii=False, indent=1))
     elif cmd == 'rotate-admin' and len(a) == 2:
         path, f = new_private_file(a[1])          # checked and created BEFORE the server changes anything
         with f:
             res = call({'action': 'rotate_admin'})
+            if res.get('network'):
+                f.close(); os.remove(path)
+                die('network problem: it is UNKNOWN whether the server changed the admin token. Run "status": '
+                    'if it answers 401, the old token no longer works — then use init-admin with a new file.')
             if not res.get('ok'):
                 f.close(); os.remove(path)
-                die(str(res) + ' — nothing changed')
+                die(str(res) + ' — the server refused; nothing changed')
             write_now(f, res['token'] + '\n')
         print('new admin token saved (private):', path)
         print('now point WELCOME_ADMIN_TOKEN_FILE to it and delete the old file.')

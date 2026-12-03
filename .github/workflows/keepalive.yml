@@ -1,5 +1,6 @@
 # يُبقي قاعدة بيانات شاشة الترحيب نشطة: الخطة المجانية في Supabase توقف المشروع بعد أسبوع بلا طلبات.
-# الإصدار الثالث: طلب «فحص جلسة» بقيمة لا تطابق أي جهاز، فيمر بقاعدة البيانات ويُرفض، ولا يغيّر شيئًا.
+# الإصدار الثالث: طلب «فحص جلسة» بقيمة لا تطابق أي جهاز، وفحص رمز غير صالح (يحتاج مفتاح التجزئة)؛ كلاهما يُرفض ولا يغيّر شيئًا.
+# تنبيه: GitHub يوقف المهام المجدولة بعد ٦٠ يومًا بلا نشاط في المستودع؛ يُعاد تفعيلها من تبويب Actions.
 # عنوان الدالة في متغيّر المستودع WELCOME_FN (Settings → Secrets and variables → Actions → Variables).
 name: keepalive
 on:
@@ -17,3 +18,6 @@ jobs:
           test -n "$FN" || { echo "WELCOME_FN is not set"; exit 1; }
           R=$(curl -fsS -X POST "$FN" -H "Content-Type: application/json" -d '{"action":"session","token":"keepalive-ping"}')
           echo "$R" | grep -q '"revoked":true' || { echo "unexpected answer"; exit 1; }
+          # Also proves the hashing key WELCOME_PEPPER is set: a code check needs it ("busy" means it is missing or the server failed).
+          C=$(curl -fsS -X POST "$FN" -H "Content-Type: application/json" -d '{"action":"claim","code":"KEEPALIVE"}')
+          [ "$C" = '{"ok":false}' ] || { echo "code check failed (is WELCOME_PEPPER set? is the gate paused?): $C"; exit 1; }

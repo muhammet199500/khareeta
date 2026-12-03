@@ -1,6 +1,6 @@
 // Server secret for hashing codes and caller addresses (HMAC-SHA256). It lives only in the function
-// environment as WELCOME_PEPPER (at least 32 characters) — set in the Supabase dashboard, with a backup copy kept
-// in the owner's private folder. Without it the functions refuse to work, so a changed server key can never
+// environment as WELCOME_PEPPER (at least 32 characters) — set in the Supabase dashboard by the owner, with a backup
+// copy in an encrypted password manager (and, for the live project, a second copy kept elsewhere). Without it the functions refuse to work, so a changed server key can never
 // silently invalidate every code. The database stores hashes only and never this secret.
 const enc = new TextEncoder();
 let key: CryptoKey | null = null;

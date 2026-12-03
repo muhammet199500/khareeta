@@ -10,7 +10,7 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 });
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const out = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: H });
-const BODY_MAX = 8_000_000;
+const BODY_MAX = 9_000_000; // three 2 MB files as base64 (about 8 MB) plus the text
 
 const MEDIA: Record<string, { type: string; ext: string; max: number; magic: (b: Uint8Array) => boolean }> = {
   ar: { type: "audio/mpeg", ext: "mp3", max: 2_000_000, magic: isMp3 },
@@ -22,7 +22,8 @@ function isMp3(b: Uint8Array) {
 }
 
 function b64(s: string): Uint8Array {
-  const bin = atob(s);
+  let bin: string;
+  try { bin = atob(s); } catch { throw new Error("bad file"); }
   const u = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
   return u;
@@ -52,9 +53,9 @@ const text = (v: unknown, max: number, required = false) => {
   if (t.length > max || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(t)) throw new Error("bad text");
   return t || null;
 };
-const BAD_INPUT = new Set(["required", "type", "bad text", "bad id", "gender"]);
+const BAD_INPUT = new Set(["required", "type", "bad text", "bad id", "gender", "bad file"]);
 const uuid = (v: unknown) => {
-  if (typeof v !== "string" || !/^[0-9a-f-]{36}$/.test(v)) throw new Error("bad id");
+  if (typeof v !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v)) throw new Error("bad id");
   return v;
 };
 
@@ -126,10 +127,12 @@ Deno.serve(async (req) => {
       // Remove the person, their devices and their audio/photo files for good.
       const { data, error } = await db.rpc("welcome_admin_delete", { p_id: uuid(b.id) });
       if (error) throw error;
+      if (!data?.found) return out({ ok: false, found: false }, 404); // a mistyped id must not look like success
       const paths = ((data?.paths ?? []) as unknown[]).filter((p): p is string => typeof p === "string" && p.length > 0);
       if (paths.length) {
         const rm = await db.storage.from("welcome").remove(paths);
-        if (rm.error) return out({ ok: false, files_left: paths.length }, 500);
+        // The row is already gone, so the file names are returned for a later clean-up (they are random names).
+        if (rm.error) return out({ ok: false, files_left: paths }, 500);
       }
       return out({ ok: true, files_removed: paths.length });
     }

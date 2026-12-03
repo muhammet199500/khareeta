@@ -15,7 +15,9 @@ alter table public.welcome_devices alter column expires_at set default now() + i
 --  * only failed attempts count; 10 failures per address in 15 minutes → limited; one lock per address stops bursts;
 --  * 300 failures across all addresses in 15 minutes → one alert row (no global lock-out, so nobody can shut everyone out);
 --  * the same device asking again keeps its session; when all device slots are full, a device unseen for 7+ days
---    is replaced (Safari clears site data after 7 days without a visit).
+--    is replaced (Safari clears site data after 7 days without a visit);
+--  * the person's row is locked during a claim, so two devices claiming at the same moment cannot pass the device limit;
+--  * at most 5000 failures are stored per 15 minutes, and they are kept 1 hour (the database stays small under a flood).
 create or replace function public.welcome_claim3(p_code_hash text, p_src text, p_token text)
 returns json language plpgsql security definer set search_path = public, extensions as $$
 declare n int; g int; r public.welcome_people; d public.welcome_devices; tok text; old uuid;
@@ -25,13 +27,15 @@ begin
     return json_build_object('ok', false);
   end if;
   perform pg_advisory_xact_lock(hashtext(p_src));
-  delete from public.welcome_attempts where at < now() - interval '1 day';
+  delete from public.welcome_attempts where at < now() - interval '1 hour';
   select count(*) into n from public.welcome_attempts where src = p_src and at > now() - interval '15 minutes';
   if n >= 10 then return json_build_object('ok', false, 'limited', true); end if;
-  select * into r from public.welcome_people where code_hash = p_code_hash and revoked_at is null;
+  select * into r from public.welcome_people where code_hash = p_code_hash and revoked_at is null for update;  -- one claim per person at a time
   if not found then
-    insert into public.welcome_attempts (src) values (p_src);
     select count(*) into g from public.welcome_attempts where at > now() - interval '15 minutes';
+    -- Cap on stored failures: a flood from very many addresses cannot fill the database. Past the cap, new failures are
+    -- not stored (guessing stays hopeless: 31^12 possible codes) and the owner already has the alert below.
+    if g < 5000 then insert into public.welcome_attempts (src) values (p_src); g := g + 1; end if;
     if g >= 300 and not exists (select 1 from public.welcome_alerts where kind = 'many-failures' and at > now() - interval '15 minutes') then
       insert into public.welcome_alerts (kind, n) values ('many-failures', g);
     end if;
@@ -118,7 +122,7 @@ declare r public.welcome_people;
 begin
   delete from public.welcome_devices where person_id = p_id;
   delete from public.welcome_people where id = p_id returning * into r;
-  return json_build_object('paths', json_build_array(r.audio_ar, r.audio_tr, r.photo));
+  return json_build_object('found', r.id is not null, 'paths', json_build_array(r.audio_ar, r.audio_tr, r.photo));
 end $$;
 
 create or replace function public.welcome_admin_devices(p_id uuid)

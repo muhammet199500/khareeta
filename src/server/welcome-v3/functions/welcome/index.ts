@@ -72,6 +72,9 @@ Deno.serve(async (req) => {
   const out = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: h });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
   if (req.method !== "POST") return out({ ok: false }, 405);
+  // JSON only: a browser must then ask permission first (CORS preflight), so another website cannot make a
+  // visitor's browser send claims here and use up that visitor's attempts.
+  if (!(req.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json")) return out({ ok: false }, 415);
   const raw = await readCapped(req, 2048);
   if (raw === null) return out({ ok: false }, 413);
   // deno-lint-ignore no-explicit-any
