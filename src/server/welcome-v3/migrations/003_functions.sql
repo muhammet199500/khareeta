@@ -19,8 +19,9 @@ alter table public.welcome_devices alter column expires_at set default now() + i
 --  * the same device asking again keeps its session; when all device slots are full, a device unseen for 7+ days
 --    is replaced (Safari clears site data after 7 days without a visit);
 --  * the person's row is locked during a claim, so two devices claiming at the same moment cannot pass the device limit;
---  * address rows older than 1 hour are removed as failures come in, 200 at most per call and skipping rows other
---    claims hold, so clean-up never blocks or deadlocks a claim (tested 2026-12-03).
+--  * address rows older than 1 hour are removed as failures come in: own row first, then at most 200 old rows that no
+--    other claim holds, then the global counter — so clean-up never blocks or deadlocks a claim (tested 2026-12-03,
+--    including simultaneous failures from addresses whose rows were already old).
 create or replace function public.welcome_claim3(p_code_hash text, p_src text, p_token text)
 returns json language plpgsql security definer set search_path = public, extensions as $$
 declare n int; g int; al boolean; ws timestamptz; r public.welcome_people; d public.welcome_devices; tok text; old uuid;
@@ -34,15 +35,16 @@ begin
   if found and ws > now() - interval '15 minutes' and n >= 10 then return json_build_object('ok', false, 'limited', true); end if;
   select * into r from public.welcome_people where code_hash = p_code_hash and revoked_at is null for update;  -- one claim per person at a time
   if not found then
-    -- Clean-up of address rows older than 1 hour: a bounded batch, and rows another claim is holding are skipped
-    -- (SKIP LOCKED), done before the global counter is locked — so it can never wait on, or deadlock with, another claim.
-    delete from public.welcome_rate where src in (
-      select src from public.welcome_rate where window_start < now() - interval '1 hour'
-      order by window_start limit 200 for update skip locked);
     insert into public.welcome_rate as w (src, window_start, fails) values (p_src, now(), 1)
     on conflict (src) do update set
       fails = case when w.window_start > now() - interval '15 minutes' then w.fails + 1 else 1 end,
       window_start = case when w.window_start > now() - interval '15 minutes' then w.window_start else now() end;
+    -- Order matters (no claim can wait on another in a cycle): 1) this address's own row first; 2) clean-up of rows
+    -- older than 1 hour — a bounded batch that SKIPS rows any other claim holds, so it never waits; 3) the global
+    -- counter last. A claim never deletes another address's row that is in use, and never waits while holding the counter.
+    delete from public.welcome_rate where src in (
+      select src from public.welcome_rate where window_start < now() - interval '1 hour'
+      order by window_start limit 200 for update skip locked);
     update public.welcome_global set
       fails = case when window_start > now() - interval '15 minutes' then fails + 1 else 1 end,
       alerted = case when window_start > now() - interval '15 minutes' then alerted else false end,
