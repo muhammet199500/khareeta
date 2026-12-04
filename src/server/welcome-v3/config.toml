@@ -7,3 +7,6 @@ verify_jwt = false
 
 [functions.welcome-admin]
 verify_jwt = false
+
+[functions.welcome-panel]
+verify_jwt = false   # the function checks the sign-in itself (Auth + TOTP + allow-list); needed for the browser pre-check (OPTIONS)
