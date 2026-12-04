@@ -41,7 +41,7 @@ section.mid { justify-content: center; }
 
 /* Type */
 .eb {
-  font-family: 'Reem Kufi', Tahoma, sans-serif;
+  font-family: 'Readex Pro', Tahoma, sans-serif;
   font-size: 26px;
   font-weight: 500;
   color: #85601C;
@@ -51,14 +51,14 @@ section.mid { justify-content: center; }
 .gold .eb { color: #0F2E2A; }
 
 h1 {
-  font-family: 'Reem Kufi', Tahoma, sans-serif;
+  font-family: 'Readex Pro', Tahoma, sans-serif;
   font-size: 120px;
   font-weight: 700;
   line-height: 1.25;
   color: #F7F3EA;
 }
 h2 {
-  font-family: 'Reem Kufi', Tahoma, sans-serif;
+  font-family: 'Readex Pro', Tahoma, sans-serif;
   font-size: 68px;
   font-weight: 600;
   line-height: 1.35;
@@ -67,7 +67,7 @@ h2 {
 .dark h2 { color: #F7F3EA; }
 
 h3 {
-  font-family: 'Reem Kufi', Tahoma, sans-serif;
+  font-family: 'Readex Pro', Tahoma, sans-serif;
   font-size: 36px;
   font-weight: 600;
   line-height: 1.45;
@@ -97,7 +97,7 @@ p { font-size: 28px; line-height: 1.75; }
 .ayah.sm { font-size: 32px; line-height: 1.85; }
 
 .ref {
-  font-family: 'Reem Kufi', Tahoma, sans-serif;
+  font-family: 'Readex Pro', Tahoma, sans-serif;
   font-size: 24px;
   line-height: 1.5;
   color: #85601C;
@@ -138,13 +138,13 @@ p { font-size: 28px; line-height: 1.75; }
 .txt { font-size: 28px; line-height: 1.7; color: #3B4A46; }
 .dark .txt { color: #C6D6D0; }
 .tag {
-  font-family: 'Reem Kufi', Tahoma, sans-serif;
+  font-family: 'Readex Pro', Tahoma, sans-serif;
   font-size: 24px;
   line-height: 1.4;
   color: #85601C;
 }
 .num {
-  font-family: 'Reem Kufi', Tahoma, sans-serif;
+  font-family: 'Readex Pro', Tahoma, sans-serif;
   font-size: 56px;
   font-weight: 700;
   line-height: 1.1;
@@ -167,13 +167,13 @@ p { font-size: 28px; line-height: 1.75; }
   align-items: center;
 }
 .foot .ft {
-  font-family: 'Reem Kufi', Tahoma, sans-serif;
+  font-family: 'Readex Pro', Tahoma, sans-serif;
   font-size: 24px;
   line-height: 1.4;
   color: #7A705C;
 }
 .foot .pn {
-  font-family: 'Reem Kufi', Tahoma, sans-serif;
+  font-family: 'Readex Pro', Tahoma, sans-serif;
   font-size: 24px;
   line-height: 1.4;
   color: #7A705C;
@@ -216,8 +216,8 @@ p { font-size: 28px; line-height: 1.75; }
   border-radius: 12px;
   padding: 24px 28px;
 }
-.step .k { font-family: 'Reem Kufi', Tahoma, sans-serif; font-size: 26px; line-height: 1.3; color: #85601C; }
-.step .t { font-family: 'Reem Kufi', Tahoma, sans-serif; font-size: 34px; line-height: 1.4; font-weight: 600; color: #0F2E2A; }
+.step .k { font-family: 'Readex Pro', Tahoma, sans-serif; font-size: 26px; line-height: 1.3; color: #85601C; }
+.step .t { font-family: 'Readex Pro', Tahoma, sans-serif; font-size: 34px; line-height: 1.4; font-weight: 600; color: #0F2E2A; }
 .step.on { background: #0F2E2A; border-color: #0F2E2A; }
 .step.on .k { color: #D9B26A; }
 .step.on .t { color: #F7F3EA; }
@@ -298,9 +298,9 @@ p { font-size: 28px; line-height: 1.75; }
   padding: 28px 32px;
 }
 .eqbox.res { flex: 1.6; background: #0F2E2A; border-color: #0F2E2A; }
-.eqbox .t { font-family: 'Reem Kufi', Tahoma, sans-serif; font-size: 34px; line-height: 1.45; font-weight: 600; color: #0F2E2A; }
+.eqbox .t { font-family: 'Readex Pro', Tahoma, sans-serif; font-size: 34px; line-height: 1.45; font-weight: 600; color: #0F2E2A; }
 .eqbox.res .t { color: #F7F3EA; }
-.op { font-family: 'Reem Kufi', Tahoma, sans-serif; font-size: 64px; line-height: 1; color: #85601C; }
+.op { font-family: 'Readex Pro', Tahoma, sans-serif; font-size: 64px; line-height: 1; color: #85601C; }
 
 /* Tiles */
 .tiles { display: flex; flex-direction: column; gap: 24px; }
@@ -349,7 +349,7 @@ p { font-size: 28px; line-height: 1.75; }
   color: #D9B26A;
 }
 .pill {
-  font-family: 'Reem Kufi', Tahoma, sans-serif;
+  font-family: 'Readex Pro', Tahoma, sans-serif;
   font-size: 30px;
   line-height: 1.4;
   font-weight: 600;
@@ -371,7 +371,7 @@ p { font-size: 28px; line-height: 1.75; }
   align-items: flex-start;
 }
 .qn {
-  font-family: 'Reem Kufi', Tahoma, sans-serif;
+  font-family: 'Readex Pro', Tahoma, sans-serif;
   font-size: 44px;
   font-weight: 700;
   line-height: 1.2;

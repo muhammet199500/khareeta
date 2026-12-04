@@ -1152,9 +1152,12 @@ def phead(lang, L, title, sub, crumbs_extra=None):
         cr += f'<a href="index.html">{E(s["lesson"])} {DIG(lang, k)}</a><span class="sep">›</span><span>{E(crumbs_extra)}</span>'
     else:
         cr += f'<span>{E(s["lesson"])} {DIG(lang, k)}</span>'
-    return f'''<section class="phead">{ORN}<div class="wrap">
+    # V1 polish: the lesson number stands large beside the title (the lesson's place in its series, at a glance)
+    return f'''<section class="phead lhd">{ORN}<div class="wrap">
   <nav class="crumbs" aria-label="breadcrumb">{cr}</nav>
+  <div class="lhd-row"><span class="lnum" aria-hidden="true">{DIG(lang, k)}</span><div class="lhd-t">
   <p class="eb">{E(eb)}</p><h1>{E(title)}</h1>{f'<p>{E(sub)}</p>' if sub else ''}
+  </div></div>
 </div></section>
 '''
 
