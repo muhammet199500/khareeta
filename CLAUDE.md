@@ -4,6 +4,8 @@
 
 ## قبل أي عمل
 
+راجع [إحالة الحوكمة إلى القرار الإداري العام لاختيار الأدوات](https://github.com/muhammet199500/tevhidim-governance/blob/main/CLAUDE.md) قبل بدء المهمة، وطبّق معها تعليمات هذه المنصة.
+
 اقرأ أولًا [`guide/strategic-directive.md`](guide/strategic-directive.md): التوجيه الاستراتيجي الدائم لصاحب المشروع، وهو مقدَّم على أي عادة. ثم اقرأ مجلد [`guide/`](guide/README.md): فيه دليل إنتاج الدرس (`lesson-production.md`)، ودليل الأسلوب والمصطلحات (`style-and-terms.md`)، وخريطة كل سلسلة في `series/`. وتفاصيل ترتيب المستودع في [`README.md`](README.md).
 
 ## قواعد ثابتة
