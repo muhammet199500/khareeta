@@ -2,7 +2,9 @@
 // Every call needs: a Supabase Auth session (JWT checked with Auth itself), TOTP done in that session (aal2, checked
 // against auth.sessions in the database), the user on the welcome_admins allow-list, and activity within 15 minutes.
 // Dangerous actions also need a step-up ticket: a one-time ticket for that action and target, then a fresh TOTP code.
-// Every call is written to the append-only audit log (never a code, token or secret). New codes are shown once.
+// Every sensitive action is written to the audit log in the same database transaction as the action itself, so it cannot
+// succeed unrecorded. The log is append-only for the server (trigger + no grants); a database superuser is outside this guard.
+// Never a code, token or secret in the log. New codes are shown once.
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { ALPHABET, keyedHash, readCapped } from "../_shared/secret.ts";
 
@@ -60,7 +62,6 @@ const text = (v: unknown, max: number, required = false) => {
   return t || null;
 };
 const BAD_INPUT = new Set(["required", "type", "bad text", "bad id", "gender"]);
-const errText = (e: unknown) => (e instanceof Error ? e.message : String((e as { message?: string })?.message ?? ""));
 // The audit log names a person by the last 4 characters of their id, never by name or code.
 const short = (id: string | null) => (id ? id.slice(-4) : null);
 const audit = (actor: string | null, action: string, target: string | null, ok: boolean, detail: Record<string, unknown> = {}) =>
@@ -133,8 +134,7 @@ Deno.serve(async (req) => {
       return out({ ok: true, devices: data });
     }
     if (action === "signout_self") {
-      await audit(user, action, null, true);
-      const { error } = await db.rpc("welcome_panel_signout_admin", { p_session: session });
+      const { error } = await db.rpc("welcome_panel_signout_admin", { p_session: session, p_actor: user });
       if (error) throw error;
       return out({ ok: true });
     }
@@ -144,12 +144,11 @@ Deno.serve(async (req) => {
       if (gender !== "m" && gender !== "f") throw new Error("gender");
       const code = randomFrom(ALPHABET, 12);
       const { data, error } = await db.rpc("welcome_panel_issue", {
-        p_code_hash: await keyedHash("code", code), p_tail: code.slice(8), p_name_ar: nameAr, p_name_tr: nameTr, p_gender: gender,
+        p_actor: user, p_code_hash: await keyedHash("code", code), p_tail: code.slice(8), p_name_ar: nameAr, p_name_tr: nameTr, p_gender: gender,
       });
       if (error) throw error;
-      target = short(data as string);
-      await audit(user, action, target, true);
-      return out({ ok: true, id: data, code: `${code.slice(0, 4)}-${code.slice(4, 8)}-${code.slice(8)}` }); // shown once
+      if (!data?.ok) return out({ ok: false, why: "limit" }, 429);   // the refusal is already in the audit log
+      return out({ ok: true, id: data.id, code: `${code.slice(0, 4)}-${code.slice(4, 8)}-${code.slice(8)}` }); // shown once
     }
 
     // Step-up, part 1: a ticket for one dangerous action on one target. The panel then asks for a fresh TOTP code.
@@ -173,45 +172,24 @@ Deno.serve(async (req) => {
         await audit(user, action, target, false, { why: "ticket" });
         return out({ ok: false, why: "stepup" }, 403);
       }
-      const st = await db.rpc("welcome_panel_stepup_use", {
+      // one database transaction: ticket + fresh code check, the action itself, and its audit row (all or nothing)
+      const code = action === "replace" ? randomFrom(ALPHABET, 12) : null;
+      const { data, error } = await db.rpc("welcome_panel_exec", {
         p_user: user, p_session: session, p_ticket_hash: await sha256hex(b.ticket), p_action: action, p_target: tgt,
+        p_code_hash: code ? await keyedHash("code", code) : null, p_tail: code ? code.slice(8) : null,
       });
-      if (st.error) throw st.error;
-      if (!st.data?.ok) {
-        await audit(user, action, target, false, { why: st.data?.why });
-        return out({ ok: false, why: st.data?.why === "need_fresh_mfa" ? "need_fresh_mfa" : "stepup" }, 403);
+      if (error) throw error;
+      if (!data?.ok) {
+        if (data?.why === "not_found") return out({ ok: false, found: false }, 404);
+        return out({ ok: false, why: data?.why === "need_fresh_mfa" ? "need_fresh_mfa" : "stepup" }, 403);
       }
-      let result: Record<string, unknown> = {};
-      if (action === "revoke") {
-        const { error } = await db.rpc("welcome_admin_revoke", { p_id: tgt });
-        if (error) throw error;
-      } else if (action === "reset_devices") {
-        const { data, error } = await db.rpc("welcome_admin_reset_devices", { p_id: tgt });
-        if (error) throw error;
-        result = { revoked: data };
-      } else if (action === "replace") {
-        const code = randomFrom(ALPHABET, 12);
-        const { data, error } = await db.rpc("welcome_panel_replace", { p_id: tgt, p_code_hash: await keyedHash("code", code), p_tail: code.slice(8) });
-        if (error) throw error;
-        if (data !== true) { await audit(user, action, target, false, { why: "not_found" }); return out({ ok: false, found: false }, 404); }
-        result = { code: `${code.slice(0, 4)}-${code.slice(4, 8)}-${code.slice(8)}` }; // shown once
-      } else if (action === "signout_everyone") {
-        const { data, error } = await db.rpc("welcome_panel_signout_everyone");
-        if (error) throw error;
-        result = { revoked: data };
-      } else {
-        const { error } = await db.rpc("welcome_admin_pause", { p_on: action === "pause" });
-        if (error) throw error;
-      }
-      await audit(user, action, target, true, "revoked" in result ? { count: result.revoked } : {});
+      const result: Record<string, unknown> = {};
+      if (code) result.code = `${code.slice(0, 4)}-${code.slice(4, 8)}-${code.slice(8)}`; // shown once
+      if (typeof data.count === "number") result.revoked = data.count;
       return out({ ok: true, ...result });
     }
     return out({ ok: false }, 400);
   } catch (e) {
-    if (errText(e).includes("issue_limit")) {
-      await audit(user, "issue", null, false, { why: "limit" });
-      return out({ ok: false, why: "limit" }, 429);
-    }
     const bad = e instanceof Error && BAD_INPUT.has(e.message);
     await audit(user, known, target, false, { why: bad ? "bad_input" : "error" });
     return out(bad ? { ok: false, bad_input: true } : { ok: false, error: true }, bad ? 400 : 500);
