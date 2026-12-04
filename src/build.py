@@ -1159,7 +1159,7 @@ def phead(lang, L, title, sub, crumbs_extra=None):
     return f'''<section class="phead lhd">{ORN}<div class="wrap">
   <nav class="crumbs" aria-label="breadcrumb">{cr}</nav>
   <div class="lhd-row"><span class="lnum" aria-hidden="true">{DIG(lang, k)}</span><div class="lhd-t">
-  <p class="eb">{E(eb)}</p><h1>{E(title)}</h1>{f'<p>{E(sub)}</p>' if sub else ''}
+  <p class="eb"><span class="vh">{E(s["lesson"])} {DIG(lang, k)} · </span>{E(eb.split(' · ', 1)[1])}</p><h1>{E(title)}</h1>{f'<p>{E(sub)}</p>' if sub else ''}
   </div></div>
 </div></section>
 '''

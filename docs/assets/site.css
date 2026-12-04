@@ -1120,3 +1120,49 @@ footer .flinks a { font-family: var(--uf); font-size: 14.5px; }
 .sg-next .scard.soon h3 { font-weight: 400; }
 .sg-live .scard .ft { margin-top: auto; }
 .sg-live .scard .sec { margin-bottom: 10px; }
+
+/* ---- after the independent design review (round 3) ---- */
+/* series page breadcrumb on the dark band was overridden by the green link colour */
+.hero .hero-crumbs a, .phead .crumbs a { color: var(--onband); opacity: .85; }
+/* today's task: same colour (owner's choice), smaller on the phone; the week link is a plain link */
+.today { padding: 16px 18px; gap: 14px; }
+@media (max-width: 600px) and (not ((pointer: fine) and (min-width: 761px))) {
+  .today { padding: 14px 16px; gap: 12px; }
+  .today .ttext { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 16.5px; }
+}
+.today .tgo { background: none !important; border: 0 !important; box-shadow: none !important; padding-inline: 0 !important; min-height: 36px; text-decoration: underline; text-underline-offset: 4px; color: var(--onband) !important; }
+/* the promo band: a light card instead of a third dark block above the dark footer */
+.teaser { background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.teaser h2 { color: var(--ink); }
+.teaser p { color: var(--body); }
+@media (min-width: 761px) { .teaser { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+/* folded «latest lessons»: a bar you can see is one control */
+.ldd > summary { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 8px 18px; box-shadow: var(--shadow); }
+.ldd > summary h2 { margin: 0; font-size: clamp(19px, 2vw, 22px); }
+.ldd .chev { margin-inline-start: auto; }
+#series { padding-top: 30px; }
+/* series: label above the upcoming list leads; the list items are a step smaller than published titles */
+.sg-h { font-size: 19px; font-weight: 600; color: var(--ink); }
+.sg-next h3 { font-size: 16px; }
+html[lang=ar] :is(.sg-live .scard .tag, .sg-next .spill, .sg-next .by) { font-size: 14px; }
+.sg-live { align-items: start !important; }
+/* night: the dark bands keep an edge, the search keeps looking like a field */
+:root[data-theme=dark] :is(.hero, .phead) { border-bottom: 1px solid rgba(247,243,234,.08); }
+:root[data-theme=dark] .srch { background: var(--card); box-shadow: 0 0 0 1px rgba(247,243,234,.16); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) :is(.hero, .phead) { border-bottom: 1px solid rgba(247,243,234,.08); }
+  :root:not([data-theme=light]) .srch { background: var(--card); box-shadow: 0 0 0 1px rgba(247,243,234,.16); }
+}
+/* unfinished video: a light note line, not a dark strip */
+.wip .wipart:not([style]) { background: var(--parch2); min-height: 0; padding: 12px 16px; display: flex; justify-content: flex-start; }
+.wip .wipart:not([style]) .wipbadge { position: static; transform: none; }
+/* series page: the active tiles turn light with a green edge instead of dark blocks */
+.points li.live { background: var(--card); color: var(--ink); border-color: var(--acc); box-shadow: inset 0 -3px 0 var(--acc); }
+.points li.live .k, .points.secs li.live .m { color: var(--acc); }
+/* phone: subject filters in one swipeable line */
+@media (max-width: 600px) and (not ((pointer: fine) and (min-width: 761px))) {
+  .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cats button { flex: none; }
+}
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
