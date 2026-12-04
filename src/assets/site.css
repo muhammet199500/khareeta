@@ -1167,3 +1167,9 @@ html[lang=ar] :is(.sg-live .scard .tag, .sg-next .spill, .sg-next .by) { font-si
 }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .sg-next .scard.mini h3 { font-size: 16.5px; }
+
+/* night: secondary text a step brighter (central review); breadcrumb separators readable */
+:root[data-theme=dark] { --muted: #AEBBB3; --body: #D3DBD5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --muted: #AEBBB3; --body: #D3DBD5; } }
+.crumbs .sep { opacity: .75; }
+.hero .lead, .phead p, footer .f1 span { color: rgba(247,243,234,.88); }
