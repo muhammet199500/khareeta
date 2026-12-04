@@ -1057,3 +1057,66 @@ footer .flinks a { font-family: var(--uf); font-size: 14.5px; }
 .scard h3 { font-size: clamp(22px, 2.1vw, 27px); }
 .scard .bd { padding: 16px 20px 18px; }
 .scard .ft .go { font-weight: 600; }
+
+/* home, series: published series lead as wide cards (cover beside contents); series in preparation sit below as
+   compact tiles. No more tall empty white boxes when a row mixes the two. */
+@media (min-width: 761px) {
+  .sgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+  .scard.live { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); order: -1; }
+  .scard.live .cover { min-height: 100%; padding: 28px 26px; justify-content: flex-end; }
+  .scard.live h3 { font-size: clamp(26px, 2.5vw, 32px); }
+  .scard.live .bd { padding: 22px 24px; justify-content: center; }
+  .scard.mini .cover { min-height: 132px; }
+}
+@media (min-width: 761px) and (max-width: 1080px) { .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.scard.mini { align-self: start; }
+.scard.mini .bd:empty { display: none; }
+.scard.live { order: -1; }
+
+/* =====================================================================
+   Series, redesigned (V1 polish): published series are light catalogue entries; upcoming ones are a quiet list.
+   Fewer dark blocks, lower cards, the published ones clearly first. (Replaces the dark-cover cards above.)
+   ===================================================================== */
+#series .sgrid { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+#series .scard { order: 0; grid-column: auto; display: block; }
+/* published: catalogue entry */
+.sg-live .scard { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+  padding: 18px 20px 16px; display: flex !important; flex-direction: column; gap: 6px; transition: box-shadow .2s, border-color .2s, transform .2s; }
+.sg-live .scard[hidden] { display: none !important; }
+.sg-live .scard:hover { border-color: var(--acc); box-shadow: var(--shadow2); transform: none; }
+.sg-live .scard .tag { margin: 0; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-family: var(--uf); font-size: 13.5px; color: var(--muted); }
+.sg-live .scard .tag::before { display: none; }
+.sg-live .scard .tag .cat { color: var(--acc); font-weight: 600; }
+.sg-live .scard .tag .meta { font-size: 13px; color: var(--muted); }
+.sg-live .scard h3 { margin: 2px 0 0; font-family: var(--hf); font-weight: 600; font-size: clamp(22px, 2.2vw, 27px); line-height: 1.3; color: var(--ink); }
+.sg-live .scard h3 a { color: inherit; text-decoration: none; }
+.sg-live .scard h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.sg-live .scard .by { margin: 0; font-size: 14.5px; color: var(--muted); }
+.sg-live .scard .sec { margin: 4px 0 0; font-family: var(--uf); font-size: 14px; line-height: 1.65; color: var(--body);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sg-live .scard .sprog { margin: 6px 0 0; }
+.sg-live .scard .ft { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line2); display: flex; justify-content: flex-end; }
+.sg-live .scard .go { font-size: 15px; font-weight: 600; color: var(--acc); }
+/* upcoming: one quiet list, a row each */
+.sg-next-w { margin-top: 26px; }
+.sg-next-w:not(:has(.scard:not([hidden]))) { display: none; }
+.sg-h { margin: 0 0 4px; font-family: var(--hf); font-weight: 500; font-size: 17px; color: var(--muted); }
+#series .sg-next { gap: 0; border-top: 1px solid var(--line); }
+.sg-next .scard { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; overflow: visible; }
+.sg-next .srow { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 2px; }
+.sg-next h3 { margin: 0; font-family: var(--hf); font-weight: 500; font-size: 17px; line-height: 1.4; color: var(--ink); }
+.sg-next .by { margin: 1px 0 0; font-family: var(--uf); font-size: 13px; color: var(--muted); line-height: 1.5; }
+.sg-next .spill { flex: none; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; }
+.sg-next .spill.prep { background: var(--goldbg2); color: var(--goldt); }
+.sg-next .spill.soon { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+@media (min-width: 761px) {
+  .sg-live { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; }
+  .sg-live .scard { padding: 22px 24px 18px; }
+  #series .sg-next { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; border-top: 0; }
+  .sg-next .scard { border-top: 1px solid var(--line); border-bottom: 0; }
+  .sg-next .scard:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+.sg-next .scard.soon h3, .sg-next .scard.soon .by { color: var(--muted); }
+.sg-next .scard.soon h3 { font-weight: 400; }
+.sg-live .scard .ft { margin-top: auto; }
+.sg-live .scard .sec { margin-bottom: 10px; }

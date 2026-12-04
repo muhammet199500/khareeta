@@ -360,7 +360,7 @@ LIB = {
     search='ابحث في الدروس: كلمة أو عبارة…', noResult='لا نتائج. جرّب كلمة أخرى.',
     inT='نتائج داخل الدروس', inMore='عرض نتائج أكثر', inCount='{n} موضعًا',
     contT='تابع من حيث توقفت', contB='أكمِل',
-    seriesT='السلاسل', seriesS='اختر سلسلة لتفتح صفحتها ودروسها.', all='الكل',
+    seriesT='السلاسل', nextT='سلاسل قادمة', seriesS='اختر سلسلة لتفتح صفحتها ودروسها.', all='الكل',
     st=dict(live='متاحة', prep='قيد الإعداد الآن', soon='قريبًا إن شاء الله'), stMeta=dict(prep='قيد الإعداد', soon='تبدأ قريبًا'),
     open='افتح السلسلة', latestT='أحدث الدروس', latestS='آخر ما نُشر من السلاسل.', openL='افتح الدرس',
     sectionsT='أقسام السلسلة', sectionsS='تُضاف الأقسام والدروس تباعًا.', sectionSoon='قريبًا',
@@ -374,7 +374,7 @@ LIB = {
     search='Derslerde ara: kelime veya ifade…', noResult='Sonuç yok. Başka bir kelime deneyin.',
     inT='Derslerin içinden sonuçlar', inMore='Daha fazla sonuç göster', inCount='{n} yer',
     contT='Kaldığın yerden devam et', contB='Devam et',
-    seriesT='Seriler', seriesS='Sayfasını ve derslerini açmak için bir seri seçin.', all='Tümü',
+    seriesT='Seriler', nextT='Gelecek seriler', seriesS='Sayfasını ve derslerini açmak için bir seri seçin.', all='Tümü',
     st=dict(live='Yayında', prep='Şu an hazırlanıyor', soon='İnşallah yakında'), stMeta=dict(prep='Hazırlanıyor', soon='Yakında başlıyor'),
     open='Seriyi aç', latestT='Son dersler', latestS='Serilerden en son yayınlananlar.', openL='Dersi aç',
     sectionsT='Serinin bölümleri', sectionsS='Bölümler ve dersler sırayla eklenir.', sectionSoon='Yakında',
@@ -1065,16 +1065,18 @@ def page_library(lang):
             secs = x['sections']; allL = [L for sec in secs for L in sec['lessons']]; live = [L for L in allL if L['live']]
             names = ' · '.join(sec[lang] for sec in secs)
             q += ' ' + ' '.join(L['ar'] + ' ' + L['tr'] for L in live)
-            body = f'''<p class="sec">{I['text']}<span>{E(names)}</span></p><p class="meta">{E(sections_count(lang, len(secs)))} · {E(published(lang, len(live)))}</p>
+            # V1 polish (series redesign): a light catalogue entry — subject and size on one line, the title, its parts, one action
+            body = f'''<p class="sec">{E(names)}</p>
 <p class="sprog" data-lessons="{','.join(str(L['n']) for L in live)}" hidden></p>
 <div class="ft"><a class="go" href="{x['page']}">{E(lb['open'])} <span aria-hidden="true">{'←' if lang == 'ar' else '→'}</span></a></div>'''
+            meta = f'{E(sections_count(lang, len(secs)))} · {E(published(lang, len(live)))}'
             title = f'<a href="{x["page"]}">{E(x[lang])}</a>'
         else:
             # not available yet: one short card (title + state), so the student reaches the lessons sooner
-            cards.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}"><div class="cover"><div class="top"><p class="tag">{E(catname[x['cat']])}</p><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div><h3>{E(x[lang])}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div></li>''')
+            soon.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}"><div class="srow"><div><h3>{E(x[lang])}</h3><p class="by">{E(catname[x['cat']])}{(' · ' + E(by)) if by else ''}</p></div><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div></li>''')
             continue
-        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}"><div class="cover"><p class="tag">{E(catname[x['cat']])}</p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div>
-<div class="bd">{body}</div></li>''')
+        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}"><p class="tag"><span class="cat">{E(catname[x['cat']])}</span><span class="meta">{meta}</span></p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}
+{body}</li>''')
     # latest lessons, newest first, from every live series
     rows, cont = [], {}
     for x in SERIES:
@@ -1117,7 +1119,8 @@ def page_library(lang):
 <section class="band" id="series"><div class="wrap">
   <h2>{E(lb['seriesT'])}</h2>
   <ul class="cats" aria-label="{E(lb['seriesT'])}">{cats}</ul>
-  <ul class="sgrid">{''.join(cards)}</ul>
+  <ul class="sgrid sg-live">{''.join(cards)}</ul>
+  <div class="sg-next-w"><h3 class="sg-h">{E(lb['nextT'])}</h3><ul class="sgrid sg-next">{''.join(soon)}</ul></div>
   <p class="noresult" id="noResult" hidden>{E(lb['noResult'])}</p>
 </div></section>
 
