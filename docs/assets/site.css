@@ -844,3 +844,150 @@ body:focus { outline: none; }
 @keyframes qtipIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes qtipPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(217,178,106,.55); } 50% { box-shadow: 0 0 0 8px rgba(217,178,106,0); } }
 @media (prefers-reduced-motion: reduce) { .qtip, .qtip-on { animation: none; } }
+
+/* =====================================================================
+   V1 — Visual Polish (2026-12). One layer on top of everything above, so it can be read and undone as a whole.
+   Same structure, navigation and content. What changes:
+   · titles: Readex Pro in Arabic and Turkish (one voice for both; the brand name keeps Reem Kufi)
+   · gold is kept for small accents only (kicker lines, the focus ring); buttons and links turn to the green ink
+   · ornaments that carry no meaning are removed (star divider, gilt inner frames, logo watermarks, gold bars)
+   · one card style: hairline border, one soft shadow, one radius; calmer spacing between sections
+   ===================================================================== */
+:root {
+  --hf: 'Readex Pro', 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+  --acc: #1F5446; --acc2: #2C6B59;                 /* green ink for actions and links */
+  --line: #E3DACA; --line2: #EDE6D8;
+  --shadow: 0 1px 2px rgba(15,46,42,.05), 0 6px 20px rgba(15,46,42,.06);
+  --shadow2: 0 2px 4px rgba(15,46,42,.06), 0 14px 34px rgba(15,46,42,.10);
+  --r: 14px;
+}
+html[lang=tr] { --hf: 'Readex Pro', 'Source Sans 3', 'Segoe UI', Arial, sans-serif; }
+:root[data-theme=dark] { --acc: #9BD3B8; --acc2: #B5E0CB; --line: #2E443C; --line2: #263A33; --shadow: 0 1px 2px rgba(0,0,0,.25), 0 6px 20px rgba(0,0,0,.22); --shadow2: 0 2px 4px rgba(0,0,0,.3), 0 14px 34px rgba(0,0,0,.32); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --acc: #9BD3B8; --acc2: #B5E0CB; --line: #2E443C; --line2: #263A33; --shadow: 0 1px 2px rgba(0,0,0,.25), 0 6px 20px rgba(0,0,0,.22); --shadow2: 0 2px 4px rgba(0,0,0,.3), 0 14px 34px rgba(0,0,0,.32); } }
+@media print { :root, :root[data-theme=dark] { --acc: #1F5446; --line: #DCD0B6; } }
+
+/* ---- type: one title family, clear steps, no stretched word gaps ---- */
+html[lang=ar] :is(h1, h2, h3, .points li .t, .lrow .n, .pager a b, .quiz .score, .scard h3) { word-spacing: normal; }
+html[lang=ar] .brand { font-family: 'Reem Kufi', var(--uf); word-spacing: .22em; }
+h1 { font-weight: 600; font-size: clamp(30px, 4.6vw, 50px); line-height: 1.22; letter-spacing: -.005em; }
+h2 { font-weight: 600; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.3; margin-bottom: 8px; }
+html[lang=ar] :is(h1, h2, .open h3, .lrow .n, .quiz .score) { font-weight: 600; }
+html[lang=tr] :is(h1, h2) { letter-spacing: -.015em; }
+.open h3, .scard h3 { font-weight: 600; }
+.lrow h3, .points li .t, .wkdet summary, .tseg { font-weight: 500; }
+.eb, .secthead .eb, .scard .tag { letter-spacing: .01em; }
+.sub { color: var(--muted); }
+
+/* ---- site bar: quieter, no gilt outline ---- */
+.bar { box-shadow: 0 1px 0 rgba(255,255,255,.05), 0 4px 16px rgba(15,46,42,.16); }
+.bar .wrap { min-height: 64px; }
+.brand { color: var(--cream); }
+.bar nav a { font-size: 15px; color: rgba(247,243,234,.78); }
+.bar nav a.lang { border: 1.5px solid rgba(247,243,234,.32); color: var(--onband); font-weight: 600; }
+.bar nav a.lang:hover { background: var(--onband); border-color: var(--onband); color: var(--ink); }
+:root[data-theme=dark] .bar nav a.lang:hover { color: #0F2E2A; }
+.btn:not(.ghost):not(.dark):not(.line), .bar nav a.tasks-nav, .lrow.live .pill, .tasksl { background: var(--acc); border-color: var(--acc); color: #fff; }
+.bar nav a.tasks-nav { background: rgba(247,243,234,.12); border-color: transparent; color: var(--onband); }
+.bar nav a.tasks-nav:hover { background: rgba(247,243,234,.2); }
+:root[data-theme=dark] :is(.btn:not(.ghost):not(.dark):not(.line), .lrow.live .pill, .tasksl) { color: #0F2E2A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) :is(.btn:not(.ghost):not(.dark):not(.line), .lrow.live .pill, .tasksl) { color: #0F2E2A; } }
+.btn { border-width: 1.5px; font-weight: 600; min-height: 46px; border-radius: 12px; transition: background .15s, border-color .15s, color .15s; }
+.btn.line { border-color: var(--line); }
+.btn.line:hover, .chip:hover, .cats button:hover { border-color: var(--acc); }
+/* on the dark bands the main button is light */
+:is(.hero, .phead, .today, .wkhead) .btn:not(.ghost):not(.dark):not(.line) { background: var(--onband); border-color: var(--onband); color: #0F2E2A; }
+:is(.hero, .phead, .today, .wkhead) .btn.ghost { border-color: rgba(247,243,234,.35); color: var(--onband); }
+
+/* ---- dark bands: no star divider, no glow; the arch behind the emblem kept but faint ---- */
+.hero::after, .phead::after { display: none; }
+.hero .in { padding-bottom: clamp(34px, 5vw, 64px); }
+.phead { padding-bottom: clamp(26px, 4vw, 46px); }
+.hero .emblem::before { opacity: .14; }
+.hero .emblem img { filter: drop-shadow(0 10px 24px rgba(0,0,0,.35)); }
+.hero .eb, .phead .eb { color: var(--goldl); }
+.phead .crumbs a, .hero-crumbs a { color: var(--onband); text-decoration: none; opacity: .85; }
+.phead .crumbs a:hover, .hero-crumbs a:hover { opacity: 1; text-decoration: underline; }
+.hero .quote, .squote { border-inline-start-width: 2px; }
+
+/* ---- links and small accents: green ink instead of gold ---- */
+.crumbs a, .go, .lrow h3 a:hover { color: var(--acc); }
+.today .go, .wkhead .go { color: var(--onband); }
+.chip svg, .scard .sec svg { color: var(--acc2); }
+.points li .k, .tday .tdate { color: var(--muted); }
+.lrow .n { background: var(--parch2); color: var(--ink); font-family: var(--hf); font-weight: 500; }
+.lrow.live .n { background: var(--band); color: var(--onband); }
+.open .num { color: var(--onband); }
+.tday.now { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(31,84,70,.12); }
+.ttag { background: var(--acc); }
+.cont::before { background: var(--acc); }
+.cont .ic { color: var(--onband); }
+.today .ic { background: rgba(247,243,234,.1); color: var(--onband); }
+.today .where, .today .tseg, .wkhead .wksub { color: var(--cream2) !important; }
+.wkhead .wkrem { border-inline-start-color: rgba(247,243,234,.4); }
+
+/* ---- one card style ---- */
+:is(.points li, .lrow, .open, .cont, .scard, .remind, .tday, .wkdet, .qcard, .rcard) { border-color: var(--line); }
+:is(.points li, .lrow, .cont, .scard, .remind, .tday) { border-radius: var(--r); box-shadow: var(--shadow); }
+.open { border-radius: 18px; box-shadow: var(--shadow2); }
+.open::before { display: none; }
+.lrow { padding: 16px 20px; transition: box-shadow .2s, border-color .2s; }
+.lrow:hover { box-shadow: var(--shadow2); }
+.points li.live { box-shadow: none; }
+.chip { border-width: 1px; border-color: var(--line); }
+.pill { border-width: 1px; }
+.cats button { border-radius: 999px; }
+.cats button.on { box-shadow: var(--shadow); }
+
+/* series cards: no inner gilt frame, no logo watermark, no glow; one colour per subject, calmer */
+.scard { border-radius: 16px; }
+.scard .cover { background: var(--c); min-height: 168px; padding: 24px 22px 20px; }
+.scard .cover::before, .scard .cover::after { display: none; }
+.scard.fiqh .cover { --c: #3B3320; }
+.scard.hadith .cover { --c: #1E2D3B; }
+.scard .tag { color: var(--mint); }
+.scard .tag::before { opacity: .6; }
+.scard h3 { color: var(--onband); line-height: 1.4; }
+.scard .by { color: rgba(247,243,234,.72); }
+.scard.live:hover { transform: translateY(-2px); box-shadow: var(--shadow2); }
+.spill.prep { background: rgba(247,243,234,.92); color: #5B4A22; }
+.today::before, .wkhead::before { display: none; }
+
+/* ---- rhythm: more air between sections, tighter inside them ---- */
+.band { padding: clamp(36px, 5vw, 68px) 0; }
+.band.tight { padding-top: 0; }
+.secthead { border-top-color: var(--line2); }
+.sub { margin-bottom: 22px; }
+/* dark bands: plain ink with one soft light, no gilt edge line, no dot grid */
+.hero, .phead {
+  background:
+    radial-gradient(720px 380px at var(--gx, 85%) 18%, rgba(247,243,234,.07), transparent 70%),
+    radial-gradient(560px 300px at var(--gy, 8%) 118%, rgba(var(--ok2rgb),.20), transparent 70%),
+    var(--band);
+  box-shadow: none;
+}
+@media (max-width: 600px) and (not ((pointer: fine) and (min-width: 761px))) { main.lib .hero .in { padding-bottom: 22px; } }
+/* «latest lessons» is folded by default: no empty band under it */
+#latest { padding-bottom: 6px; }
+.btn:not(.ghost):not(.dark):not(.line):hover, .tasksl:hover { background: var(--acc2); border-color: var(--acc2); }
+:is(.hero, .phead, .today, .wkhead) .btn:not(.ghost):not(.dark):not(.line):hover { background: #fff; border-color: #fff; }
+/* quiz and memory cards (dark panels): gold only where it marks progress */
+.quiz .qlang button { border-color: rgba(247,243,234,.28); background: rgba(247,243,234,.06); }
+.quiz .qlang button:hover { border-color: rgba(247,243,234,.6); }
+.qtip { border: 1px solid rgba(247,243,234,.18); background: rgba(247,243,234,.05); }
+.qtip-new { background: var(--cream2); color: #0F2E2A; }
+.quiz .qprog { color: var(--onband3); }
+.quiz .ql { background: rgba(247,243,234,.1); color: var(--onband); }
+.quiz .qopt:hover:not(:disabled) { border-color: rgba(247,243,234,.55); }
+#cards .ctag { color: var(--mint); }
+.qcard .qn, .tool .ic, .ios-steps .ic, .cont .ic { color: var(--onband); }
+.qcard .tf { color: var(--acc); border-color: var(--line); }
+.qcard button.rev { border-color: var(--acc); color: var(--acc); }
+.qcard button.rev:hover { background: var(--acc); color: #fff; }
+.tool.primary .ic, .cardcont .ic { background: var(--onband); color: #0F2E2A; }
+.tool.primary .best, .points li.live .k, .daytabs button.on span, .daytabs button.fin.on b { color: var(--cream2); }
+.cardcont::before { background: var(--acc); }
+.prose .cc h4 { color: var(--cream2); }
+.today .donebtn { background: var(--onband); border-color: var(--onband); color: #0F2E2A; }
+footer a { color: var(--onband); opacity: .85; }
+footer a:hover { opacity: 1; text-decoration: underline; }
+.srch:focus-within { box-shadow: 0 0 0 3px rgba(247,243,234,.55), 0 10px 30px rgba(0,0,0,.25); }

@@ -6,7 +6,7 @@
    comes from the new publish. Anything not saved yet is fetched from the network (and saved).
    A request that asks for fresh data (cache: 'no-cache' / 'no-store' / 'reload') still goes to the network first.
    Fonts and pictures: saved copy first. Videos are never saved (too large). */
-const VERSION = 'ffab656b5fe4';
+const VERSION = 'b1a8a5ee99f8';
 const CACHE = 'wt-' + VERSION;
 const PRECACHE = [
  "./",
@@ -37,6 +37,9 @@ const PRECACHE = [
  "assets/fonts/noto-naskh-arabic-arabic-wght-normal.woff2",
  "assets/fonts/noto-naskh-arabic-latin-ext-wght-normal.woff2",
  "assets/fonts/noto-naskh-arabic-latin-wght-normal.woff2",
+ "assets/fonts/readex-pro-arabic-wght-normal.woff2",
+ "assets/fonts/readex-pro-latin-ext-wght-normal.woff2",
+ "assets/fonts/readex-pro-latin-wght-normal.woff2",
  "assets/fonts/reem-kufi-arabic-wght-normal.woff2",
  "assets/fonts/reem-kufi-latin-ext-wght-normal.woff2",
  "assets/fonts/reem-kufi-latin-wght-normal.woff2",

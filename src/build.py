@@ -411,8 +411,8 @@ I = {
 }
 
 # ------------------------------------------------------------------ helpers
-PRELOAD = {'ar': ['noto-naskh-arabic-arabic-wght-normal.woff2', 'reem-kufi-arabic-wght-normal.woff2'],
-           'tr': ['source-sans-3-latin-wght-normal.woff2', 'eb-garamond-latin-wght-normal.woff2']}
+PRELOAD = {'ar': ['noto-naskh-arabic-arabic-wght-normal.woff2', 'readex-pro-arabic-wght-normal.woff2'],
+           'tr': ['source-sans-3-latin-wght-normal.woff2', 'readex-pro-latin-wght-normal.woff2']}
 def preload(lang, u):
     return '\n'.join(f'<link rel="preload" href="{u}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in PRELOAD[lang])
 
