@@ -1166,3 +1166,4 @@ html[lang=ar] :is(.sg-live .scard .tag, .sg-next .spill, .sg-next .by) { font-si
   .cats button { flex: none; }
 }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.sg-next .scard.mini h3 { font-size: 16.5px; }
