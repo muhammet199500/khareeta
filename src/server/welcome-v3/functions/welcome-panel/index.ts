@@ -1,5 +1,5 @@
 // Admin panel endpoint (v4). Called from the private panel page in the owner's browser.
-// Every call needs: a Supabase Auth session (JWT checked with Auth itself), TOTP done in that session (aal2, checked
+// Every call must arrive through the Cloudflare Worker (secret header, hash in the database; fails closed), and needs: a Supabase Auth session (JWT checked with Auth itself), TOTP done in that session (aal2, checked
 // against auth.sessions in the database), the user on the welcome_admins allow-list, and activity within 15 minutes.
 // Dangerous actions also need a step-up ticket: a one-time ticket for that action and target, then a fresh TOTP code.
 // Every sensitive action is written to the audit log in the same database transaction as the action itself, so it cannot
@@ -67,10 +67,21 @@ const short = (id: string | null) => (id ? id.slice(-4) : null);
 const audit = (actor: string | null, action: string, target: string | null, ok: boolean, detail: Record<string, unknown> = {}) =>
   db.rpc("welcome_panel_audit", { p_actor: actor, p_action: action.slice(0, 40), p_target: target, p_ok: ok, p_detail: detail });
 
+// 0) Only through the Cloudflare Worker on the panel's address (which sits behind Cloudflare Access): the Worker adds a
+//    secret header; the database keeps only its hash. Missing, wrong, not configured, or the check fails = refused.
+//    This is an extra wall in front of every check below; it replaces none of them.
+async function viaProxy(req: Request): Promise<boolean> {
+  const s = req.headers.get("x-panel-proxy") ?? "";
+  if (!/^[0-9a-f]{64}$/.test(s)) return false;
+  const { data, error } = await db.rpc("welcome_panel_proxy_ok", { p_secret: s });
+  return !error && data === true;
+}
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   const H = headers(origin);
   const out = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: H });
+  if (!(await viaProxy(req))) return out({ ok: false, why: "proxy" }, 403);
   if (!origin || !ORIGINS.includes(origin)) return out({ ok: false }, 403);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: H });
   if (req.method !== "POST") return out({ ok: false }, 405);
