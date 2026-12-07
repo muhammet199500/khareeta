@@ -538,11 +538,23 @@
     });
   }
 
+  /* a day may carry two homeworks: amal (practical, from al-Kaba'ir) and ilm (knowledge, from the taghut lesson) */
+  function dayParts(d) {
+    return [['amalT', d.amal], ['ilmT', d.ilm], ['tatbiqT', d.tatbiq]].filter(x => x[1]).map(x => [x[0], L(x[1])]);
+  }
+  function dayFlat(d) {
+    const ps = dayParts(d);
+    return ps.length ? ps.map(x => T(x[0]) + ' ' + x[1]).join('\n') : L(d);
+  }
+
   function renderDay(week, d, first, last) {
     const li = el('li', 'tday' + (d.date === TODAY ? ' now' : d.date > TODAY ? ' later' : ''));
     const top = el('p', 'tdate', dayName(d.date)); if (d.date === TODAY) top.append(el('span', 'ttag', T('todayTag'))); li.append(top);
     if (d.segment) li.append(el('p', 'tseg', L(d.segment)));
-    li.append(el('p', 'ttext', L(d)));
+    if (d.amal || d.ilm || d.tatbiq) dayParts(d).forEach(([lab, v]) => {
+      const q = el('p', 'tpart'); q.append(el('b', 'tplab', T(lab))); q.append(document.createTextNode(v)); li.append(q);
+    });
+    else li.append(el('p', 'ttext', L(d)));
     if (d.href) li.append(link(d.href, T('open')));
     if (week.track) {
       const k = d.date, f = el('div', 'track'); f.append(el('p', 'trackT', T('trackT')));
@@ -749,7 +761,7 @@
     /* home: today's card */
     if ($('#todayBand') && today) {
       $('#todaySeg').textContent = L(today.segment); $('#todaySeg').hidden = !today.segment;
-      $('#todayText').textContent = L(today);
+      $('#todayText').textContent = dayFlat(today);
       if (today.href) $('#todayText').after(link(today.href, T('open')));
       doneBtn($('#todayDone'), TODAY); $('#todayBand').hidden = false;
     } else if ($('#todayBand')) {

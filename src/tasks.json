@@ -1,23 +1,23 @@
 {
- "_how": "واجبات الأسبوع. لكل أسبوع: العنوان والمقدمة والهدف وطريقة التنفيذ والمحاسبة الختامية. لكل يوم: date بصيغة YYYY-MM-DD، والمقطع segment، ونص المهمة ar/tr، ورابط اختياري href لصفحة في الموقع. track: جدول متابعة يومي، counter: عدّاد (مُلغى حاليًا).",
+ "_how": "واجبات الأسبوع. لكل أسبوع: العنوان والمقدمة والهدف وطريقة التنفيذ والمحاسبة الختامية. لكل يوم: date بصيغة YYYY-MM-DD، وعنوان اليوم segment، والواجب العملي amal (من كتاب الكبائر)، والواجب العلمي ilm والعملي tatbiq (من درس الإنسانية)، ورابط اختياري href. ويجوز بدل amal/ilm نصٌّ واحد في ar/tr كما في الأسابيع القديمة. track: جدول متابعة يومي، counter: عدّاد (مُلغى حاليًا).",
  "weeks": [
   {
    "title": {
-    "ar": "الواجب العملي الأسبوعي",
-    "tr": "Haftalık uygulamalı ödev"
+    "ar": "واجب الأسبوع: عملٌ وعلم",
+    "tr": "Haftanın ödevi: Amel ve ilim"
    },
    "sub": {
-    "ar": "حقوق العباد وميزان الولاء • الغلول والظلم بأخذ أموال الناس • طاغوت الإنسانية",
-    "tr": "Kul hakkı ve velâ ölçüsü • Gulûl, insanların malını haksız alma • Hümanizm tâğutu"
+    "ar": "الواجب العملي من كتاب الكبائر: الغلول والظلم • الواجب العلمي من درس الطواغيت: الإنسانية",
+    "tr": "Uygulamalı ödev Kebâir kitabından: Gulûl ve zulüm • İlmî ödev Tâğutlar dersinden: Hümanizm"
    },
    "intro": {
     "ar": [
-     "أخي الحبيب، جمع درسا هذا الأسبوع بابين: حقَّ العبد في ماله، وحقَّ الله في الولاء.",
-     "فالطاغوت يرفع شعار «الإنسانية» ويضيّع حق الله، ونحن نحفظ حقوق الناس لأن الله أمرنا بذلك، لا لأجل شعار. فاجعل هذا الواجب ميزانًا تزن به معاملتك وولاءك."
+     "أخي الحبيب، واجب هذا الأسبوع قسمان لا يفترقان: عملٌ وعلم.",
+     "فالعملُ من كتاب الكبائر: تُفرغ ذمّتك من حقوق الناس. والعلمُ من درس الطواغيت: تعرف حقيقة الإنسانية التي رفعت شعار الإنسان وأضاعت حق الله. فمن علم ولم يعمل فقد ضيّع، ومن عمل بلا علم فقد خبط."
     ],
     "tr": [
-     "Sevgili kardeşim, bu haftanın iki dersi iki konuyu bir araya getirdi: Kulun malındaki hakkı ve Allah'ın velâdaki hakkı.",
-     "Tâğut «insanlık» sloganını yükseltirken Allah'ın hakkını zayi eder. Biz ise insanların haklarını bir slogan için değil, Allah emrettiği için koruruz. Bu ödevi, muamelelerini ve velânı tarttığın bir ölçü yap."
+     "Sevgili kardeşim, bu haftanın ödevi birbirinden ayrılmayan iki kısımdır: amel ve ilim.",
+     "Amel, Kebâir kitabından: zimmetini kul haklarından temizlersin. İlim ise Tâğutlar dersinden: insan sloganını yükseltip Allah'ın hakkını zayi eden hümanizmin hakikatini öğrenirsin. Bilip de amel etmeyen zayi etmiş, ilimsiz amel eden ise şaşırmıştır."
     ]
    },
    "remember": {
@@ -26,26 +26,30 @@
    },
    "goal": {
     "ar": [
-     "أن تُفرغ ذمّتك من حقوق الناس: دَينٍ، أو أجرةٍ، أو أمانةٍ، أو عهدةٍ في يدك.",
-     "أن تعرف الفرق بين العدل مع المخالف في الدين، وبين التسوية به في الولاء."
+     "العمل: أن تُفرغ ذمّتك من حقوق الناس: دَينٍ، أو أجرةٍ، أو أمانةٍ، أو عهدةٍ في يدك.",
+     "العلم: أن تعرف معنى الإنسانية، وكيف بدأت، ومن تبنّاها، ومتى انتشرت، وما تعارضه من الدين.",
+     "التطبيق: أن ترصد المصطلحات المعاصرة التي انبثقت من الإنسانية، وتعرف ما وراءها."
     ],
     "tr": [
-     "Zimmetini insanların haklarından temizlemek: bir borç, bir ücret, bir emanet ya da elindeki bir sorumluluk.",
-     "Dinde muhalif olana adaletle davranmakla, onu velâda eşit saymak arasındaki farkı bilmek."
+     "Amel: Zimmetini insanların haklarından temizlemek: borç, ücret, emanet ya da elindeki bir sorumluluk.",
+     "İlim: Hümanizmin anlamını, nasıl başladığını, kimlerin benimsediğini, ne zaman yayıldığını ve dinden neye karşı çıktığını bilmek.",
+     "Uygulama: Hümanizmden doğan çağdaş kavramları tespit etmek ve arkalarındakini bilmek."
     ]
    },
    "steps": {
     "ar": [
-     "اقرأ مهمة اليوم ونفّذها، ولا تؤجّلها إلى الغد.",
-     "اكتب ما طلبته المهمة في ورقة أو في هاتفك.",
-     "سجّل في جدول المتابعة أنك حاسبت نفسك اليوم.",
-     "إذا أخفقت في يوم فاكتب سببه باختصار، ثم استأنف."
+     "اقرأ واجب كتاب الكبائر ونفّذه قبل أن ينتهي اليوم.",
+     "واجب درس الإنسانية قسمان: العلمي تتعلّمه أو تسمعه، والعملي ترصده في يومك.",
+     "وما طُلب منك أن تكتبه، لك أن ترسله صوتًا إن كان الكتابة تشقّ عليك.",
+     "سجّل في جدول المتابعة ما أتممتَه من واجبَي الدرسين.",
+     "إذا أخفقت في أحدهما فاكتب سببه باختصار، ثم استأنف غدًا."
     ],
     "tr": [
-     "Günün görevini oku ve uygula; yarına bırakma.",
-     "Görevin istediği şeyi bir kâğıda ya da telefonuna yaz.",
-     "Takip tablosuna bugün nefsini hesaba çektiğini kaydet.",
-     "Bir gün aksarsa sebebini kısaca yaz, sonra devam et."
+     "Kebâir kitabı ödevini oku ve gün bitmeden yap.",
+     "Hümanizm dersi ödevi iki kısımdır: ilmî olanı öğrenir ya da dinlersin, amelî olanı gün içinde gözlersin.",
+     "Yazman istenen şeyi, yazmak sana zor geliyorsa sesli olarak gönderebilirsin.",
+     "İki dersin ödevlerinden bitirdiğini takip tablosuna kaydet.",
+     "Birinde aksarsan sebebini kısaca yaz, sonra yarın devam et."
     ]
    },
    "track": true,
@@ -53,47 +57,97 @@
     {
      "date": "2026-12-07",
      "segment": {
-      "ar": "الكبيرة التاسعة عشرة: الغلول",
-      "tr": "On dokuzuncu büyük günah: Gulûl (emanete hıyanet)"
+      "ar": "جرد الذمة",
+      "tr": "Zimmetin dökümü"
      },
-     "ar": "اكتب قائمة بكل ما في يدك اليوم وليس لك: دَين عليك، أو أجرة عامل، أو أمانة، أو أداة من العمل، أو مبلغ فضل من شراء. لا تؤدِّ شيئًا اليوم، اجمع القائمة فقط. واجب اليوم العلمي: احفظ قوله ﷺ: «من استعملناه منكم على عمل فكتمنا مخيطًا فما فوقه، كان غلولًا يأتي به يوم القيامة».",
-     "tr": "Bugün elinde olup da sana ait olmayan her şeyin listesini yaz: üzerindeki bir borç, bir işçinin ücreti, bir emanet, işten alınmış bir alet ya da bir alışverişten artan para. Bugün hiçbir şey ödeme, yalnızca listeyi topla. Günün ilmî ödevi: Peygamber ﷺ'in şu sözünü ezberle: «Sizden birini bir işe tayin eder de o bizden bir iğneyi ya da daha fazlasını gizlerse, bu bir hıyanettir; kıyamet günü onu getirir.»"
+     "amal": {
+      "ar": "اكتب قائمة بكل ما في ذمتك من حقوق الناس: دَين عليك، أو أجرة عامل، أو أمانة، أو عهدة في يدك، أو مبلغ فضل من شراء. لا تؤدِّ شيئًا اليوم، اجمع القائمة فقط.",
+      "tr": "Üzerindeki bütün kul haklarının listesini yaz: bir borç, bir işçinin ücreti, bir emanet, sorumluluğundaki bir şey ya da bir alışverişten artan para. Bugün hiçbir şey ödeme, yalnızca listeyi topla."
+     },
+     "ilm": {
+      "ar": "تعلّم معنى الإنسانية من الدرس أو من تسجيله: ما تعريفها؟ ومتى تصير طاغوتًا يُعبد من دون الله؟ ثم اكتب جوابك إن شئت، أو أرسله صوتًا.",
+      "tr": "Hümanizmin anlamını dersten ya da ses kaydından öğren: Tarifi nedir? Ne zaman Allah'tan başka ibadet edilen bir tâğut olur? Sonra dilersen cevabını yaz ya da sesli gönder."
+     },
+     "tatbiq": {
+      "ar": "اكتب قائمة بخمسة مصطلحات معاصرة انبثقت من الإنسانية وتسمعها اليوم، مثل: «الأخوة الإنسانية»، و«التعايش»، و«وحدة الأسرة البشرية»، و«القيم المشتركة»، و«التسامح».",
+      "tr": "Hümanizmden doğan ve bugün duyduğun çağdaş kavramlardan beş tanesini yaz; mesela: «insanî kardeşlik», «bir arada yaşama», «insan ailesinin birliği», «ortak değerler» ve «hoşgörü»."
+     }
     },
     {
      "date": "2026-12-08",
      "segment": {
-      "ar": "الكبيرة العشرون: الظلم بأخذ أموال الناس بالباطل",
-      "tr": "Yirminci büyük günah: İnsanların malını haksız yere almak"
+      "ar": "أداء حق",
+      "tr": "Bir hakkı ödemek"
      },
-     "ar": "اختر من قائمة الأمس أيسر حقٍّ عليك، وأدِّه اليوم. فإن عجزت عن أدائه كاملًا فصارح صاحبه بما تقدر عليه، ولا تؤجّله؛ فقد قال ﷺ: «مطل الغني ظلم». واجب اليوم العلمي: اكتب أقسام الظلم الثلاثة عند الإمام الذهبي.",
-     "tr": "Dünkü listenden üzerindeki en kolay hakkı seç ve bugün öde. Tamamını ödemeye gücün yetmezse sahibine gücünün yettiğini açıkça söyle ve erteleme; çünkü Peygamber ﷺ: «Zenginin borcunu ertelemesi zulümdür» buyurdu. Günün ilmî ödevi: İmam Zehebî'ye göre zulmün üç kısmını yaz."
+     "amal": {
+      "ar": "اختر من قائمة الأمس أيسر حقٍّ عليك وأدِّه اليوم. فإن عجزت عن أدائه كاملًا فصارح صاحبه بما تقدر عليه، ولا تؤجّله؛ فقد قال ﷺ: «مطل الغني ظلم».",
+      "tr": "Dünkü listenden üzerindeki en kolay hakkı seç ve bugün öde. Tamamını ödemeye gücün yetmezse sahibine gücünün yettiğini açıkça söyle ve erteleme; çünkü Peygamber ﷺ: «Zenginin borcunu ertelemesi zulümdür» buyurdu."
+     },
+     "ilm": {
+      "ar": "تعلّم كيف بدأت الإنسانية: في أي بلد ظهرت، وفي أي عصر وقرن، وما جذرها الفكري، وما الكلمة التي اتخذتها شعارًا. ثم اكتب ما تعلّمته إن شئت، أو أرسله صوتًا.",
+      "tr": "Hümanizmin nasıl başladığını öğren: hangi ülkede ortaya çıktı, hangi çağda ve hangi asırda, fikrî kökü nedir ve slogan edindiği söz nedir? Sonra dilersen öğrendiğini yaz ya da sesli gönder."
+     },
+     "tatbiq": {
+      "ar": "راقب اليوم ما يمرّ بك في الأخبار ووسائل التواصل، وسجّل كل مصطلح من هذا الباب مرّ بك، وأين مرّ بك، ومن قاله.",
+      "tr": "Bugün haberlerde ve sosyal medyada karşına çıkanları gözle; bu babdan karşına çıkan her kavramı, nerede ve kimden duyduğunu kaydet."
+     }
     },
     {
      "date": "2026-12-09",
      "segment": {
-      "ar": "صور الظلم بالأموال في حياتنا",
-      "tr": "Hayatımızda mal ile zulmün biçimleri"
+      "ar": "صدق المعاملة",
+      "tr": "Muamelede doğruluk"
      },
-     "ar": "في كل بيع أو شراء أو اتفاق اليوم، بيّن لصاحبك ما يحتاج إلى معرفته: العيب الذي تعرفه، والسعر الحقيقي، والخصم الذي أخذته. واسأل نفسك في آخر اليوم: هل أخذ كلُّ ذي حقٍّ حقَّه مني؟ واجب اليوم العلمي: اقرأ حديث المفلس، واكتب: ماذا يأخذ أصحاب المظالم يوم القيامة؟",
-     "tr": "Bugünkü her alışverişte ya da anlaşmada, karşındakinin bilmesi gereken şeyi ona açıkla: bildiğin kusuru, gerçek fiyatı ve aldığın indirimi. Gün sonunda kendine sor: Her hak sahibi benden hakkını aldı mı? Günün ilmî ödevi: Müflis hadisini oku ve yaz: Hak sahipleri kıyamet günü ne alırlar?"
+     "amal": {
+      "ar": "في كل بيع أو شراء أو اتفاق اليوم، بيّن لصاحبك ما يحتاج إلى معرفته: العيب الذي تعرفه، والسعر الحقيقي، والخصم الذي أخذته. واسأل نفسك في آخر اليوم: هل أخذ كلُّ ذي حقٍّ حقَّه مني؟",
+      "tr": "Bugünkü her alışverişte ya da anlaşmada, karşındakinin bilmesi gerekeni ona açıkla: bildiğin kusuru, gerçek fiyatı ve aldığın indirimi. Gün sonunda kendine sor: Her hak sahibi benden hakkını aldı mı?"
+     },
+     "ilm": {
+      "ar": "تعلّم من تبنّى الإنسانية ونشرها: أبرز رجالها الأوائل، وفلاسفة أوروبا بعدهم، ومن جعلها دينًا له كهنة وطقوس وأعياد، ومن وقّع بيان الإنسانيين في أمريكا. ثم اذكرهم كتابةً أو صوتًا.",
+      "tr": "Hümanizmi kimlerin benimseyip yaydığını öğren: ilk önde gelen adamları, onlardan sonraki Avrupalı filozoflar, onu kâhinleri, ayinleri ve bayramları olan bir dine dönüştüren kişi ve Amerika'daki hümanistler bildirisini imzalayan kimse. Sonra onları yazarak ya da sesli olarak söyle."
+     },
+     "tatbiq": {
+      "ar": "انظر في ألفاظ «الآخر» و«الغير» و«المخالف»، واكتب بإزاء كل لفظ الاسم الذي سمّى الله به أهله في كتابه.",
+      "tr": "«Öteki», «başkası» ve «muhalif» sözlerine bak; her birinin karşısına Allah'ın kitabında o kimseleri adlandırdığı ismi yaz."
+     }
     },
     {
      "date": "2026-12-10",
      "segment": {
-      "ar": "الطواغيت الفرعية: أولًا الإنسانية",
-      "tr": "Tâli tâğutlar: Birincisi, hümanizm"
+      "ar": "مراجعة العهدة",
+      "tr": "Emaneti gözden geçirmek"
      },
-     "ar": "انتبه اليوم لما يُرفع حولك من شعارات «الإخاء الإنساني» و«التعايش» و«وحدة الأسرة البشرية»، واكتب موضعًا وافق فيه الشرعَ وموضعًا خالفه. ولا تُسمِّ ما سمّاه الله بغير اسمه. واجب اليوم العلمي: احفظ قوله تعالى: ﴿أَفَنَجْعَلُ الْمُسْلِمِينَ كَالْمُجْرِمِينَ﴾، واكتب وجه دلالتها على بطلان التسوية.",
-     "tr": "Bugün çevrende yükseltilen «insanî kardeşlik», «bir arada yaşama» ve «insan ailesinin birliği» sloganlarına dikkat et; bunların şeriata uyduğu bir yeri ve aykırı düştüğü bir yeri yaz. Allah'ın adlandırdığı şeyi başka bir adla adlandırma. Günün ilmî ödevi: Allah Teâlâ'nın ﴿Müslümanları suçlular gibi kılar mıyız hiç?﴾ âyetini ezberle ve bunun, eşit saymanın bâtıl olduğuna nasıl delâlet ettiğini yaz."
+     "amal": {
+      "ar": "راجع عهدة أو أمانة واحدة في يدك: طابق ما قبضت بما صرفت، واكتب الباقي، وأوصله إلى صاحبه إن حان تسليمه.",
+      "tr": "Elindeki bir emaneti ya da sorumluluğu gözden geçir: aldığınla harcadığını karşılaştır, kalanı yaz ve teslim vakti geldiyse sahibine ulaştır."
+     },
+     "ilm": {
+      "ar": "تعلّم متى قوي أمر الإنسانية وانتشر في أوروبا، وفي أي حدث بلغت ذروتها. ثم بيّن كم بين ظهورها الأول وذروتها من القرون، كتابةً أو صوتًا.",
+      "tr": "Hümanizmin Avrupa'da ne zaman güçlenip yayıldığını ve hangi olayda zirveye ulaştığını öğren. Sonra ilk ortaya çıkışı ile zirvesi arasında kaç asır olduğunu yazarak ya da sesli olarak belirt."
+     },
+     "tatbiq": {
+      "ar": "اختر مصطلحًا واحدًا من قائمتك واكتب عنه ثلاثة أسطر: ما ظاهره الحسن الذي يُقبل به الناس عليه؟ وما الذي يُراد به؟ وأي حقٍّ لله يضيّعه؟",
+      "tr": "Listenden bir kavram seç ve onun hakkında üç satır yaz: İnsanları ona çeken güzel görünüşü nedir? Onunla ne murad ediliyor? Allah'ın hangi hakkını zayi ediyor?"
+     }
     },
     {
      "date": "2026-12-11",
      "segment": {
-      "ar": "ما تعارضه الإنسانية من الدين",
-      "tr": "Hümanizmin dinden karşı çıktığı şeyler"
+      "ar": "ما بقي من الحقوق",
+      "tr": "Kalan haklar"
      },
-     "ar": "عامل اليوم من يخالفك في الدين بالعدل: احفظ ماله، وأوفِ عهده، ولا تظلمه — لا باسم الإنسانية، بل لأن الله أمرك بالعدل ونهاك عن موالاته. واكتب في سطرين الفرق بين الأمرين. واجب اليوم العلمي: اذكر ثلاثة أحكام فرّق بها الشرع بين المسلم والكافر.",
-     "tr": "Bugün dinde sana muhalif olana adaletle davran: malını koru, verdiğin sözü yerine getir, ona zulmetme — insanlık adına değil, Allah sana adaleti emrettiği ve onu dost edinmeyi yasakladığı için. İki satırda bu ikisinin farkını yaz. Günün ilmî ödevi: Şeriatın Müslüman ile kâfir arasında ayrım yaptığı üç hükmü zikret."
+     "amal": {
+      "ar": "ارجع إلى قائمتك: أدِّ حقًّا ثانيًا، أو اكتب لكل حق بقي موعدًا محددًا لأدائه وأخبر صاحبه به.",
+      "tr": "Listene dön: ikinci bir hakkı öde ya da kalan her hak için belirli bir ödeme tarihi yaz ve sahibine bildir."
+     },
+     "ilm": {
+      "ar": "تعلّم الأبواب التي دخلت منها الإنسانية بين المسلمين، وشعاراتها، وغايتها، وما تعارضه من الدين. ثم لخّص ذلك كتابةً أو صوتًا.",
+      "tr": "Hümanizmin Müslümanlar arasına hangi kapılardan girdiğini, sloganlarını, gayesini ve dinden neye karşı çıktığını öğren. Sonra bunu yazarak ya da sesli olarak özetle."
+     },
+     "tatbiq": {
+      "ar": "اجمع ما كتبته طوال الأسبوع في قائمة واحدة، ثم ضع علامة عند كل مصطلح يُعقد عليه ولاء وبراء من دون الدين.",
+      "tr": "Hafta boyunca yazdıklarını tek bir listede topla; sonra din dışında bir esasa göre dostluk ve düşmanlık kurulan her kavramın yanına bir işaret koy."
+     }
     }
    ],
    "final": {
@@ -103,18 +157,18 @@
      "tr": "Son muhasebe"
     },
     "q1": {
-     "ar": "هل أدّيت حقًّا واحدًا على الأقل من حقوق الناس هذا الأسبوع؟",
-     "tr": "Bu hafta en az bir kul hakkını ödedin mi?"
+     "ar": "هل أتممت هذا الأسبوع واجب كتاب الكبائر وواجب درس الإنسانية؟",
+     "tr": "Bu hafta hem Kebâir kitabı ödevini hem de Hümanizm dersi ödevini bitirdin mi?"
     },
     "q1opts": {
      "ar": [
       "نعم",
-      "بدأت ولم أُتمّ",
+      "أحدهما",
       "لا"
      ],
      "tr": [
       "Evet",
-      "Başladım, bitirmedim",
+      "Yalnız biri",
       "Hayır"
      ]
     },
@@ -123,8 +177,8 @@
      "tr": "Zimmetimde hâlâ duran hak nedir ve onu ödemekten beni alıkoyan nedir?"
     },
     "q3": {
-     "ar": "ما الفرق الذي تبيّن لي بين العدل مع المخالف في الدين وبين موالاته؟",
-     "tr": "Dinde muhalif olana adaletle davranmakla onu dost edinmek arasında bana açıklık kazanan fark nedir?"
+     "ar": "ما أبرز مصطلح معاصر تبيّن لك أنه منبثق من الإنسانية، وما الذي يضيّعه؟",
+     "tr": "Hümanizmden doğduğu sana açıklık kazanan en belirgin çağdaş kavram hangisidir ve neyi zayi ediyor?"
     },
     "pledge": {
      "ar": "أستعين بالله على أداء حقوق العباد، وأجعل ولائي وبرائي على دينه لا على شعارات الناس.",
