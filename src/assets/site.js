@@ -591,8 +591,10 @@
       opts.forEach((t, i) => { const b = el('button', 'ynb', t); b.type = 'button'; b.addEventListener('click', () => { log.set(k, { q1: log.get(k).q1 === i ? null : i }); paint(); }); g.append(b); });
       q.append(g); c.append(q); paint();
     }
-    if (F.q2) c.append(note(k, 'q2', L(F.q2), T('notePh')));
-    if (F.q3) c.append(note(k, 'q3', L(F.q3), T('notePh')));
+    /* a question listed in final.private stays on the device: it is never drawn into the sheet sent to the teacher */
+    const priv = F.private || [];
+    const addQ = (f, q) => { if (!q) return; c.append(note(k, f, L(q), T('notePh'))); if (priv.includes(f)) c.append(el('p', 'phint', T('privQ'))); };
+    addQ('q2', F.q2); addQ('q3', F.q3);
     if (F.pledge) {
       const p = el('div', 'pledge'); p.append(el('p', 'ynl', T('pledgeT')), el('p', 'ptext', L(F.pledge)));
       const b = el('button', 'donebtn'); b.type = 'button';
@@ -715,9 +717,15 @@
       if (fin) {
         wrap(L(fin.title), { f: HF, w: 700 }, 36, 52, '#1E4A37'); gap(6);
         const opts = fin.q1opts && (fin.q1opts[LANG] || fin.q1opts.ar) || [];
+<<<<<<< HEAD
         if (fin.q1) { wrap(L(fin.q1), { f: UF, w: 600 }, 25, 38, '#4A5257'); wrap(fk.q1 != null ? '◉ ' + opts[fk.q1] : T('imgNA'), { f: UF, w: 700 }, 26, 42, '#14181A'); gap(8); }
         [['q2', fin.q2], ['q3', fin.q3]].forEach(([k, q]) => { if (!q) return; wrap(L(q), { f: UF, w: 600 }, 25, 38, '#4A5257'); wrap((fk[k] || '').trim() || T('imgNA'), { f: BF }, 26, 42, '#14181A'); gap(8); });
         if (fin.pledge) { gap(6); wrap(T('pledgeT') + ': ' + L(fin.pledge), { f: BF, w: 600 }, 25, 42, '#14181A'); wrap(fk.pledge ? T('pledgeOn') : T('imgNA'), { f: UF, w: 700 }, 25, 40, fk.pledge ? '#1E4A37' : '#646C71'); }
+=======
+        if (fin.q1) { wrap(L(fin.q1), { f: UF, w: 600 }, 25, 38, '#34433F'); wrap(fk.q1 != null ? '◉ ' + opts[fk.q1] : T('imgNA'), { f: UF, w: 700 }, 26, 42, '#0F2E2A'); gap(8); }
+        [['q2', fin.q2], ['q3', fin.q3]].forEach(([k, q]) => { if (!q || (fin.private || []).includes(k)) return; wrap(L(q), { f: UF, w: 600 }, 25, 38, '#34433F'); wrap((fk[k] || '').trim() || T('imgNA'), { f: BF }, 26, 42, '#0F2E2A'); gap(8); });
+        if (fin.pledge) { gap(6); wrap(T('pledgeT') + ': ' + L(fin.pledge), { f: BF, w: 600 }, 25, 42, '#0F2E2A'); wrap(fk.pledge ? T('pledgeOn') : T('imgNA'), { f: UF, w: 700 }, 25, 40, fk.pledge ? '#2E8B57' : '#9A8F7A'); }
+>>>>>>> e8e5f9f (تصحيحات الواجب: تخريج حديث المفلس، وصون جواب السؤال الخاص، ومراجعة التركية)
       }
       gap(30);
       if (draw) { ctx.fillStyle = '#1E4A37'; ctx.fillRect(0, y, W, 90); ctx.fillStyle = '#FFFFFF'; ctx.font = `600 24px ${UF}`; ctx.textAlign = 'center'; ctx.fillText(AR ? 'وتواصوا بالحق' : 'Ve Tevâsav bi’l-Hak', W / 2, y + 32); }
