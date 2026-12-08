@@ -2040,7 +2040,7 @@ EARLY_LANG = ("<script>try{(function(){var n=performance.getEntriesByType('navig
 LOADER = ('<style>html.lgo{background:#F5F4EF url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}html.lgo body{visibility:hidden}'
           '@media (prefers-color-scheme:dark){html.lgo{background:#0F1312 url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}}'
           'html.lgo::after{content:"";position:fixed;top:0;left:0;height:3px;width:35%;background:#1E4A37;animation:lgoB 1.1s ease-in-out infinite}'
-          '@media (prefers-color-scheme:dark){html.lgo::after{background:#7DBE9C}}'
+          '@media (prefers-color-scheme:dark){html.lgo::after{background:#7FAF94}}'
           '@keyframes lgoB{from{transform:translateX(-100%)}to{transform:translateX(300%)}}</style>')
 FADE = '<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>'
 SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/*/","/"]},"eagerness":"moderate"}]}</script>'

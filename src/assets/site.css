@@ -607,12 +607,12 @@ body:focus { outline: none; }
   --bg: #0F1312; --surface: #161C1A; --surface2: #1B2320;
   --ink: #ECEAE4; --ink2: #B9C0BC; --muted: #8F9893;
   --line: #25302C; --line2: #33403B;
-  --primary: #7DBE9C; --primary-soft: #1B2B24; --on-primary: #0F1312;
+  --primary: #7FAF94; --primary-soft: #1B2B24; --on-primary: #0F1312;
   --rubric: #E58A6E; --rubric-soft: #201D18; --on-rubric: #F2C2B3;
   --brandgold: #C9A962; --grade-hasan: #BDB5A2; --grade-daif: #E0A24A;
   --tint: rgba(236,234,228,.07);
-  --okd: #9FD0B8; --okt2: #9FD0B8; --okbgD: #214A3A;
-  --okrgb: 125,190,156; --ok2rgb: 125,190,156; --badrgb: 229,138,110;
+  --okd: #A3C7B4; --okt2: #A3C7B4; --okbgD: #214A3A;
+  --okrgb: 127,175,148; --ok2rgb: 127,175,148; --badrgb: 229,138,110;
 }
 :root[data-theme=dark] .ttag { color: var(--on-primary); }
 @media (prefers-color-scheme: dark) {
@@ -621,12 +621,12 @@ body:focus { outline: none; }
     --bg: #0F1312; --surface: #161C1A; --surface2: #1B2320;
     --ink: #ECEAE4; --ink2: #B9C0BC; --muted: #8F9893;
     --line: #25302C; --line2: #33403B;
-    --primary: #7DBE9C; --primary-soft: #1B2B24; --on-primary: #0F1312;
+    --primary: #7FAF94; --primary-soft: #1B2B24; --on-primary: #0F1312;
     --rubric: #E58A6E; --rubric-soft: #201D18; --on-rubric: #F2C2B3;
     --brandgold: #C9A962; --grade-hasan: #BDB5A2; --grade-daif: #E0A24A;
     --tint: rgba(236,234,228,.07);
-    --okd: #9FD0B8; --okt2: #9FD0B8; --okbgD: #214A3A;
-    --okrgb: 125,190,156; --ok2rgb: 125,190,156; --badrgb: 229,138,110;
+    --okd: #A3C7B4; --okt2: #A3C7B4; --okbgD: #214A3A;
+    --okrgb: 127,175,148; --ok2rgb: 127,175,148; --badrgb: 229,138,110;
   }
   :root:not([data-theme=light]) .ttag { color: var(--on-primary); }
 }
