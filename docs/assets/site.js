@@ -284,7 +284,7 @@
       card.hidden = true; res.hidden = false;
       $('#qbar').style.width = '100%';
       const pct = score / Q.length, r = 52, c = 2 * Math.PI * r;
-      $('#qring').innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#D9B26A" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * pct} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="#F7F3EA" font-family="sans-serif">${isAr() ? dg(Math.round(pct * 100)) + '٪' : '%' + Math.round(pct * 100)}</text>`;
+      $('#qring').innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line2)" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * pct} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor" font-family="sans-serif">${isAr() ? dg(Math.round(pct * 100)) + '٪' : '%' + Math.round(pct * 100)}</text>`;
       $('#qscore').textContent = u.score(u.digits(score), u.digits(Q.length));
       $('#qmsg').textContent = score === Q.length ? u.great : score >= Q.length - 2 ? u.good : u.review;
       $('#qwrong').innerHTML = wrong.map(k => { const w = item(Q[k]); return `<li><b>${u.digits(k + 1)}.</b> ${w.q}<br><span class="ans">✓ ${w.o[w.a]}</span></li>`; }).join('');
@@ -649,9 +649,9 @@
   async function sheetImage(week, name) {
     await document.fonts.ready;
     const W = 1080, M = 64, inner = W - 2 * M, R = AR;
-    const HF = AR ? '"Reem Kufi", "IBM Plex Sans Arabic", sans-serif' : '"EB Garamond", Georgia, serif';
-    const BF = AR ? '"Noto Naskh Arabic", "Amiri", serif' : '"Source Sans 3", Arial, sans-serif';
-    const UF = AR ? '"IBM Plex Sans Arabic", Tahoma, sans-serif' : '"Source Sans 3", Arial, sans-serif';
+    const HF = AR ? '"Markazi Text", "Noto Sans Arabic", serif' : '"Source Serif 4", Georgia, serif';
+    const BF = AR ? '"Amiri", "Noto Sans Arabic", serif' : '"IBM Plex Sans", Arial, sans-serif';
+    const UF = AR ? '"Noto Sans Arabic", Tahoma, sans-serif' : '"IBM Plex Sans", Arial, sans-serif';
     const logo = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = ROOT + 'media/logo.webp'; });
     const days = week.days.slice().sort((a, b) => a.date < b.date ? -1 : 1), dn = ls.get(DKEY, {});
     const fin = week.final, fk = fin ? log.get('final:' + fin.date) : {};
@@ -668,53 +668,53 @@
         out.forEach(l => { if (draw) ctx.fillText(l, x, y); y += lh; });
       };
       const gap = h => { y += h; };
-      const rule = (c = '#DCD0B6') => { if (draw) { ctx.fillStyle = c; ctx.fillRect(M, y, inner, 2); } y += 2; };
+      const rule = (c = '#E2E0D8') => { if (draw) { ctx.fillStyle = c; ctx.fillRect(M, y, inner, 2); } y += 2; };
       /* header */
-      if (draw) { ctx.fillStyle = '#0F2E2A'; ctx.fillRect(0, 0, W, 300); }
+      if (draw) { ctx.fillStyle = '#1E4A37'; ctx.fillRect(0, 0, W, 300); }
       y = 40;
       if (logo) { if (draw) ctx.drawImage(logo, W / 2 - 70, y, 140, 140 * logo.height / logo.width); y += 140 * logo.height / logo.width + 18; }
       ctx.textAlign = 'center';
       const center = (t, f, size, color) => { ctx.font = `${f.w || 400} ${size}px ${f.f}`; ctx.fillStyle = color; ctx.textAlign = 'center'; if (draw) ctx.fillText(t, W / 2, y); y += size * 1.45; };
-      center(L(week.title), { f: HF, w: 700 }, 46, '#F7EBD0');
-      if (week.sub) center(L(week.sub), { f: UF, w: 600 }, 24, '#D9B26A');
+      center(L(week.title), { f: HF, w: 700 }, 46, '#FFFFFF');
+      if (week.sub) center(L(week.sub), { f: UF, w: 600 }, 24, '#9FD0B8');
       y = Math.max(y, 300) + 34;
       const range = T('imgWeek').replace('{a}', dayName(days[0].date)).replace('{b}', dayName(days[days.length - 1].date));
-      wrap(T('imgName') + ': ' + name, { f: UF, w: 700 }, 32, 46, '#0F2E2A');
-      wrap(range, { f: UF }, 24, 36, '#6F6654'); gap(18); rule('#85601C'); gap(26);
+      wrap(T('imgName') + ': ' + name, { f: UF, w: 700 }, 32, 46, '#14181A');
+      wrap(range, { f: UF }, 24, 36, '#646C71'); gap(18); rule('#CFCCC2'); gap(26);
       /* days */
       days.forEach(d => {
         const g = log.get(d.date), done = !!dn[d.date];
-        wrap(dayName(d.date), { f: HF, w: 700 }, 34, 48, '#0F2E2A');
-        if (d.segment) wrap(L(d.segment), { f: UF, w: 600 }, 24, 36, '#85601C');
+        wrap(dayName(d.date), { f: HF, w: 700 }, 34, 48, '#14181A');
+        if (d.segment) wrap(L(d.segment), { f: UF, w: 600 }, 24, 36, '#1E4A37');
         gap(6);
         const yn = (label, v) => {
           const mark = v === 1 ? '✓ ' + T('yes') : v === 0 ? '✗ ' + T('no') : T('imgNA');
-          const col = v === 1 ? '#2E8B57' : v === 0 ? '#C0392B' : '#6F6654';
+          const col = v === 1 ? '#1E4A37' : v === 0 ? '#A8402A' : '#646C71';
           ctx.font = `600 26px ${UF}`; const lw = ctx.measureText(label + '  ').width;
-          if (draw) { ctx.fillStyle = '#34433F'; ctx.textAlign = align; ctx.fillText(label, R ? W - M : M, y);
+          if (draw) { ctx.fillStyle = '#4A5257'; ctx.textAlign = align; ctx.fillText(label, R ? W - M : M, y);
             ctx.fillStyle = col; ctx.font = `700 26px ${UF}`; ctx.fillText(mark, R ? W - M - lw - 20 : M + lw + 20, y); }
           y += 40;
         };
-        if (week.track) { yn(T('tSeg'), g.seg); yn(T('tKept'), g.kept); if ((g.why || '').trim()) wrap(T('why') + ': ' + g.why.trim(), { f: BF }, 24, 38, '#34433F'); }
-        wrap(done ? '✓ ' + T('imgDone') : '○ ' + T('imgNot'), { f: UF, w: 700 }, 24, 38, done ? '#2E8B57' : '#9A8F7A');
+        if (week.track) { yn(T('tSeg'), g.seg); yn(T('tKept'), g.kept); if ((g.why || '').trim()) wrap(T('why') + ': ' + g.why.trim(), { f: BF }, 24, 38, '#4A5257'); }
+        wrap(done ? '✓ ' + T('imgDone') : '○ ' + T('imgNot'), { f: UF, w: 700 }, 24, 38, done ? '#1E4A37' : '#646C71');
         gap(16); rule(); gap(24);
       });
       /* final review */
       if (fin) {
-        wrap(L(fin.title), { f: HF, w: 700 }, 36, 52, '#85601C'); gap(6);
+        wrap(L(fin.title), { f: HF, w: 700 }, 36, 52, '#1E4A37'); gap(6);
         const opts = fin.q1opts && (fin.q1opts[LANG] || fin.q1opts.ar) || [];
-        if (fin.q1) { wrap(L(fin.q1), { f: UF, w: 600 }, 25, 38, '#34433F'); wrap(fk.q1 != null ? '◉ ' + opts[fk.q1] : T('imgNA'), { f: UF, w: 700 }, 26, 42, '#0F2E2A'); gap(8); }
-        [['q2', fin.q2], ['q3', fin.q3]].forEach(([k, q]) => { if (!q) return; wrap(L(q), { f: UF, w: 600 }, 25, 38, '#34433F'); wrap((fk[k] || '').trim() || T('imgNA'), { f: BF }, 26, 42, '#0F2E2A'); gap(8); });
-        if (fin.pledge) { gap(6); wrap(T('pledgeT') + ': ' + L(fin.pledge), { f: BF, w: 600 }, 25, 42, '#0F2E2A'); wrap(fk.pledge ? T('pledgeOn') : T('imgNA'), { f: UF, w: 700 }, 25, 40, fk.pledge ? '#2E8B57' : '#9A8F7A'); }
+        if (fin.q1) { wrap(L(fin.q1), { f: UF, w: 600 }, 25, 38, '#4A5257'); wrap(fk.q1 != null ? '◉ ' + opts[fk.q1] : T('imgNA'), { f: UF, w: 700 }, 26, 42, '#14181A'); gap(8); }
+        [['q2', fin.q2], ['q3', fin.q3]].forEach(([k, q]) => { if (!q) return; wrap(L(q), { f: UF, w: 600 }, 25, 38, '#4A5257'); wrap((fk[k] || '').trim() || T('imgNA'), { f: BF }, 26, 42, '#14181A'); gap(8); });
+        if (fin.pledge) { gap(6); wrap(T('pledgeT') + ': ' + L(fin.pledge), { f: BF, w: 600 }, 25, 42, '#14181A'); wrap(fk.pledge ? T('pledgeOn') : T('imgNA'), { f: UF, w: 700 }, 25, 40, fk.pledge ? '#1E4A37' : '#646C71'); }
       }
       gap(30);
-      if (draw) { ctx.fillStyle = '#0F2E2A'; ctx.fillRect(0, y, W, 90); ctx.fillStyle = '#D9B26A'; ctx.font = `600 24px ${UF}`; ctx.textAlign = 'center'; ctx.fillText(AR ? 'وتواصوا بالحق' : 'Ve Tevâsav bi’l-Hak', W / 2, y + 32); }
+      if (draw) { ctx.fillStyle = '#1E4A37'; ctx.fillRect(0, y, W, 90); ctx.fillStyle = '#FFFFFF'; ctx.font = `600 24px ${UF}`; ctx.textAlign = 'center'; ctx.fillText(AR ? 'وتواصوا بالحق' : 'Ve Tevâsav bi’l-Hak', W / 2, y + 32); }
       return y + 90;
     };
     const m = document.createElement('canvas').getContext('2d');
     const H = Math.ceil(run(m, false));
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const ctx = cv.getContext('2d'); ctx.fillStyle = '#FCFAF4'; ctx.fillRect(0, 0, W, H);
+    const ctx = cv.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
     run(ctx, true);
     return new Promise(res => cv.toBlob(b => res({ blob: b, w: W, h: H }), 'image/jpeg', 0.9));
   }

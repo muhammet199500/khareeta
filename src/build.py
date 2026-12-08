@@ -394,10 +394,6 @@ def published(lang, n):
 def sections_count(lang, n):
     return ar_count(n, 'قسم واحد', 'قسمان', 'أقسام', 'قسمًا') if lang == 'ar' else f'{n} bölüm'
 
-FONTS = {
- 'ar': 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400..700&family=Reem+Kufi:wght@400..700&display=swap',
- 'tr': 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:wght@500..700&family=Source+Sans+3:wght@400..700&display=swap',
-}
 ORN = ''  # backgrounds of .hero/.phead are drawn in CSS (glow + fine dots)
 I = {
  'text': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 11h5"/></svg>',
@@ -411,8 +407,8 @@ I = {
 }
 
 # ------------------------------------------------------------------ helpers
-PRELOAD = {'ar': ['noto-naskh-arabic-arabic-wght-normal.woff2', 'reem-kufi-arabic-wght-normal.woff2'],
-           'tr': ['source-sans-3-latin-wght-normal.woff2', 'eb-garamond-latin-wght-normal.woff2']}
+PRELOAD = {'ar': ['noto-sans-arabic-arabic-wght-normal.woff2', 'markazi-text-arabic-wght-normal.woff2'],
+           'tr': ['ibm-plex-sans-arabic-latin-400-normal.woff2', 'source-serif-4-latin-wght-normal.woff2']}
 def preload(lang, u):
     return '\n'.join(f'<link rel="preload" href="{u}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in PRELOAD[lang])
 
@@ -463,7 +459,7 @@ def head(lang, title, depth, desc='', extra='', image=None):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc or S[lang]['lead'])}">
 {og_tags(lang, title, desc or S[lang]['lead'], image)}
-<meta name="theme-color" content="#0F2E2A">
+<meta name="theme-color" content="#F5F4EF">
 {app_tags(lang, u)}
 <link rel="icon" href="{u}media/logo.webp" type="image/webp">
 <link rel="apple-touch-icon" href="{u}media/apple-touch-icon.png">
@@ -539,13 +535,13 @@ def done_btn(lang, n, k, cls='donebtn'):
     return f'<button class="{cls}" type="button" data-done="{n}:{k}" data-off="{E(off)}" data-on="{E(on)}" title="{E(s["doneUndo"])}" aria-pressed="false">{E(off)}</button>'
 
 LISTEN_CSS = """<style>
-.listen{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.listen{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 18px}
 .listen h2{font-family:var(--uf);font-size:17px;margin:0 0 2px;color:var(--ink)}
 .listen p{font-family:var(--uf);font-size:14px;color:var(--muted);margin:0 0 10px}
 .listen audio{width:100%;display:block}
 .listen .sp{display:flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--uf);font-size:14px;color:var(--muted);flex-wrap:wrap}
-.listen .sp button{min-height:36px;min-width:52px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
-.listen .sp button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.listen .sp button{min-height:36px;min-width:52px;border-radius:3px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.listen .sp button[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
 </style>"""
 LISTEN_JS = """<script>(function(){var b=document.querySelector('.listen');if(!b)return;var a=b.querySelector('audio');
 b.querySelectorAll('.sp button').forEach(function(x){x.addEventListener('click',function(){a.playbackRate=+x.dataset.r;
@@ -566,13 +562,13 @@ def listen_box(lang, L, P):
 SPEAK_LESSONS = {'l2'}
 SPEAK_CSS = """<style>
 .spk .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.spk .pp{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:30px;border:0;background:var(--ink);color:var(--card);font:600 16px var(--uf);cursor:pointer}
+.spk .pp{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:3px;border:0;background:var(--primary);color:var(--on-primary);font:600 16px var(--uf);cursor:pointer}
 .spk .pp svg{width:18px;height:18px}.spk .pp .i2{display:none}.spk .pp[aria-pressed=true] .i1{display:none}.spk .pp[aria-pressed=true] .i2{display:inline}
 .spk .pp:disabled{opacity:.5;cursor:default}
-.spk .msg{margin:10px 0 0;color:#9a3b2f;font-weight:600}
-.spk-fab{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(-50%);z-index:50;display:none;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:30px;border:0;background:var(--ink);color:var(--card);font:600 16px var(--uf);box-shadow:0 8px 24px rgba(15,46,42,.35);cursor:pointer}
+.spk .msg{margin:10px 0 0;color:var(--rubric);font-weight:600}
+.spk-fab{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(-50%);z-index:50;display:none;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:3px;border:0;background:var(--primary);color:var(--on-primary);font:600 16px var(--uf);box-shadow:0 8px 24px rgba(20,24,26,.25);cursor:pointer}
 html[dir=rtl] .spk-fab{transform:translateX(50%)}.spk-fab svg{width:18px;height:18px}.spk-fab.on{display:inline-flex}
-.spk-on{background:rgba(217,178,106,.26);border-radius:8px;box-shadow:0 0 0 6px rgba(217,178,106,.26);transition:background .2s}
+.spk-on{background:var(--primary-soft);border-radius:3px;box-shadow:0 0 0 6px var(--primary-soft);transition:background .2s}
 </style>"""
 SPEAK_JS = r"""<script>(function(){var B=document.querySelector('.spk');if(!B)return;
 var S=window.speechSynthesis,LG=B.dataset.lang,TAG=LG==='ar'?'ar-SA':'tr-TR',msg=B.querySelector('.msg'),pb=B.querySelector('.pp'),lb=pb.querySelector('.lb');
@@ -967,11 +963,11 @@ def page_test():
     not saved offline, noindex); the secret word lives in Cloudflare as TEST_SECRET. Arabic only on purpose."""
     return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>تجربة الإشعار</title>
-<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F2E2A;color:#C6D6D0;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif}}
-main{{width:100%;max-width:420px;padding:28px 22px;box-sizing:border-box}}h1{{color:#F3DFA8;font-size:24px;margin:0 0 6px}}p{{line-height:1.8;margin:0 0 14px}}
-input{{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1px solid #3a5a54;background:#143b36;color:#fff;margin-bottom:14px}}
-button{{font:inherit;font-size:17px;font-weight:600;background:#D9B26A;color:#0F2E2A;border:0;border-radius:30px;padding:12px 28px;cursor:pointer;width:100%}}button:disabled{{opacity:.5}}
-#msg{{min-height:3em;margin-top:16px;color:#F3DFA8}}#st{{font-size:15px;opacity:.85}}</style></head>
+<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5F4EF;color:#4A5257;font-family:'Noto Sans Arabic',Tahoma,sans-serif}}
+main{{width:100%;max-width:420px;padding:28px 22px;box-sizing:border-box}}h1{{color:#14181A;font-size:24px;margin:0 0 6px}}p{{line-height:1.8;margin:0 0 14px}}
+input{{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border-radius:3px;border:1px solid #CFCCC2;background:#FFFFFF;color:#14181A;margin-bottom:14px}}
+button{{font:inherit;font-size:17px;font-weight:600;background:#1E4A37;color:#FFFFFF;border:0;border-radius:3px;padding:12px 28px;cursor:pointer;width:100%}}button:disabled{{opacity:.5}}
+#msg{{min-height:3em;margin-top:16px;color:#1E4A37}}#st{{font-size:15px;opacity:.85}}</style></head>
 <body><main><h1>تجربة الإشعار</h1><p id="st"></p>
 <input id="sec" type="password" autocomplete="off" placeholder="كلمة السر" aria-label="كلمة السر">
 <button id="go" type="button">أرسل لي إشعارًا تجريبيًا</button><p id="msg" role="status"></p></main>
@@ -1346,22 +1342,22 @@ SHARH_CSS = """<style>
 .sh-src{font-size:.88em;color:var(--muted);margin:0 0 6px}
 .sh-p{margin:18px 0 26px}
 .matn{background:var(--parch2);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-family:var(--af);font-size:1.14em;line-height:1.95;color:var(--ink);direction:rtl;text-align:right}
-.matn .pg{display:block;font-family:var(--uf);font-size:.68em;color:var(--gold);margin-bottom:4px}
+.matn .pg{display:block;font-family:var(--uf);font-size:.68em;color:var(--muted);margin-bottom:4px}
 .matn .ayah{font-size:1.04em}
 .sh-tr{margin:10px 4px 0;line-height:1.8}
-.sh-tr small{display:block;font-family:var(--uf);font-weight:700;color:var(--gold);font-size:.78em;margin-bottom:2px}
-.gl{all:unset;cursor:pointer;color:inherit;border-bottom:2px dotted var(--goldl);padding:0 1px 1px;border-radius:3px}
-.gl:hover,.gl.on,.gl:focus-visible{background:rgba(217,178,106,.22)}
-.glpop{position:absolute;z-index:30;max-width:320px;background:var(--band);color:var(--onband);font:500 15px/1.75 var(--uf);padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);border:1px solid var(--goldl)}
-.glpop b{color:var(--goldl);display:block;font-family:var(--af);font-size:1.15em;margin-bottom:2px}
+.sh-tr small{display:block;font-family:var(--uf);font-weight:700;color:var(--muted);font-size:.78em;margin-bottom:2px}
+.gl{all:unset;cursor:pointer;color:inherit;border-bottom:1.5px dotted var(--primary);padding:0 1px 1px}
+.gl:hover,.gl.on,.gl:focus-visible{background:var(--primary-soft)}
+.glpop{position:absolute;z-index:30;max-width:320px;background:var(--surface);color:var(--ink);font:500 15px/1.75 var(--uf);padding:10px 14px;border-radius:3px;box-shadow:0 6px 18px rgba(20,24,26,.18);border:1px solid var(--line2)}
+.glpop b{color:var(--primary);display:block;font-family:var(--af);font-size:1.2em;margin-bottom:2px}
 .glpop .ar2{display:block;font-family:var(--af);direction:rtl;text-align:right;opacity:.85;margin-top:4px}
 .glpop small{display:block;color:var(--onband3);font-size:.8em;margin-top:6px}
 .sh-fn{margin:8px 4px 0;font-size:.9em}
-.sh-fn summary{cursor:pointer;color:var(--gold);font-family:var(--uf);font-weight:600}
+.sh-fn summary{cursor:pointer;color:var(--primary);font-family:var(--uf);font-weight:600}
 .sh-fn ol{list-style:none;margin:6px 0 0;padding:0;font-family:var(--af);direction:rtl;text-align:right;line-height:1.9;color:var(--body)}
-.sh-note{margin:8px 4px 0;padding:8px 12px;border-inline-start:3px solid var(--goldl);background:rgba(217,178,106,.1);border-radius:6px;font-size:.92em}
+.sh-note{margin:8px 4px 0;padding:8px 12px;border-inline-start:3px solid var(--primary);background:var(--primary-soft);border-radius:3px;font-size:.92em}
 .sh-sharh{margin:12px 4px 0}
-.sh-sharh .lbl{font-family:var(--uf);font-weight:700;color:var(--gold)}
+.sh-sharh .lbl{font-family:var(--uf);font-weight:700;color:var(--primary)}
 .sh-audio{width:100%;margin-top:10px}
 .sh-gl dt{font-family:var(--af);font-size:1.15em;color:var(--ink);margin-top:12px;font-weight:700}
 .sh-gl dd{margin:2px 0 0}
@@ -1469,7 +1465,7 @@ def page_quiz(lang, L):
       <svg class="ring" id="qring" viewBox="0 0 120 120" aria-hidden="true"></svg>
       <p class="score" id="qscore"></p>
       <p id="qmsg" style="color:var(--mint);margin:0"></p>
-      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--goldl)">{E(s['wrongT'])}</p>
+      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--rubric)">{E(s['wrongT'])}</p>
       <ul class="review" id="qwrong"></ul>
       <div class="acts">{done_btn(lang, L['n'], 'quiz')}<button class="btn" id="qretry">{E(s['retry'])}</button><a class="btn ghost" id="qtoqa" href="qa.html">{E(s['toQA'])}</a><a class="btn ghost" id="qback" href="index.html">{E(s['backLesson'])}</a></div>
     </div>
@@ -1489,8 +1485,8 @@ def page_slides(lang, L):
         t = re.sub(r'<aside>.*?</aside>', '', t, flags=re.S)
         t = t.replace('>تنبيه للمعلم<', '>تنبيه<').replace('>Öğretmene not<', '>Not<')
         secs.append(t)
-    hf = "'IBM Plex Sans Arabic', Tahoma, sans-serif" if lang == 'ar' else "'Source Sans 3', Arial, sans-serif"
-    bf = "'IBM Plex Sans Arabic', Tahoma, sans-serif" if lang == 'ar' else "'Source Sans 3', Arial, sans-serif"
+    hf = "'Markazi Text', Tahoma, serif" if lang == 'ar' else "'Source Serif 4', Georgia, serif"
+    bf = "'Noto Sans Arabic', Tahoma, sans-serif" if lang == 'ar' else "'IBM Plex Sans', Arial, sans-serif"
     d = 'rtl' if lang == 'ar' else 'ltr'
     return f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{d}">
@@ -1499,7 +1495,7 @@ def page_slides(lang, L):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(s['slidesT'])} · {E(L[lang])}</title>
 {og_tags(lang, s['slidesT'] + ' · ' + L[lang], L['descAr'] if lang == 'ar' else L['descTr'], share_img(lang, L))}
-<meta name="theme-color" content="#0F2E2A">
+<meta name="theme-color" content="#F5F4EF">
 {app_tags(lang, P['assets'][:-7])}
 <link rel="icon" href="{P['media']}logo.webp" type="image/webp">
 {preload(lang, P['assets'][:-7])}
@@ -1558,7 +1554,7 @@ def sheet(lang, L, media):
         if 'note' in b: h += f'<p class="sh-note">{fx(b["note"])}</p>'
         cards.append(f'<section class="card{" wide" if b.get("wide") else ""}">{h}</section>')
     url = lesson_url(lang, L)
-    qr = segno.make(url, error='m').svg_inline(dark='#0F2E2A', border=0, omitsize=True)
+    qr = segno.make(url, error='m').svg_inline(dark='#14181A', border=0, omitsize=True)
     return f'''<article class="sheet" id="sheet" lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
   <header class="sh-head"><img src="{media}logo.webp" alt="{E(s['brand'])}"><div><p class="sh-eb">{E(d['eb'])}</p><h2 class="sh-title">{E(L[lang])}</h2><p class="sh-sub">{E(d['sub'])}</p></div></header>
   <div class="sh-body">
@@ -1617,7 +1613,7 @@ def map_gloss(lang):
              'if(x.card){["body","big"].forEach(function(k){var s=x.card[k];if(s&&m[s])x.card[k]=m[s]})}'
              'walk(x.root);walk(x.branches);walk(x.children)})(o)})})();</script>')
     font = "'Amiri',serif" if lang == 'ar' else "system-ui,-apple-system,'Segoe UI',sans-serif"
-    css = (GL_CSS[:-len('</style>')] + f'\n.glpop{{position:absolute;z-index:60;font:500 16px/1.8 {font};--onband3:rgba(247,243,234,.7)}}'
+    css = (GL_CSS[:-len('</style>')] + f'\n.glpop{{position:absolute;z-index:60;font:500 16px/1.8 {font};--onband3:#646C71}}'
            f".glpop b{{font-family:'Amiri',serif}}.glpop .ar2{{font-family:'Amiri',serif}}</style>")
     # close the meaning when the card scrolls or another node is tapped (map nodes stop their clicks from reaching the page)
     close = ('<script>(function(){function c(){if(document.querySelector(".glpop"))document.body.click()}addEventListener("scroll",c,true);'
@@ -1643,8 +1639,8 @@ def page_map(lang):
     t = re.sub(r'(<button id="explore" class="ghost">[^<]*</button>)', lambda m: m.group(1) + f'<a id="hifzI" class="hifz" hidden download>{hzI}</a>', t, count=1)
     t = re.sub(r'(<div id="top"><div class="tl">.*?<a class="lang"[^>]*>[^<]*</a>)', lambda m: m.group(1) + f'<a id="hifzT" class="hifz" hidden download>{hzT}</a>', t, count=1, flags=re.S)
     assert 'id="hifzI"' in t and 'id="hifzT"' in t
-    t = t.replace('</head>', '<style>.ov .acts a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:30px;padding:0 24px;border:2px solid var(--goldl);color:var(--onband);font-family:inherit;font-weight:700;font-size:17px;text-decoration:none}#top a.hifz{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:30px;background:rgba(15,46,42,.94);color:var(--goldl);border:2px solid var(--goldl);font-family:system-ui,sans-serif;font-size:15px;font-weight:700;text-decoration:none;pointer-events:auto;white-space:nowrap}.ov .acts a.hifz[hidden],#top a.hifz[hidden],#moreMenu a[hidden]{display:none}@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))){#top a.hifz{display:none}}</style>\n</head>', 1)
-    t = t.replace('a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:30px;padding:0 24px;border:2px solid var(--goldl);color:var(--onband);font-family:inherit', 'a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:30px;padding:0 24px;border:2px solid var(--goldl);color:var(--onband);font-family:' + ("'Reem Kufi',sans-serif" if lang == 'ar' else "'EB Garamond',Georgia,serif"), 1)
+    t = t.replace('</head>', '<style>.ov .acts a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:inherit;font-weight:700;font-size:17px;text-decoration:none}#top a.hifz{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:3px;background:var(--surface);color:var(--primary);border:1px solid var(--primary);font-family:system-ui,sans-serif;font-size:15px;font-weight:700;text-decoration:none;pointer-events:auto;white-space:nowrap}.ov .acts a.hifz[hidden],#top a.hifz[hidden],#moreMenu a[hidden]{display:none}@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))){#top a.hifz{display:none}}</style>\n</head>', 1)
+    t = t.replace('a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:inherit', 'a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:' + ("'Markazi Text',serif" if lang == 'ar' else "'Source Serif 4',Georgia,serif"), 1)
     t = t.replace('</body>', '<script>(()=>{const H=' + json.dumps(hz) + ';const A=window.LESSONS||[window.LESSON];const m=/^#l(\\d+)/.exec(location.hash);const n=m?+m[1]:(A[0]&&A[0].n)||1;const f=H[n];if(!f)return;["hifzI","hifzT","hifzM"].forEach(i=>{const a=document.getElementById(i);if(a){a.href=f;a.hidden=false;}});})();</script>\n</body>', 1)
     s_ = S[lang]
     mb = f'<button class="mapdone" type="button" data-off="{E(s_["doneOff"])}" data-on="{E(s_["doneOn"])}" data-x="{E(s_["doneWhat"]["map"])}" title="{E(s_["doneUndo"])}"></button>'
@@ -1653,34 +1649,34 @@ def page_map(lang):
     if lang == 'ar':
         t = t.replace('data-base="tr/" href="tr/"', 'data-base="tr/map.html" href="tr/map.html"')
         home, more, quizL, allL, resetL, homeL, pinch = MAIN_PAGE, 'المزيد', 'اختبر فهمك', 'الخريطة كاملة', 'من البداية', 'صفحة السلسلة', 'كبّر بإصبعين لقراءة الفروع'
-        t = t.replace('<title>خريطة دروس صفة الكفر بالطاغوت</title>', '<title>الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله</title>\n' + og_tags('ar', 'الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله', S['ar']['lead']) + '\n<link rel="icon" href="media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#0F2E2A">\n' + app_tags('ar', ''))
+        t = t.replace('<title>خريطة دروس صفة الكفر بالطاغوت</title>', '<title>الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله</title>\n' + og_tags('ar', 'الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله', S['ar']['lead']) + '\n<link rel="icon" href="media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#F5F4EF">\n' + app_tags('ar', ''))
     else:
         t = t.replace('data-base="../" href="../"', 'data-base="../map.html" href="../map.html"')
         home, more, quizL, allL, resetL, homeL, pinch = MAIN_PAGE, 'Diğer', 'Kendini dene', 'Haritanın tamamı', 'Baştan', 'Seri sayfası', 'Dalları okumak için iki parmakla yakınlaştırın'
-        t = t.replace('<title>Tâğutu İnkârın Keyfiyeti · Ders Haritası</title>', '<title>Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati</title>\n' + og_tags('tr', 'Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati', S['tr']['lead']) + '\n<link rel="icon" href="../media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#0F2E2A">\n' + app_tags('tr', '../'))
+        t = t.replace('<title>Tâğutu İnkârın Keyfiyeti · Ders Haritası</title>', '<title>Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati</title>\n' + og_tags('tr', 'Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati', S['tr']['lead']) + '\n<link rel="icon" href="../media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#F5F4EF">\n' + app_tags('tr', '../'))
     # brand → link home
     t = re.sub(r'<div id="brand">(.*?)</div></div>', lambda m: f'<a id="brand" href="{home}" title="{homeL}">{m.group(1)}</a></div>', t, count=1, flags=re.S)
     css = f'''
 /* site integration + phone fixes */
 html[lang=ar] body {{ word-spacing: .14em; }}
-.ov .acts button.mapdone {{ background: transparent; color: #8FE0B5; border-color: #3F8F6A; }}
-.ov .acts button.mapdone.on {{ background: #3F8F6A; color: #fff; }}
+.ov .acts button.mapdone {{ background: transparent; color: #9FD0B8; border-color: #9FD0B8; }}
+.ov .acts button.mapdone.on {{ background: #9FD0B8; color: #0F1312; }}
 #brand {{ pointer-events: auto; text-decoration: none; }}
-.tasksl {{ pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 30px; background: #D9B26A; color: #0F2E2A; font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; }}
+.tasksl {{ pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 3px; background: var(--band); color: var(--onband); font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; }}
 .tasksl svg {{ width: 17px; height: 17px; }}
-.tasksl:hover {{ background: #E6C483; }}
+.tasksl:hover {{ opacity: .9; }}
 @media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) {{ .tasksl {{ padding: 0 10px; min-height: 36px; }} .tasksl span {{ display: none; }} .tasksl svg {{ width: 20px; height: 20px; }} }}
 #brand:hover span {{ color: var(--ink); }}
 #bar .m-only {{ display: none; }}
-#moreMenu {{ position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 6; background: rgba(15,46,42,.98); border-radius: 18px; padding: 8px; display: grid; gap: 4px; min-width: 220px; box-shadow: 0 14px 40px rgba(15,46,42,.4); }}
-#moreMenu button, #moreMenu a {{ min-height: 46px; border: 0; border-radius: 12px; background: transparent; color: #F7F3EA; padding: 0 16px; text-align: start; font-family: var(--qxf); font-size: 16px; text-decoration: none; display: flex; align-items: center; }}
-#moreMenu button:hover, #moreMenu a:hover {{ background: rgba(255,255,255,.1); }}
-#toast {{ position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 6; background: rgba(15,46,42,.95); color: #F7F3EA; border: 1px solid var(--goldl); border-radius: 30px; padding: 8px 18px; font-size: 14px; white-space: nowrap; pointer-events: none; transition: opacity .4s; }}
-.ov .acts a.home {{ min-height: 48px; border-radius: 30px; padding: 0 22px; border: 2px solid rgba(217,178,106,.5); color: #F7F3EA; display: inline-flex; align-items: center; text-decoration: none; font-family: var(--qxf); font-size: 17px; }}
+#moreMenu {{ position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 6; background: var(--card); border: 1px solid var(--cline); border-radius: 3px; padding: 8px; display: grid; gap: 4px; min-width: 220px; box-shadow: 0 10px 30px rgba(20,24,26,.22); }}
+#moreMenu button, #moreMenu a {{ min-height: 46px; border: 0; border-radius: 3px; background: transparent; color: var(--ink); padding: 0 16px; text-align: start; font-family: var(--qxf); font-size: 16px; text-decoration: none; display: flex; align-items: center; }}
+#moreMenu button:hover, #moreMenu a:hover {{ background: var(--parch2); }}
+#toast {{ position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 6; background: var(--surface); color: var(--ink); border: 1px solid var(--line2); border-radius: 3px; padding: 8px 18px; font-size: 14px; white-space: nowrap; pointer-events: none; transition: opacity .4s; }}
+.ov .acts a.home {{ min-height: 48px; border-radius: 3px; padding: 0 22px; border: 1px solid rgba(236,234,228,.45); color: #ECEAE4; display: inline-flex; align-items: center; text-decoration: none; font-family: var(--qxf); font-size: 17px; }}
 @media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) {{
   #tools {{ display: none; }}
   #bar .m-only {{ display: inline-flex; align-items: center; justify-content: center; font-size: 22px; padding: 0 14px; }}
-  #top {{ background: linear-gradient(var(--parch) 72%, rgba(244,238,225,0)); height: calc(66px + env(safe-area-inset-top)); }}
+  #top {{ background: var(--parch); border-bottom: 1px solid var(--cline); height: calc(66px + env(safe-area-inset-top)); }}
   #brand img {{ width: 40px; height: 40px; }}
 }}
 </style>'''
@@ -1732,7 +1728,7 @@ def write_app_files():
             'id': './', 'name': f"{s['brand']} · {LIB[lang]['title']}", 'short_name': s['brand'],
             'description': LIB[lang]['lead'], 'lang': lang, 'dir': 'rtl' if lang == 'ar' else 'ltr',
             'start_url': './', 'scope': '../' if lang == 'tr' else './', 'display': 'standalone',
-            'background_color': '#0F2E2A', 'theme_color': '#0F2E2A',
+            'background_color': '#F5F4EF', 'theme_color': '#F5F4EF',
             'icons': [
                 {'src': icons + 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
                 {'src': icons + 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
@@ -1780,7 +1776,7 @@ def page_404():
     return h + bar('ar', 0, 'tr/index.html') + f'''<main id="main">
 <section class="phead">{ORN}<div class="wrap">
   <p class="eb">٤٠٤</p><h1>الصفحة غير موجودة</h1><p>ربما تغيّر الرابط. ابدأ من الصفحة الرئيسية لتجد الدرس الذي تبحث عنه.</p>
-  <p lang="tr" dir="ltr" style="font-family:'Source Sans 3',sans-serif">Sayfa bulunamadı. Aradığınız dersi bulmak için ana sayfadan başlayın.</p>
+  <p lang="tr" dir="ltr" style="font-family:'IBM Plex Sans',sans-serif">Sayfa bulunamadı. Aradığınız dersi bulmak için ana sayfadan başlayın.</p>
 </div></section>
 <section class="band"><div class="wrap" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="index.html">الصفحة الرئيسية</a><a class="btn ghost" lang="tr" href="tr/index.html">Ana sayfa</a></div></section>
 </main>
@@ -1906,7 +1902,7 @@ def page_quiz_all(lang):
       <svg class="ring" id="qring" viewBox="0 0 120 120" aria-hidden="true"></svg>
       <p class="score" id="qscore"></p>
       <p id="qmsg" style="color:var(--mint);margin:0"></p>
-      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--goldl)">{E(s['wrongT'])}</p>
+      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--rubric)">{E(s['wrongT'])}</p>
       <ul class="review" id="qwrong"></ul>
       <div class="acts"><button class="btn" id="qretry">{E(s['retry'])}</button><a class="btn ghost" id="qbackHome" href="{MAIN_PAGE}#lessons">{E(qa['backHome'])}</a></div>
     </div>
@@ -1945,26 +1941,26 @@ NEWS_TXT = {
 }
 NEWS_LINE = 'أبو عائشة لديكم، لا خوف عليكم 😊'   # تبقى بالعربية في النسختين
 NEWS_CSS = ('#news{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;'
-            'background:rgba(8,27,24,.62);opacity:0;transition:opacity .25s}#news.on{opacity:1}'
-            '#news .nb{position:relative;width:100%;max-width:420px;max-height:96vh;overflow:auto;background:var(--card,#FCFAF4);color:var(--ink,#0F2E2A);border:1px solid var(--line,#DCD0B6);'
-            'border-radius:22px;padding:26px 20px 18px;box-shadow:0 20px 50px rgba(15,46,42,.35);font-family:var(--uf,sans-serif);text-align:center;'
+            'background:rgba(20,24,26,.55);opacity:0;transition:opacity .25s}#news.on{opacity:1}'
+            '#news .nb{position:relative;width:100%;max-width:420px;max-height:96vh;overflow:auto;background:var(--card,#FFFFFF);color:var(--ink,#14181A);border:1px solid var(--line,#E2E0D8);'
+            'border-radius:6px;padding:26px 20px 18px;box-shadow:0 14px 40px rgba(20,24,26,.20);font-family:var(--uf,sans-serif);text-align:center;'
             'transform:scale(.94);transition:transform .25s}#news.on .nb{transform:none}'
-            '#news .pi{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--ink,#0F2E2A);color:var(--goldl,#D9B26A);box-shadow:0 0 0 6px rgba(217,178,106,.22)}'
+            '#news .pi{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft,#E6EEE9);color:var(--primary,#1E4A37)}'
             '#news .pi svg{width:34px;height:34px;margin-inline-start:4px}'
-            '#news .nt{margin:0 0 4px;font-size:22px;font-weight:700;line-height:1.5}#news .ns{margin:0 0 16px;color:var(--muted,#6F6654);font-size:16px}'
-            '#news .ab{margin:16px 0 0;padding:12px;border-radius:14px;background:var(--parch2,#EFE7D6);border:1.5px solid var(--goldl,#D9B26A);'
-            'font-family:\'IBM Plex Sans Arabic\',sans-serif;direction:rtl;color:var(--gold,#85601C);font-weight:600;font-size:17px;line-height:1.6}'
-            '#news .lg{display:flex;gap:10px}#news .lg button{flex:1;min-height:56px;border-radius:30px;font:700 18px var(--uf,sans-serif);cursor:pointer;'
-            'border:1.5px solid var(--ink,#0F2E2A);background:transparent;color:var(--ink,#0F2E2A)}#news .lg button.me{background:var(--ink,#0F2E2A);color:var(--card,#FCFAF4)}'
-            '#news .lg button[lang=ar]{font-family:\'IBM Plex Sans Arabic\',sans-serif}#news .lg button[lang=tr]{font-family:\'Source Sans 3\',sans-serif}'
-            '#news .lt{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted,#6F6654);font:600 15px var(--uf,sans-serif);text-decoration:underline;cursor:pointer;min-height:40px}'
-            '#news .nv{padding:10px}#news video{display:block;width:100%;max-height:calc(96vh - 90px);aspect-ratio:9/16;object-fit:contain;background:#081B18;border-radius:14px}'
-            '#news .x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(15,46,42,.08);color:var(--ink,#0F2E2A);font:700 22px/1 sans-serif;cursor:pointer;z-index:2}'
-            '#news .nb.nv{overflow:visible}#news .nv .x{top:18px;inset-inline-end:18px;background:rgba(8,27,24,.75);color:var(--goldl,#D9B26A);border:1.5px solid var(--goldl,#D9B26A);box-shadow:0 4px 12px rgba(0,0,0,.3)}'
-            '#newsFab{position:fixed;z-index:8000;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:16px;width:58px;height:58px;border-radius:50%;border:2px solid var(--goldl,#D9B26A);'
-            'background:var(--ink,#0F2E2A);color:var(--goldl,#D9B26A);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:nfab 2.4s ease-in-out infinite}'
+            '#news .nt{margin:0 0 4px;font-size:22px;font-weight:700;line-height:1.5}#news .ns{margin:0 0 16px;color:var(--muted,#646C71);font-size:16px}'
+            '#news .ab{margin:16px 0 0;padding:12px;border-radius:3px;background:var(--parch2,#EFEDE6);border:1px solid var(--primary,#1E4A37);'
+            'font-family:\'Noto Sans Arabic\',sans-serif;direction:rtl;color:var(--primary,#1E4A37);font-weight:600;font-size:17px;line-height:1.6}'
+            '#news .lg{display:flex;gap:10px}#news .lg button{flex:1;min-height:56px;border-radius:3px;font:700 18px var(--uf,sans-serif);cursor:pointer;'
+            'border:1px solid var(--line2,#CFCCC2);background:transparent;color:var(--ink,#14181A)}#news .lg button.me{background:var(--primary,#1E4A37);color:#FFFFFF;border-color:var(--primary,#1E4A37)}'
+            '#news .lg button[lang=ar]{font-family:\'Noto Sans Arabic\',sans-serif}#news .lg button[lang=tr]{font-family:\'IBM Plex Sans\',sans-serif}'
+            '#news .lt{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted,#646C71);font:600 15px var(--uf,sans-serif);text-decoration:underline;cursor:pointer;min-height:40px}'
+            '#news .nv{padding:10px}#news video{display:block;width:100%;max-height:calc(96vh - 90px);aspect-ratio:9/16;object-fit:contain;background:#0F1312;border-radius:4px}'
+            '#news .x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,24,26,.06);color:var(--ink,#14181A);font:700 22px/1 sans-serif;cursor:pointer;z-index:2}'
+            '#news .nb.nv{overflow:visible}#news .nv .x{top:18px;inset-inline-end:18px;background:rgba(20,24,26,.70);color:#ECEAE4;border:1px solid rgba(236,234,228,.40);box-shadow:0 4px 12px rgba(0,0,0,.3)}'
+            '#newsFab{position:fixed;z-index:8000;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:16px;width:58px;height:58px;border-radius:50%;border:0;'
+            'background:var(--primary,#1E4A37);color:#FFFFFF;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(20,24,26,.25);animation:nfab 2.4s ease-in-out infinite}'
             '#newsFab svg{width:24px;height:24px;margin-inline-start:3px}'
-            '@keyframes nfab{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 0 rgba(217,178,106,.45)}50%{box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 10px rgba(217,178,106,0)}}'
+            '@keyframes nfab{0%,100%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 0 rgba(30,74,55,.40)}50%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 10px rgba(30,74,55,0)}}'
             '@media (prefers-reduced-motion:reduce){#newsFab{animation:none}}@media print{#newsFab{display:none}}')
 NEWS_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
 
@@ -2009,9 +2005,9 @@ FEAT_TXT = {
                go='Hemen dene', later='Sonra', close='Kapat', href='tr/l1/quiz.html'),
 }
 FEAT_ICON = ('<svg viewBox="0 0 48 48" aria-hidden="true"><text x="13" y="27" text-anchor="middle" font-size="19" font-family="Amiri,serif" fill="currentColor">ع</text>'
-             '<text x="35" y="33" text-anchor="middle" font-size="16" font-weight="700" font-family="\'Source Sans 3\',sans-serif" fill="currentColor">Tr</text>'
+             '<text x="35" y="33" text-anchor="middle" font-size="16" font-weight="700" font-family="\'IBM Plex Sans\',sans-serif" fill="currentColor">Tr</text>'
              '<path d="M20 15h10l-3-3M28 37H18l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-FEAT_CSS = NEWS_CSS + '#news .pi.fe svg{width:46px;height:46px;margin:0}#news .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:30px;background:var(--ink,#0F2E2A);color:var(--card,#FCFAF4);font:700 18px var(--uf,sans-serif);text-decoration:none}#news .ns.fs{line-height:1.7;margin-bottom:18px}'
+FEAT_CSS = NEWS_CSS + '#news .pi.fe svg{width:46px;height:46px;margin:0}#news .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:3px;background:var(--primary,#1E4A37);color:#FFFFFF;font:700 18px var(--uf,sans-serif);text-decoration:none}#news .ns.fs{line-height:1.7;margin-bottom:18px}'
 
 def feat_tag(lang, root):
     T = FEAT_TXT[lang]; rtl = ' dir="rtl"' if lang == 'ar' else ''
@@ -2041,8 +2037,10 @@ EARLY_LANG = ("<script>try{(function(){var n=performance.getEntriesByType('navig
               "var w=sessionStorage.getItem('wt.lang'),d=document.documentElement;if(!w||w===d.lang)return;"
               "var l=document.querySelector('link[rel=alternate][hreflang=\"'+w+'\"]');if(l){window.__langGo=1;d.classList.add('lgo');setTimeout(function(){d.classList.remove('lgo')},5000);location.replace(l.href+location.hash)}})()}catch(e){}</script>")
 # while a page hands over to its other-language twin: the site's own loading screen (logo and a moving gold line), never a blank page
-LOADER = ('<style>html.lgo{background:#0F2E2A url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}html.lgo body{visibility:hidden}'
-          'html.lgo::after{content:"";position:fixed;top:0;left:0;height:3px;width:35%;background:#D9B26A;animation:lgoB 1.1s ease-in-out infinite}'
+LOADER = ('<style>html.lgo{background:#F5F4EF url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}html.lgo body{visibility:hidden}'
+          '@media (prefers-color-scheme:dark){html.lgo{background:#0F1312 url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}}'
+          'html.lgo::after{content:"";position:fixed;top:0;left:0;height:3px;width:35%;background:#1E4A37;animation:lgoB 1.1s ease-in-out infinite}'
+          '@media (prefers-color-scheme:dark){html.lgo::after{background:#7DBE9C}}'
           '@keyframes lgoB{from{transform:translateX(-100%)}to{transform:translateX(300%)}}</style>')
 FADE = '<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>'
 SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/*/","/"]},"eagerness":"moderate"}]}</script>'

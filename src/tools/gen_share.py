@@ -22,27 +22,20 @@ E = html.escape
 
 CSS = """
 html, body { margin: 0; }
-.card { width: 1080px; height: 1080px; position: relative; overflow: hidden; color: #F7F3EA; display: flex; flex-direction: column; align-items: center; text-align: center;
-  background:
-    url(assets/frieze.svg) center bottom 34px / 84px 42px repeat-x,
-    radial-gradient(760px 460px at 50% 22%, rgba(217,178,106,.18), transparent 70%),
-    radial-gradient(700px 420px at 10% 112%, rgba(63,143,106,.28), transparent 70%),
-    radial-gradient(rgba(217,178,106,.18) 1.4px, transparent 1.9px) 0 0 / 30px 30px, #0F2E2A;
-  box-shadow: inset 0 0 0 10px #0F2E2A, inset 0 0 0 12px rgba(217,178,106,.55); }
-.arch { position: absolute; left: 50%; top: 40px; width: 380px; transform: translateX(-50%); opacity: .34;
-  -webkit-mask-image: linear-gradient(#000 45%, transparent 85%); mask-image: linear-gradient(#000 45%, transparent 85%); }
-.logo { position: relative; width: 250px; margin-top: 92px; filter: drop-shadow(0 18px 40px rgba(0,0,0,.5)); }
-.eb { position: relative; margin: 26px 0 0; font: 600 30px/1.3 var(--uf); color: #D9B26A; }
-h1 { position: relative; margin: 10px 60px 0; font: 600 76px/1.25 var(--hf); word-spacing: .16em; }
-.vs { position: relative; margin: 30px 80px 0; font: 44px/1.75 'Amiri Quran', 'Amiri', serif; color: #F1E3C0; direction: rtl; }
-.meal { position: relative; margin: 6px 100px 0; font: 500 30px/1.4 'EB Garamond', Georgia, serif; color: #D7E2DE; }
+.card { width: 1080px; height: 1080px; position: relative; overflow: hidden; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: #1E4A37; }
+.logo { position: relative; width: 210px; margin-top: 104px; }
+.eb { position: relative; margin: 30px 0 0; font: 600 28px/1.3 var(--uf); color: #9FD0B8; }
+h1 { position: relative; margin: 10px 60px 0; font: 700 80px/1.2 var(--hf); }
+.vs { position: relative; margin: 30px 80px 0; font: 44px/1.9 'Amiri Quran', 'Amiri', serif; color: #DCE8E2; direction: rtl; }
+.meal { position: relative; margin: 10px 100px 0; font: 500 30px/1.5 'Source Serif 4', Georgia, serif; color: #DCE8E2; }
 .foot { position: absolute; left: 70px; right: 70px; bottom: 118px; display: flex; align-items: center; gap: 26px; text-align: start; }
-.qr { flex: none; width: 150px; height: 150px; background: #fff; border-radius: 14px; padding: 10px; box-sizing: border-box; }
+.qr { flex: none; width: 150px; height: 150px; background: #FFFFFF; border-radius: 4px; padding: 10px; box-sizing: border-box; }
 .qr svg { width: 100%; height: 100%; display: block; }
-.foot b { display: block; font: 600 32px/1.3 var(--hf); color: #D9B26A; word-spacing: .12em; }
-.foot span { display: block; margin-top: 6px; font: 500 26px/1.4 var(--uf); color: #C6D6D0; }
-.foot .url { direction: ltr; unicode-bidi: isolate; font: 600 24px/1.3 'Source Sans 3', sans-serif; color: #F7F3EA; }
-html[lang=tr] h1 { font-size: 74px; line-height: 1.15; word-spacing: normal; }
+.foot b { display: block; font: 700 32px/1.3 var(--hf); color: #FFFFFF; }
+.foot span { display: block; margin-top: 6px; font: 500 26px/1.4 var(--uf); color: #9FD0B8; }
+.foot .url { direction: ltr; unicode-bidi: isolate; font: 600 24px/1.3 'IBM Plex Sans', sans-serif; color: #FFFFFF; }
+html[lang=tr] h1 { font-size: 72px; line-height: 1.2; }
 html[lang=tr] h1.long { font-size: 60px; }
 """
 
@@ -57,12 +50,11 @@ TXT = {
 def page(lang, L):
     t = TXT[lang]
     url = B.lesson_url(lang, L)
-    qr = segno.make(url, error='m').svg_inline(dark='#0F2E2A', border=0, omitsize=True)
+    qr = segno.make(url, error='m').svg_inline(dark='#14181A', border=0, omitsize=True)
     meal = f'<p class="meal">{E(L["verseTr"])}</p>' if lang == 'tr' else ''
     return f'''<!DOCTYPE html><html lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/site.css"><style>{CSS}</style></head><body>
 <div class="card" id="card">
-  <img class="arch" src="assets/arch.svg" alt="">
   <img class="logo" src="media/logo.webp" alt="">
   <p class="eb">{E(t['eb'](L))}</p>
   <h1{' class="long"' if lang == 'tr' and len(L[lang]) > 26 else ''}>{E(L[lang])}</h1>
