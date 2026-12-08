@@ -718,5 +718,5 @@ body:focus { outline: none; }
 }
 @media (max-width: 640px) {
   /* في الهاتف تُعطى روابط قوائم الدروس والسلاسل ارتفاعًا كافيًا للإصبع */
-  :is(.points li a, .lrow h3 a, .scard h3 a) { display: block; padding: 7px 0; margin: -7px 0; }
+  :is(.points li a, .lrow h3 a, .scard h3 a, .open h3 a) { display: block; padding: 7px 0; margin: -7px 0; }
 }
