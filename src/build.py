@@ -326,10 +326,6 @@ def published(lang, n):
 def sections_count(lang, n):
     return ar_count(n, 'قسم واحد', 'قسمان', 'أقسام', 'قسمًا') if lang == 'ar' else f'{n} bölüm'
 
-FONTS = {
- 'ar': 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400..700&family=Reem+Kufi:wght@400..700&display=swap',
- 'tr': 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:wght@500..700&family=Source+Sans+3:wght@400..700&display=swap',
-}
 ORN = ''  # backgrounds of .hero/.phead are drawn in CSS (glow + fine dots)
 I = {
  'text': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 11h5"/></svg>',
@@ -343,8 +339,8 @@ I = {
 }
 
 # ------------------------------------------------------------------ helpers
-PRELOAD = {'ar': ['noto-naskh-arabic-arabic-wght-normal.woff2', 'reem-kufi-arabic-wght-normal.woff2'],
-           'tr': ['source-sans-3-latin-wght-normal.woff2', 'eb-garamond-latin-wght-normal.woff2']}
+PRELOAD = {'ar': ['noto-sans-arabic-arabic-wght-normal.woff2', 'markazi-text-arabic-wght-normal.woff2'],
+           'tr': ['ibm-plex-sans-arabic-latin-400-normal.woff2', 'source-serif-4-latin-wght-normal.woff2']}
 def preload(lang, u):
     return '\n'.join(f'<link rel="preload" href="{u}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in PRELOAD[lang])
 
@@ -394,7 +390,7 @@ def head(lang, title, depth, desc='', extra='', image=None):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc or S[lang]['lead'])}">
 {og_tags(lang, title, desc or S[lang]['lead'], image)}
-<meta name="theme-color" content="#0F2E2A">
+<meta name="theme-color" content="#F5F4EF">
 {app_tags(lang, u)}
 <link rel="icon" href="{u}media/logo.webp" type="image/webp">
 <link rel="apple-touch-icon" href="{u}media/apple-touch-icon.png">
@@ -1010,22 +1006,22 @@ SHARH_CSS = """<style>
 .sh-src{font-size:.88em;color:var(--muted);margin:0 0 6px}
 .sh-p{margin:18px 0 26px}
 .matn{background:var(--parch2);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-family:var(--af);font-size:1.14em;line-height:1.95;color:var(--ink);direction:rtl;text-align:right}
-.matn .pg{display:block;font-family:var(--uf);font-size:.68em;color:var(--gold);margin-bottom:4px}
+.matn .pg{display:block;font-family:var(--uf);font-size:.68em;color:var(--muted);margin-bottom:4px}
 .matn .ayah{font-size:1.04em}
 .sh-tr{margin:10px 4px 0;line-height:1.8}
-.sh-tr small{display:block;font-family:var(--uf);font-weight:700;color:var(--gold);font-size:.78em;margin-bottom:2px}
-.gl{all:unset;cursor:pointer;color:inherit;border-bottom:2px dotted var(--goldl);padding:0 1px 1px;border-radius:3px}
-.gl:hover,.gl.on,.gl:focus-visible{background:rgba(217,178,106,.22)}
-.glpop{position:absolute;z-index:30;max-width:320px;background:var(--band);color:var(--onband);font:500 15px/1.75 var(--uf);padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);border:1px solid var(--goldl)}
-.glpop b{color:var(--goldl);display:block;font-family:var(--af);font-size:1.15em;margin-bottom:2px}
+.sh-tr small{display:block;font-family:var(--uf);font-weight:700;color:var(--muted);font-size:.78em;margin-bottom:2px}
+.gl{all:unset;cursor:pointer;color:inherit;border-bottom:1.5px dotted var(--primary);padding:0 1px 1px}
+.gl:hover,.gl.on,.gl:focus-visible{background:var(--primary-soft)}
+.glpop{position:absolute;z-index:30;max-width:320px;background:var(--surface);color:var(--ink);font:500 15px/1.75 var(--uf);padding:10px 14px;border-radius:3px;box-shadow:0 6px 18px rgba(20,24,26,.18);border:1px solid var(--line2)}
+.glpop b{color:var(--primary);display:block;font-family:var(--af);font-size:1.2em;margin-bottom:2px}
 .glpop .ar2{display:block;font-family:var(--af);direction:rtl;text-align:right;opacity:.85;margin-top:4px}
 .glpop small{display:block;color:var(--onband3);font-size:.8em;margin-top:6px}
 .sh-fn{margin:8px 4px 0;font-size:.9em}
-.sh-fn summary{cursor:pointer;color:var(--gold);font-family:var(--uf);font-weight:600}
+.sh-fn summary{cursor:pointer;color:var(--primary);font-family:var(--uf);font-weight:600}
 .sh-fn ol{list-style:none;margin:6px 0 0;padding:0;font-family:var(--af);direction:rtl;text-align:right;line-height:1.9;color:var(--body)}
-.sh-note{margin:8px 4px 0;padding:8px 12px;border-inline-start:3px solid var(--goldl);background:rgba(217,178,106,.1);border-radius:6px;font-size:.92em}
+.sh-note{margin:8px 4px 0;padding:8px 12px;border-inline-start:3px solid var(--primary);background:var(--primary-soft);border-radius:3px;font-size:.92em}
 .sh-sharh{margin:12px 4px 0}
-.sh-sharh .lbl{font-family:var(--uf);font-weight:700;color:var(--gold)}
+.sh-sharh .lbl{font-family:var(--uf);font-weight:700;color:var(--primary)}
 .sh-audio{width:100%;margin-top:10px}
 .sh-gl dt{font-family:var(--af);font-size:1.15em;color:var(--ink);margin-top:12px;font-weight:700}
 .sh-gl dd{margin:2px 0 0}
@@ -1133,7 +1129,7 @@ def page_quiz(lang, L):
       <svg class="ring" id="qring" viewBox="0 0 120 120" aria-hidden="true"></svg>
       <p class="score" id="qscore"></p>
       <p id="qmsg" style="color:var(--mint);margin:0"></p>
-      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--goldl)">{E(s['wrongT'])}</p>
+      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--rubric)">{E(s['wrongT'])}</p>
       <ul class="review" id="qwrong"></ul>
       <div class="acts">{done_btn(lang, L['n'], 'quiz')}<button class="btn" id="qretry">{E(s['retry'])}</button><a class="btn ghost" href="qa.html">{E(s['toQA'])}</a><a class="btn ghost" href="index.html">{E(s['backLesson'])}</a></div>
     </div>
@@ -1153,8 +1149,8 @@ def page_slides(lang, L):
         t = re.sub(r'<aside>.*?</aside>', '', t, flags=re.S)
         t = t.replace('>تنبيه للمعلم<', '>تنبيه<').replace('>Öğretmene not<', '>Not<')
         secs.append(t)
-    hf = "'IBM Plex Sans Arabic', Tahoma, sans-serif" if lang == 'ar' else "'Source Sans 3', Arial, sans-serif"
-    bf = "'IBM Plex Sans Arabic', Tahoma, sans-serif" if lang == 'ar' else "'Source Sans 3', Arial, sans-serif"
+    hf = "'Markazi Text', Tahoma, serif" if lang == 'ar' else "'Source Serif 4', Georgia, serif"
+    bf = "'Noto Sans Arabic', Tahoma, sans-serif" if lang == 'ar' else "'IBM Plex Sans', Arial, sans-serif"
     d = 'rtl' if lang == 'ar' else 'ltr'
     return f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{d}">
@@ -1163,7 +1159,7 @@ def page_slides(lang, L):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(s['slidesT'])} · {E(L[lang])}</title>
 {og_tags(lang, s['slidesT'] + ' · ' + L[lang], L['descAr'] if lang == 'ar' else L['descTr'], share_img(lang, L))}
-<meta name="theme-color" content="#0F2E2A">
+<meta name="theme-color" content="#F5F4EF">
 {app_tags(lang, P['assets'][:-7])}
 <link rel="icon" href="{P['media']}logo.webp" type="image/webp">
 {preload(lang, P['assets'][:-7])}
@@ -1222,7 +1218,7 @@ def sheet(lang, L, media):
         if 'note' in b: h += f'<p class="sh-note">{fx(b["note"])}</p>'
         cards.append(f'<section class="card{" wide" if b.get("wide") else ""}">{h}</section>')
     url = lesson_url(lang, L)
-    qr = segno.make(url, error='m').svg_inline(dark='#0F2E2A', border=0, omitsize=True)
+    qr = segno.make(url, error='m').svg_inline(dark='#14181A', border=0, omitsize=True)
     return f'''<article class="sheet" id="sheet" lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
   <header class="sh-head"><img src="{media}logo.webp" alt="{E(s['brand'])}"><div><p class="sh-eb">{E(d['eb'])}</p><h2 class="sh-title">{E(L[lang])}</h2><p class="sh-sub">{E(d['sub'])}</p></div></header>
   <div class="sh-body">
@@ -1270,34 +1266,34 @@ def page_map(lang):
     if lang == 'ar':
         t = t.replace('data-base="tr/" href="tr/"', 'data-base="tr/map.html" href="tr/map.html"')
         home, more, quizL, allL, resetL, homeL, pinch = MAIN_PAGE, 'المزيد', 'اختبر فهمك', 'الخريطة كاملة', 'من البداية', 'صفحة السلسلة', 'كبّر بإصبعين لقراءة الفروع'
-        t = t.replace('<title>خريطة دروس صفة الكفر بالطاغوت</title>', '<title>الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله</title>\n' + og_tags('ar', 'الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله', S['ar']['lead']) + '\n<link rel="icon" href="media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#0F2E2A">\n' + app_tags('ar', ''))
+        t = t.replace('<title>خريطة دروس صفة الكفر بالطاغوت</title>', '<title>الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله</title>\n' + og_tags('ar', 'الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله', S['ar']['lead']) + '\n<link rel="icon" href="media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#F5F4EF">\n' + app_tags('ar', ''))
     else:
         t = t.replace('data-base="../" href="../"', 'data-base="../map.html" href="../map.html"')
         home, more, quizL, allL, resetL, homeL, pinch = MAIN_PAGE, 'Diğer', 'Kendini dene', 'Haritanın tamamı', 'Baştan', 'Seri sayfası', 'Dalları okumak için iki parmakla yakınlaştırın'
-        t = t.replace('<title>Tâğutu İnkârın Keyfiyeti · Ders Haritası</title>', '<title>Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati</title>\n' + og_tags('tr', 'Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati', S['tr']['lead']) + '\n<link rel="icon" href="../media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#0F2E2A">\n' + app_tags('tr', '../'))
+        t = t.replace('<title>Tâğutu İnkârın Keyfiyeti · Ders Haritası</title>', '<title>Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati</title>\n' + og_tags('tr', 'Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati', S['tr']['lead']) + '\n<link rel="icon" href="../media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#F5F4EF">\n' + app_tags('tr', '../'))
     # brand → link home
     t = re.sub(r'<div id="brand">(.*?)</div></div>', lambda m: f'<a id="brand" href="{home}" title="{homeL}">{m.group(1)}</a></div>', t, count=1, flags=re.S)
     css = f'''
 /* site integration + phone fixes */
 html[lang=ar] body {{ word-spacing: .14em; }}
-.ov .acts button.mapdone {{ background: transparent; color: #8FE0B5; border-color: #3F8F6A; }}
-.ov .acts button.mapdone.on {{ background: #3F8F6A; color: #fff; }}
+.ov .acts button.mapdone {{ background: transparent; color: #9FD0B8; border-color: #9FD0B8; }}
+.ov .acts button.mapdone.on {{ background: #9FD0B8; color: #0F1312; }}
 #brand {{ pointer-events: auto; text-decoration: none; }}
-.tasksl {{ pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 30px; background: #D9B26A; color: #0F2E2A; font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; }}
+.tasksl {{ pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 3px; background: var(--band); color: var(--onband); font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; }}
 .tasksl svg {{ width: 17px; height: 17px; }}
-.tasksl:hover {{ background: #E6C483; }}
+.tasksl:hover {{ opacity: .9; }}
 @media (max-width: 760px) {{ .tasksl {{ padding: 0 10px; min-height: 36px; }} .tasksl span {{ display: none; }} .tasksl svg {{ width: 20px; height: 20px; }} }}
 #brand:hover span {{ color: var(--ink); }}
 #bar .m-only {{ display: none; }}
-#moreMenu {{ position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 6; background: rgba(15,46,42,.98); border-radius: 18px; padding: 8px; display: grid; gap: 4px; min-width: 220px; box-shadow: 0 14px 40px rgba(15,46,42,.4); }}
-#moreMenu button, #moreMenu a {{ min-height: 46px; border: 0; border-radius: 12px; background: transparent; color: #F7F3EA; padding: 0 16px; text-align: start; font-family: var(--qxf); font-size: 16px; text-decoration: none; display: flex; align-items: center; }}
-#moreMenu button:hover, #moreMenu a:hover {{ background: rgba(255,255,255,.1); }}
-#toast {{ position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 6; background: rgba(15,46,42,.95); color: #F7F3EA; border: 1px solid var(--goldl); border-radius: 30px; padding: 8px 18px; font-size: 14px; white-space: nowrap; pointer-events: none; transition: opacity .4s; }}
-.ov .acts a.home {{ min-height: 48px; border-radius: 30px; padding: 0 22px; border: 2px solid rgba(217,178,106,.5); color: #F7F3EA; display: inline-flex; align-items: center; text-decoration: none; font-family: var(--qxf); font-size: 17px; }}
+#moreMenu {{ position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 6; background: var(--card); border: 1px solid var(--cline); border-radius: 3px; padding: 8px; display: grid; gap: 4px; min-width: 220px; box-shadow: 0 10px 30px rgba(20,24,26,.22); }}
+#moreMenu button, #moreMenu a {{ min-height: 46px; border: 0; border-radius: 3px; background: transparent; color: var(--ink); padding: 0 16px; text-align: start; font-family: var(--qxf); font-size: 16px; text-decoration: none; display: flex; align-items: center; }}
+#moreMenu button:hover, #moreMenu a:hover {{ background: var(--parch2); }}
+#toast {{ position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 6; background: var(--surface); color: var(--ink); border: 1px solid var(--line2); border-radius: 3px; padding: 8px 18px; font-size: 14px; white-space: nowrap; pointer-events: none; transition: opacity .4s; }}
+.ov .acts a.home {{ min-height: 48px; border-radius: 3px; padding: 0 22px; border: 1px solid rgba(236,234,228,.45); color: #ECEAE4; display: inline-flex; align-items: center; text-decoration: none; font-family: var(--qxf); font-size: 17px; }}
 @media (max-width: 760px) {{
   #tools {{ display: none; }}
   #bar .m-only {{ display: inline-flex; align-items: center; justify-content: center; font-size: 22px; padding: 0 14px; }}
-  #top {{ background: linear-gradient(var(--parch) 72%, rgba(244,238,225,0)); height: calc(66px + env(safe-area-inset-top)); }}
+  #top {{ background: var(--parch); border-bottom: 1px solid var(--cline); height: calc(66px + env(safe-area-inset-top)); }}
   #brand img {{ width: 40px; height: 40px; }}
 }}
 </style>'''
@@ -1344,7 +1340,7 @@ def write_app_files():
             'id': './', 'name': f"{s['brand']} · {LIB[lang]['title']}", 'short_name': s['brand'],
             'description': LIB[lang]['lead'], 'lang': lang, 'dir': 'rtl' if lang == 'ar' else 'ltr',
             'start_url': './', 'scope': '../' if lang == 'tr' else './', 'display': 'standalone',
-            'background_color': '#0F2E2A', 'theme_color': '#0F2E2A',
+            'background_color': '#F5F4EF', 'theme_color': '#F5F4EF',
             'icons': [
                 {'src': icons + 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
                 {'src': icons + 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
@@ -1391,7 +1387,7 @@ def page_404():
     return h + bar('ar', 0, 'tr/index.html') + f'''<main id="main">
 <section class="phead">{ORN}<div class="wrap">
   <p class="eb">٤٠٤</p><h1>الصفحة غير موجودة</h1><p>ربما تغيّر الرابط. ابدأ من الصفحة الرئيسية لتجد الدرس الذي تبحث عنه.</p>
-  <p lang="tr" dir="ltr" style="font-family:'Source Sans 3',sans-serif">Sayfa bulunamadı. Aradığınız dersi bulmak için ana sayfadan başlayın.</p>
+  <p lang="tr" dir="ltr" style="font-family:'IBM Plex Sans',sans-serif">Sayfa bulunamadı. Aradığınız dersi bulmak için ana sayfadan başlayın.</p>
 </div></section>
 <section class="band"><div class="wrap" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="index.html">الصفحة الرئيسية</a><a class="btn ghost" lang="tr" href="tr/index.html">Ana sayfa</a></div></section>
 </main>
@@ -1511,7 +1507,7 @@ def page_quiz_all(lang):
       <svg class="ring" id="qring" viewBox="0 0 120 120" aria-hidden="true"></svg>
       <p class="score" id="qscore"></p>
       <p id="qmsg" style="color:var(--mint);margin:0"></p>
-      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--goldl)">{E(s['wrongT'])}</p>
+      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--rubric)">{E(s['wrongT'])}</p>
       <ul class="review" id="qwrong"></ul>
       <div class="acts"><button class="btn" id="qretry">{E(s['retry'])}</button><a class="btn ghost" href="{MAIN_PAGE}#lessons">{E(qa['backHome'])}</a></div>
     </div>

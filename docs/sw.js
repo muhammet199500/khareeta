@@ -2,7 +2,7 @@
    Pages, styles and scripts: network first (so every edit reaches students when they are online),
    falling back to the saved copy when there is no connection.
    Fonts and pictures: saved copy first. Videos are never saved (too large). */
-const VERSION = '99d3cb3998e3';
+const VERSION = 'c1d78fd7bcde';
 const CACHE = 'wt-' + VERSION;
 const PRECACHE = [
  "./",
@@ -18,25 +18,20 @@ const PRECACHE = [
  "assets/fonts/amiri-latin-ext-400-normal.woff2",
  "assets/fonts/amiri-latin-ext-700-normal.woff2",
  "assets/fonts/amiri-quran-arabic-400-normal.woff2",
- "assets/fonts/eb-garamond-latin-ext-wght-normal.woff2",
- "assets/fonts/eb-garamond-latin-wght-normal.woff2",
- "assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
- "assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2",
- "assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2",
  "assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2",
  "assets/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2",
  "assets/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2",
  "assets/fonts/ibm-plex-sans-arabic-latin-ext-400-normal.woff2",
  "assets/fonts/ibm-plex-sans-arabic-latin-ext-600-normal.woff2",
  "assets/fonts/ibm-plex-sans-arabic-latin-ext-700-normal.woff2",
- "assets/fonts/noto-naskh-arabic-arabic-wght-normal.woff2",
- "assets/fonts/noto-naskh-arabic-latin-ext-wght-normal.woff2",
- "assets/fonts/noto-naskh-arabic-latin-wght-normal.woff2",
- "assets/fonts/reem-kufi-arabic-wght-normal.woff2",
- "assets/fonts/reem-kufi-latin-ext-wght-normal.woff2",
- "assets/fonts/reem-kufi-latin-wght-normal.woff2",
- "assets/fonts/source-sans-3-latin-ext-wght-normal.woff2",
- "assets/fonts/source-sans-3-latin-wght-normal.woff2",
+ "assets/fonts/markazi-text-arabic-wght-normal.woff2",
+ "assets/fonts/markazi-text-latin-ext-wght-normal.woff2",
+ "assets/fonts/markazi-text-latin-wght-normal.woff2",
+ "assets/fonts/noto-sans-arabic-arabic-wght-normal.woff2",
+ "assets/fonts/noto-sans-arabic-latin-ext-wght-normal.woff2",
+ "assets/fonts/noto-sans-arabic-latin-wght-normal.woff2",
+ "assets/fonts/source-serif-4-latin-ext-wght-normal.woff2",
+ "assets/fonts/source-serif-4-latin-wght-normal.woff2",
  "assets/frieze.svg",
  "assets/site.css",
  "assets/site.js",
