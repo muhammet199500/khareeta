@@ -8,6 +8,9 @@ claim (or again from the same browser). The site files hold no codes, no hashes 
 - New codes:     python3 src/tools/welcome_keys.py NAMES.txt PRIVATE_DIR, then run the SQL it writes.
 - Reset a code:  update welcome_codes set used_at=null, device=null, device2=null, tries=0 where kid='…' (kid is in PRIVATE_DIR).
 - Revoke a code: delete from welcome_codes where kid='…'.
+- Log everyone out: raise "gen" in gate.json by one, then build. Browsers that stored an older
+  generation are treated as not signed in and must enter a code again (there is no other way:
+  the server is not asked again once a browser has signed in).
 
 Content pages are still public on GitHub, so the gate keeps ordinary visitors out; it is not full protection.
 """
@@ -61,13 +64,15 @@ CSS = """<style>html.gated body>*:not(#gate){display:none!important}html.gated{o
 @keyframes gLogo{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes gW{to{opacity:1;filter:none;transform:none}}
 @media (prefers-reduced-motion:reduce){#gate,#gate *{animation-duration:.01s!important;animation-delay:0s!important}}</style>"""
 
-JS = r"""<script>(function(){var A=%(api)s,AK=%(anon)s,WS=%(ws)s,IT=%(it)s,U=%(u)s,TT=%(t)s,PL=%(pl)s,LW='tvh_w',LD='tvh_d',d=document.documentElement,pre='',W=null,DV='',L=PL;
+JS = r"""<script>(function(){var A=%(api)s,AK=%(anon)s,WS=%(ws)s,IT=%(it)s,U=%(u)s,TT=%(t)s,PL=%(pl)s,GN=%(gen)s,LW='tvh_w',LD='tvh_d',d=document.documentElement,pre='',W=null,DV='',L=PL;
 try{var q=new URL(location.href);pre=(q.searchParams.get('c')||'').slice(0,20);if(pre){q.searchParams.delete('c');history.replaceState(null,'',q.pathname+q.search+q.hash)}}catch(e){}
 var enc=new TextEncoder();function hx(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
 function rnd(){return hx(crypto.getRandomValues(new Uint8Array(16)))}
 try{W=JSON.parse(localStorage.getItem(LW)||'null')}catch(e){}
 try{DV=localStorage.getItem(LD)||'';if(!DV){DV=rnd();localStorage.setItem(LD,DV)}}catch(e){DV=rnd()}
-if(W&&W.k&&!pre)return;d.classList.add('gated');
+if(W&&W.k&&(W.g||1)===GN&&!pre)return;
+if(W&&W.k&&(W.g||1)!==GN){W=null;try{localStorage.removeItem(LW)}catch(e){}}
+d.classList.add('gated');
 try{if(PL==='ar'&&/^tr/i.test(navigator.language||''))L='tr'}catch(e){}
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 function der(c){return crypto.subtle.importKey('raw',enc.encode(c),'PBKDF2',false,['deriveBits']).then(function(km){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(WS+':v2'),iterations:IT},km,512)}).then(function(b){return{kid:hx(b.slice(32,48)),raw:b.slice(0,32)}})}
@@ -118,7 +123,7 @@ function hello(n,buf,sx,M,I){var T=TT[L],F=sx==='f',p=g.querySelector('.gt'),W2=
 f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;er.textContent='';var c=(i.value||'').replace(/[\u0660-\u0669]/g,function(x){return x.charCodeAt(0)-1632}).replace(/[\u06f0-\u06f9]/g,function(x){return x.charCodeAt(0)-1776}).replace(/[^0-9]/g,''),T=TT[L];
 if(c.length!==8){er.textContent=T.e;i.select();return}busy=1;bt.disabled=true;var X=ac();if(X&&X.state!=='running')X.resume().catch(function(){});
 der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
- var np=(W&&W.k===D.kid&&W.n)?Promise.resolve(W.n):claim(D).then(function(R){if(R&&R.ok)return dec(D,R).then(function(n){W={k:D.kid,n:n};try{localStorage.setItem(LW,JSON.stringify(W))}catch(e){}return n});throw (R&&R.used)?'u':((R&&R.busy)?0:'e')});
+ var np=(W&&W.k===D.kid&&W.n&&(W.g||1)===GN)?Promise.resolve(W.n):claim(D).then(function(R){if(R&&R.ok)return dec(D,R).then(function(n){W={k:D.kid,n:n,g:GN};try{localStorage.setItem(LW,JSON.stringify(W))}catch(e){}return n});throw (R&&R.used)?'u':((R&&R.busy)?0:'e')});
  var cap=function(q){return Promise.race([q,new Promise(function(r){setTimeout(function(){r(null)},5000)})])};
  return np.then(function(n){return Promise.all([cap(vp),n.p?cap(photo(D).catch(function(){return null})):null]).then(function(r){return{n:n,b:r[0],i:r[1]}})})})
 .then(function(o){hello(o.n[L]||o.n.ar,o.b,o.n.g,o.n.m&&(o.n.m[L]||o.n.m.ar),o.i)},function(x){er.textContent=x==='u'?TT[L].u:(x==='e'?TT[L].e:TT[L].n);i.select()}).then(function(){busy=0;bt.disabled=false})})})})();</script>"""
@@ -129,7 +134,7 @@ def tags(lang, u):
     if not GATE.get('on'):
         return ''
     js = JS % dict(api=json.dumps(GATE['api']), anon=json.dumps(GATE['anon']), ws=json.dumps(GATE['wsalt']),
-                   it=json.dumps(GATE.get('iter', 60000)), u=json.dumps(u), t=json.dumps(T, ensure_ascii=False), pl=json.dumps(lang))
+                   it=json.dumps(GATE.get('iter', 60000)), gen=json.dumps(GATE.get('gen', 1)), u=json.dumps(u), t=json.dumps(T, ensure_ascii=False), pl=json.dumps(lang))
     return START + CSS + js + END
 
 
