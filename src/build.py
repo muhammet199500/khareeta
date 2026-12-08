@@ -11,6 +11,8 @@ from docqa_tr import DOCQA_TR
 from summaries import SUM
 from sharh import SHARH, GLOSS, GLOSS_TR_SRC, BOOK
 import sozluk, gate
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
+import check_private
 import io, segno
 SITE = 'https://tevhidim.com/'
 
@@ -2094,6 +2096,7 @@ def build():
     shutil.rmtree(f'{OUT}/media/w', ignore_errors=True)
     leaked = [os.path.join(dp, f) for dp, _, fs in os.walk(f'{OUT}/media') for f in fs if f.endswith('.bin')]
     if leaked: raise SystemExit('Personal welcome files must not be published: ' + ', '.join(leaked[:5]))
+    # الفحص الشامل يجري في آخر البناء، بعد كتابة كل الملفات (tools/check_private.py)
     w('data.js', open(f'{ROOT}/maps/data.js', encoding='utf-8').read().replace('tag: "تنبيه للمعلم"', 'tag: "تنبيه"'))
     os.makedirs(f'{OUT}/tr', exist_ok=True)
     w('tr/data_tr.js', open(f'{ROOT}/maps/data_tr.js', encoding='utf-8').read().replace('tag: "Öğretmene not"', 'tag: "Not"'))
@@ -2135,6 +2138,9 @@ def build():
     urls = ''.join(f'  <url><loc>{SITE}{p[:-10] if p.endswith("index.html") else p}</loc></url>\n' for p in pages)
     w('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     w('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+    # حاجز أمني (حادثة SEC-2026-12-08-01): لا بيان شخصي ولا سرّ في المخرجات المنشورة ولا في المتتبَّع
+    if check_private.run() != 0:
+        raise SystemExit('البناء أُوقف: راجع ما طبعه الحاجز الأمني أعلاه.')
     print('built', OUT)
 
 if __name__ == '__main__':

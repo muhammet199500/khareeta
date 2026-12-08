@@ -15,3 +15,17 @@ src/voice-exam/ref.js
 src/media/w/
 docs/media/w/
 *.bin
+
+# أمان (حادثة SEC-2026-12-08-01): لا تدخل المستودع أبدًا
+PRIVATE/
+w-held/
+voice/out/
+welcome-codes.json
+welcome-codes.csv
+welcome-seed.sql
+custom-welcome.json
+NAMES.txt
+*.keystore
+*.jks
+*.p12
+*.pem
