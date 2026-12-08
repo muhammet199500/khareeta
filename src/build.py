@@ -1951,14 +1951,14 @@ NEWS_CSS = ('#news{position:fixed;inset:0;z-index:9000;display:flex;align-items:
             '#news .ab{margin:16px 0 0;padding:12px;border-radius:3px;background:var(--parch2,#EFEDE6);border:1px solid var(--primary,#1E4A37);'
             'font-family:\'Noto Sans Arabic\',sans-serif;direction:rtl;color:var(--primary,#1E4A37);font-weight:600;font-size:17px;line-height:1.6}'
             '#news .lg{display:flex;gap:10px}#news .lg button{flex:1;min-height:56px;border-radius:3px;font:700 18px var(--uf,sans-serif);cursor:pointer;'
-            'border:1px solid var(--line2,#CFCCC2);background:transparent;color:var(--ink,#14181A)}#news .lg button.me{background:var(--primary,#1E4A37);color:#FFFFFF;border-color:var(--primary,#1E4A37)}'
+            'border:1px solid var(--line2,#CFCCC2);background:transparent;color:var(--ink,#14181A)}#news .lg button.me{background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);border-color:var(--primary,#1E4A37)}'
             '#news .lg button[lang=ar]{font-family:\'Noto Sans Arabic\',sans-serif}#news .lg button[lang=tr]{font-family:\'IBM Plex Sans\',sans-serif}'
             '#news .lt{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted,#646C71);font:600 15px var(--uf,sans-serif);text-decoration:underline;cursor:pointer;min-height:40px}'
             '#news .nv{padding:10px}#news video{display:block;width:100%;max-height:calc(96vh - 90px);aspect-ratio:9/16;object-fit:contain;background:#0F1312;border-radius:4px}'
             '#news .x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,24,26,.06);color:var(--ink,#14181A);font:700 22px/1 sans-serif;cursor:pointer;z-index:2}'
             '#news .nb.nv{overflow:visible}#news .nv .x{top:18px;inset-inline-end:18px;background:rgba(20,24,26,.70);color:#ECEAE4;border:1px solid rgba(236,234,228,.40);box-shadow:0 4px 12px rgba(0,0,0,.3)}'
             '#newsFab{position:fixed;z-index:8000;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:16px;width:58px;height:58px;border-radius:50%;border:0;'
-            'background:var(--primary,#1E4A37);color:#FFFFFF;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(20,24,26,.25);animation:nfab 2.4s ease-in-out infinite}'
+            'background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(20,24,26,.25);animation:nfab 2.4s ease-in-out infinite}'
             '#newsFab svg{width:24px;height:24px;margin-inline-start:3px}'
             '@keyframes nfab{0%,100%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 0 rgba(30,74,55,.40)}50%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 10px rgba(30,74,55,0)}}'
             '@media (prefers-reduced-motion:reduce){#newsFab{animation:none}}@media print{#newsFab{display:none}}')
@@ -2007,7 +2007,7 @@ FEAT_TXT = {
 FEAT_ICON = ('<svg viewBox="0 0 48 48" aria-hidden="true"><text x="13" y="27" text-anchor="middle" font-size="19" font-family="Amiri,serif" fill="currentColor">ع</text>'
              '<text x="35" y="33" text-anchor="middle" font-size="16" font-weight="700" font-family="\'IBM Plex Sans\',sans-serif" fill="currentColor">Tr</text>'
              '<path d="M20 15h10l-3-3M28 37H18l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-FEAT_CSS = NEWS_CSS + '#news .pi.fe svg{width:46px;height:46px;margin:0}#news .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:3px;background:var(--primary,#1E4A37);color:#FFFFFF;font:700 18px var(--uf,sans-serif);text-decoration:none}#news .ns.fs{line-height:1.7;margin-bottom:18px}'
+FEAT_CSS = NEWS_CSS + '#news .pi.fe svg{width:46px;height:46px;margin:0}#news .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:3px;background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);font:700 18px var(--uf,sans-serif);text-decoration:none}#news .ns.fs{line-height:1.7;margin-bottom:18px}'
 
 def feat_tag(lang, root):
     T = FEAT_TXT[lang]; rtl = ' dir="rtl"' if lang == 'ar' else ''

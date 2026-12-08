@@ -24,7 +24,7 @@ CSS = """
 html, body { margin: 0; }
 .card { width: 1080px; height: 1080px; position: relative; overflow: hidden; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; text-align: center;
   background: #1E4A37; }
-.logo { position: relative; width: 210px; margin-top: 104px; }
+.logo { position: relative; width: 210px; margin-top: 168px; }
 .eb { position: relative; margin: 30px 0 0; font: 600 28px/1.3 var(--uf); color: #9FD0B8; }
 h1 { position: relative; margin: 10px 60px 0; font: 700 80px/1.2 var(--hf); }
 .vs { position: relative; margin: 30px 80px 0; font: 44px/1.9 'Amiri Quran', 'Amiri', serif; color: #DCE8E2; direction: rtl; }

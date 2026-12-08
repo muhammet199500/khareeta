@@ -117,7 +117,7 @@ async def render(pg, page, path):
     await pg.pdf(path=path + '.pdf', width='297mm', height='210mm', print_background=True)
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': 1123, 'height': 794}, device_scale_factor=2)
+        b = await p.chromium.launch(**({'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {})); ctx = await b.new_context(viewport={'width': 1123, 'height': 794}, device_scale_factor=2)
         await ctx.add_init_script(INIT.replace('__H__', json.dumps(H, ensure_ascii=False)).replace('__V__', var))
         for k in (1, 2):
             pg = await ctx.new_page(); await render(pg, k, OUT + f'_hifz-{HZ}-{lang}-{k}'); await pg.close()
