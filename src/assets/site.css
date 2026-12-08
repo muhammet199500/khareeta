@@ -24,7 +24,7 @@ html[lang=tr] { --hf: 'EB Garamond', Georgia, serif; --uf: 'Source Sans 3', 'Seg
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { text-rendering: optimizeLegibility; font-kerning: normal; font-synthesis-weight: none; }
 html[lang=ar] body { font-size: 18px; line-height: 1.85; }
-[lang=ar] :is(h1, h2, h3) { line-height: 1.35; }
+[lang=ar] :is(h1, h2, h3) { line-height: 1.4; }
 /* Reem Kufi sets word gaps very tight: open them up and use a lighter bold */
 html[lang=ar] :is(h1, h2, h3, .brand, .points li .t, .lrow .n, .pager a b, .quiz .score) { word-spacing: .22em; }
 html[lang=ar] :is(h1, h2, .open h3, .lrow .n, .quiz .score) { font-weight: 600; }
@@ -114,10 +114,10 @@ h2 { font-family: var(--hf); font-weight: 700; font-size: clamp(23px, 3vw, 32px)
 .lrow h3 a:hover { color: var(--gold); }
 .lrow p { margin: 2px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 30px; border: 1.5px solid var(--line); background: var(--sheet); text-decoration: none; font-family: var(--uf); font-size: 14px; color: var(--ink); }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 30px; border: 1.5px solid var(--line); background: var(--sheet); text-decoration: none; font-family: var(--uf); font-size: 14px; color: var(--ink); }
 .chip:hover { border-color: var(--gold); }
 .chip svg { width: 16px; height: 16px; color: var(--gold); }
-.pill { white-space: nowrap; font-family: var(--uf); font-size: 14px; border-radius: 30px; padding: 6px 16px; border: 1.5px solid var(--line); color: var(--muted); text-decoration: none; }
+.pill { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; font-family: var(--uf); font-size: 14px; border-radius: 30px; padding: 0 16px; border: 1.5px solid var(--line); color: var(--muted); text-decoration: none; }
 .lrow.live .pill { background: var(--goldl); border-color: var(--goldl); color: var(--ongold); font-weight: 700; }
 @media (max-width: 640px) { .lrow { grid-template-columns: auto minmax(0, 1fr); } .lrow .pill { grid-column: 2; justify-self: start; } }
 
@@ -177,7 +177,7 @@ h2 { font-family: var(--hf); font-weight: 700; font-size: clamp(23px, 3vw, 32px)
 .toc { position: sticky; top: calc(80px + env(safe-area-inset-top)); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; max-height: calc(100vh - 100px); overflow: auto; font-size: 15px; }
 .toc b { font-family: var(--uf); display: block; margin-bottom: 6px; color: var(--gold); }
 .toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
-.toc a { display: block; text-decoration: none; padding: 5px 8px; border-radius: 8px; line-height: 1.45; color: var(--body); }
+.toc a { display: block; text-decoration: none; padding: 9px 8px; border-radius: 8px; line-height: 1.45; color: var(--body); }
 .toc a:hover, .toc a.on { background: var(--parch2); color: var(--ink); }
 .toc details summary { cursor: pointer; font-family: var(--uf); color: var(--gold); list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
 @media (max-width: 960px) { .doc { grid-template-columns: minmax(0, 1fr); } .doc .toc { position: static; order: -1; max-height: none; } }
@@ -317,7 +317,7 @@ html[dir=ltr] .hero, html[dir=ltr] .phead { --gx: 15%; --gy: 92%; --fade: to rig
 
 /* font size for reading */
 .fs-ctl { display: inline-flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 30px; padding: 3px; }
-.fs-ctl button { min-width: 44px; min-height: 36px; border: 0; border-radius: 30px; background: transparent; color: var(--ink); font-family: var(--uf); font-weight: 700; font-size: 16px; display: inline-flex; align-items: baseline; justify-content: center; gap: 1px; }
+.fs-ctl button { min-width: 44px; min-height: 40px; border: 0; border-radius: 30px; background: transparent; color: var(--ink); font-family: var(--uf); font-weight: 700; font-size: 16px; display: inline-flex; align-items: baseline; justify-content: center; gap: 1px; }
 .fs-ctl button small { font-size: 13px; }
 .fs-ctl button:hover:not(:disabled) { background: var(--parch2); }
 .fs-ctl button:disabled { opacity: .35; cursor: default; }
@@ -370,7 +370,7 @@ html[dir=ltr] .hero, html[dir=ltr] .phead { --gx: 15%; --gy: 92%; --fade: to rig
 .scard .cover::after { content: ""; position: absolute; top: 18px; inset-inline-end: 18px; width: 54px; height: 54px; background: url(../media/logo.webp) center / contain no-repeat; opacity: .16; }
 .scard.fiqh .cover { --c: #3A2D17; }
 .scard.hadith .cover { --c: #1C2A3A; }
-.scard .tag { font-family: var(--uf); font-size: 12.5px; color: var(--goldl); margin: 0 0 8px; display: flex; gap: 6px; align-items: center; }
+.scard .tag { font-family: var(--uf); font-size: 13.5px; color: var(--goldl); margin: 0 0 8px; display: flex; gap: 6px; align-items: center; }
 .scard .tag::before { content: ""; width: 16px; height: 1px; background: currentColor; }
 .scard h3 { font-family: var(--hf); font-weight: 600; font-size: clamp(22px, 2.2vw, 26px); line-height: 1.45; margin: 0; color: var(--cream); }
 html[lang=ar] .scard h3 { word-spacing: .22em; }
@@ -385,7 +385,7 @@ html[lang=ar] .scard h3 { word-spacing: .22em; }
 .scard .sprog { margin: 0; display: flex; align-items: center; gap: 10px; font-family: var(--uf); font-size: 13.5px; color: var(--okt2); }
 .scard .sprog[hidden] { display: none; }
 .scard .ft { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; }
-.spill { font-family: var(--uf); font-size: 12.5px; padding: 4px 12px; border-radius: 20px; background: var(--okpill); color: var(--okt2); }
+.spill { font-family: var(--uf); font-size: 13.5px; padding: 4px 12px; border-radius: 20px; background: var(--okpill); color: var(--okt2); }
 .spill.prep { background: var(--goldbg2); color: var(--goldt); }
 .spill.soon { background: var(--parch2); color: var(--muted); }
 .go { font-family: var(--uf); font-size: 15px; font-weight: 600; color: var(--gold); text-decoration: none; }
@@ -500,7 +500,7 @@ html[lang=ar] .scard h3 { word-spacing: .22em; }
 .daytabs::-webkit-scrollbar { display: none; }
 .daytabs button { flex: none; scroll-snap-align: center; min-width: 84px; min-height: 64px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); font: inherit; font-family: var(--uf); color: var(--body); display: grid; place-items: center; gap: 2px; line-height: 1.25; padding: 8px 12px; cursor: pointer; position: relative; }
 .daytabs button b { font-family: var(--hf); font-size: 16.5px; font-weight: 700; color: var(--ink); }
-.daytabs button span { font-size: 12.5px; color: var(--muted); }
+.daytabs button span { font-size: 13.5px; color: var(--muted); }
 .daytabs button.today { border: 2px solid var(--gold); }
 .daytabs button.on { background: var(--band); border-color: var(--band); box-shadow: 0 8px 18px rgba(15,46,42,.2); }
 .daytabs button.on b { color: var(--cream); }
@@ -705,3 +705,18 @@ body:focus { outline: none; }
 .lib.searching :is(#todayBand, #cardBand, #contBand, #teaserBand) { display: none !important; }
 .lib.searching #latest .sub { display: none; }
 .lib.searching :is(#latest, #inBand) { padding-top: 30px; }
+
+/* ===== تحسينات القراءة واللمس (ديسمبر ٢٠٢٥) =====
+   مقاس السطر: نص الدرس كان يبلغ ١١٠ حرفًا في السطر على الحاسوب، وهو أطول مما تريح
+   متابعته العين؛ فحُدَّ عرض فقرات المتن وحدها، وتُركت الجداول والصور على عرضها. */
+.prose > :is(p, ul, ol, blockquote, h2, h3, h4) { max-width: 640px; }
+
+/* أهداف اللمس: روابط صغيرة الارتفاع (فتات الطريق، روابط التذييل، «افتح السلسلة»)
+   تُوسَّع منطقة لمسها بحشوة يقابلها هامش سالب، فلا يتغيّر شيء في التخطيط. */
+:is(.crumbs, footer .flinks, .hero-crumbs) a, a.go {
+  display: inline-block; padding: 11px 4px; margin: -11px -4px;
+}
+@media (max-width: 640px) {
+  /* في الهاتف تُعطى روابط قوائم الدروس والسلاسل ارتفاعًا كافيًا للإصبع */
+  :is(.points li a, .lrow h3 a, .scard h3 a) { display: block; padding: 7px 0; margin: -7px 0; }
+}

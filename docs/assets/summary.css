@@ -36,7 +36,7 @@
 .sheet td:first-child { font-family: var(--hf); font-weight: 600; color: var(--s-ink); width: 36%; padding-inline-end: 8px; }
 .sheet tr:last-child td { border-bottom: 0; }
 .sheet .sh-note { color: var(--s-muted); font-size: 10.6px; margin: 4px 0 0; line-height: 1.55; }
-.sheet .ayah { font-size: 1.15em; line-height: 1.6; }
+.sheet .ayah { font-size: 1.15em; line-height: 1.6; color: var(--s-ink); }
 .sheet .jam { background: var(--s-goldl); border-radius: 12px; padding: 10px 18px 12px; color: var(--s-ink); }
 .sheet .jam h4 { margin: 0 0 2px; font-family: var(--hf); font-weight: 600; font-size: 15px; }
 .sheet .jam p { margin: 0; font-family: var(--af); font-size: 15.5px; line-height: 1.85; }
