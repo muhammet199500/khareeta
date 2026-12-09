@@ -480,7 +480,7 @@ def bar(lang, depth, other):
     olabel = 'Türkçe' if lang == 'ar' else 'العربية'
     return f'''<header class="bar"><div class="wrap">
   <a class="brand" href="{home_of(lang, depth)}"><img src="{root_up(lang, depth)}media/logo.webp" alt="{E(s['brand'])}"><span>{E(s['brand'])}</span></a>
-  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}">{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series">{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth)}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}">{olabel}</a></nav>
+  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}">{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series">{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth)}{hadith_link(lang, depth)}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}">{olabel}</a></nav>
 </div></header>
 '''
 
@@ -489,6 +489,11 @@ TASK_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 def tasks_link(lang, depth):
     if not HAS_TASKS: return ''
     return f'<a class="tasks-nav" href="{home_of(lang, depth)[:-len("index.html")]}tasks.html">{TASK_I}{E(TS[lang]["nav"])}</a>'
+
+HAD_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>'
+
+def hadith_link(lang, depth):
+    return f'<a class="tasks-nav had-nav" href="{home_of(lang, depth)[:-len("index.html")]}hadith.html">{HAD_I}{E(HAD[lang]["nav"])}</a>'
 
 def root_up(lang, depth):
     return up(depth)
@@ -1759,6 +1764,86 @@ def write_app_files():
 
 from privacy import PRIVACY, UPDATED as PRIV_UPDATED
 
+# ------------------------------------------------------------------ الباحث الحديثي
+# صفحة مستقلة يتحقق الطالب فيها من صحة الحديث قبل نشره، عبر بحث الموسوعة الحديثية
+# في موقع الدرر السنية (dorar.net). البحث يفتح في الموقع نفسه، فلا تُخزَّن عندنا نتائج.
+HAD = {
+ 'ar': dict(nav='الباحث الحديثي', title='الباحث الحديثي',
+   sub='تحقَّق من صحة الحديث قبل أن تنشره أو تستدلَّ به.',
+   lead='اكتب طرفًا من الحديث أو كلمةً منه، ثم ابحث. يفتح البحث في الموسوعة الحديثية لموقع الدرر السنية، '
+        'فتجد الحديث ومَن أخرجه ودرجته عند أهل العلم.',
+   ph='اكتب طرفًا من الحديث…', btn='ابحث في الموسوعة الحديثية',
+   open='فتح الموسوعة الحديثية', empty='اكتب شيئًا تبحث عنه أولًا.',
+   adab='آدابٌ قبل النشر', adabs=[
+     'لا تنسب إلى النبي صلى الله عليه وسلم شيئًا لم تتحقق منه؛ فالكذب عليه ليس كالكذب على غيره.',
+     'إن لم تجد الحديث فلا تحكم بوضعه، بل اسأل أهل العلم؛ فعدم الوجود في موضع ليس عدمًا في كل موضع.',
+     'انقل درجة الحديث كما قالها العالم، ولا تختر منها ما يوافق هواك.',
+   ],
+   srcT='عن هذه الخدمة', src='الموسوعة الحديثية والبحث فيها من عمل مؤسسة الدرر السنية، '
+        'ولها الفضل فيه. وموقعنا لا يحفظ ما تبحث عنه ولا يرسله إلى غيرها.'),
+ 'tr': dict(nav='Hadis arama', title='Hadis arama',
+   sub='Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.',
+   lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz, sonra ara. Arama, Dorar es-Seniyye sitesinin '
+        'Hadis Ansiklopedisi\'nde açılır; orada hadisi, onu rivayet edeni ve ilim ehlinin verdiği dereceyi bulursun.',
+   ph='Hadisin bir bölümünü yaz…', btn='Hadis Ansiklopedisi\'nde ara',
+   open='Hadis Ansiklopedisi\'ni aç', empty='Önce aramak istediğin bir şey yaz.',
+   adab='Paylaşmadan önceki edepler', adabs=[
+     'Doğrulamadığın bir sözü Peygamber sallallahu aleyhi ve selleme nispet etme; ona yalan söylemek başkasına yalan söylemek gibi değildir.',
+     'Hadisi bulamazsan uydurma olduğuna hükmetme, ilim ehline sor; bir yerde bulunmaması her yerde yok olması değildir.',
+     'Hadisin derecesini âlimin söylediği gibi naklet, içinden hevâna uyanı seçme.',
+   ],
+   srcT='Bu hizmet hakkında', src='Hadis Ansiklopedisi ve içindeki arama, Dorar es-Seniyye kurumunun '
+        'eseridir; fazilet onlara aittir. Sitemiz aradığın şeyi saklamaz ve başkasına göndermez.'),
+}
+
+DORAR_SEARCH = 'https://dorar.net/hadith/search?q='
+
+def page_hadith(lang):
+    s, H = S[lang], HAD[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
+    other = 'tr/hadith.html' if lang == 'ar' else '../hadith.html'
+    adabs = ''.join(f'<li>{E(x)}</li>' for x in H['adabs'])
+    return head(lang, f'{H["title"]} · {s["brand"]}', depth, H['sub']) + bar(lang, depth, other) + f'''<main id="main">
+<section class="phead">{ORN}<div class="wrap">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><span>{E(H['title'])}</span></nav>
+  <h1>{E(H['title'])}</h1><p>{E(H['sub'])}</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="hadcard">
+    <p class="hadlead">{E(H['lead'])}</p>
+    <form class="hadform" id="hadForm" action="{DORAR_SEARCH}" method="get" target="_blank" rel="noopener">
+      <label class="vh" for="hadQ">{E(H['ph'])}</label>
+      <input id="hadQ" name="q" type="search" autocomplete="off" placeholder="{E(H['ph'])}">
+      <button class="btn" type="submit">{E(H['btn'])}</button>
+    </form>
+    <p class="hadmsg" id="hadMsg" role="status" hidden>{E(H['empty'])}</p>
+    <p class="hadalt"><a href="https://dorar.net/hadith" target="_blank" rel="noopener">{E(H['open'])}</a></p>
+  </div>
+  <article class="prose hadnote">
+    <h2>{E(H['adab'])}</h2>
+    <ol>{adabs}</ol>
+    <h2>{E(H['srcT'])}</h2>
+    <p>{E(H['src'])}</p>
+  </article>
+</div></section>
+</main>
+''' + footer(lang, depth) + f'''<script>
+(function () {{
+  var f = document.getElementById('hadForm'), q = document.getElementById('hadQ'), m = document.getElementById('hadMsg');
+  if (!f || !q) return;
+  f.addEventListener('submit', function (e) {{
+    var v = q.value.trim();
+    if (!v) {{ e.preventDefault(); m.hidden = false; q.focus(); return; }}
+    m.hidden = true;
+    e.preventDefault();
+    window.open({json.dumps(DORAR_SEARCH)} + encodeURIComponent(v), '_blank', 'noopener');
+  }});
+}})();
+</script>
+<script src="{u}assets/site.js"></script>
+</body>
+</html>
+'''
+
 def page_privacy(lang):
     s, P = S[lang], PRIVACY[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
     other = 'tr/privacy.html' if lang == 'ar' else '../privacy.html'
@@ -2107,6 +2192,7 @@ def build():
     for X in SERIES:
         if X['status'] == 'live': w(X['page'], page_series('ar', X)); w('tr/' + X['page'], page_series('tr', X))
     w('tasks.html', page_tasks('ar')); w('tr/tasks.html', page_tasks('tr'))
+    w('hadith.html', page_hadith('ar')); w('tr/hadith.html', page_hadith('tr'))
     w('_test.html', page_test())
     w('privacy.html', page_privacy('ar')); w('tr/privacy.html', page_privacy('tr'))
     w('cards.html', page_cards('ar')); w('tr/cards.html', page_cards('tr'))
@@ -2140,7 +2226,7 @@ def build():
     urls = ''.join(f'  <url><loc>{SITE}{p[:-10] if p.endswith("index.html") else p}</loc></url>\n' for p in pages)
     w('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     w('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
-    # حاجز أمني (حادثة SEC-2026-12-08-01): لا بيان شخصي ولا سرّ في المخرجات المنشورة ولا في المتتبَّع
+    # حاجز أمني: لا بيان شخصي ولا سرّ في المخرجات المنشورة ولا في المتتبَّع
     if check_private.run() != 0:
         raise SystemExit('البناء أُوقف: راجع ما طبعه الحاجز الأمني أعلاه.')
     print('built', OUT)
