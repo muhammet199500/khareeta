@@ -170,12 +170,14 @@
   function mt(dlang) { return last && last.match && dlang === last.qlang ? last.match : null; }
 
   // e = {id, ar, tr}؛ weak = وردت الكلمات في الشرح فقط: لا درجة ولا متن، ويُفتح الشرح
-  function card(e, hit, weak, n) {
-    var ar = e.ar, tr = e.tr, useTr = lang === 'tr' && !!tr, main = useTr ? tr : (ar || tr);
+  function card(e, hit, weak, n, view) {
+    var ar = e.ar, tr = e.tr, useTr = view ? view === 'tr' && !!tr : lang === 'tr' && !!tr, main = useTr ? tr : (ar || tr);
     if (!main) return null;
     var dlang = useTr ? 'tr' : 'ar';
     var gc = gcls(main.grade, dlang), c = el('article', weak ? 'hadcard-r weak' : 'hadcard-r ' + gc);
     c.setAttribute('data-id', e.id);
+    // ترجمة تركية معروضة في الصفحة العربية: تُكتب من اليسار إلى اليمين
+    if (useTr && lang === 'ar') { c.setAttribute('lang', 'tr'); c.setAttribute('dir', 'ltr'); }
     if (weak) c.setAttribute('data-state', 'in-explanation');
     else if (hit && hit.partial) c.setAttribute('data-state', 'approximate');
 
@@ -396,11 +398,12 @@
   var T = {
     ar: {
       today: 'حديث اليوم', cont: 'تابع القراءة', read: 'اقرأ الحديث', openRead: 'اقرأ',
-      all: 'جميع الأحاديث', allSub: function (n) { return 'عدد الأحاديث: ' + n + '، بترتيب المصدر'; },
+      all: 'جميع الأحاديث', allSub: function (n) { return 'عدد الأحاديث: ' + n; },
       cats: 'أبواب الموسوعة', catsSub: 'بتصنيف موسوعة الأحاديث النبوية المترجمة نفسها',
       catsNone: 'تصنيفات المصدر لم تُضَف بعد. تصفّح جميع الأحاديث الآن.', catMissing: 'هذا الباب غير موجود.', listH: 'أحاديث هذا الباب',
       sub: 'الأبواب الفرعية', inCat: function (n) { return 'عدد الأحاديث: ' + n; }, showAll: function (n) { return 'عرض أحاديث هذا الباب كلها (' + n + ')'; },
       back: 'رجوع', browse: 'التصفح', pos: function (i, n) { return i + ' من ' + n; },
+      trans: 'الترجمة التركية', transBack: 'النص العربي', noTrans: 'لا توجد ترجمة تركية لهذا الحديث في المصدر.',
       prev: 'السابق', next: 'التالي', fav: 'احفظ', faved: 'محفوظ', copy: 'انسخ', copied: 'نُسخ الحديث مع درجته وتخريجه',
       copyFail: 'تعذّر النسخ. حدِّد النص وانسخه يدويًا.',
       favH: 'المفضلة', favEmpty: 'لم تحفظ حديثًا بعد. اضغط «احفظ» في أي حديث ليظهر هنا.',
@@ -412,11 +415,12 @@
     },
     tr: {
       today: 'Günün hadisi', cont: 'Okumaya devam edin', read: 'Hadisi okuyun', openRead: 'Oku',
-      all: 'Bütün hadisler', allSub: function (n) { return 'Kaynaktaki sırayla ' + n + ' hadis'; },
+      all: 'Bütün hadisler', allSub: function (n) { return n + ' hadis'; },
       cats: 'Ansiklopedinin bölümleri', catsSub: 'Tercüme Edilmiş Hadisler Ansiklopedisi\'nin kendi tasnifiyle',
       catsNone: 'Kaynağın tasnifi henüz eklenmedi. Şimdilik bütün hadislere göz atabilirsiniz.', catMissing: 'Bu bölüm bulunamadı.', listH: 'Bu bölümün hadisleri',
       sub: 'Alt bölümler', inCat: function (n) { return n + ' hadis'; }, showAll: function (n) { return 'Bu bölümün bütün hadislerini göster (' + n + ')'; },
       back: 'Geri', browse: 'Göz at', pos: function (i, n) { return i + ' / ' + n; },
+      trans: 'Arapça aslı', transBack: 'Türkçe çevirisi', noTrans: 'Bu hadisin Arapça aslı yüklenemedi.',
       prev: 'Önceki', next: 'Sonraki', fav: 'Kaydet', faved: 'Kaydedildi', copy: 'Kopyala', copied: 'Hadis, derecesi ve tahriciyle kopyalandı',
       copyFail: 'Kopyalanamadı. Metni seçip elle kopyalayın.',
       favH: 'Kaydedilenler', favEmpty: 'Henüz hadis kaydetmediniz. Bir hadiste «Kaydet»e bastığınızda burada görünür.',
@@ -443,6 +447,7 @@
   var ICON = {
     bm: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>',
     bmOn: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>',
+    lang: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.6 5.5 7M11 5c-.8 3.4-3.2 6.4-6.5 8"/><path d="M12.5 20l4-9 4 9M14 17h5"/></svg>',
     copy: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
     chevS: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
     chevE: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
@@ -460,8 +465,8 @@
   }
 
   // ------------------------------------------------ النسخ: النص والدرجة والتخريج والمصدر، كما وردت
-  function copyText(e) {
-    var useTr = lang === 'tr' && !!e.tr, d = useTr ? e.tr : (e.ar || e.tr), dl = useTr ? 'tr' : 'ar', parts = [d.title, '', d.hadith_text];
+  function copyText(e, view) {
+    var useTr = (view || lang) === 'tr' && !!e.tr, d = useTr ? e.tr : (e.ar || e.tr), dl = useTr ? 'tr' : 'ar', parts = [d.title, '', d.hadith_text];
     if (useTr) { var arT = e.ar ? e.ar.hadith_text : e.tr.hadith_text_ar; if (arT) parts.push('', arT); }
     parts.push('', T.gradeL + ': ' + d.grade, T.takhrijL + ': ' + d.takhrij, '', T.srcL);
     var href = safeLink(d, dl); if (href) parts.push(href);
@@ -632,10 +637,32 @@
       var bk = el('a', 'hadback', ctxName(ctx)); bk.href = ctxBack(ctx); bk.insertAdjacentHTML('afterbegin', PREV_I); bar.appendChild(bk);
       if (i >= 0) bar.appendChild(el('span', 'pos', T.pos(i + 1, ids.length)));
       box.appendChild(bar);
-      var cd = card(e, null, false, 0); if (cd) { cd.classList.add('hadread'); box.appendChild(cd); }
+      // الحديث بلغة الصفحة، ويمكن عرضه باللغة الأخرى في مكانه دون مغادرة الصفحة (يُحمَّل ملفها عند أول طلب)
+      var other = lang === 'ar' ? 'tr' : 'ar', view = lang, cd = null;
       var acts = el('div', 'hadacts'); acts.appendChild(favBtn(id));
-      var cp = iconBtn('hadcopy', ICON.copy, T.copy); cp.onclick = function () { doCopy(copyText(e)); }; acts.appendChild(cp);
-      if (cd) cd.insertBefore(acts, cd.querySelector('details') || null);
+      var cp = iconBtn('hadcopy', ICON.copy, T.copy); cp.onclick = function () { doCopy(copyText(e, view)); }; acts.appendChild(cp);
+      var tb = iconBtn('hadtrans', ICON.lang, T.trans); acts.appendChild(tb);
+      var tnote = el('p', 'hint hadtnote'); tnote.hidden = true;
+      function paint() {
+        var nc = card(e, null, false, 0, view); if (!nc) return;
+        nc.classList.add('hadread');
+        if (cd) cd.replaceWith(nc); else box.appendChild(nc);
+        cd = nc; cd.insertBefore(tnote, cd.querySelector('details') || null); cd.insertBefore(acts, tnote);
+        tb.querySelector('span').textContent = view === lang ? T.trans : T.transBack;
+        if (view !== lang) tb.setAttribute('data-on', ''); else tb.removeAttribute('data-on');
+      }
+      tb.onclick = function () {
+        tnote.hidden = true;
+        if (view !== lang) { view = lang; paint(); return; }
+        tb.disabled = true;
+        call('docs', { ids: [id], need: [other] }).then(function (rr) {
+          tb.disabled = false;
+          var d = rr[0] && rr[0][other];
+          if (!d) { tnote.textContent = T.noTrans; tnote.hidden = false; return; }
+          e[other] = d; view = other; paint();
+        }).catch(function () { tb.disabled = false; tnote.textContent = T.noTrans; tnote.hidden = false; });
+      };
+      paint();
       var nav = el('nav', 'hadpn'); nav.setAttribute('aria-label', T.prev + ' / ' + T.next);
       // السابق والتالي يستبدلان موضع القراءة في السجلّ، فزرّ الرجوع يعيد إلى القائمة لا إلى كل حديث قُرئ
       function pn(j, label, icon, cls) {
