@@ -1023,3 +1023,203 @@ body:focus { outline: none; }
   /* في الهاتف تُعطى روابط قوائم الدروس والسلاسل ارتفاعًا كافيًا للإصبع */
   :is(.points li a, .lrow h3 a, .scard h3 a, .open h3 a) { display: block; padding: 7px 0; margin: -7px 0; }
 }
+
+/* ================================================================
+   الهوية الجديدة للمنصة — مطبَّقة أولًا على صفحة الباحث الحديثي (body.hx).
+   ألوان «المكتبة العلمية» وخطوطها: Readex Pro للواجهة، Noto Naskh Arabic للعناوين العربية،
+   EB Garamond للعناوين التركية، Amiri للمتون. كل ما هنا تحت .hx فلا يمسّ بقية الصفحات.
+   ================================================================ */
+body.hx {
+  --hx-bg: #F4F1E8; --hx-ink: #1F2A26; --hx-mu: #5E6863; --hx-card: #FBFAF5; --hx-card2: #F6F1E4; --hx-line: #E2DCCC;
+  --hx-deep: #43331F; --hx-pill: #2B2925; --hx-pillOn: #F4F1E8; --hx-pillOnInk: #2B2925; --hx-pshadow: rgba(40,46,36,0.18);
+  --hx-acc: #1F5A45; --hx-accBg: #E3EFE8; --hx-accLine: #BFD8CB; --hx-hasan: #7A5A1E; --hx-hasanBg: #F3E8D0;
+  --hx-chip: #EFEADC; --hx-chipInk: #4A4F49; --hx-mark: #F3E1B4; --hx-markInk: #5A3E10;
+  --hx-seg: #ECE7DA; --hx-segOn: #FBFAF5; --hx-segInk: #5E6863; --hx-field: #FFFFFF; --hx-fieldBd: #DDD5C2;
+  --hx-matn: #2A2216; --hx-paper: #FFFDF7; --hx-day: #1F5A45; --hx-shadow: 0 10px 24px rgba(40,35,20,0.10);
+  --hx-ui: 'Readex Pro', 'Noto Sans Arabic', system-ui, sans-serif; --hx-h: 'Noto Naskh Arabic', 'Amiri', serif;
+  background: var(--hx-bg); color: var(--hx-ink); font-family: var(--hx-ui);
+}
+html[lang=tr] body.hx { --hx-h: 'EB Garamond', Georgia, serif; }
+:root[data-theme=dark] body.hx {
+  --hx-bg: #121310; --hx-ink: #EDE8DC; --hx-mu: #A9A496; --hx-card: #1B1B16; --hx-card2: #211F19; --hx-line: #2E2C25;
+  --hx-deep: #EDE8DC; --hx-pill: #2A2922; --hx-pillOn: #E4D7BD; --hx-pillOnInk: #16130C; --hx-pshadow: rgba(0,0,0,0.45);
+  --hx-acc: #A9D3BC; --hx-accBg: rgba(169,211,188,0.12); --hx-accLine: rgba(169,211,188,0.35); --hx-hasan: #D9BE86; --hx-hasanBg: rgba(217,190,134,0.12);
+  --hx-chip: #26241D; --hx-chipInk: #CFC8B8; --hx-mark: rgba(232,207,158,0.24); --hx-markInk: #F1DDB0;
+  --hx-seg: #1B1B16; --hx-segOn: #2B2A22; --hx-segInk: #A9A496; --hx-field: #1B1B16; --hx-fieldBd: #3A372E;
+  --hx-matn: #EFE7D4; --hx-paper: #1E1C16; --hx-day: #123C30; --hx-shadow: 0 10px 24px rgba(0,0,0,0.4);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) body.hx {
+  --hx-bg: #121310; --hx-ink: #EDE8DC; --hx-mu: #A9A496; --hx-card: #1B1B16; --hx-card2: #211F19; --hx-line: #2E2C25;
+  --hx-deep: #EDE8DC; --hx-pill: #2A2922; --hx-pillOn: #E4D7BD; --hx-pillOnInk: #16130C; --hx-pshadow: rgba(0,0,0,0.45);
+  --hx-acc: #A9D3BC; --hx-accBg: rgba(169,211,188,0.12); --hx-accLine: rgba(169,211,188,0.35); --hx-hasan: #D9BE86; --hx-hasanBg: rgba(217,190,134,0.12);
+  --hx-chip: #26241D; --hx-chipInk: #CFC8B8; --hx-mark: rgba(232,207,158,0.24); --hx-markInk: #F1DDB0;
+  --hx-seg: #1B1B16; --hx-segOn: #2B2A22; --hx-segInk: #A9A496; --hx-field: #1B1B16; --hx-fieldBd: #3A372E;
+  --hx-matn: #EFE7D4; --hx-paper: #1E1C16; --hx-day: #123C30; --hx-shadow: 0 10px 24px rgba(0,0,0,0.4); } }
+
+/* الشريط العلوي: أخضر عميق بخط ذهبي، كرئيسية الهوية الجديدة */
+body.hx .bar { background: #0F2E2A; color: #F7F3EA; border-bottom: 0; box-shadow: inset 0 -3px 0 #D9B26A; }
+body.hx .bar .wrap { min-height: 72px; }
+body.hx .brand { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 19px; color: #D9B26A; }
+body.hx .bar nav a { color: rgba(244,241,232,0.86); font-family: var(--hx-ui); border-radius: 20px; }
+body.hx .bar nav a:hover { background: rgba(244,241,232,0.10); color: #F7F3EA; }
+body.hx .bar nav a.tasks-nav { background: transparent; color: rgba(244,241,232,0.86); font-weight: 500; }
+body.hx .bar nav a.had-nav { background: #F4F1E8; color: #2B2925; font-weight: 600; }
+body.hx .bar nav .tbtn { color: #F7F3EA; }
+body.hx .bar nav .tbtn:hover { background: rgba(244,241,232,0.10); color: #fff; }
+body.hx .bar nav a.lang { border: 1.5px solid #D9B26A; color: #F7F3EA; border-radius: 20px; }
+body.hx .bar nav a.lang:hover { background: #D9B26A; color: #0F2E2A; }
+
+/* العنوان والتبويبات */
+body.hx .band { padding-top: clamp(18px, 3vw, 40px); }
+body.hx .hxhead h1 { margin: 0; font-family: var(--hx-h); font-size: clamp(34px, 4vw, 44px); font-weight: 700; line-height: 1.3; color: var(--hx-deep); }
+body.hx .hxhead p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.7; color: var(--hx-mu); }
+body.hx .hadtabs { max-width: 520px; margin: 18px 0 0; padding: 4px; gap: 4px; border: 0; border-radius: 26px; background: var(--hx-seg); }
+body.hx .hadtabs a { min-height: 44px; border-radius: 22px; font-family: var(--hx-ui); font-weight: 500; font-size: 14.5px; color: var(--hx-segInk); }
+body.hx .hadtabs a[aria-current=page] { background: var(--hx-segOn); color: var(--hx-ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+/* حقل البحث: كبسولة واحدة فيها الزر */
+body.hx .hadcard { background: none; border: 0; padding: 0; margin-top: 16px; }
+body.hx .hadlead { display: none; }
+body.hx .hadform { max-width: 720px; margin: 0; flex-wrap: nowrap; gap: 8px; height: 58px; padding-block: 0; padding-inline: 18px 6px; border-radius: 30px;
+  background: var(--hx-field); border: 1px solid var(--hx-fieldBd); box-shadow: var(--hx-shadow); }
+body.hx .hadform::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--hx-mu);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat; }
+body.hx .hadform input { flex: 1 1 auto; min-height: 0; height: 100%; padding: 0; border: 0; background: transparent; box-shadow: none; font-family: var(--hx-ui); font-size: 16px; color: var(--hx-ink); }
+body.hx .hadform input:focus { box-shadow: none; }
+body.hx .hadform:focus-within { border-color: var(--hx-acc); box-shadow: 0 0 0 1px var(--hx-acc), var(--hx-shadow); }
+body.hx .hadform .btn:not(.ghost):not(.dark):not(.line) { width: auto; min-height: 0; height: 46px; padding: 0 22px; border: 0; border-radius: 23px; background: var(--hx-acc); color: var(--hx-bg); font-family: var(--hx-ui); font-weight: 600; font-size: 15px; }
+body.hx .hadmsg { color: var(--hx-mu); font-family: var(--hx-ui); }
+
+/* حديث اليوم: صورة الكتاب على الرحل، والنص فوق التدرّج الأخضر */
+body.hx .hadtop { gap: 12px; margin-top: 18px; max-width: 820px; }
+body.hx .hadday { position: relative; min-height: 190px; padding: 22px 20px; border-radius: 22px; color: #F7F3E8; box-shadow: 0 12px 28px rgba(15,46,42,0.22);
+  background: linear-gradient(to left, rgba(15,46,38,0.96) 0%, rgba(15,46,38,0.86) 56%, rgba(15,46,38,0.05) 100%), url(hadith-day-ar.jpg) left center / cover, var(--hx-day); }
+html[lang=tr] body.hx .hadday { background: linear-gradient(to right, rgba(15,46,38,0.96) 0%, rgba(15,46,38,0.86) 56%, rgba(15,46,38,0.05) 100%), url(hadith-day-tr.jpg) right center / cover, var(--hx-day); }
+body.hx .hadday > span { max-width: 70%; }
+body.hx .hadday .k { color: #E8CF9E; opacity: 1; font-family: var(--hx-ui); }
+body.hx .hadday .t { font-family: var(--hx-h); font-size: 19px; line-height: 1.6; font-weight: 700; }
+html[lang=tr] body.hx .hadday .t { font-family: var(--hx-ui); font-size: 18px; }
+body.hx .hadday .g { color: rgba(247,243,232,0.82); opacity: 1; font-family: var(--hx-ui); }
+body.hx .hadday .go { margin-top: 8px; height: 40px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 20px; background: #F7F3E8; color: #123C30; font-family: var(--hx-ui); }
+/* الوضع الداكن: الصورة نفسها بتدرّج أعمق (قاعدة .hadday الداكنة القديمة أعلى أولوية، فتُعاد هنا) */
+:root[data-theme=dark] body.hx .hadday { color: #F7F3E8; background: linear-gradient(to left, rgba(10,30,24,0.97) 0%, rgba(10,30,24,0.88) 56%, rgba(10,30,24,0.15) 100%), url(hadith-day-ar.jpg) left center / cover, var(--hx-day); }
+html[lang=tr]:root[data-theme=dark] body.hx .hadday { background: linear-gradient(to right, rgba(10,30,24,0.97) 0%, rgba(10,30,24,0.88) 56%, rgba(10,30,24,0.15) 100%), url(hadith-day-tr.jpg) right center / cover, var(--hx-day); }
+:root[data-theme=dark] body.hx .hadday .go { background: #F7F3E8; color: #123C30; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) body.hx .hadday { color: #F7F3E8; background: linear-gradient(to left, rgba(10,30,24,0.97) 0%, rgba(10,30,24,0.88) 56%, rgba(10,30,24,0.15) 100%), url(hadith-day-ar.jpg) left center / cover, var(--hx-day); }
+  html[lang=tr]:root:not([data-theme=light]) body.hx .hadday { background: linear-gradient(to right, rgba(10,30,24,0.97) 0%, rgba(10,30,24,0.88) 56%, rgba(10,30,24,0.15) 100%), url(hadith-day-tr.jpg) right center / cover, var(--hx-day); }
+  :root:not([data-theme=light]) body.hx .hadday .go { background: #F7F3E8; color: #123C30; } }
+body.hx .hadcont { border-radius: 18px; background: var(--hx-card); border-color: var(--hx-line); color: var(--hx-ink); }
+body.hx .hadcont .k { color: var(--hx-acc); font-family: var(--hx-ui); }
+body.hx .hadcont .t { font-family: var(--hx-h); }
+html[lang=tr] body.hx .hadcont .t { font-family: var(--hx-ui); }
+
+/* نتائج البحث */
+body.hx .hadrh { font-family: var(--hx-ui); font-weight: 600; color: var(--hx-ink); }
+body.hx .hadout > .hint, body.hx .hadsechd small { color: var(--hx-mu); }
+body.hx .hadsechd { font-family: var(--hx-ui); color: var(--hx-ink); }
+body.hx .hadcard-r { background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 20px; padding: 18px 18px 14px; }
+body.hx .hadcard-r.g-ok, body.hx .hadcard-r.g-warn { border-inline-start-color: var(--hx-line); }
+body.hx .hadcard-r.weak { background: var(--hx-card2); }
+body.hx .hadcard-r h3 { font-family: var(--hx-h); font-size: 18px; font-weight: 700; line-height: 1.65; color: var(--hx-ink); }
+html[lang=tr] body.hx .hadcard-r h3:not([lang=ar]) { font-family: var(--hx-ui); }
+body.hx .hadcard-r .badge { font-family: var(--hx-ui); border: 0; border-radius: 12px; padding: 2px 10px; background: var(--hx-chip); color: var(--hx-chipInk); }
+body.hx .hadcard-r .badge.grade.g-ok { background: var(--hx-accBg); color: var(--hx-acc); }
+body.hx .hadcard-r .badge.grade.g-warn { background: var(--hx-hasanBg); color: var(--hx-hasan); }
+body.hx .hadcard-r .badge.where { background: transparent; color: var(--hx-mu); padding-inline: 0; }
+body.hx .hadcard-r .badge.where.warn { background: var(--hx-hasanBg); color: var(--hx-hasan); padding-inline: 10px; }
+body.hx .hadcard-r .htext { color: var(--hx-matn); }
+body.hx .hadcard-r summary { font-family: var(--hx-ui); color: var(--hx-acc); }
+body.hx .hadcard-r .expl, body.hx .hadcard-r .hadlist { color: var(--hx-ink); }
+body.hx .hadcard-r .hadsrc a { color: var(--hx-acc); }
+body.hx .hadout mark { background: var(--hx-mark); color: var(--hx-markInk); border-radius: 3px; }
+body.hx .hadacts .btn { height: 40px; min-height: 0; padding: 0 14px; border: 1px solid var(--hx-line); border-radius: 20px; background: transparent; color: var(--hx-ink); font-family: var(--hx-ui); font-weight: 500; font-size: 13.5px; box-shadow: none; }
+body.hx .hadacts .btn[data-on] { background: var(--hx-accBg); color: var(--hx-acc); border-color: var(--hx-accLine); }
+body.hx .hadacts .hadopen { background: var(--hx-acc); color: var(--hx-bg); border-color: var(--hx-acc); }
+body.hx .hadempty, body.hx .haddorar { border-radius: 20px; background: var(--hx-card2); border: 1px dashed var(--hx-line); }
+body.hx .hadempty p, body.hx .haddorar p { font-family: var(--hx-ui); color: var(--hx-ink); }
+body.hx .haddorar .btn, body.hx .hadempty .btn, body.hx .hadmore { min-height: 40px; padding: 0 16px; border: 1px solid var(--hx-line); border-radius: 20px; background: transparent; color: var(--hx-ink); font-family: var(--hx-ui); font-weight: 500; font-size: 14px; }
+
+/* التصفح: «جميع الأحاديث» ثم الأبواب قائمة هادئة */
+body.hx .hadvh h2 { font-family: var(--hx-h); color: var(--hx-deep); }
+body.hx .hadvh p, body.hx .hadview > .hint { color: var(--hx-mu); font-family: var(--hx-ui); }
+body.hx .hadview > .hint { background: none; padding: 0; }
+body.hx .hadback { color: var(--hx-acc); font-family: var(--hx-ui); }
+body.hx .hadsub { font-family: var(--hx-ui); color: var(--hx-ink); }
+body.hx .hadcats { display: block; max-width: 820px; }
+body.hx .hadcat { min-height: 58px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--hx-line); border-radius: 0; background: transparent; color: var(--hx-ink); }
+body.hx .hadcat .t { font-family: var(--hx-ui); font-weight: 500; font-size: 16px; }
+body.hx .hadcat .n, body.hx .hadcat svg { color: var(--hx-mu); }
+body.hx .hadcat:hover { border-color: var(--hx-line); background: var(--hx-card2); }
+body.hx .hadcat.hadall { max-width: 820px; min-height: 64px; padding: 0 18px; border: 0; border-radius: 18px; background: var(--hx-accBg); }
+body.hx .hadcat.hadall .t, body.hx .hadcat.hadall .n, body.hx .hadcat.hadall svg { color: var(--hx-acc); }
+body.hx .hadcat.hadall .t { font-weight: 600; font-size: 17px; }
+body.hx .hxcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 4px; font-family: var(--hx-ui); font-size: 13.5px; }
+body.hx .hxcrumbs a { color: var(--hx-acc); text-decoration: none; }
+body.hx .hxcrumbs svg { width: 16px; height: 16px; color: var(--hx-mu); }
+
+/* قوائم الأحاديث: سطر لكل حديث ونقطة بلون الدرجة */
+body.hx .hadlistv { gap: 0; max-width: 820px; }
+body.hx .hadrow { grid-template-columns: 30px minmax(0, 1fr); padding: 14px 4px; border: 0; border-bottom: 1px solid var(--hx-line); border-radius: 0; background: transparent; color: var(--hx-ink); }
+body.hx .hadrow:hover { background: var(--hx-card2); }
+body.hx .hadrow .no { color: var(--hx-mu); }
+body.hx .hadrow .t { font-family: var(--hx-h); font-size: 16.5px; }
+html[lang=tr] body.hx .hadrow .t { font-family: var(--hx-ui); font-size: 15.5px; }
+body.hx .hadrow .g { color: var(--hx-mu); }
+body.hx .hadrow .g::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-inline-end: 6px; border-radius: 4px; background: var(--hx-line); vertical-align: 1px; }
+body.hx .hadrow.g-ok .g { color: var(--hx-mu); }
+body.hx .hadrow.g-ok .g::before { background: var(--hx-acc); }
+body.hx .hadrow.g-warn .g::before { background: var(--hx-hasan); }
+body.hx .hxfav { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--hx-line); }
+body.hx .hxfav .hadrow { flex: 1; min-width: 0; border-bottom: 0; }
+body.hx .hxfav .hxrm { flex: none; width: 40px; height: 40px; border-radius: 20px; border: 1px solid var(--hx-line); background: transparent; color: var(--hx-mu); display: grid; place-items: center; cursor: pointer; }
+body.hx .hxfav .hxrm svg { width: 16px; height: 16px; }
+
+/* صفحة الحديث: ورقة فاتحة، والمتن بخط أميري */
+body.hx .hadrbar .pos { color: var(--hx-mu); font-family: var(--hx-ui); }
+body.hx .hadcard-r.hadread { max-width: 860px; background: var(--hx-paper); border-radius: 24px; padding: clamp(22px, 3vw, 34px); box-shadow: var(--hx-shadow); }
+body.hx .hadcard-r.hadread h3 { font-size: clamp(21px, 2.2vw, 26px); line-height: 1.6; color: var(--hx-deep); }
+body.hx .hadcard-r.hadread .htext.ar { font-size: clamp(21px, 2.2vw, 24px); line-height: 2.05; }
+body.hx .hadcard-r.hadread details { border-top: 1px solid var(--hx-line); padding: 8px 0; margin: 0; }
+body.hx .hadcard-r.hadread summary { font-size: 15.5px; font-weight: 600; color: var(--hx-ink); padding: 6px 0; }
+body.hx .hadpn { border: 1px solid transparent; max-width: 420px; padding: 8px; gap: 8px; border-radius: 32px; background: var(--hx-pill); }
+body.hx .hadpn .btn { min-height: 0; height: 48px; border: 0; border-radius: 24px; background: transparent; color: rgba(244,241,232,0.88); font-family: var(--hx-ui); font-weight: 500; font-size: 14px; }
+body.hx .hadpn .next { background: var(--hx-pillOn); color: var(--hx-pillOnInk); font-weight: 600; }
+
+/* الملاحظات والآداب والنسبة */
+body.hx .hadwide { max-width: 820px; border-top-color: var(--hx-line); }
+body.hx .hadwide h2 { font-family: var(--hx-h); color: var(--hx-deep); }
+body.hx .hadwide p, body.hx .hadcredit { font-family: var(--hx-ui); color: var(--hx-mu); }
+body.hx .hadwide .hadform::before { display: none; }
+/* نموذج الدرر: الحقل والزر في كبسولة واحدة، وعلى الهاتف الضيق يلتف الزر تحت الحقل */
+body.hx .hadwide .hadform .btn { width: auto; flex: none; height: 46px; min-height: 0; padding: 0 16px; border: 1px solid var(--hx-line); border-radius: 23px; background: transparent; color: var(--hx-ink); font-family: var(--hx-ui); font-weight: 500; font-size: 14px; }
+@media (max-width: 560px) {
+  body.hx .hadwide .hadform { flex-wrap: wrap; height: auto; padding: 6px; border-radius: 26px; }
+  body.hx .hadwide .hadform input { flex: 1 1 100%; height: 46px; padding-inline: 14px; }
+  body.hx .hadwide .hadform .btn { flex: 1 1 100%; }
+}
+body.hx .hadadab h2 { font-family: var(--hx-h); color: var(--hx-deep); }
+body.hx .hadadab ol { font-family: var(--hx-ui); }
+body.hx .hadtoast { background: var(--hx-ink); color: var(--hx-bg); border-radius: 22px; font-family: var(--hx-ui); }
+
+/* شريط التنقل السفلي في الهاتف: الرئيسية، السلاسل، الواجبات، الباحث الحديثي */
+body.hx .hxnav { display: none; }
+@media (max-width: 760px) {
+  body.hx .bar nav a:not(.lang), body.hx .bar nav .tbtn { display: none; }
+  body.hx .bar nav .tbtn { display: inline-grid; }
+  body.hx .bar .wrap { min-height: 64px; }
+  body.hx .hxnav { position: fixed; z-index: 30; inset-inline: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 64px; padding: 0 6px; border-radius: 32px;
+    background: var(--hx-pill); box-shadow: 0 14px 30px var(--hx-pshadow); display: grid; grid-template-columns: 1fr 1fr 1fr 1.4fr; align-items: center; }
+  body.hx .hxnav a { height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; font-family: var(--hx-ui); font-size: 12.5px; white-space: nowrap; padding: 0 6px; color: rgba(244,241,232,0.88); text-decoration: none; }
+  body.hx .hxnav a[aria-current=page] { background: var(--hx-pillOn); color: var(--hx-pillOnInk); font-weight: 600; }
+  body.hx { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  body.hx.had-reading .hxnav { display: none; }
+  body.hx.had-reading { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  body.hx .hadpn { position: fixed; z-index: 40; inset-inline: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: none; height: 64px; box-sizing: border-box; padding: 8px; box-shadow: 0 14px 30px var(--hx-pshadow); }
+  body.hx .hadday { min-height: 190px; }
+}
+body.hx .hxcrumbs + .hadvh .hadback { display: none; }
+
+:root[data-theme=dark] body.hx .hadpn, :root[data-theme=dark] body.hx .hxnav { border: 1px solid var(--hx-line); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) body.hx .hadpn, :root:not([data-theme=light]) body.hx .hxnav { border: 1px solid var(--hx-line); } }

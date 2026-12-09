@@ -119,18 +119,15 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
 <link rel="stylesheet" href="../assets/site.css">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dda53286faab4be6aca43215f29dc4b7"}'></script>
 </head>
-<body tabindex="-1">
+<body tabindex="-1" class="hx">
 <a class="skip" href="#main">İçeriğe geç</a>
 <header class="bar"><div class="wrap">
   <a class="brand" href="index.html"><img src="../media/logo.webp" alt="Ve Tevâsav bi’l-Hak"><span>Ve Tevâsav bi’l-Hak</span></a>
   <nav aria-label="Ana sayfa"><a class="hide-s" href="index.html">Ana sayfa</a><a class="hide-s" href="index.html#series">Seriler</a><a class="tasks-nav" href="tasks.html" aria-label="Ödevler" title="Ödevler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span class="nvt">Ödevler</span></a><a class="tasks-nav had-nav" href="hadith.html" aria-label="Hadis arama" title="Hadis arama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="nvt">Hadis arama</span></a><button class="tbtn" id="themeBtn" type="button" aria-label="Gece modu" title="Gece modu" data-dark="Gece modu" data-light="Gündüz modu"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="lang" lang="ar" hreflang="ar" href="../hadith.html">العربية</a></nav>
 </div></header>
 <main id="main">
-<section class="phead"><div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">Ana sayfa</a><span class="sep">›</span><span>Hadis arama</span></nav>
-  <h1>Hadis arama</h1><p>Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.</p>
-</div></section>
 <section class="band"><div class="wrap">
+  <div class="hxhead"><h1>Hadis arama</h1><p>Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.</p></div>
   <nav class="hadtabs" id="hadTabs" aria-label="Hadis arama bölümleri">
     <a href="#search" data-v="search" aria-current="page">Arama</a><a href="#browse" data-v="browse">Göz at</a><a href="#fav" data-v="fav">Kaydedilenler</a>
   </nav>
@@ -150,7 +147,6 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
   <div id="hadVBrowse" class="hadview" hidden></div>
   <div id="hadVFav" class="hadview" hidden></div>
   <div id="hadVRead" class="hadview" hidden></div>
-  <p class="hadnote">Uyarı: Metinler kaynaktan hiçbir değişiklik yapılmadan aktarılmıştır; hadisin lafzı orada kısaltılmış olabilir. Koleksiyon seçmedir, tüm hadis kitaplarını kapsamaz; bir hadisin burada çıkmaması onun sahih olmadığı anlamına gelmez. Bu site fetva veya hadis hükmü vermez; hadisin derecesini kaynakta olduğu gibi aktarır.</p>
   <section class="hadwide">
     <h2>Dorar es-Seniyye&#x27;de genişletilmiş arama</h2>
     <p>Hadisi burada bulamazsan, daha geniş olan Hadis Ansiklopedisi&#x27;nde ara. Arama yeni bir sekmede açılır.</p>
@@ -168,6 +164,7 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
   <p class="hadcredit">Hadisler, açıklamaları, dereceleri, tahricleri, çıkarımları ve kelime anlamları Tercüme Edilmiş Hadisler Ansiklopedisi&#x27;nden (HadeethEnc.com) — veri sürümü v1.71.0, güncelleme 2026-09-20. Genişletilmiş arama Dorar es-Seniyye aracılığıyla.</p>
 </div></section>
 </main>
+<nav class="hxnav" aria-label="Site içinde gezinme"><a href="index.html">Ana sayfa</a><a href="index.html#series">Seriler</a><a href="tasks.html">Ödevler</a><a href="hadith.html" aria-current="page">Hadis arama</a></nav>
 <footer><div class="wrap"><div class="f1"><img src="../media/logo.webp" alt=""><span>Ve Tevâsav bi’l-Hak · Allah’tan faydalı ilim ve salih amel dileriz.</span></div><span class="flinks"><a href="index.html">Ders Kütüphanesi</a><a href="privacy.html">Gizlilik Politikası</a></span></div><div class="wrap app-cta" id="appCta" hidden><button class="btn line" id="installBtn" type="button" hidden>Siteyi telefonunuza uygulama olarak yükleyin</button><button class="btn line" id="iosBtn" type="button" hidden>Siteyi telefonunuza uygulama olarak yükleyin</button></div><dialog id="iosDlg" aria-labelledby="iosDlgT">
   <div class="dbar"><span id="iosDlgT">iPhone’a yükleme</span><button id="iosDlgX" aria-label="×">×</button></div>
   <div class="ios-in"><p>iPhone ve iPad’de yükleme Safari’den üç adımla yapılır:</p><ol class="ios-steps"><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3M8.5 6.5 12 3l3.5 3.5"/><path d="M5 10v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9"/></svg></span><span>Safari’nin Paylaş düğmesine dokunun.</span></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 9v6M9 12h6"/></svg></span><span>Listeden «Ana Ekrana Ekle»yi seçin.</span></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span>«Ekle»ye dokunun; site simgesiyle uygulamalarınız arasına eklenir, tam ekran açılır ve internetsiz çalışır.</span></li></ol><p class="ios-note">Site başka bir tarayıcıda açıksa önce Safari’de açın.</p></div>

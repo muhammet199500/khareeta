@@ -1776,9 +1776,6 @@ HAD = {
    lead='اكتب طرفًا من الحديث أو كلمةً منه.',
    ph='اكتب طرفًا من الحديث…', btn='ابحث',
    tabs=('البحث', 'التصفح', 'المفضلة'), tabsl='أقسام الباحث الحديثي',
-   note='تنبيه: النصوص منقولة من المصدر كما نُشرت دون أي تعديل، وقد يكون لفظ الحديث فيه مختصرًا. '
-        'والمجموعة مختارة وليست كل كتب السنة، فعدم ظهور الحديث لا يعني أنه غير صحيح. '
-        'وهذا الموقع لا يصدر فتاوى ولا أحكامًا على الأحاديث، بل ينقل درجة الحديث كما في المصدر.',
    wideh='البحث الموسَّع في الدرر السنية',
    widep='إن لم تجد الحديث هنا فابحث عنه في الموسوعة الحديثية الأوسع. يفتح البحث في تبويب جديد.',
    wideph='اكتب طرفًا من الحديث…', widebtn='ابحث في الدرر السنية',
@@ -1794,10 +1791,6 @@ HAD = {
    lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz.',
    ph='Hadisin bir bölümünü yaz…', btn='Ara',
    tabs=('Arama', 'Göz at', 'Kaydedilenler'), tabsl='Hadis arama bölümleri',
-   note='Uyarı: Metinler kaynaktan hiçbir değişiklik yapılmadan aktarılmıştır; '
-        'hadisin lafzı orada kısaltılmış olabilir. Koleksiyon seçmedir, tüm hadis kitaplarını kapsamaz; '
-        'bir hadisin burada çıkmaması onun sahih olmadığı anlamına gelmez. Bu site fetva veya hadis hükmü vermez; '
-        'hadisin derecesini kaynakta olduğu gibi aktarır.',
    wideh='Dorar es-Seniyye\'de genişletilmiş arama',
    widep='Hadisi burada bulamazsan, daha geniş olan Hadis Ansiklopedisi\'nde ara. '
          'Arama yeni bir sekmede açılır.',
@@ -1839,12 +1832,16 @@ def page_hadith(lang):
     adabs = ''.join(f'<li>{E(x)}</li>' for x in H['adabs'])
     hv, hd = hadith_version(lang)
     credit = H['credit'].format(v=hv, d=hd)
-    return head(lang, f'{H["title"]} · {s["brand"]}', depth, H['sub']) + bar(lang, depth, other) + f"""<main id="main">
-<section class="phead">{ORN}<div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><span>{E(H['title'])}</span></nav>
-  <h1>{E(H['title'])}</h1><p>{E(H['sub'])}</p>
-</div></section>
+    # الهوية الجديدة للمنصة، مطبَّقة على هذه الصفحة أولًا: الأنماط كلها تحت body.hx فلا تمسّ غيرها
+    home = home_of(lang, depth); root = home[:-len('index.html')]
+    nav = [(home, s['home']), (home + '#series', LIB[lang]['nav']), (root + 'tasks.html', TS[lang]['nav']), (root + 'hadith.html', H['nav'])]
+    hxnav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if i == 3 else ""}>{E(t)}</a>' for i, (h, t) in enumerate(nav))
+    page = head(lang, f'{H["title"]} · {s["brand"]}', depth, H['sub'])
+    assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
+    navl = 'التنقل في الموقع' if lang == 'ar' else 'Site içinde gezinme'
+    return page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx">', 1) + bar(lang, depth, other) + f"""<main id="main">
 <section class="band"><div class="wrap">
+  <div class="hxhead"><h1>{E(H['title'])}</h1><p>{E(H['sub'])}</p></div>
   <nav class="hadtabs" id="hadTabs" aria-label="{E(H['tabsl'])}">
     <a href="#search" data-v="search" aria-current="page">{E(H['tabs'][0])}</a><a href="#browse" data-v="browse">{E(H['tabs'][1])}</a><a href="#fav" data-v="fav">{E(H['tabs'][2])}</a>
   </nav>
@@ -1864,7 +1861,6 @@ def page_hadith(lang):
   <div id="hadVBrowse" class="hadview" hidden></div>
   <div id="hadVFav" class="hadview" hidden></div>
   <div id="hadVRead" class="hadview" hidden></div>
-  <p class="hadnote">{E(H['note'])}</p>
   <section class="hadwide">
     <h2>{E(H['wideh'])}</h2>
     <p>{E(H['widep'])}</p>
@@ -1882,6 +1878,7 @@ def page_hadith(lang):
   <p class="hadcredit">{E(credit)}</p>
 </div></section>
 </main>
+<nav class="hxnav" aria-label="{E(navl)}">{hxnav}</nav>
 """ + footer(lang, depth) + f"""<script src="{u}assets/hadith-core.js"></script>
 <script src="{u}assets/hadith-engine.js"></script>
 <script src="{u}assets/hadith.js"></script>

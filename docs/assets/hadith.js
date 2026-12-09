@@ -39,7 +39,6 @@
       scopeTr: '',
       notr: 'هذا الحديث لا ترجمة تركية له بعد؛ يظهر بالعربية.',
       otherLang: 'بحثتَ بكلمات عربية، فالنتائج من النص العربي.',
-      wmNote: 'معاني الكلمات في المصدر بالعربية فقط.',
     },
     tr: {
       loading: 'Dizin yükleniyor…',
@@ -70,7 +69,6 @@
       scopeTr: 'Türkçe arama yalnızca Türkçe çevirisi olan hadisleri kapsar (%N%). Diğerlerini bulmak için Arapça kelimelerle de deneyin.',
       notr: 'Bu hadisin Türkçe çevirisi henüz yok; Arapça gösteriliyor.',
       otherLang: 'Arapça kelimelerle aradınız; sonuçlar Arapça metinden geliyor.',
-      wmNote: 'Kelime anlamları kaynakta yalnızca Arapçadır.',
     }
   };
   var s = S[lang];
@@ -225,7 +223,7 @@
     if (!weak) {
       if (hasField(dlang, 'benefits')) c.appendChild(lazySection(e.id, dlang, 'benefits', s.benefits, null));
       // معاني الكلمات موجودة في المصدر العربي فقط
-      if (hasField('ar', 'word_meanings')) c.appendChild(lazySection(e.id, 'ar', 'word_meanings', s.wm, lang === 'tr' ? s.wmNote : null));
+      if (hasField('ar', 'word_meanings')) c.appendChild(lazySection(e.id, 'ar', 'word_meanings', s.wm, null));
     }
     var href = safeLink(main, dlang);
     if (href) {
@@ -399,7 +397,7 @@
     ar: {
       today: 'حديث اليوم', cont: 'تابع القراءة', read: 'اقرأ الحديث', openRead: 'اقرأ',
       all: 'جميع الأحاديث', allSub: function (n) { return 'عدد الأحاديث: ' + n; },
-      cats: 'أبواب الموسوعة', catsSub: 'بتصنيف موسوعة الأحاديث النبوية المترجمة نفسها',
+      cats: 'أبواب الموسوعة',
       catsNone: 'تصنيفات المصدر لم تُضَف بعد. تصفّح جميع الأحاديث الآن.', catMissing: 'هذا الباب غير موجود.', listH: 'أحاديث هذا الباب',
       sub: 'الأبواب الفرعية', inCat: function (n) { return 'عدد الأحاديث: ' + n; }, showAll: function (n) { return 'عرض أحاديث هذا الباب كلها (' + n + ')'; },
       back: 'رجوع', browse: 'التصفح', pos: function (i, n) { return i + ' من ' + n; },
@@ -407,7 +405,7 @@
       prev: 'السابق', next: 'التالي', fav: 'احفظ', faved: 'محفوظ', copy: 'انسخ', copied: 'نُسخ الحديث مع درجته وتخريجه',
       copyFail: 'تعذّر النسخ. حدِّد النص وانسخه يدويًا.',
       favH: 'المفضلة', favEmpty: 'لم تحفظ حديثًا بعد. اضغط «احفظ» في أي حديث ليظهر هنا.',
-      favNote: 'المفضلة محفوظة في هذا الجهاز وهذا المتصفح فقط.',
+      favNote: 'المفضلة محفوظة في هذا الجهاز وهذا المتصفح فقط.', unfav: 'إزالة من المفضلة', removed: 'أُزيل من المفضلة',
       notFound: 'هذا الحديث غير موجود في هذه المجموعة.', loading: 'جارٍ التحميل…', more: 'عرض المزيد', failT: 'تعذّر تحميل البيانات. تحقّق من الاتصال وأعد فتح الصفحة.',
       gradeL: 'الدرجة', takhrijL: 'التخريج',
       srcL: 'المصدر: موسوعة الأحاديث النبوية المترجمة (HadeethEnc.com)',
@@ -416,7 +414,7 @@
     tr: {
       today: 'Günün hadisi', cont: 'Okumaya devam edin', read: 'Hadisi okuyun', openRead: 'Oku',
       all: 'Bütün hadisler', allSub: function (n) { return n + ' hadis'; },
-      cats: 'Ansiklopedinin bölümleri', catsSub: 'Tercüme Edilmiş Hadisler Ansiklopedisi\'nin kendi tasnifiyle',
+      cats: 'Ansiklopedinin bölümleri',
       catsNone: 'Kaynağın tasnifi henüz eklenmedi. Şimdilik bütün hadislere göz atabilirsiniz.', catMissing: 'Bu bölüm bulunamadı.', listH: 'Bu bölümün hadisleri',
       sub: 'Alt bölümler', inCat: function (n) { return n + ' hadis'; }, showAll: function (n) { return 'Bu bölümün bütün hadislerini göster (' + n + ')'; },
       back: 'Geri', browse: 'Göz at', pos: function (i, n) { return i + ' / ' + n; },
@@ -424,7 +422,7 @@
       prev: 'Önceki', next: 'Sonraki', fav: 'Kaydet', faved: 'Kaydedildi', copy: 'Kopyala', copied: 'Hadis, derecesi ve tahriciyle kopyalandı',
       copyFail: 'Kopyalanamadı. Metni seçip elle kopyalayın.',
       favH: 'Kaydedilenler', favEmpty: 'Henüz hadis kaydetmediniz. Bir hadiste «Kaydet»e bastığınızda burada görünür.',
-      favNote: 'Kaydedilenler yalnızca bu cihazda ve bu tarayıcıda saklanır.',
+      favNote: 'Kaydedilenler yalnızca bu cihazda ve bu tarayıcıda saklanır.', unfav: 'Kaydedilenlerden çıkar', removed: 'Kaydedilenlerden çıkarıldı',
       notFound: 'Bu hadis bu koleksiyonda yok.', loading: 'Yükleniyor…', more: 'Daha fazla göster', failT: 'Veriler yüklenemedi. Bağlantınızı kontrol edip sayfayı yeniden açın.',
       gradeL: 'Derece', takhrijL: 'Tahric',
       srcL: 'Kaynak: Tercüme Edilmiş Hadisler Ansiklopedisi (HadeethEnc.com)',
@@ -551,12 +549,35 @@
     box.appendChild(ol);
     function more() {
       var to = Math.min(shown + LIST_PAGE, ids.length);
-      for (var i = shown; i < to; i++) { var x = IDX[POS.get(ids[i])]; if (x) ol.appendChild(rowLink(x, ctx, i + 1)); }
+      for (var i = shown; i < to; i++) { var x = IDX[POS.get(ids[i])]; if (x) ol.appendChild(ctx === 'fav' ? favRow(x, i + 1) : rowLink(x, ctx, i + 1)); }
       shown = to;
       if (mb) { mb.remove(); mb = null; }
       if (shown < ids.length) { mb = el('button', 'btn ghost hadmore', T.more); mb.type = 'button'; mb.onclick = more; box.appendChild(mb); }
     }
     more();
+  }
+  // سطر في المفضلة: الحديث، وزر × لإزالته دون فتحه
+  function favRow(x, no) {
+    var w = el('div', 'hxfav'); w.appendChild(rowLink(x, 'fav', no));
+    var b = el('button', 'hxrm'); b.type = 'button'; b.setAttribute('aria-label', T.unfav); b.title = T.unfav;
+    b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>');
+    b.onclick = function () {
+      var all = [].slice.call(V.fav.querySelectorAll('.hxrm')), at = all.indexOf(b);
+      if (isFav(x.id)) toggleFav(x.id); toast(T.removed); renderFav();
+      // يبقى التركيز في القائمة: على زر الإزالة في الموضع نفسه أو الذي قبله، أو على العنوان إن فرغت
+      var nx = V.fav.querySelectorAll('.hxrm'), t = nx[Math.min(at, nx.length - 1)] || V.fav.querySelector('h2');
+      if (t) { if (!t.hasAttribute('tabindex') && t.tagName === 'H2') t.tabIndex = -1; t.focus(); }
+    };
+    w.appendChild(b); return w;
+  }
+  // مسار الباب: التصفح ثم الأبواب الأعلى منه
+  function crumbs(box, c) {
+    var chain = [], p = c.parent, guard = 0;
+    while (p && CAT && guard++ < 12) { var q = CAT.cats.filter(function (x) { return x.id === p; })[0]; if (!q) break; chain.unshift(q); p = q.parent; }
+    var n = el('nav', 'hxcrumbs'); n.setAttribute('aria-label', T.browse);
+    var a0 = el('a', '', T.browse); a0.href = '#browse'; n.appendChild(a0);
+    chain.forEach(function (q) { n.insertAdjacentHTML('beforeend', NEXT_I); var a = el('a', '', q.title); a.href = '#browse/c' + q.id; n.appendChild(a); });
+    box.appendChild(n);
   }
   function head(box, title, sub, backHref) {
     var h = el('div', 'hadvh');
@@ -585,7 +606,6 @@
       var ch = el('h3', 'hadsub', T.cats); box.appendChild(ch);
       var roots = kids(null);
       if (!roots.length) { box.appendChild(el('p', 'hint', T.catsNone)); return; }
-      box.appendChild(el('p', 'hint', T.catsSub));
       var g = el('div', 'hadcats'); roots.forEach(function (c) { g.appendChild(catRow(c)); }); box.appendChild(g);
       return;
     }
@@ -593,6 +613,7 @@
     var c = CAT && CAT.cats.filter(function (x) { return x.id === cid; })[0];
     if (!c || !catN(c)) { head(box, T.browse, T.catMissing, '#browse'); return; }
     var ids = ctxIds('c' + cid), sub = kids(cid);
+    crumbs(box, c);
     head(box, c.title, T.inCat(ids.length), c.parent ? '#browse/c' + c.parent : '#browse');
     if (sub.length) {
       box.appendChild(el('h3', 'hadsub', T.sub));

@@ -6,7 +6,7 @@
    comes from the new publish. Anything not saved yet is fetched from the network (and saved).
    A request that asks for fresh data (cache: 'no-cache' / 'no-store' / 'reload') still goes to the network first.
    Fonts and pictures: saved copy first. Videos are never saved (too large). */
-const VERSION = 'c404ce10665b';
+const VERSION = 'ffd1e419a849';
 const CACHE = 'wt-' + VERSION;
 const PRECACHE = [
  "./",
@@ -23,6 +23,8 @@ const PRECACHE = [
  "assets/fonts/amiri-latin-ext-400-normal.woff2",
  "assets/fonts/amiri-latin-ext-700-normal.woff2",
  "assets/fonts/amiri-quran-arabic-400-normal.woff2",
+ "assets/fonts/eb-garamond-latin-ext-wght-normal.woff2",
+ "assets/fonts/eb-garamond-latin-wght-normal.woff2",
  "assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2",
  "assets/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2",
  "assets/fonts/ibm-plex-sans-arabic-latin-700-normal.woff2",
@@ -32,13 +34,21 @@ const PRECACHE = [
  "assets/fonts/markazi-text-arabic-wght-normal.woff2",
  "assets/fonts/markazi-text-latin-ext-wght-normal.woff2",
  "assets/fonts/markazi-text-latin-wght-normal.woff2",
+ "assets/fonts/noto-naskh-arabic-arabic-wght-normal.woff2",
+ "assets/fonts/noto-naskh-arabic-latin-ext-wght-normal.woff2",
+ "assets/fonts/noto-naskh-arabic-latin-wght-normal.woff2",
  "assets/fonts/noto-sans-arabic-arabic-wght-normal.woff2",
  "assets/fonts/noto-sans-arabic-latin-ext-wght-normal.woff2",
  "assets/fonts/noto-sans-arabic-latin-wght-normal.woff2",
+ "assets/fonts/readex-pro-arabic-wght-normal.woff2",
+ "assets/fonts/readex-pro-latin-ext-wght-normal.woff2",
+ "assets/fonts/readex-pro-latin-wght-normal.woff2",
  "assets/fonts/source-serif-4-latin-ext-wght-normal.woff2",
  "assets/fonts/source-serif-4-latin-wght-normal.woff2",
  "assets/frieze.svg",
  "assets/hadith-core.js",
+ "assets/hadith-day-ar.jpg",
+ "assets/hadith-day-tr.jpg",
  "assets/hadith-engine.js",
  "assets/hadith-worker.js",
  "assets/hadith.js",
