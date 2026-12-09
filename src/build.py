@@ -1212,6 +1212,19 @@ def phead(lang, L, title, sub, crumbs_extra=None):
 </div></section>
 '''
 
+def hx_ihead(lang, L, title, sub, crumb):
+    """رأس صفحات الدرس الداخلية بالهوية الجديدة: فتات خبز (للشاشات الواسعة) + زر رجوع إلى الدرس + العنوان"""
+    s = S[lang]; X, SEC = where_of(L); k = L['num']
+    cr = (f'<a href="../index.html">{E(s["home"])}</a><span class="sep">›</span><a href="../{X["page"]}#{SEC["key"]}">{E(X[lang])}</a><span class="sep">›</span>'
+          f'<a href="index.html">{E(s["lesson"])} {DIG(lang, k)}</a><span class="sep">›</span><span>{E(crumb)}</span>')
+    bk = f'<a class="hxbk" href="index.html">{CHEV}<span>{E(s["lesson"])} {DIG(lang, k)} · {E(L[lang])}</span></a>'
+    return (f'<nav class="crumbs hxcr" aria-label="breadcrumb">{cr}</nav>\n'
+            f'<section class="hxth"><div class="wrap">{bk}<h1>{E(title)}</h1>' + (f'<p>{E(sub)}</p>' if sub else '') + '</div></section>\n')
+
+def hx_body(page):
+    assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
+    return page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxqz hxin">', 1)
+
 LCOV = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/lesson_covers.json', encoding='utf-8'))
 
 LSS = {
@@ -1563,21 +1576,20 @@ def page_qa(lang, L):
         g2 = [dict(q=q, a=a, tf=tf) for q, a, tf in DQ[L['n']]]
         total += len(g2)
         groups += f'<section class="qgroup"><h2>{E(s["qaG2"])}</h2><ol class="qlist">{qa_cards(lang, g2, len(g1) + 1)}</ol></section>'
-    return head(lang, f'{s["qaT"]} · {L[lang]}', depth, image=share_img(lang, L)) + bar(lang, depth, P['other']('qa.html')) + f'<main id="main" data-lesson="{L["n"]}" data-page="qa">\n' + phead(lang, L, s['qaT'], f'{L[lang]} · ' + s['qaS'], s['qaT']) + f'''
-<section class="band"><div class="wrap narrow">
+    return hx_body(head(lang, f'{s["qaT"]} · {L[lang]}', depth, image=share_img(lang, L))) + bar(lang, depth, P['other']('qa.html')) + f'''<main id="main" data-lesson="{L["n"]}" data-page="qa">
+''' + hx_ihead(lang, L, s['qaT'], f'{L[lang]} · ' + s['qaS'], s['qaT']) + f'''<section class="hxtb"><div class="wrap">
   <p class="hint">{E(s['qaHint'])}</p>
   <div class="qa-tools">{fs_ctl(lang)}<span class="count">{E(s['qaCount'].format(n=DIG(lang, total)))}</span><button class="btn line" id="qaAll" type="button">{E(s['qaAll'])}</button></div>
   {groups}
-  <div class="endcta"><p>{E(L[lang])}</p><div style="display:flex;gap:8px;flex-wrap:wrap">{done_btn(lang, L['n'], 'qa')}<a class="btn" href="quiz.html">{E(s['tQuiz'][0])}</a><a class="btn ghost" href="index.html">{E(s['backLesson'])}</a></div></div>
+  <div class="endcta"><p>{E(L[lang])}</p><div class="eacts">{done_btn(lang, L['n'], 'qa')}<a class="btn" href="quiz.html">{E(s['tQuiz'][0])}</a><a class="btn ghost" href="index.html">{E(s['backLesson'])}</a></div></div>
 </div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
 
 def page_quiz(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
     data = '../data.js' if lang == 'ar' else '../data_tr.js'
-    return head(lang, f'{s["quizT"]} · {L[lang]}', depth, image=share_img(lang, L)) + bar(lang, depth, P['other']('quiz.html')) + f'<main id="main" data-lesson="{L["n"]}" data-page="quiz">\n' + phead(lang, L, s['quizT'], f'{L[lang]} · ' + s['quizS'], s['quizT']) + f'''
-<section class="band"><div class="wrap narrow">
+    return hx_body(head(lang, f'{s["quizT"]} · {L[lang]}', depth, image=share_img(lang, L))) + bar(lang, depth, P['other']('quiz.html')) + f'<main id="main" data-lesson="{L["n"]}" data-page="quiz">\n' + hx_ihead(lang, L, s['quizT'], f'{L[lang]} · ' + s['quizS'], s['quizT']) + f'''<section class="hxtb"><div class="wrap">
   <div class="quiz" id="quiz" data-lesson="{L['n']}"{quiz_lang(lang)[0]} aria-live="polite">
     {quiz_lang(lang)[1]}<div id="qcard">
       <p class="qprog"><span id="qprog"></span><span id="qscoreNow"></span></p>
@@ -1598,7 +1610,7 @@ def page_quiz(lang, L):
   </div>
 </div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{data}"></script>\n<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{data}"></script>\n<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
 
 def page_slides(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
