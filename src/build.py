@@ -2025,28 +2025,29 @@ def page_privacy(lang):
     s, P = S[lang], PRIVACY[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
     other = 'tr/privacy.html' if lang == 'ar' else '../privacy.html'
     body = ''.join(f'<h2>{E(h)}</h2>' + ''.join(f'<p>{E(x)}</p>' for x in paras) for h, paras in P['body'])
-    return head(lang, f'{P["title"]} · {s["brand"]}', depth, P['sub']) + bar(lang, depth, other) + f'''<main id="main">
-<section class="phead">{ORN}<div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><span>{E(P['title'])}</span></nav>
+    crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(P["title"])}</span>'
+    return hx_body(head(lang, f'{P["title"]} · {s["brand"]}', depth, P['sub']), ' hxtxt hxpg') + bar(lang, depth, other) + f'''<main id="main">
+<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<section class="hxth"><div class="wrap">
   <h1>{E(P['title'])}</h1><p>{E(P['sub'])}</p>
 </div></section>
-<section class="band"><div class="wrap"><article class="prose policy">
+<section class="hxtb"><div class="wrap"><article class="prose policy">
   <p class="upd">{E(P['updated'])}: {E(PRIV_UPDATED[lang])}</p>
   {body}
 </article></div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 def page_404():
     h = head('ar', 'الصفحة غير موجودة · Sayfa bulunamadı', 0).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">')
-    return h + bar('ar', 0, 'tr/index.html') + f'''<main id="main">
-<section class="phead">{ORN}<div class="wrap">
-  <p class="eb">٤٠٤</p><h1>الصفحة غير موجودة</h1><p>ربما تغيّر الرابط. ابدأ من الصفحة الرئيسية لتجد الدرس الذي تبحث عنه.</p>
-  <p lang="tr" dir="ltr" style="font-family:'IBM Plex Sans',sans-serif">Sayfa bulunamadı. Aradığınız dersi bulmak için ana sayfadan başlayın.</p>
+    return hx_body(h, ' hxpg') + bar('ar', 0, 'tr/index.html') + f'''<main id="main">
+<section class="hxth"><div class="wrap">
+  <p class="eb404">٤٠٤</p><h1>الصفحة غير موجودة</h1><p>ربما تغيّر الرابط. ابدأ من الصفحة الرئيسية لتجد الدرس الذي تبحث عنه.</p>
+  <p class="tr404" lang="tr" dir="ltr">Sayfa bulunamadı. Aradığınız dersi bulmak için ana sayfadan başlayın.</p>
 </div></section>
-<section class="band"><div class="wrap" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="index.html">الصفحة الرئيسية</a><a class="btn ghost" lang="tr" href="tr/index.html">Ana sayfa</a></div></section>
+<section class="hxtb"><div class="wrap"><div class="acts404"><a class="btn" href="index.html">الصفحة الرئيسية</a><a class="btn line" lang="tr" href="tr/index.html">Ana sayfa</a></div></div></section>
 </main>
-''' + footer('ar', 0) + '</body>\n</html>\n'
+''' + hx_nav('ar', 0, 0) + footer('ar', 0) + '</body>\n</html>\n'
 
 # ------------------------------------------------------------------ memory cards, and the section's whole-quiz
 # بطاقات الحفظ: كل بطاقة سؤال ووجهه الآخر جوابه. ما يذكره الطالب يبتعد موعده، وما ينساه يعود قريبًا.
