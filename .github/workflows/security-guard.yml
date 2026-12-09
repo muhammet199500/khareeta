@@ -68,6 +68,11 @@ jobs:
           python3 -m pip install --quiet markdown segno
           python3 src/build.py
 
+      - name: تثبيت متصفح الاختبار
+        run: |
+          python3 -m pip install --quiet 'playwright==1.65.2'
+          python3 -m playwright install --with-deps chromium
+
       - name: فحص الموقع المولَّد
         run: |
           python3 -m http.server 8765 --directory docs &
