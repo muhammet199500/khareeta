@@ -1221,9 +1221,9 @@ def hx_ihead(lang, L, title, sub, crumb):
     return (f'<nav class="crumbs hxcr" aria-label="breadcrumb">{cr}</nav>\n'
             f'<section class="hxth"><div class="wrap">{bk}<h1>{E(title)}</h1>' + (f'<p>{E(sub)}</p>' if sub else '') + '</div></section>\n')
 
-def hx_body(page):
+def hx_body(page, extra=''):
     assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
-    return page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxqz hxin">', 1)
+    return page.replace('<body tabindex="-1">', f'<body tabindex="-1" class="hx hxqz hxin{extra}">', 1)
 
 LCOV = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/lesson_covers.json', encoding='utf-8'))
 
@@ -1466,16 +1466,16 @@ def page_text(lang, L):
     gl = (f'<p class="hint">{E(s["glHint"])}</p>' if gdata else '')
     gjs = (f'<script type="application/json" id="glData">' + json.dumps(gdata, ensure_ascii=False).replace('</', '<\\/') + '</script>' + SHARH_JS) if gdata else ''
     tocl = ''.join(f'<li><a href="#{i}">{E(t)}</a></li>' for i, t in toc)
-    return head(lang, f'{L[lang]} · {s["tText"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=('\n' + GL_CSS) if gdata else '', image=share_img(lang, L)) + bar(lang, depth, P['other']('text.html')) + f'<main id="main" data-lesson="{n}" data-page="text">\n' + phead(lang, L, L[lang], s['textSub'], s['tText'][0]) + f'''
-<section class="band"><div class="wrap"><div class="doc">
+    return hx_body(head(lang, f'{L[lang]} · {s["tText"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=('\n' + GL_CSS) if gdata else '', image=share_img(lang, L)), ' hxtxt') + bar(lang, depth, P['other']('text.html')) + f'<main id="main" data-lesson="{n}" data-page="text">\n' + hx_ihead(lang, L, L[lang], s['textSub'], s['tText'][0]) + f'''
+<section class="hxtb"><div class="wrap"><div class="doc">
   <article class="prose">{listen_box(lang, L, P)}{fs_ctl(lang)}{gl}{body}
-    <div class="endcta"><p>{E(s['textEnd'])}</p><div style="display:flex;gap:8px;flex-wrap:wrap">{done_btn(lang, n, 'text')}<a class="btn" href="qa.html">{E(s['tQA'][0])}</a><a class="btn ghost" href="quiz.html">{E(s['tQuiz'][0])}</a></div></div>
+    <div class="endcta"><p>{E(s['textEnd'])}</p><div class="eacts">{done_btn(lang, n, 'text')}<a class="btn" href="qa.html">{E(s['tQA'][0])}</a><a class="btn ghost" href="quiz.html">{E(s['tQuiz'][0])}</a></div></div>
   </article>
   <aside class="toc"><details open><summary>{E(s['toc'])} <span aria-hidden="true">▾</span></summary><ol>{tocl}</ol></details></aside>
 </div></div></section>
 {gjs}
 </main>
-''' + footer(lang, depth) + '''<script>if (innerWidth < 960) document.querySelector('.toc details').open = false;</script>''' + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + '''<script>if (innerWidth < 960) document.querySelector('.toc details').open = false;</script>''' + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
 
 SHARH_CSS = """<style>
 .sh-src{font-size:.88em;color:var(--muted);margin:0 0 6px}
@@ -1546,24 +1546,24 @@ def page_sharh(lang, L):
         gdata[k] = dict(w=g['w'], m=g['ar'], src=g['src']) if lang == 'ar' else dict(w=g['w'], m=g['tr'], ar=g['ar'], src=GLOSS_TR_SRC.get(g['src'], g['src']))
     gl = ''.join(f'<dt lang="ar">{E(d["w"])}</dt><dd>{E(d["m"])}' + (f'<br><span class="ar" lang="ar" dir="rtl">{E(d["ar"])}</span>' if lang == 'tr' else '') + f' <small>({E(s["sharhGlSrc"])}: {E(d["src"])})</small></dd>' for d in gdata.values())
     data = json.dumps(gdata, ensure_ascii=False).replace('</', '<\\/')
-    top = head(lang, f'{L[lang]} · {s["tSharh"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra='\n' + SHARH_CSS, image=share_img(lang, L)) + bar(lang, depth, P['other']('sharh.html'))
-    top += f'<main id="main" data-lesson="{n}" data-page="sharh">\n' + phead(lang, L, L[lang], s['sharhSub'], s['tSharh'][0])
+    top = hx_body(head(lang, f'{L[lang]} · {s["tSharh"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra='\n' + SHARH_CSS, image=share_img(lang, L)), ' hxtxt hxshr') + bar(lang, depth, P['other']('sharh.html'))
+    top += f'<main id="main" data-lesson="{n}" data-page="sharh">\n' + hx_ihead(lang, L, L[lang], s['sharhSub'], s['tSharh'][0])
     body = f'''
-<section class="band"><div class="wrap narrow">
+<section class="hxtb"><div class="wrap">
   <article class="prose">{fs_ctl(lang)}
     <p class="sh-src">{E(s['sharhSrc'].format(b=BOOK[lang]))}</p>
     <p class="hint">{E(s['sharhHint'])}</p>
     {''.join(out)}
     <h2>{E(s['sharhGl'])}</h2>
     <dl class="sh-gl">{gl}</dl>
-    <div class="endcta"><p>{E(L[lang])}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="text.html">{E(s['tText'][0])}</a><a class="btn ghost" href="index.html">{E(s['backLesson'])}</a></div></div>
+    <div class="endcta"><p>{E(L[lang])}</p><div class="eacts"><a class="btn" href="text.html">{E(s['tText'][0])}</a><a class="btn ghost" href="index.html">{E(s['backLesson'])}</a></div></div>
   </article>
 </div></section>
 <script type="application/json" id="glData">{data}</script>
 {SHARH_JS}
 </main>
 '''
-    return top + body + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+    return top + body + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
 
 def page_qa(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2

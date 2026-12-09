@@ -1964,3 +1964,75 @@ body.hxin .donebtn.on, body.hxin .endcta .donebtn.on, body.hxin .quiz .donebtn.o
 body.hxin .quiz .acts .donebtn { flex: 1 1 100%; }
 @media (min-width: 761px) { body.hxin .eacts { display: flex; flex-wrap: wrap; } body.hxin .endcta { grid-template-columns: auto 1fr; align-items: center; } body.hxin .eacts { justify-content: flex-end; } }
 @media (max-width: 760px) { body.hxin .quiz #qres .acts .btn, body.hxin .quiz #qres .acts .donebtn { flex: 1 1 100%; width: 100%; } }
+
+/* ====== صفحة نص الدرس (hxtxt) ====== */
+body.hxtxt .hxth .wrap, body.hxtxt .hxtb .wrap { max-width: 1080px; }
+@media (min-width: 761px) { body.hxtxt .hxcr { max-width: 1080px; } }
+body.hxtxt .hxtb { padding-top: 14px; }
+body.hxtxt .doc { gap: 36px; }
+body.hxtxt .prose { color: var(--hx-ink); }
+body.hxtxt .prose h2 { font-family: var(--hx-h); font-weight: 700; color: var(--hx-ink); border-top: 1px solid var(--hx-line); margin: 2em 0 .6em; padding-top: .7em; }
+body.hxtxt .prose h2:first-of-type { border-top: 0; }
+body.hxtxt .prose h3 { font-family: var(--hx-ui); font-weight: 700; color: var(--tk); }
+body.hxtxt .prose h4 { font-family: var(--hx-ui); }
+body.hxtxt .prose strong { color: var(--hx-ink); }
+body.hxtxt .prose li::marker { color: var(--tk); }
+body.hxtxt .prose .ayah { color: var(--hx-ink); }
+body.hxtxt .prose blockquote { background: var(--tkt); border: 0; border-radius: 20px; padding: 16px 20px; }
+body.hxtxt .prose blockquote::before { background: var(--tk); inset-inline-start: 0; top: 14px; bottom: 14px; border-radius: 3px; }
+body.hxtxt .prose .gl { border-bottom-color: var(--tk); }
+body.hxtxt .prose .gl:hover, body.hxtxt .prose .gl.on, body.hxtxt .prose .gl:focus-visible { background: var(--tkt); }
+body.hxtxt .glpop { background: var(--hx-card); color: var(--hx-ink); border: 1px solid var(--hx-line); border-radius: 16px; font-family: var(--hx-ui); box-shadow: var(--hx-shadow); }
+body.hxtxt .glpop b { color: var(--tk); }
+/* البطاقات داخل النص */
+body.hxtxt .prose .cc, body.hxtxt .prose .rc { background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 20px; box-shadow: var(--hx-shadow); }
+body.hxtxt .prose .cc h4 { background: var(--tkb); color: var(--tkbi); font-family: var(--hx-h); }
+body.hxtxt .prose .rc h4 { background: var(--tkt); color: var(--hx-ink); border-bottom: 0; font-family: var(--hx-ui); }
+body.hxtxt .prose .cc dt, body.hxtxt .prose .rc dt { color: var(--tk); font-family: var(--hx-ui); }
+body.hxtxt .prose ol.flow > li { background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 20px; }
+body.hxtxt .prose .flow .q { color: var(--hx-ink); }
+body.hxtxt .prose .flow .q::before { background: var(--tkb); color: var(--tkbi); }
+body.hxtxt .prose .flow .a { background: var(--hx-card2); border-radius: 14px; }
+body.hxtxt .prose .flow .r.no { color: var(--tkr); } body.hxtxt .prose .flow .r.yes { color: var(--tk); }
+body.hxtxt .prose ul.vl { background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 20px; }
+body.hxtxt .prose ul.vl > li { border-top-color: var(--hx-line); }
+body.hxtxt .prose .vl .ic.yes { background: var(--tkt); color: var(--tk); } body.hxtxt .prose .vl .ic.no { background: var(--tkrb); color: var(--tkr); }
+body.hxtxt .prose .tbl { border: 1px solid var(--hx-line); border-radius: 16px; }
+body.hxtxt .prose table { background: var(--hx-card); }
+body.hxtxt .prose th { background: var(--tkb); color: var(--tkbi); font-family: var(--hx-ui); }
+body.hxtxt .prose td { border-top-color: var(--hx-line); }
+body.hxtxt .prose tr:nth-child(even) td { background: var(--hx-card2); }
+/* فهرس المحتويات */
+body.hxtxt .toc { background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 22px; box-shadow: var(--hx-shadow); font-family: var(--hx-ui); }
+body.hxtxt .toc details summary { color: var(--hx-ink); font-family: var(--hx-ui); }
+body.hxtxt .toc a { color: var(--hx-ink); border-radius: 12px; }
+body.hxtxt .toc a:hover, body.hxtxt .toc a.on { background: var(--tkt); color: var(--tk); }
+body.hxtxt .toc ol li::marker { color: var(--hx-mu); }
+/* الاستماع إلى الدرس وقراءة الهاتف */
+body.hxtxt .listen { background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 22px; box-shadow: var(--hx-shadow); }
+body.hxtxt .listen h2 { font-family: var(--hx-h); color: var(--hx-ink); font-size: 19px; border: 0; margin: 0 0 2px; padding: 0; }
+body.hxtxt .listen p, body.hxtxt .listen .sp { font-family: var(--hx-ui); color: var(--hx-mu); }
+body.hxtxt .listen .sp button { border-radius: 18px; border: 1.5px solid var(--hx-line); background: var(--hx-bg); color: var(--hx-ink); font-family: var(--hx-ui); min-height: 40px; }
+body.hxtxt .listen .sp button[aria-pressed=true] { background: var(--tkb); color: var(--tkbi); border-color: var(--tkb); }
+body.hxtxt .spk .pp { border-radius: 26px; background: var(--tkb); color: var(--tkbi); font-family: var(--hx-ui); min-height: 50px; }
+body.hxtxt .spk .msg { color: var(--tkr); }
+body.hxtxt .spk-fab { border-radius: 28px; background: var(--tkb); color: var(--tkbi); }
+body.hxtxt .spk-on { background: var(--tkt); box-shadow: 0 0 0 6px var(--tkt); border-radius: 10px; }
+body.hxtxt .prose > .fs-ctl { margin: 0 0 12px; }
+body.hxtxt .prose .endcta { max-width: none; }
+body.hxtxt .prose > .fs-ctl { float: none; display: inline-flex; margin: 0 0 14px; }
+/* صفحة شرح النص (hxshr) */
+body.hxshr .hxth .wrap, body.hxshr .hxtb .wrap { max-width: 880px; }
+@media (min-width: 761px) { body.hxshr .hxcr { max-width: 880px; } }
+body.hxshr .sh-src { font-family: var(--hx-ui); font-size: 13.5px; color: var(--hx-mu); }
+body.hxshr .prose .hint { max-width: none; }
+body.hxshr .prose > :is(p, ul, ol, blockquote, h2, h3, h4) { max-width: none; }
+body.hxshr .matn { background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 20px; box-shadow: var(--hx-shadow); color: var(--hx-ink); }
+body.hxshr .matn .pg { font-family: var(--hx-ui); color: var(--hx-mu); }
+body.hxshr .sh-tr small, body.hxshr .sh-sharh .lbl { font-family: var(--hx-ui); color: var(--tk); }
+body.hxshr .sh-note { border-inline-start-color: var(--tk); background: var(--tkt); border-radius: 14px; font-family: var(--hx-ui); }
+body.hxshr .sh-fn summary { color: var(--tk); font-family: var(--hx-ui); }
+body.hxshr .sh-fn ol { color: var(--hx-ink); }
+body.hxshr .sh-gl dt { color: var(--hx-ink); }
+body.hxshr .sh-gl dd small { color: var(--hx-mu); }
+body.hxshr .sh-audio { border-radius: 24px; }
