@@ -1202,48 +1202,116 @@ def phead(lang, L, title, sub, crumbs_extra=None):
 </div></section>
 '''
 
+LCOV = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/lesson_covers.json', encoding='utf-8'))
+
+LSS = {
+ 'ar': dict(st=['اقرأ', 'راجع', 'أجب', 'اختبر'], none='لم تبدأ بعد', done='مكتملة', here='أنت هنا · {c} من {n}', part='{c} من {n}',
+            ofn='الدرس {k} من {m}', path='طريق الدرس', pathAria='محطات الدرس', go0='ابدأ', go1='تابع', go2='راجع', written='الدرس المكتوب',
+            tools='أدوات الدرس', toolsSub='مرتَّبة على محطات الطريق الأربع: اقرأ، ثم راجع، ثم أجب، ثم اختبر.',
+            soon='قريبًا إن شاء الله', vT='فيديو الدرس', vS='يُضاف في النسخ القادمة، وبقية الدرس جاهزة الآن', share='للطباعة والمشاركة',
+            doneNote='اضغطه بعد أن تمرّ على محطات الطريق الأربع.', back='رجوع', nextL='الدرس التالي', prevL='الدرس السابق'),
+ 'tr': dict(st=['Oku', 'Tekrar et', 'Cevapla', 'Sına'], none='Henüz başlanmadı', done='Tamamlandı', here='Buradasın · {c}/{n}', part='{c}/{n}',
+            ofn='Ders {k} / {m}', path='Dersin yolu', pathAria='Dersin durakları', go0='Başla', go1='Devam', go2='Gözden geçir', written='Yazılı ders',
+            tools='Dersin araçları', toolsSub='Dört durağa göre sıralı: önce oku, sonra tekrar et, cevapla, sına.',
+            soon='Yakında, inşallah', vT='Ders videosu', vS='Sonraki sürümlerde eklenecek; dersin geri kalanı şimdiden hazır', share='Yazdırma ve paylaşma',
+            doneNote='Dört durağı da gezdikten sonra dokunun.', back='Geri', nextL='Sonraki ders', prevL='Önceki ders'),
+}
+CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
+
+def video_ready(L, lang):
+    v = L.get('videoTr' if lang == 'tr' else 'video')
+    return bool(v) and os.path.exists(os.path.join(OUT, 'media', v))
+
+def hx_lcover(L, lang, base):
+    """غلاف الدرس بالتصميم الجديد: الصورة بلا كتابة، وفوقها النص في مواضعه المعتمدة"""
+    g = LCOV[lang].get(str(L['n']))
+    if not g: return ''
+    cx = g['cx']
+    def at(top, cls, txt, size):
+        return f'<span class="{cls}" style="top:{top};left:{cx};font-size:{size}">{E(txt)}</span>'
+    def div(top):
+        return f'<span class="dv" style="top:{top};left:{cx};width:{g["divW"]}"><i></i></span>'
+    t = ''.join(at(l['top'], 't', l['t'], g['tSize']) for l in g['lines'])
+    return (f'<div class="lcov" aria-hidden="true" style="--img:url({base}assets/lessons/{g["img"]}.jpg)">'
+            + at(g['catTop'], 'c', g['cat'], g['catSize']) + div(g['d1']) + t + div(g['d2']) + at(g['subTop'], 's', g['sub'], g['subSize']) + '</div>')
+
 def page_hub(lang, L):
-    s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
-    n = L['n']
-    tools = []
-    tools.append(tool('text', s['tText'], P['text'], True))
-    tools += [tool('slides', s['tSlides'], P['slides']), tool('map', s['tMap'], P['map']), tool('qa', s['tQA'], P['qa']), tool('quiz', s['tQuiz'], P['quiz'])]
-    if L['n'] in SHARH:
-        tools.insert(1, tool('text', s['tSharh'], 'sharh.html'))
-    if (L['n'], lang) in SUM:
-        tools.append(tool('sum', s['tSum'], 'summary.html'))
-    sh = share_img(lang, L)
-    if sh:
-        tools.append(tool('share', s['tShare'], f'{P["media"]}{sh}').replace('<a class="tool" href=', '<a class="tool" download href=', 1))
-    meal = f'<p class="meal">{E(L["verseTr"])}</p>' if lang == 'tr' else ''
-    path = ''.join(f'<li>{E(x)}</li>' for x in s['path'])
+    s = S[lang]; x = LSS[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
+    n = L['n']; base = up(depth)
     SL = sect_live(L); idx = SL.index(L); X, SEC = where_of(L)
+    desc = L['descAr'] if lang == 'ar' else L['descTr']
+    st_tools = [
+        [tool('text', s['tText'], P['text'])] + ([tool('text', s['tSharh'], 'sharh.html')] if L['n'] in SHARH else []),
+        [tool('slides', s['tSlides'], P['slides']), tool('map', s['tMap'], P['map'])],
+        [tool('qa', s['tQA'], P['qa'])],
+        [tool('quiz', s['tQuiz'], P['quiz'])],
+    ]
+    stations = ''
+    for i, ts in enumerate(st_tools):
+        cnt = len(ts)
+        if i == 0 and not video_ready(L, lang):
+            ts = ts + [f'<span class="tool soonv" aria-disabled="true"><span class="ic">{PLAY}</span><span><b>{E(x["vT"])}</b><small>{E(x["soon"])}</small></span><em>{E(x["soon"])}</em></span>']
+        stations += (f'<section class="hxst" data-st="{i}"><header><span class="no">{DIG(lang, i+1)}</span>'
+                     f'<h3>{E(x["st"][i])}</h3><span class="stat" data-none="{E(x["none"])}" data-done="{E(x["done"])}" data-here="{E(x["here"])}" data-part="{E(x["part"])}">{E(x["none"])}</span></header>'
+                     f'<div class="tg">{"".join(ts)}</div></section>')
+    nodes = ''.join(f'<li data-st="{i}"><i></i><b>{E(t)}</b></li>' for i, t in enumerate(x['st']))
+    labs = ' '.join(f'data-l-{k}="{E(v)}"' for k, v in {'text': s['tText'][0], 'slides': s['tSlides'][0], 'map': s['tMap'][0], 'qa': s['tQA'][0], 'quiz': s['tQuiz'][0]}.items())
+    hint = f'data-h0="{E(LSH[lang][0])}" data-h1="{E(LSH[lang][1])}" data-h2="{E(LSH[lang][2])}"'
+    sh = share_img(lang, L)
+    rows = ''
+    if (L['n'], lang) in SUM:
+        rows += f'<a class="row" href="summary.html"><span class="ic">{I["sum"]}</span><span><b>{E(s["tSum"][0])}</b><small>{E(s["tSum"][1])}</small></span>{CHEV}</a>'
+    if sh:
+        rows += f'<a class="row" download href="{P["media"]}{sh}"><span class="ic">{I["share"]}</span><span><b>{E(s["tShare"][0])}</b><small>{E(s["tShare"][1])}</small></span>{CHEV}</a>'
+    sharebox = f'<section class="hxsh"><h2>{E(x["share"])}</h2><div class="rows">{rows}</div></section>' if rows else ''
+    vid = player(lang, L, P['media'][:-6])
+    g0 = LCOV[lang].get(str(n))
+    soonbg = f' style="--img:url({base}assets/lessons/{g0["img"]}.jpg)"' if g0 else ''
+    soon = (f'<div class="vsoon"{soonbg}><span class="bdg">{E(x["soon"])}</span><span class="pl">{PLAY}</span>'
+            f'<b>{E(x["vT"])}</b><small>{E(x["vS"])}</small></div>')
+    video = f'<section class="hxvid"><h2>{E(x["vT"])}</h2>{soon if 'class="wip"' in vid else vid}</section>'
     pager = ''
-    if idx > 0:
-        pv = SL[idx-1]; pager += f'<a href="../{pv["slug"]}/index.html"><small>{E(s["prev"])}</small><b>{E(pv[lang])}</b></a>'
     if idx < len(SL) - 1:
-        nx = SL[idx+1]; pager += f'<a class="nx" href="../{nx["slug"]}/index.html"><small>{E(s["next"])}</small><b>{E(nx[lang])}</b></a>'
-    return head(lang, f'{L[lang]} · {SEC[lang]} · {X[lang]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], image=share_img(lang, L)) + bar(lang, depth, P['other']('index.html')) + '<main id="main">\n' + phead(lang, L, L[lang], L['descAr'] if lang == 'ar' else L['descTr']) + f'''
-<section class="band"><div class="wrap">
-  <article class="open">
-    {player(lang, L, P['media'][:-6])}
-    <div>
-      <p class="verse" lang="ar" dir="rtl">{E(L['verse'])}</p>{meal}
-      <h3 style="font-size:20px;margin-top:4px">{E(s['pathT'])}</h3>
-      <ol class="prose" style="font-size:16.5px;line-height:1.8;margin:0;padding-inline-start:1.3em">{path}</ol>
-    </div>
-  </article>
+        nx = SL[idx+1]; pager += f'<a class="nx" href="../{nx["slug"]}/index.html"><span><small>{E(x["nextL"])} · {E(s["lesson"])} {DIG(lang, nx["num"])}</small><b>{E(nx[lang])}</b></span>{CHEV}</a>'
+    if idx > 0:
+        pv = SL[idx-1]; pager += f'<a class="pv" href="../{pv["slug"]}/index.html"><span><small>{E(x["prevL"])} · {E(s["lesson"])} {DIG(lang, pv["num"])}</small><b>{E(pv[lang])}</b></span>{CHEV}</a>'
+    total = len(where_of(L)[1]['lessons'])
+    ofn = x['ofn'].format(k=DIG(lang, L['num']), m=DIG(lang, total))
+    cov = hx_lcover(L, lang, base)
+    cr = (f'<a href="../index.html">{E(s["home"])}</a><span class="sep">›</span><a href="../{X["page"]}">{E(X[lang])}</a><span class="sep">›</span>'
+          f'<a href="../{X["page"]}#{SEC["key"]}">{E(SEC[lang])}</a><span class="sep">›</span><span>{E(s["lesson"])} {DIG(lang, L["num"])}: {E(L[lang])}</span>')
+    eb = (LCOV[lang].get(str(n)) or {}).get('sub') or f'{X[lang]} · {SEC[lang]}'
+    back = f'<a class="hxback" href="../{X["page"]}#{SEC["key"]}" aria-label="{E(x["back"])}">{CHEV}</a>'
+    page = head(lang, f'{L[lang]} · {SEC[lang]} · {X[lang]}', depth, desc, image=share_img(lang, L))
+    assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
+    page = page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxless">', 1)
+    return page + bar(lang, depth, P['other']('index.html')) + f'''<main id="main" data-lesson="{n}">
+<nav class="crumbs hxcr" aria-label="breadcrumb">{cr}</nav>
+<section class="hxlh"><div class="wrap">
+  <div class="hxcvw">{back}{cov}</div>
+  <div class="hxtx">
+    <p class="eb">{E(eb)}</p><h1>{E(L[lang])}</h1><p class="lead">{E(desc)}</p>
+    <p class="meta">{E(ofn)}</p>
+    <div class="hxj" {labs} {hint} data-all="{E(x['done'])}"><div class="top"><h2>{E(x['path'])}</h2><p class="hint" aria-live="polite"></p></div><ol aria-label="{E(x['pathAria'])}">{nodes}</ol></div>
+    <div class="acts"><a class="hxgo" href="{P['text']}" data-g0="{E(x['go0'])}" data-g1="{E(x['go1'])}" data-g2="{E(x['go2'])}"><span>{E(x['go0'])}: {E(s['tText'][0])}</span>{CHEV}</a><a class="hxwr" href="{P['text']}">{E(x['written'])}</a></div>
+  </div>
 </div></section>
 
-<section class="band tight"><div class="wrap">
-  <h2>{E(s['toolsT'])}</h2>
-  <p class="prog" data-lesson="{n}" hidden></p>
-  <div class="tools grid">{''.join(tools)}</div>
-  <div class="lesson-done"><p>{E(s['doneHint'])}</p>{done_btn(lang, n, 'lesson', 'donebtn big')}</div>
+<section class="hxtl"><div class="wrap">
+  <div class="hd"><h2>{E(x['tools'])}</h2><p>{E(x['toolsSub'])}</p></div>
+  <div class="hxsts">{stations}</div>
 </div></section>
-{f'<section class="band tight"><div class="wrap"><nav class="pager">{pager}</nav></div></section>' if pager else ''}
+
+<section class="hxbt"><div class="wrap">
+  <div class="c1">{video}</div>
+  <div class="c2">{sharebox}<div class="dn">{done_btn(lang, n, 'lesson', 'donebtn big')}<p>{E(x['doneNote'])}</p></div><nav class="hxpg">{pager}</nav></div>
+</div></section>
 </main>
-''' + footer(lang, depth) + dialog(lang) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + dialog(lang) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+
+LSH = {'ar': ('ابدأ من محطة «اقرأ»', 'أنهيتَ {k} من {m} محطات · أنت الآن في: {c}', 'أنهيتَ المحطات الأربع'),
+       'tr': ('«Oku» durağından başlayın', '{m} duraktan {k} tanesini bitirdiniz · şimdi: {c}', 'Dört durağı da bitirdiniz')}
 
 
 _YES, _NO = {'نعم', 'Evet'}, {'لا', 'Hayır'}

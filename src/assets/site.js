@@ -63,7 +63,35 @@
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? b.dataset.on : b.dataset.off;
     });
     $$('.lrow').forEach(r => { const p = r.querySelector('.lprog'); r.classList.toggle('complete', !!(p && (o[p.dataset.lesson] || {}).lesson)); });
+    journey(o);
     const r = $('#progReset'); if (r) r.hidden = !Object.keys(o).length;
+  }
+  /* صفحة الدرس: محطات الطريق الأربع (اقرأ، راجع، أجب، اختبر) وزرّ «تابع» يُحسبان من تقدّم الطالب المحفوظ على جهازه */
+  function journey(o) {
+    const J = $('.hxj'), m = $('main[data-lesson]'); if (!J || !m) return;
+    const l = o[m.dataset.lesson] || {}, d = J.dataset;
+    const sts = $$('.hxst'), ord = [];
+    let cur = -1, fin = 0, any = false;
+    sts.forEach((st, i) => {
+      const as = $$('a.tool', st).filter(a => toolOf(a)), ks = as.map(a => toolOf(a)[1]);
+      const c = ks.filter(k => l[k]).length, n = ks.length; if (c) any = true;
+      const full = n > 0 && c === n; if (full) fin++; else if (cur < 0) cur = i;
+      st.dataset.state = full ? 'done' : 'todo'; st._c = c; st._n = n;
+      as.forEach(a => { if (!l[toolOf(a)[1]]) ord.push(a); });
+    });
+    sts.forEach((st, i) => {
+      if (i === cur) st.dataset.state = 'here';
+      const t = $('.stat', st), q = st.dataset.state, e = t.dataset;
+      t.textContent = q === 'done' ? e.done : (st._c ? e.here.replace('{c}', num(st._c)).replace('{n}', num(st._n)) : e.none);
+      const nd = $('li[data-st="' + i + '"]', J); if (nd) nd.dataset.state = q;
+    });
+    const h = $('.hint', J);
+    if (h) h.textContent = !sts.length ? '' : fin === sts.length ? d.h2 : !any ? d.h0
+      : d.h1.replace('{k}', num(fin)).replace('{m}', num(sts.length)).replace('{c}', $('li[data-st="' + cur + '"] b', J).textContent);
+    const g = $('.hxgo'); if (!g) return;
+    const a = ord[0] || $('.hxst a.tool'), k = toolOf(a)[1], lab = d['l' + k[0].toUpperCase() + k.slice(1)];
+    g.href = a.href;
+    $('span', g).textContent = (ord[0] ? (any ? g.dataset.g1 : g.dataset.g0) : g.dataset.g2) + ': ' + lab;
   }
   /* the student presses «I finished» themselves; pressing again undoes it */
   $$('.donebtn[data-done]').forEach(b => b.addEventListener('click', () => {
