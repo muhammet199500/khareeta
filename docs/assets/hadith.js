@@ -28,7 +28,7 @@
       explHead: 'وردت كلماتك في شرح أحاديث أخرى',
       explSub: 'هذه ليست نص الحديث نفسه، ولا نعرض درجتها هنا. لا تعتمد عليها دليلًا على وجود الحديث.',
       grade: 'الدرجة', takhrij: 'التخريج', expl: 'الشرح', benefits: 'الفوائد', wm: 'معاني الكلمات',
-      more: 'عرض المزيد', openSrc: 'افتح الحديث في المصدر',
+      more: 'عرض المزيد',
       loadingMore: 'جارٍ التحميل…', failMore: 'تعذّر تحميل هذا القسم. أعد المحاولة.',
       noneHere: 'لا يوجد هذا القسم لهذا الحديث في المصدر.',
       emptyT: 'لم نجد حديثًا بهذه الكلمات في هذه المجموعة.',
@@ -58,7 +58,7 @@
       explHead: 'Kelimeleriniz başka hadislerin şerhinde geçiyor',
       explSub: 'Bunlar hadisin kendi metni değildir; dereceleri burada gösterilmez. Hadisin var olduğuna delil sayılmaz.',
       grade: 'Derece', takhrij: 'Tahric', expl: 'Açıklama', benefits: 'Çıkarımlar', wm: 'Kelime anlamları',
-      more: 'Daha fazla göster', openSrc: 'Hadisi kaynağında aç',
+      more: 'Daha fazla göster',
       loadingMore: 'Yükleniyor…', failMore: 'Bu bölüm yüklenemedi. Yeniden deneyin.',
       noneHere: 'Bu hadis için bu bölüm kaynakta yok.',
       emptyT: 'Bu koleksiyonda bu kelimelerle bir hadis bulamadık.',
@@ -224,12 +224,6 @@
       if (hasField(dlang, 'benefits')) c.appendChild(lazySection(e.id, dlang, 'benefits', s.benefits, null));
       // معاني الكلمات موجودة في المصدر العربي فقط
       if (hasField('ar', 'word_meanings')) c.appendChild(lazySection(e.id, 'ar', 'word_meanings', s.wm, null));
-    }
-    var href = safeLink(main, dlang);
-    if (href) {
-      var src = el('p', 'hadsrc');
-      var a2 = document.createElement('a'); a2.href = href; a2.target = '_blank'; a2.rel = 'noopener noreferrer'; a2.textContent = s.openSrc;
-      src.appendChild(a2); c.appendChild(src);
     }
     return c;
   }
