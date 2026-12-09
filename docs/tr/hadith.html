@@ -131,22 +131,32 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
   <h1>Hadis arama</h1><p>Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.</p>
 </div></section>
 <section class="band"><div class="wrap">
-  <div class="hadcard">
-    <p class="hadlead">Hadisin bir bölümünü veya içinden bir kelimeyi yaz, sonra ara. Arama, Dorar es-Seniyye sitesinin Hadis Ansiklopedisi&#x27;nde açılır; orada hadisi, onu rivayet edeni ve ilim ehlinin verdiği dereceyi bulursun.</p>
-    <form class="hadform" id="hadForm" action="https://dorar.net/hadith/search" method="get" target="_blank" rel="noopener">
-      <input type="hidden" name="st" value="w">
+  <div class="hadcard" id="hadApp" data-base="../">
+    <p class="hadlead">Hadisin bir bölümünü veya içinden bir kelimeyi yaz. Arama bu sayfada, Tercüme Edilmiş Hadisler Ansiklopedisi&#x27;nde (HadeethEnc.com) yapılır: metni, açıklamayı, dereceyi, tahrici, çıkarımları ve kelime anlamlarını kaynakta geçtiği gibi bulursun.</p>
+    <form class="hadform" id="hadForm">
       <label class="vh" for="hadQ">Hadisin bir bölümünü yaz…</label>
-      <input id="hadQ" name="q" type="search" dir="rtl" autocomplete="off" placeholder="Hadisin bir bölümünü yaz…">
-      <button class="btn" type="submit">Hadis Ansiklopedisi&#x27;nde ara</button>
+      <input id="hadQ" type="search" autocomplete="off" maxlength="300" placeholder="Hadisin bir bölümünü yaz…">
+      <button class="btn" type="submit">Ara</button>
     </form>
-    <p class="hadmsg" id="hadMsg" role="status" hidden>Önce aramak istediğin bir şey yaz.</p>
-    <p class="hadalt"><a href="https://dorar.net/hadith" target="_blank" rel="noopener">Hadis Ansiklopedisi&#x27;ni aç</a></p>
+    <p class="hadmsg" id="hadStatus" role="status" hidden></p>
   </div>
-  <article class="prose hadnote">
+  <div id="hadOut" class="hadout"></div>
+  <p class="hadnote">Uyarı: Metinler Tercüme Edilmiş Hadisler Ansiklopedisi&#x27;nden hiçbir değişiklik yapılmadan aktarılmıştır; hadisin lafzı orada kısaltılmış olabilir. Koleksiyon seçmedir, tüm hadis kitaplarını kapsamaz; bir hadisin burada çıkmaması onun sahih olmadığı anlamına gelmez. Bu site fetva veya hadis hükmü vermez; hadisin derecesini kaynakta olduğu gibi aktarır.</p>
+  <section class="hadwide">
+    <h2>Dorar es-Seniyye&#x27;de genişletilmiş arama</h2>
+    <p>Hadisi burada bulamazsan, daha geniş olan Dorar es-Seniyye sitesinin Hadis Ansiklopedisi&#x27;nde ara. Arama onların sitesinde yeni bir sekmede açılır.</p>
+    <form class="hadform" action="https://dorar.net/hadith/search" method="get" target="_blank" rel="noopener">
+      <input type="hidden" name="st" value="w">
+      <label class="vh" for="dorarQ">Hadisin bir bölümünü yaz…</label>
+      <input id="dorarQ" name="q" type="search" dir="auto" autocomplete="off" required placeholder="Hadisin bir bölümünü yaz…">
+      <button class="btn ghost" type="submit">Dorar es-Seniyye&#x27;de ara</button>
+    </form>
+  </section>
+  <article class="prose hadadab">
     <h2>Paylaşmadan önceki edepler</h2>
     <ol><li>Doğrulamadığın bir sözü Peygamber sallallahu aleyhi ve selleme nispet etme; ona yalan söylemek başkasına yalan söylemek gibi değildir.</li><li>Hadisi bulamazsan uydurma olduğuna hükmetme, ilim ehline sor; bir yerde bulunmaması her yerde yok olması değildir.</li><li>Hadisin derecesini âlimin söylediği gibi naklet, içinden hevâna uyanı seçme.</li></ol>
   </article>
-  <p class="hadcredit">Hadis araması Dorar es-Seniyye aracılığıyla</p>
+  <p class="hadcredit">Hadisler, açıklamaları, dereceleri, tahricleri, çıkarımları ve kelime anlamları Tercüme Edilmiş Hadisler Ansiklopedisi&#x27;nden (HadeethEnc.com); genişletilmiş arama Dorar es-Seniyye aracılığıyla.</p>
 </div></section>
 </main>
 <footer><div class="wrap"><div class="f1"><img src="../media/logo.webp" alt=""><span>Ve Tevâsav bi’l-Hak · Allah’tan faydalı ilim ve salih amel dileriz.</span></div><span class="flinks"><a href="index.html">Ders Kütüphanesi</a><a href="privacy.html">Gizlilik Politikası</a></span></div><div class="wrap app-cta" id="appCta" hidden><button class="btn line" id="installBtn" type="button" hidden>Siteyi telefonunuza uygulama olarak yükleyin</button><button class="btn line" id="iosBtn" type="button" hidden>Siteyi telefonunuza uygulama olarak yükleyin</button></div><dialog id="iosDlg" aria-labelledby="iosDlgT">
@@ -154,19 +164,9 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
   <div class="ios-in"><p>iPhone ve iPad’de yükleme Safari’den üç adımla yapılır:</p><ol class="ios-steps"><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V3M8.5 6.5 12 3l3.5 3.5"/><path d="M5 10v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9"/></svg></span><span>Safari’nin Paylaş düğmesine dokunun.</span></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 9v6M9 12h6"/></svg></span><span>Listeden «Ana Ekrana Ekle»yi seçin.</span></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span>«Ekle»ye dokunun; site simgesiyle uygulamalarınız arasına eklenir, tam ekran açılır ve internetsiz çalışır.</span></li></ol><p class="ios-note">Site başka bir tarayıcıda açıksa önce Safari’de açın.</p></div>
 </dialog>
 </footer>
-<script>
-(function () {
-  var f = document.getElementById('hadForm'), q = document.getElementById('hadQ'), m = document.getElementById('hadMsg');
-  if (!f || !q) return;
-  f.addEventListener('submit', function (e) {
-    var v = q.value.trim();
-    if (!v) { e.preventDefault(); m.hidden = false; q.focus(); return; }
-    m.hidden = true;
-    e.preventDefault();
-    window.open("https://dorar.net/hadith/search" + '?q=' + encodeURIComponent(v) + '&st=w', '_blank', 'noopener');
-  });
-})();
-</script>
+<script src="../assets/hadith-core.js"></script>
+<script src="../assets/hadith-engine.js"></script>
+<script src="../assets/hadith.js"></script>
 <script src="../assets/site.js"></script>
 <script id="langSwap">(function(){var K='wt.lang',d=document.documentElement;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang[hreflang]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{sessionStorage.setItem(K,a.getAttribute('hreflang'))}catch(x){}location.replace(a.href)});

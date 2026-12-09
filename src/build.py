@@ -1753,6 +1753,7 @@ def write_app_files():
         for f in fn:
             rel = os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, '/')
             if rel.startswith('media/') and rel[6:] not in keep_media: continue
+            if rel.startswith('hadith/'): continue   # بيانات الموسوعة الحديثية: كبيرة، تُحمَّل عند الحاجة لا مسبقًا
             if rel in ('sw.js', '404.html', '.nojekyll') or rel.startswith('.'): continue
             if os.path.basename(rel).startswith('_'): continue   # private pages (e.g. _test.html) are never listed or saved offline
             files.append(rel)
@@ -1772,28 +1773,44 @@ from privacy import PRIVACY, UPDATED as PRIV_UPDATED
 HAD = {
  'ar': dict(nav='الباحث الحديثي', title='الباحث الحديثي',
    sub='تحقَّق من صحة الحديث قبل أن تنشره أو تستدلَّ به.',
-   lead='اكتب طرفًا من الحديث أو كلمةً منه، ثم ابحث. يفتح البحث في الموسوعة الحديثية لموقع الدرر السنية، '
-        'فتجد الحديث ومَن أخرجه ودرجته عند أهل العلم.',
-   ph='اكتب طرفًا من الحديث…', btn='ابحث في الموسوعة الحديثية',
-   open='فتح الموسوعة الحديثية', empty='اكتب شيئًا تبحث عنه أولًا.',
+   lead='اكتب طرفًا من الحديث أو كلمةً منه. البحث يجري في هذه الصفحة في موسوعة الأحاديث المترجمة '
+        '(HadeethEnc.com): تجد المتن والشرح والدرجة والتخريج والفوائد ومعاني الكلمات كما وردت في المصدر.',
+   ph='اكتب طرفًا من الحديث…', btn='ابحث',
+   note='تنبيه: النصوص من موسوعة الأحاديث المترجمة كما نُشرت دون أي تعديل، وقد يكون لفظ الحديث فيها مختصرًا. '
+        'والمجموعة مختارة وليست كل كتب السنة، فعدم ظهور الحديث لا يعني أنه غير صحيح. '
+        'وهذا الموقع لا يصدر فتاوى ولا أحكامًا على الأحاديث، بل ينقل درجة الحديث كما في المصدر.',
+   wideh='البحث الموسَّع في الدرر السنية',
+   widep='إن لم تجد الحديث هنا فابحث عنه في الموسوعة الحديثية لموقع الدرر السنية، وهي أوسع. '
+         'يفتح البحث في موقعهم في تبويب جديد.',
+   wideph='اكتب طرفًا من الحديث…', widebtn='ابحث في الدرر السنية',
    adab='آدابٌ قبل النشر', adabs=[
      'لا تنسب إلى النبي صلى الله عليه وسلم شيئًا لم تتحقق منه؛ فالكذب عليه ليس كالكذب على غيره.',
      'إن لم تجد الحديث فلا تحكم بوضعه، بل اسأل أهل العلم؛ فعدم الوجود في موضع ليس عدمًا في كل موضع.',
      'انقل درجة الحديث كما قالها العالم، ولا تختر منها ما يوافق هواك.',
    ],
-   credit='البحث الحديثي بواسطة الدرر السنية'),
+   credit='الأحاديث وشروحها ودرجاتها وتخريجها وفوائدها ومعاني كلماتها من موسوعة الأحاديث المترجمة '
+          '(HadeethEnc.com)، والبحث الموسَّع بواسطة الدرر السنية.'),
  'tr': dict(nav='Hadis arama', title='Hadis arama',
    sub='Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.',
-   lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz, sonra ara. Arama, Dorar es-Seniyye sitesinin '
-        'Hadis Ansiklopedisi\'nde açılır; orada hadisi, onu rivayet edeni ve ilim ehlinin verdiği dereceyi bulursun.',
-   ph='Hadisin bir bölümünü yaz…', btn='Hadis Ansiklopedisi\'nde ara',
-   open='Hadis Ansiklopedisi\'ni aç', empty='Önce aramak istediğin bir şey yaz.',
+   lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz. Arama bu sayfada, Tercüme Edilmiş Hadisler '
+        'Ansiklopedisi\'nde (HadeethEnc.com) yapılır: metni, açıklamayı, dereceyi, tahrici, çıkarımları ve '
+        'kelime anlamlarını kaynakta geçtiği gibi bulursun.',
+   ph='Hadisin bir bölümünü yaz…', btn='Ara',
+   note='Uyarı: Metinler Tercüme Edilmiş Hadisler Ansiklopedisi\'nden hiçbir değişiklik yapılmadan aktarılmıştır; '
+        'hadisin lafzı orada kısaltılmış olabilir. Koleksiyon seçmedir, tüm hadis kitaplarını kapsamaz; '
+        'bir hadisin burada çıkmaması onun sahih olmadığı anlamına gelmez. Bu site fetva veya hadis hükmü vermez; '
+        'hadisin derecesini kaynakta olduğu gibi aktarır.',
+   wideh='Dorar es-Seniyye\'de genişletilmiş arama',
+   widep='Hadisi burada bulamazsan, daha geniş olan Dorar es-Seniyye sitesinin Hadis Ansiklopedisi\'nde ara. '
+         'Arama onların sitesinde yeni bir sekmede açılır.',
+   wideph='Hadisin bir bölümünü yaz…', widebtn='Dorar es-Seniyye\'de ara',
    adab='Paylaşmadan önceki edepler', adabs=[
      'Doğrulamadığın bir sözü Peygamber sallallahu aleyhi ve selleme nispet etme; ona yalan söylemek başkasına yalan söylemek gibi değildir.',
      'Hadisi bulamazsan uydurma olduğuna hükmetme, ilim ehline sor; bir yerde bulunmaması her yerde yok olması değildir.',
      'Hadisin derecesini âlimin söylediği gibi naklet, içinden hevâna uyanı seçme.',
    ],
-   credit='Hadis araması Dorar es-Seniyye aracılığıyla'),
+   credit='Hadisler, açıklamaları, dereceleri, tahricleri, çıkarımları ve kelime anlamları Tercüme Edilmiş Hadisler '
+          'Ansiklopedisi\'nden (HadeethEnc.com); genişletilmiş arama Dorar es-Seniyye aracılığıyla.'),
 }
 
 DORAR_SEARCH = 'https://dorar.net/hadith/search'   # النافذة الرسمية: q نص البحث، وst=w كما في كود الدرر
@@ -1802,47 +1819,47 @@ def page_hadith(lang):
     s, H = S[lang], HAD[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
     other = 'tr/hadith.html' if lang == 'ar' else '../hadith.html'
     adabs = ''.join(f'<li>{E(x)}</li>' for x in H['adabs'])
-    return head(lang, f'{H["title"]} · {s["brand"]}', depth, H['sub']) + bar(lang, depth, other) + f'''<main id="main">
+    return head(lang, f'{H["title"]} · {s["brand"]}', depth, H['sub']) + bar(lang, depth, other) + f"""<main id="main">
 <section class="phead">{ORN}<div class="wrap">
   <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><span>{E(H['title'])}</span></nav>
   <h1>{E(H['title'])}</h1><p>{E(H['sub'])}</p>
 </div></section>
 <section class="band"><div class="wrap">
-  <div class="hadcard">
+  <div class="hadcard" id="hadApp" data-base="{u}">
     <p class="hadlead">{E(H['lead'])}</p>
-    <form class="hadform" id="hadForm" action="{DORAR_SEARCH}" method="get" target="_blank" rel="noopener">
-      <input type="hidden" name="st" value="w">
+    <form class="hadform" id="hadForm">
       <label class="vh" for="hadQ">{E(H['ph'])}</label>
-      <input id="hadQ" name="q" type="search" dir="rtl" autocomplete="off" placeholder="{E(H['ph'])}">
+      <input id="hadQ" type="search" autocomplete="off" maxlength="300" placeholder="{E(H['ph'])}">
       <button class="btn" type="submit">{E(H['btn'])}</button>
     </form>
-    <p class="hadmsg" id="hadMsg" role="status" hidden>{E(H['empty'])}</p>
-    <p class="hadalt"><a href="https://dorar.net/hadith" target="_blank" rel="noopener">{E(H['open'])}</a></p>
+    <p class="hadmsg" id="hadStatus" role="status" hidden></p>
   </div>
-  <article class="prose hadnote">
+  <div id="hadOut" class="hadout"></div>
+  <p class="hadnote">{E(H['note'])}</p>
+  <section class="hadwide">
+    <h2>{E(H['wideh'])}</h2>
+    <p>{E(H['widep'])}</p>
+    <form class="hadform" action="{DORAR_SEARCH}" method="get" target="_blank" rel="noopener">
+      <input type="hidden" name="st" value="w">
+      <label class="vh" for="dorarQ">{E(H['wideph'])}</label>
+      <input id="dorarQ" name="q" type="search" dir="auto" autocomplete="off" required placeholder="{E(H['wideph'])}">
+      <button class="btn ghost" type="submit">{E(H['widebtn'])}</button>
+    </form>
+  </section>
+  <article class="prose hadadab">
     <h2>{E(H['adab'])}</h2>
     <ol>{adabs}</ol>
   </article>
   <p class="hadcredit">{E(H['credit'])}</p>
 </div></section>
 </main>
-''' + footer(lang, depth) + f'''<script>
-(function () {{
-  var f = document.getElementById('hadForm'), q = document.getElementById('hadQ'), m = document.getElementById('hadMsg');
-  if (!f || !q) return;
-  f.addEventListener('submit', function (e) {{
-    var v = q.value.trim();
-    if (!v) {{ e.preventDefault(); m.hidden = false; q.focus(); return; }}
-    m.hidden = true;
-    e.preventDefault();
-    window.open({json.dumps(DORAR_SEARCH)} + '?q=' + encodeURIComponent(v) + '&st=w', '_blank', 'noopener');
-  }});
-}})();
-</script>
+""" + footer(lang, depth) + f"""<script src="{u}assets/hadith-core.js"></script>
+<script src="{u}assets/hadith-engine.js"></script>
+<script src="{u}assets/hadith.js"></script>
 <script src="{u}assets/site.js"></script>
 </body>
 </html>
-'''
+"""
 
 def page_privacy(lang):
     s, P = S[lang], PRIVACY[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
@@ -2170,7 +2187,9 @@ def build():
     # Clean the output, but keep docs/media: videos uploaded there directly are not in src/.
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(OUT):
-        if name == 'media': continue
+        # media: الفيديوهات تُرفع إلى docs/media مباشرة. hadith: بيانات الموسوعة الحديثية
+        # تُولَّد بـ hadith-finder/tools/build_data.py من ملفَّي المصدر (ليسا في المستودع)، فلا يحذفها البناء.
+        if name in ('media', 'hadith'): continue
         p = os.path.join(OUT, name)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     shutil.copytree(f'{ROOT}/assets', f'{OUT}/assets')

@@ -612,10 +612,58 @@ footer .flinks { display: inline-flex; gap: 18px; flex-wrap: wrap; }
 .hadmsg { margin: 12px 0 0; font-family: var(--uf); font-size: 14px; color: var(--rubric); }
 .hadalt { margin: 14px 0 0; font-family: var(--uf); font-size: 14.5px; }
 .hadalt a { color: var(--primary); }
-.hadnote { margin-top: 26px; }
-.hadnote ol { margin: 0; padding-inline-start: 1.4em; }
-.hadnote ol li { margin: .5em 0; }
 .hadcredit { margin: 30px 0 0; font-family: var(--uf); font-size: 13px; line-height: 1.7; color: var(--muted); }
+.hadnote { margin: 22px 0 0; font-family: var(--uf); font-size: 13.5px; line-height: 1.8; color: var(--muted);
+  border-inline-start: 2px solid var(--line2); padding-inline-start: 12px; }
+
+/* نتائج البحث الداخلي */
+.hadout:empty { display: none; }
+.hadrh { margin: 28px 0 14px; font-family: var(--uf); font-size: 19px; color: var(--ink); }
+.hadrh small { font-family: var(--uf); font-size: 14px; font-weight: 400; color: var(--muted); margin-inline-start: 10px; }
+.hadsechd { margin: 28px 0 10px; font-family: var(--uf); font-size: 16px; font-weight: 600; color: var(--ink); }
+.hadsechd small { display: block; font-weight: 400; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.hadcard-r { background: var(--surface); border: 1px solid var(--line); border-inline-start: 2px solid var(--line2);
+  border-radius: 6px; padding: 16px 18px; margin: 0 0 14px; }
+.hadcard-r.g-ok { border-inline-start-color: var(--primary); }
+.hadcard-r.g-warn { border-inline-start-color: var(--grade-hasan); }
+.hadcard-r.weak { background: var(--surface2); border-inline-start-color: var(--line2); }
+.hadcard-r h3 { margin: 0 0 10px; font-family: var(--uf); font-size: 17px; line-height: 1.7; color: var(--ink); }
+.hadcard-r h3 .no { color: var(--muted); font-weight: 400; margin-inline-end: 6px; }
+.hadcard-r .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.hadcard-r .badge { font-family: var(--uf); font-size: 12.5px; line-height: 1.6; color: var(--ink2);
+  background: var(--surface2); border: 1px solid var(--line); border-radius: 3px; padding: 2px 8px; }
+.hadcard-r.weak .badge { background: var(--surface); }
+.hadcard-r .badge.grade.g-ok { color: var(--primary); background: var(--primary-soft); border-color: var(--primary-soft); }
+.hadcard-r .badge.grade.g-warn { color: var(--grade-hasan); }
+.hadcard-r .badge.where.warn { color: var(--on-rubric); background: var(--rubric-soft); border-color: var(--rubric-soft); }
+.hadcard-r .htext { margin: 0 0 10px; color: var(--ink); white-space: pre-line; }
+.hadcard-r .htext.ar { font-family: var(--af); font-size: 1.18em; line-height: 1.95; }
+.hadcard-r .hadar { margin: 0 0 10px; font-family: var(--af); font-size: 1.05em; line-height: 1.9;
+  color: var(--muted); white-space: pre-line; }
+.hadcard-r details { margin: 6px 0 0; }
+.hadcard-r summary { font-family: var(--uf); font-size: 14px; color: var(--primary); cursor: pointer; padding: 4px 0; }
+.hadcard-r .hadsec { padding: 2px 0 6px; }
+.hadcard-r .expl { margin: 6px 0 0; font-size: 15.5px; line-height: 1.9; color: var(--body); white-space: pre-line; }
+.hadcard-r .hadlist { margin: 8px 0 0; padding-inline-start: 1.3em; font-size: 15.5px; line-height: 1.85; color: var(--body); }
+.hadcard-r .hadlist li { margin: .35em 0; }
+.hadcard-r .hint { margin: 8px 0 0; font-family: var(--uf); font-size: 13px; color: var(--muted); }
+.hadcard-r .hadsrc { margin: 12px 0 0; font-family: var(--uf); font-size: 12.5px; color: var(--muted); }
+.hadcard-r .hadsrc a { color: var(--primary); }
+.hadout mark { background: var(--rubric-soft); color: var(--on-rubric); font-weight: 600; padding: 0 2px; border-radius: 2px; }
+.hadout > .hint { margin: 0 0 12px; font-family: var(--uf); font-size: 13.5px; color: var(--muted); }
+.hadempty { background: var(--surface2); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; margin: 24px 0 0; }
+.hadempty p { margin: 0 0 8px; font-family: var(--uf); font-size: 15px; line-height: 1.85; color: var(--body); }
+.hadempty p:last-child { margin-bottom: 0; }
+.hadempty .hadempty-t { font-size: 16.5px; font-weight: 600; color: var(--ink); }
+.hadmore { margin: 6px 0 0; }
+
+/* البحث الموسَّع في الدرر السنية، وآداب النشر */
+.hadwide { margin: 34px 0 0; border-top: 1px solid var(--line); padding-top: 22px; }
+.hadwide h2 { margin: 0; font-family: var(--hf); font-size: 22px; color: var(--ink); }
+.hadwide p { margin: 8px 0 0; font-family: var(--uf); font-size: 15px; line-height: 1.85; color: var(--body); }
+.hadadab { margin-top: 32px; }
+.hadadab ol { margin: 0; padding-inline-start: 1.4em; }
+.hadadab ol li { margin: .5em 0; }
 
 /* ---------- شريط التنقل في الهاتف: الأيقونة وحدها، فلا يزدحم الشريط ولا ينضغط اسم الموقع ---------- */
 @media (max-width: 599px) {
@@ -623,7 +671,8 @@ footer .flinks { display: inline-flex; gap: 18px; flex-wrap: wrap; }
   .bar nav a.tasks-nav { min-width: 44px; padding-inline: 0; justify-content: center; gap: 0; }
 }
 
-@media (max-width: 560px) { .hadcard { padding: 18px 16px; } .hadform .btn { width: 100%; } }
+@media (max-width: 560px) { .hadcard { padding: 18px 16px; } .hadform .btn { width: 100%; }
+  .hadcard-r { padding: 14px 14px; } }
 
 /* body has tabindex=-1 so Chrome's tap-to-search does not open on plain text; no ring when it takes focus */
 body:focus { outline: none; }
