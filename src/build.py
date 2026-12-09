@@ -890,6 +890,10 @@ def page_series(lang, X=None):
                      else f'<li class="soon"><span><i></i><b>{DIG(lang, L["num"])}</b></span></li>') for L in LS)
     first = live[0]
     cov = hx_cover(X['slug'], lang, u)
+    sq_ar = X.get('quoteAr') or lb['sQuote']
+    sq_tr = X.get('quoteTr') or lb['sQuote']
+    sq_m = X.get('mealTr') or lb['sQuoteMeal']
+    sq = hx_verse(sq_tr if lang == 'tr' else sq_ar, sq_m if lang == 'tr' else '')
     head_ = head(lang, f'{X[lang]} · {s["brand"]}', depth, slead)
     assert head_.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
     head_ = head_.replace('<body tabindex="-1">', f'<body tabindex="-1" class="hx hxser" style="--ser:{acc};--serD:{accD};--serB:{btn};--serT:{tint}">', 1)
@@ -900,6 +904,7 @@ def page_series(lang, X=None):
   <div class="hxscv"><a class="hxback" href="index.html#series" aria-label="{E(y['back'])}">{chev}</a>{cov}</div>
   <div class="hxstx">
     <p class="eb">{E(cat)}</p><h1>{E(X[lang])}</h1><p class="lead">{E(slead)}</p>
+    {sq}
     <p class="meta">{E(published(lang, len(live)) if len(live) == len(LS) else y['meta'].format(a=lessons_count(lang, len(LS)), b=published(lang, len(live))))}</p>
     <div class="hxsj" data-h0="{E(y['hint0'])}" data-h1="{E(y['hint1'])}" data-h2="{E(y['hint2'])}" data-g0="{E(y['go0'])}" data-g1="{E(y['go1'])}" data-g2="{E(y['go2'])}"><div class="top"><h2>{E(y['path'])}</h2><p class="hint" aria-live="polite"></p></div><ol>{nodes}</ol></div>
     <div class="acts"><a class="hxgo" href="{first['slug']}/index.html"><span>{E(y['go0'])}: {E(first[lang])}</span>{chev}</a></div>
@@ -1074,10 +1079,10 @@ def hx_cover(slug, lang, u):
     k = COVKEY.get(slug)
     if not k: return ''
     g = COVERS[lang][k]
-    t = ''.join(f'<span class="t" style="top:{l["top"]};width:{g["w"]};font-size:{g["tSize"]}">{E(l["t"])}</span>' for l in g['lines'])
+    t = ''.join(f'<span class="t" style="top:{l["top"]};width:{g["w"]};--fs:{g["tSize"]}">{E(l["t"])}</span>' for l in g['lines'])
     return (f'<span class="hxcov" aria-hidden="true" style="--img:url(home/cov-{k}.jpg)">'
-            f'<span class="c" style="top:{g["catTop"]};font-size:{g["catSize"]}">{E(g["cat"])}</span>{t}'
-            f'<span class="s" style="top:{g["subTop"]};font-size:{g["subSize"]}">{E(g["sub"])}</span></span>')
+            f'<span class="c" style="top:{g["catTop"]};--fs:{g["catSize"]}">{E(g["cat"])}</span>{t}'
+            f'<span class="s" style="top:{g["subTop"]};--fs:{g["subSize"]}">{E(g["sub"])}</span></span>')
 
 def hx_nav(lang, depth, active):
     """شريط التنقل السفلي في الهاتف (الهوية الجديدة): الرئيسية، السلاسل، الواجبات، الباحث الحديثي"""
@@ -1246,13 +1251,19 @@ def video_ready(L, lang):
     v = L.get('videoTr' if lang == 'tr' else 'video')
     return bool(v) and os.path.exists(os.path.join(OUT, 'media', v))
 
+def hx_verse(ar, tr=''):
+    """الآية أو الحديث بشكل هادئ تحت مقدّمة الصفحة: النص العربي، وتحته المعنى بالتركية إن وُجد"""
+    if not ar: return ''
+    ar = ar if ar.startswith('<') else f'<span lang="ar" dir="rtl">{E(ar)}</span>'
+    return f'<div class="hxq"><p class="a">{ar}</p>' + (f'<p class="m">{E(tr)}</p>' if tr else '') + '</div>'
+
 def hx_lcover(L, lang, base):
     """غلاف الدرس بالتصميم الجديد: الصورة بلا كتابة، وفوقها النص في مواضعه المعتمدة"""
     g = LCOV[lang].get(str(L['n']))
     if not g: return ''
     cx = g['cx']
     def at(top, cls, txt, size):
-        return f'<span class="{cls}" style="top:{top};left:{cx};font-size:{size}">{E(txt)}</span>'
+        return f'<span class="{cls}" style="top:{top};left:{cx};--fs:{size}">{E(txt)}</span>'
     def div(top):
         return f'<span class="dv" style="top:{top};left:{cx};width:{g["divW"]}"><i></i></span>'
     t = ''.join(at(l['top'], 't', l['t'], g['tSize']) for l in g['lines'])
@@ -1315,6 +1326,7 @@ def page_hub(lang, L):
   <div class="hxcvw">{back}{cov}</div>
   <div class="hxtx">
     <p class="eb">{E(eb)}</p><h1>{E(L[lang])}</h1><p class="lead">{E(desc)}</p>
+    {hx_verse(L.get('verse'), L.get('verseTr') if lang == 'tr' else '')}
     <p class="meta">{E(ofn)}</p>
     <div class="hxj" {labs} {hint} data-all="{E(x['done'])}"><div class="top"><h2>{E(x['path'])}</h2><p class="hint" aria-live="polite"></p></div><ol aria-label="{E(x['pathAria'])}">{nodes}</ol></div>
     <div class="acts"><a class="hxgo" href="{P['text']}" data-g0="{E(x['go0'])}" data-g1="{E(x['go1'])}" data-g2="{E(x['go2'])}"><span>{E(x['go0'])}: {E(s['tText'][0])}</span>{CHEV}</a><a class="hxwr" href="{P['text']}">{E(x['written'])}</a></div>
