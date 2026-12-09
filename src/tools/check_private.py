@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """حاجز أمني: يمنع أي بيان شخصي أو سرّي من الدخول إلى المستودع أو إلى مخرجات البناء المنشورة.
 
-أُضيف بعد حادثة SEC-2026-12-08-01 (تعرُّض ملفات ترحيب شخصية في المستودع العام).
+يمنع إدراج أي بيان شخصي أو سرّ في المستودع وفي الموقع المنشور.
 
     python3 src/tools/check_private.py            # يفحص المستودع والمخرجات
     python3 src/tools/check_private.py --git      # المتتبَّع في git وحده
@@ -93,7 +93,6 @@ def run(do_git=True, do_out=True):
         print('\n⛔ الحاجز الأمني أوقف العمل: وُجد ما لا يجوز نشره\n', file=sys.stderr)
         for b in bad:
             print('   • ' + b, file=sys.stderr)
-        print('\n   المرجع: ops/security/2026-12-08 في مستودع الحوكمة الخاص.', file=sys.stderr)
         print('   ملفات الترحيب الشخصية مكانها PRIVATE_DIR/w-held خارج المستودع، ولا تُنشر.\n', file=sys.stderr)
         return 1
     return 0
