@@ -488,12 +488,14 @@ TASK_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 
 def tasks_link(lang, depth):
     if not HAS_TASKS: return ''
-    return f'<a class="tasks-nav" href="{home_of(lang, depth)[:-len("index.html")]}tasks.html">{TASK_I}{E(TS[lang]["nav"])}</a>'
+    lb = E(TS[lang]['nav'])
+    return f'<a class="tasks-nav" href="{home_of(lang, depth)[:-len("index.html")]}tasks.html" aria-label="{lb}" title="{lb}">{TASK_I}<span class="nvt">{lb}</span></a>'
 
 HAD_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>'
 
 def hadith_link(lang, depth):
-    return f'<a class="tasks-nav had-nav" href="{home_of(lang, depth)[:-len("index.html")]}hadith.html">{HAD_I}{E(HAD[lang]["nav"])}</a>'
+    lb = E(HAD[lang]['nav'])
+    return f'<a class="tasks-nav had-nav" href="{home_of(lang, depth)[:-len("index.html")]}hadith.html" aria-label="{lb}" title="{lb}">{HAD_I}<span class="nvt">{lb}</span></a>'
 
 def root_up(lang, depth):
     return up(depth)
@@ -1779,8 +1781,7 @@ HAD = {
      'إن لم تجد الحديث فلا تحكم بوضعه، بل اسأل أهل العلم؛ فعدم الوجود في موضع ليس عدمًا في كل موضع.',
      'انقل درجة الحديث كما قالها العالم، ولا تختر منها ما يوافق هواك.',
    ],
-   srcT='عن هذه الخدمة', src='الموسوعة الحديثية والبحث فيها من عمل مؤسسة الدرر السنية، '
-        'ولها الفضل فيه. وموقعنا لا يحفظ ما تبحث عنه ولا يرسله إلى غيرها.'),
+   credit='البحث الحديثي بواسطة الدرر السنية'),
  'tr': dict(nav='Hadis arama', title='Hadis arama',
    sub='Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.',
    lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz, sonra ara. Arama, Dorar es-Seniyye sitesinin '
@@ -1792,11 +1793,10 @@ HAD = {
      'Hadisi bulamazsan uydurma olduğuna hükmetme, ilim ehline sor; bir yerde bulunmaması her yerde yok olması değildir.',
      'Hadisin derecesini âlimin söylediği gibi naklet, içinden hevâna uyanı seçme.',
    ],
-   srcT='Bu hizmet hakkında', src='Hadis Ansiklopedisi ve içindeki arama, Dorar es-Seniyye kurumunun '
-        'eseridir; fazilet onlara aittir. Sitemiz aradığın şeyi saklamaz ve başkasına göndermez.'),
+   credit='Hadis araması Dorar es-Seniyye aracılığıyla'),
 }
 
-DORAR_SEARCH = 'https://dorar.net/hadith/search?q='
+DORAR_SEARCH = 'https://dorar.net/hadith/search'   # النافذة الرسمية: q نص البحث، وst=w كما في كود الدرر
 
 def page_hadith(lang):
     s, H = S[lang], HAD[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
@@ -1811,8 +1811,9 @@ def page_hadith(lang):
   <div class="hadcard">
     <p class="hadlead">{E(H['lead'])}</p>
     <form class="hadform" id="hadForm" action="{DORAR_SEARCH}" method="get" target="_blank" rel="noopener">
+      <input type="hidden" name="st" value="w">
       <label class="vh" for="hadQ">{E(H['ph'])}</label>
-      <input id="hadQ" name="q" type="search" autocomplete="off" placeholder="{E(H['ph'])}">
+      <input id="hadQ" name="q" type="search" dir="rtl" autocomplete="off" placeholder="{E(H['ph'])}">
       <button class="btn" type="submit">{E(H['btn'])}</button>
     </form>
     <p class="hadmsg" id="hadMsg" role="status" hidden>{E(H['empty'])}</p>
@@ -1821,9 +1822,8 @@ def page_hadith(lang):
   <article class="prose hadnote">
     <h2>{E(H['adab'])}</h2>
     <ol>{adabs}</ol>
-    <h2>{E(H['srcT'])}</h2>
-    <p>{E(H['src'])}</p>
   </article>
+  <p class="hadcredit">{E(H['credit'])}</p>
 </div></section>
 </main>
 ''' + footer(lang, depth) + f'''<script>
@@ -1835,7 +1835,7 @@ def page_hadith(lang):
     if (!v) {{ e.preventDefault(); m.hidden = false; q.focus(); return; }}
     m.hidden = true;
     e.preventDefault();
-    window.open({json.dumps(DORAR_SEARCH)} + encodeURIComponent(v), '_blank', 'noopener');
+    window.open({json.dumps(DORAR_SEARCH)} + '?q=' + encodeURIComponent(v) + '&st=w', '_blank', 'noopener');
   }});
 }})();
 </script>

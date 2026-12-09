@@ -615,6 +615,14 @@ footer .flinks { display: inline-flex; gap: 18px; flex-wrap: wrap; }
 .hadnote { margin-top: 26px; }
 .hadnote ol { margin: 0; padding-inline-start: 1.4em; }
 .hadnote ol li { margin: .5em 0; }
+.hadcredit { margin: 30px 0 0; font-family: var(--uf); font-size: 13px; line-height: 1.7; color: var(--muted); }
+
+/* ---------- شريط التنقل في الهاتف: الأيقونة وحدها، فلا يزدحم الشريط ولا ينضغط اسم الموقع ---------- */
+@media (max-width: 599px) {
+  .bar nav a.tasks-nav .nvt { display: none; }
+  .bar nav a.tasks-nav { min-width: 44px; padding-inline: 0; justify-content: center; gap: 0; }
+}
+
 @media (max-width: 560px) { .hadcard { padding: 18px 16px; } .hadform .btn { width: 100%; } }
 
 /* body has tabindex=-1 so Chrome's tap-to-search does not open on plain text; no ring when it takes focus */
