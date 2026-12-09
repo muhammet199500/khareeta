@@ -440,6 +440,10 @@ html[lang=tr] :is(.prose, .qa-a, .qq) :is(.ar, .ayah) { display: inline-block; m
 .tday .ttext { margin: 0; font-size: 17px; line-height: 1.75; }
 .tday.now::before { content: ""; position: absolute; inset-block: 2px; inset-inline-start: -12px; width: 3px; background: var(--rubric); }
 .tday.now .tdate { color: var(--rubric); }
+.final .phint { margin: -4px 0 2px; font-family: var(--uf); font-size: 13px; line-height: 1.6; color: var(--muted); }
+.tday .tpart { margin: 0; font-size: 17px; line-height: 1.75; }
+.tday .tplab { display: block; font-family: var(--uf); font-size: 13.5px; font-weight: 700; color: var(--gold); margin-bottom: 2px; }
+.today .ttext { white-space: pre-line; }
 .tday.later { opacity: 1; }
 .tday .go { font-size: 14px; }
 .today .go { display: inline-block; margin-inline-end: 18px; text-decoration: none; }

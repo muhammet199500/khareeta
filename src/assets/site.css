@@ -438,19 +438,12 @@ html[lang=tr] :is(.prose, .qa-a, .qq) :is(.ar, .ayah) { display: inline-block; m
 .tday { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 15px 2px; display: grid; gap: 6px; justify-items: start; position: relative; }
 .tday .tdate { margin: 0; font-family: var(--uf); font-size: 13.5px; color: var(--muted); }
 .tday .ttext { margin: 0; font-size: 17px; line-height: 1.75; }
-<<<<<<< HEAD
-<<<<<<< HEAD
 .tday.now::before { content: ""; position: absolute; inset-block: 2px; inset-inline-start: -12px; width: 3px; background: var(--rubric); }
 .tday.now .tdate { color: var(--rubric); }
-=======
-=======
 .final .phint { margin: -4px 0 2px; font-family: var(--uf); font-size: 13px; line-height: 1.6; color: var(--muted); }
->>>>>>> e8e5f9f (تصحيحات الواجب: تخريج حديث المفلس، وصون جواب السؤال الخاص، ومراجعة التركية)
 .tday .tpart { margin: 0; font-size: 17px; line-height: 1.75; }
 .tday .tplab { display: block; font-family: var(--uf); font-size: 13.5px; font-weight: 700; color: var(--gold); margin-bottom: 2px; }
 .today .ttext { white-space: pre-line; }
-.tday.now { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(133,96,28,.15); }
->>>>>>> 60411d2 (واجب الأسبوع: فصل واجب العمل عن واجب العلم)
 .tday.later { opacity: 1; }
 .tday .go { font-size: 14px; }
 .today .go { display: inline-block; margin-inline-end: 18px; text-decoration: none; }

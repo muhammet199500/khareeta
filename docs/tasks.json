@@ -8,47 +8,49 @@
    },
    "sub": {
     "ar": "الواجب العملي من كتاب الكبائر: الغلول والظلم • الواجب العلمي من درس الطواغيت: الإنسانية",
-    "tr": "Uygulamalı ödev Kebâir kitabından: Gulûl ve zulüm • İlmî ödev Tâğutlar dersinden: Hümanizm"
+    "tr": "Amelî ödev: Kebâir kitabından — Gulûl ve zulüm • İlmî ödev: Tâğutlar dersinden — Hümanizm"
    },
    "intro": {
     "ar": [
      "أخي الحبيب، واجب هذا الأسبوع قسمان لا يفترقان: عملٌ وعلم.",
-     "فالعملُ من كتاب الكبائر: تُفرغ ذمّتك من حقوق الناس. والعلمُ من درس الطواغيت: تعرف حقيقة الإنسانية التي رفعت شعار الإنسان وأضاعت حق الله. فمن علم ولم يعمل فقد ضيّع، ومن عمل بلا علم فقد خبط."
+     "فالعملُ من كتاب الكبائر: تسعى في إبراء ذمّتك من حقوق الناس. والعلمُ من درس الطواغيت: تعرف حقيقة الإنسانية التي رفعت شعار الإنسان وأضاعت حق الله. فمن علم ولم يعمل فقد ضيّع، ومن عمل بلا علم فقد خبط."
     ],
     "tr": [
      "Sevgili kardeşim, bu haftanın ödevi birbirinden ayrılmayan iki kısımdır: amel ve ilim.",
-     "Amel, Kebâir kitabından: zimmetini kul haklarından temizlersin. İlim ise Tâğutlar dersinden: insan sloganını yükseltip Allah'ın hakkını zayi eden hümanizmin hakikatini öğrenirsin. Bilip de amel etmeyen zayi etmiş, ilimsiz amel eden ise şaşırmıştır."
+     "Amel, Kebâir kitabından: zimmetini kul haklarından ibrâ etmeye çalışırsın. İlim ise Tâğutlar dersinden: insanı yücelterek Allah'ın hakkını zayi eden hümanizmin hakikatini öğrenirsin. Bilip de amel etmeyen boşa harcamış, ilimsiz amel eden ise yolunu şaşırmıştır."
     ]
    },
    "remember": {
-    "ar": "تذكّر: المفلس من يأتي يوم القيامة بحسنات كثيرة وعليه مظالم، فتُؤخذ حسناته لأصحابها.",
-    "tr": "Unutma: Müflis, kıyamet günü birçok sevapla gelen, fakat üzerinde kul hakkı bulunan kimsedir; sevapları hak sahiplerine verilir."
+    "ar": "تذكّر: المفلس من يأتي يوم القيامة بحسنات كثيرة وعليه مظالم، فتُؤخذ حسناته لأصحابها. (تلخيصٌ لمعنى حديث المفلس، أخرجه مسلم برقم ٢٥٨١ من حديث أبي هريرة ﵁)",
+    "tr": "Unutma: Müflis, kıyamet günü pek çok sevapla gelen, fakat üzerinde kul hakkı bulunan kimsedir; sevapları hak sahiplerine verilir. (Müflis hadisinin manasının özetidir; Müslim, nr. 2581, Ebû Hüreyre ﵁ rivayeti)"
    },
    "goal": {
     "ar": [
-     "العمل: أن تُفرغ ذمّتك من حقوق الناس: دَينٍ، أو أجرةٍ، أو أمانةٍ، أو عهدةٍ في يدك.",
-     "العلم: أن تعرف معنى الإنسانية، وكيف بدأت، ومن تبنّاها، ومتى انتشرت، وما تعارضه من الدين.",
-     "التطبيق: أن ترصد المصطلحات المعاصرة التي انبثقت من الإنسانية، وتعرف ما وراءها."
+     "العمل: أن تسعى في إبراء ذمّتك من حقوق الناس: دَينٍ، أو أجرةٍ، أو أمانةٍ، أو عهدةٍ في يدك.",
+     "العلم: أن تعرف معنى الإنسانية، وكيف بدأت، ومن تبنّاها، ومتى انتشرت، وما تعارضه من الدين، بتوثيق من الدرس ومصادره.",
+     "التطبيق: أن تدرس المصطلحات المعاصرة المنبثقة من الإنسانية بحسب مدلولها وسياق استعمالها."
     ],
     "tr": [
-     "Amel: Zimmetini insanların haklarından temizlemek: borç, ücret, emanet ya da elindeki bir sorumluluk.",
-     "İlim: Hümanizmin anlamını, nasıl başladığını, kimlerin benimsediğini, ne zaman yayıldığını ve dinden neye karşı çıktığını bilmek.",
-     "Uygulama: Hümanizmden doğan çağdaş kavramları tespit etmek ve arkalarındakini bilmek."
+     "Amel: Zimmetini insanların haklarından ibrâ etmeye çalışmak: borç, ücret, emanet ya da elindeki bir sorumluluk.",
+     "İlim: Hümanizmin anlamını, nasıl başladığını, kimlerin benimsediğini, ne zaman yayıldığını ve dinden neye karşı çıktığını, dersten ve belgeli kaynaklarından öğrenmek.",
+     "Uygulama: Hümanizmden doğan çağdaş kavramları, delâlet ettikleri mana ve kullanıldıkları bağlama göre incelemek."
     ]
    },
    "steps": {
     "ar": [
      "اقرأ واجب كتاب الكبائر ونفّذه قبل أن ينتهي اليوم.",
      "واجب درس الإنسانية قسمان: العلمي تتعلّمه أو تسمعه، والعملي ترصده في يومك.",
-     "وما طُلب منك أن تكتبه، لك أن ترسله صوتًا إن كان الكتابة تشقّ عليك.",
-     "سجّل في جدول المتابعة ما أتممتَه من واجبَي الدرسين.",
+     "وما طُلب منك أن تكتبه، لك أن ترسله صوتًا في واتساب إن كانت الكتابة تشقّ عليك. ولا تذكر في الصوت شيئًا من ديونك ولا أماناتك ولا تفاصيلها.",
+     "ما تكتبه في هذا الواجب خاص بك وحدك، ولا يُطلب منك إظهار ديونك ولا أماناتك ولا تفاصيلها لأحد. والملفّ الذي ترسله للمعلّم لا يحمل جوابك عن السؤال الخاص في الختام.",
+     "سجّل في جدول المتابعة ما أتممتَه من واجبَي الدرسين، بنعم أو لا.",
      "إذا أخفقت في أحدهما فاكتب سببه باختصار، ثم استأنف غدًا."
     ],
     "tr": [
      "Kebâir kitabı ödevini oku ve gün bitmeden yap.",
      "Hümanizm dersi ödevi iki kısımdır: ilmî olanı öğrenir ya da dinlersin, amelî olanı gün içinde gözlersin.",
-     "Yazman istenen şeyi, yazmak sana zor geliyorsa sesli olarak gönderebilirsin.",
-     "İki dersin ödevlerinden bitirdiğini takip tablosuna kaydet.",
+     "Yazman istenen şeyi, yazmak sana zor geliyorsa WhatsApp üzerinden sesli olarak gönderebilirsin. Seste borçlarından, emanetlerinden ya da bunların ayrıntılarından hiçbir şey söyleme.",
+     "Bu ödevde yazdıkların yalnızca sana aittir; borçlarını, emanetlerini ya da bunların ayrıntılarını kimseye göstermen istenmez. Hocana gönderdiğin dosya, kapanıştaki özel soruya verdiğin cevabı taşımaz.",
+     "İki dersin ödevlerinden bitirdiğini takip tablosuna evet ya da hayır olarak kaydet.",
      "Birinde aksarsan sebebini kısaca yaz, sonra yarın devam et."
     ]
    },
@@ -58,19 +60,19 @@
      "date": "2026-12-07",
      "segment": {
       "ar": "جرد الذمة",
-      "tr": "Zimmetin dökümü"
+      "tr": "Hakların dökümü"
      },
      "amal": {
-      "ar": "اكتب قائمة بكل ما في ذمتك من حقوق الناس: دَين عليك، أو أجرة عامل، أو أمانة، أو عهدة في يدك، أو مبلغ فضل من شراء. لا تؤدِّ شيئًا اليوم، اجمع القائمة فقط.",
-      "tr": "Üzerindeki bütün kul haklarının listesini yaz: bir borç, bir işçinin ücreti, bir emanet, sorumluluğundaki bir şey ya da bir alışverişten artan para. Bugün hiçbir şey ödeme, yalnızca listeyi topla."
+      "ar": "اكتب لنفسك قائمة بما في ذمتك من حقوق الناس: دَين عليك، أو أجرة عامل، أو أمانة، أو عهدة في يدك، أو مبلغ فضل من شراء. وما تيسّر لك أداؤه اليوم فبادر به.",
+      "tr": "Üzerindeki kul haklarının listesini kendin için yaz: bir borç, bir işçinin ücreti, bir emanet, zimmetindeki bir sorumluluk ya da bir alışverişten artan para. Bugün ödeyebildiğin varsa hemen öde."
      },
      "ilm": {
       "ar": "تعلّم معنى الإنسانية من الدرس أو من تسجيله: ما تعريفها؟ ومتى تصير طاغوتًا يُعبد من دون الله؟ ثم اكتب جوابك إن شئت، أو أرسله صوتًا.",
-      "tr": "Hümanizmin anlamını dersten ya da ses kaydından öğren: Tarifi nedir? Ne zaman Allah'tan başka ibadet edilen bir tâğut olur? Sonra dilersen cevabını yaz ya da sesli gönder."
+      "tr": "Hümanizmin anlamını dersten ya da ses kaydından öğren: Tarifi nedir? Ne zaman Allah'ın dışında kendisine ibadet edilen bir tâğuta dönüşür? Sonra dilersen cevabını yaz ya da sesli gönder."
      },
      "tatbiq": {
-      "ar": "اكتب قائمة بخمسة مصطلحات معاصرة انبثقت من الإنسانية وتسمعها اليوم، مثل: «الأخوة الإنسانية»، و«التعايش»، و«وحدة الأسرة البشرية»، و«القيم المشتركة»، و«التسامح».",
-      "tr": "Hümanizmden doğan ve bugün duyduğun çağdaş kavramlardan beş tanesini yaz; mesela: «insanî kardeşlik», «bir arada yaşama», «insan ailesinin birliği», «ortak değerler» ve «hoşgörü»."
+      "ar": "اكتب خمسة مصطلحات معاصرة انبثقت من الإنسانية، مثل: «الأخوة الإنسانية»، و«التعايش»، و«وحدة الأسرة البشرية»، و«القيم المشتركة»، و«التسامح». واكتب بإزاء كل مصطلح مدلوله الذي يُراد به، والسياق الذي يُستعمل فيه.",
+      "tr": "Hümanizmden doğan beş çağdaş kavram yaz; mesela: «insanî kardeşlik», «bir arada yaşama», «insan ailesinin birliği», «ortak değerler» ve «hoşgörü». Her kavramın karşısına, onunla kastedilen manayı ve kullanıldığı bağlamı yaz."
      }
     },
     {
@@ -81,15 +83,15 @@
      },
      "amal": {
       "ar": "اختر من قائمة الأمس أيسر حقٍّ عليك وأدِّه اليوم. فإن عجزت عن أدائه كاملًا فصارح صاحبه بما تقدر عليه، ولا تؤجّله؛ فقد قال ﷺ: «مطل الغني ظلم».",
-      "tr": "Dünkü listenden üzerindeki en kolay hakkı seç ve bugün öde. Tamamını ödemeye gücün yetmezse sahibine gücünün yettiğini açıkça söyle ve erteleme; çünkü Peygamber ﷺ: «Zenginin borcunu ertelemesi zulümdür» buyurdu."
+      "tr": "Dünkü listenden üzerindeki en kolay hakkı seç ve bugün öde. Tamamını ödemeye gücün yetmezse sahibine gücünün yettiğini açıkça söyle ve erteleme; çünkü Peygamber ﷺ: «Zenginin borcunu geciktirmesi zulümdür» buyurdu."
      },
      "ilm": {
-      "ar": "تعلّم كيف بدأت الإنسانية: في أي بلد ظهرت، وفي أي عصر وقرن، وما جذرها الفكري، وما الكلمة التي اتخذتها شعارًا. ثم اكتب ما تعلّمته إن شئت، أو أرسله صوتًا.",
-      "tr": "Hümanizmin nasıl başladığını öğren: hangi ülkede ortaya çıktı, hangi çağda ve hangi asırda, fikrî kökü nedir ve slogan edindiği söz nedir? Sonra dilersen öğrendiğini yaz ya da sesli gönder."
+      "ar": "تعلّم كيف بدأت الإنسانية: في أي بلد ظهرت، وفي أي عصر وقرن، وما جذرها الفكري، وما الكلمة التي اتخذتها شعارًا. وخذ التواريخ من الدرس ومصادره الموثّقة. ثم اكتب ما تعلّمته إن شئت، أو أرسله صوتًا.",
+      "tr": "Hümanizmin nasıl başladığını öğren: hangi ülkede ortaya çıktı, hangi çağda ve hangi asırda, fikrî kökü nedir ve slogan edindiği söz nedir? Tarihleri dersten ve belgeli kaynaklarından al. Sonra dilersen öğrendiğini yaz ya da sesli gönder."
      },
      "tatbiq": {
-      "ar": "راقب اليوم ما يمرّ بك في الأخبار ووسائل التواصل، وسجّل كل مصطلح من هذا الباب مرّ بك، وأين مرّ بك، ومن قاله.",
-      "tr": "Bugün haberlerde ve sosyal medyada karşına çıkanları gözle; bu babdan karşına çıkan her kavramı, nerede ve kimden duyduğunu kaydet."
+      "ar": "راقب اليوم ما يمرّ بك في الأخبار ووسائل التواصل، وسجّل كل مصطلح من هذا الباب مرّ بك، والسياق الذي ورد فيه، والمعنى الذي أُريد به فيه.",
+      "tr": "Bugün haberlerde ve sosyal medyada karşına çıkanları dikkatle izle; bu babdan karşına çıkan her kavramı, geçtiği bağlamı ve orada kastedilen manayı kaydet."
      }
     },
     {
@@ -99,16 +101,16 @@
       "tr": "Muamelede doğruluk"
      },
      "amal": {
-      "ar": "في كل بيع أو شراء أو اتفاق اليوم، بيّن لصاحبك ما يحتاج إلى معرفته: العيب الذي تعرفه، والسعر الحقيقي، والخصم الذي أخذته. واسأل نفسك في آخر اليوم: هل أخذ كلُّ ذي حقٍّ حقَّه مني؟",
-      "tr": "Bugünkü her alışverişte ya da anlaşmada, karşındakinin bilmesi gerekeni ona açıkla: bildiğin kusuru, gerçek fiyatı ve aldığın indirimi. Gün sonunda kendine sor: Her hak sahibi benden hakkını aldı mı?"
+      "ar": "في كل بيع أو شراء أو اتفاق اليوم، بيّن لصاحبك العيب الذي تعرفه ولا تكتمه؛ فإن كتمان العيب غشٌّ، وقال ﷺ: «مَنْ غَشَّنَا فَلَيْسَ مِنَّا» (صحيح مسلم ١٠١). واسأل نفسك في آخر اليوم: هل كتمتُ عيبًا لو اطّلع عليه صاحب الحق لتغيّر رأيه؟",
+      "tr": "Bugünkü her alışverişte ya da anlaşmada, bildiğin kusuru karşındakine bildir ve gizleme; çünkü kusuru gizlemek aldatmadır. Peygamber ﷺ: «Bizi aldatan bizden değildir» buyurdu (Sahîh-i Müslim 101). Gün sonunda kendine sor: Hak sahibi bilseydi fikrini değiştirecek bir kusuru gizledim mi?"
      },
      "ilm": {
-      "ar": "تعلّم من تبنّى الإنسانية ونشرها: أبرز رجالها الأوائل، وفلاسفة أوروبا بعدهم، ومن جعلها دينًا له كهنة وطقوس وأعياد، ومن وقّع بيان الإنسانيين في أمريكا. ثم اذكرهم كتابةً أو صوتًا.",
-      "tr": "Hümanizmi kimlerin benimseyip yaydığını öğren: ilk önde gelen adamları, onlardan sonraki Avrupalı filozoflar, onu kâhinleri, ayinleri ve bayramları olan bir dine dönüştüren kişi ve Amerika'daki hümanistler bildirisini imzalayan kimse. Sonra onları yazarak ya da sesli olarak söyle."
+      "ar": "تعلّم من تبنّى الإنسانية ونشرها: أبرز رجالها الأوائل، وفلاسفة أوروبا بعدهم، ومن جعلها دينًا له كهنة وطقوس وأعياد، ومن وقّع بيان الإنسانيين في أمريكا. ولا تذكر اسمًا إلا بتوثيق من الدرس ومصادره. ثم اذكرهم كتابةً أو صوتًا.",
+      "tr": "Hümanizmi kimlerin benimseyip yaydığını öğren: ilk önde gelen adamları, onlardan sonraki Avrupalı filozoflar, onu kâhinleri, ayinleri ve bayramları olan bir dine dönüştüren kişi ve Amerika'da Hümanist Bildirgesi'ni imzalayanlar. Dersten ve kaynaklarından belgelenmedikçe hiçbir ismi zikretme. Sonra onları yazarak ya da sesli olarak söyle."
      },
      "tatbiq": {
-      "ar": "انظر في ألفاظ «الآخر» و«الغير» و«المخالف»، واكتب بإزاء كل لفظ الاسم الذي سمّى الله به أهله في كتابه.",
-      "tr": "«Öteki», «başkası» ve «muhalif» sözlerine bak; her birinin karşısına Allah'ın kitabında o kimseleri adlandırdığı ismi yaz."
+      "ar": "انظر في ألفاظ «الآخر» و«الغير» و«المخالف»: ما مدلول كل لفظ، وفي أي سياق يُستعمل؟ ثم اكتب بإزائه الاسم الذي سمّى الله به أهله في كتابه.",
+      "tr": "«Öteki», «başkası» ve «muhalif» kelimelerine bak: her birinin delâleti nedir ve hangi bağlamda kullanılır? Sonra karşısına Allah'ın kitabında onlara verdiği ismi yaz."
      }
     },
     {
@@ -118,16 +120,16 @@
       "tr": "Emaneti gözden geçirmek"
      },
      "amal": {
-      "ar": "راجع عهدة أو أمانة واحدة في يدك: طابق ما قبضت بما صرفت، واكتب الباقي، وأوصله إلى صاحبه إن حان تسليمه.",
-      "tr": "Elindeki bir emaneti ya da sorumluluğu gözden geçir: aldığınla harcadığını karşılaştır, kalanı yaz ve teslim vakti geldiyse sahibine ulaştır."
+      "ar": "راجع لنفسك عهدة أو أمانة واحدة في يدك: طابق ما قبضت بما صرفت، واعرف ما بقي، وأوصله إلى صاحبه إن حان تسليمه.",
+      "tr": "Elindeki bir emaneti ya da sorumluluğu kendin için gözden geçir: aldığınla harcadığını karşılaştır, kalanı öğren ve teslim vakti geldiyse sahibine ulaştır."
      },
      "ilm": {
-      "ar": "تعلّم متى قوي أمر الإنسانية وانتشر في أوروبا، وفي أي حدث بلغت ذروتها. ثم بيّن كم بين ظهورها الأول وذروتها من القرون، كتابةً أو صوتًا.",
-      "tr": "Hümanizmin Avrupa'da ne zaman güçlenip yayıldığını ve hangi olayda zirveye ulaştığını öğren. Sonra ilk ortaya çıkışı ile zirvesi arasında kaç asır olduğunu yazarak ya da sesli olarak belirt."
+      "ar": "تعلّم متى قوي أمر الإنسانية وانتشر في أوروبا، وفي أي حدث بلغت ذروتها، بتوثيق من الدرس ومصادره. ثم بيّن كم بين ظهورها الأول وذروتها من القرون، كتابةً أو صوتًا.",
+      "tr": "Hümanizmin Avrupa'da ne zaman güçlenip yayıldığını ve hangi olayda zirveye ulaştığını, dersten ve kaynaklarından belgeleyerek öğren. Sonra ilk ortaya çıkışı ile zirvesi arasında kaç asır olduğunu yazarak ya da sesli olarak belirt."
      },
      "tatbiq": {
-      "ar": "اختر مصطلحًا واحدًا من قائمتك واكتب عنه ثلاثة أسطر: ما ظاهره الحسن الذي يُقبل به الناس عليه؟ وما الذي يُراد به؟ وأي حقٍّ لله يضيّعه؟",
-      "tr": "Listenden bir kavram seç ve onun hakkında üç satır yaz: İnsanları ona çeken güzel görünüşü nedir? Onunla ne murad ediliyor? Allah'ın hangi hakkını zayi ediyor?"
+      "ar": "اختر مصطلحًا واحدًا من قائمتك واكتب عنه ثلاثة أسطر: ما مدلوله في سياق استعماله؟ وما ظاهره الحسن الذي يُقبل به الناس عليه؟ وأي حقٍّ لله يضيّعه؟",
+      "tr": "Listenden bir kavram seç ve onun hakkında üç satır yaz: Kullanıldığı bağlamdaki delâleti nedir? İnsanları ona çeken güzel görünüşü nedir? Allah'ın hangi hakkını zayi ediyor?"
      }
     },
     {
@@ -137,16 +139,16 @@
       "tr": "Kalan haklar"
      },
      "amal": {
-      "ar": "ارجع إلى قائمتك: أدِّ حقًّا ثانيًا، أو اكتب لكل حق بقي موعدًا محددًا لأدائه وأخبر صاحبه به.",
-      "tr": "Listene dön: ikinci bir hakkı öde ya da kalan her hak için belirli bir ödeme tarihi yaz ve sahibine bildir."
+      "ar": "ارجع إلى قائمتك: أدِّ حقًّا آخر مما تقدر عليه، أو اعزم لكل حقٍّ بقي على موعد محدد لأدائه وأخبر صاحبه به.",
+      "tr": "Listene dön: gücünün yettiği başka bir hakkı öde ya da kalan her hak için belirli bir ödeme vakti kararlaştır ve sahibine bildir."
      },
      "ilm": {
-      "ar": "تعلّم الأبواب التي دخلت منها الإنسانية بين المسلمين، وشعاراتها، وغايتها، وما تعارضه من الدين. ثم لخّص ذلك كتابةً أو صوتًا.",
-      "tr": "Hümanizmin Müslümanlar arasına hangi kapılardan girdiğini, sloganlarını, gayesini ve dinden neye karşı çıktığını öğren. Sonra bunu yazarak ya da sesli olarak özetle."
+      "ar": "تعلّم الأبواب التي دخلت منها الإنسانية بين المسلمين، وشعاراتها، وغايتها، وما تعارضه من الدين، بتوثيق من الدرس ومصادره. ثم لخّص ذلك كتابةً أو صوتًا.",
+      "tr": "Hümanizmin Müslümanlar arasına hangi kapılardan girdiğini, sloganlarını, gayesini ve dinden neye karşı çıktığını, dersten ve kaynaklarından belgeleyerek öğren. Sonra bunu yazarak ya da sesli olarak özetle."
      },
      "tatbiq": {
-      "ar": "اجمع ما كتبته طوال الأسبوع في قائمة واحدة، ثم ضع علامة عند كل مصطلح يُعقد عليه ولاء وبراء من دون الدين.",
-      "tr": "Hafta boyunca yazdıklarını tek bir listede topla; sonra din dışında bir esasa göre dostluk ve düşmanlık kurulan her kavramın yanına bir işaret koy."
+      "ar": "اجمع ما كتبته طوال الأسبوع في قائمة واحدة، وقابل بين مدلول كل مصطلح وما يُراد به في سياقه، ثم ضع علامة عند كل مصطلح يُعقد عليه ولاء وبراء من دون الدين.",
+      "tr": "Hafta boyunca yazdıklarını tek bir listede topla; her kavramın delâleti ile bağlamında kastedileni karşılaştır, sonra din dışında bir esasa göre dostluk ve düşmanlık kurulan her kavramın yanına bir işaret koy."
      }
     }
    ],
@@ -173,17 +175,20 @@
      ]
     },
     "q2": {
-     "ar": "ما الحق الذي ما زال في ذمتي، وما الذي يمنعني من أدائه؟",
-     "tr": "Zimmetimde hâlâ duran hak nedir ve onu ödemekten beni alıkoyan nedir?"
+     "ar": "ما الذي يمنعني من أداء ما بقي في ذمتي من حقوق الناس؟ (لنفسك، ولا يلزمك ذكر تفاصيلها)",
+     "tr": "Zimmetimde kalan kul haklarını ödememe engel olan nedir? (Kendin için; ayrıntılarını yazman gerekmez.)"
     },
     "q3": {
      "ar": "ما أبرز مصطلح معاصر تبيّن لك أنه منبثق من الإنسانية، وما الذي يضيّعه؟",
-     "tr": "Hümanizmden doğduğu sana açıklık kazanan en belirgin çağdaş kavram hangisidir ve neyi zayi ediyor?"
+     "tr": "Hümanizmden doğduğu sana açıkça belli olan en belirgin çağdaş kavram hangisidir ve neyi zayi ediyor?"
     },
     "pledge": {
      "ar": "أستعين بالله على أداء حقوق العباد، وأجعل ولائي وبرائي على دينه لا على شعارات الناس.",
-     "tr": "Kul haklarını ödemek için Allah'tan yardım dilerim; velâmı ve berâmı insanların sloganlarına göre değil, O'nun dinine göre yaparım."
-    }
+     "tr": "Kul haklarını ödemek için Allah'tan yardım isterim; dostluğumu ve düşmanlığımı (velâ ve berâ) insanların sloganlarına göre değil, O'nun dinine göre belirlerim."
+    },
+    "private": [
+     "q2"
+    ]
    }
   }
  ]
