@@ -1818,13 +1818,18 @@ def hadith_version(lang):
     شروط المصدر توجب ذكر المصدر ورقم الإصدار، فالبناء يتوقف إن لم يجد بيان البيانات
     بدل أن ينشر الصفحة بلا نسبة كاملة. تولَّد البيانات بـ hadith-finder/tools/build_data.py.
     """
-    f = f'{OUT}/hadith/manifest.json'
-    try:
-        m = json.load(open(f, encoding='utf-8'))['files'][lang]
-        return m['version'], m['updated']
-    except Exception as e:
-        sys.exit(f'لم أجد بيانات الباحث الحديثي ({f}): {e}\n'
-                 'ولّدها أولًا بالأمر المذكور في README (قسم «بيانات الباحث الحديثي»).')
+    # البيانات مكانها docs/hadith في المستودع؛ وحين يُبنى إلى مجلد آخر تُقرأ من مكانها هناك.
+    tried = [f'{OUT}/hadith/manifest.json', os.path.join(ROOT, '..', 'docs', 'hadith', 'manifest.json')]
+    for f in tried:
+        try:
+            m = json.load(open(f, encoding='utf-8'))['files'][lang]
+            return m['version'], m['updated']
+        except FileNotFoundError:
+            continue
+        except Exception as e:
+            sys.exit(f'بيان بيانات الباحث الحديثي معطوب ({f}): {e}')
+    sys.exit('لم أجد بيانات الباحث الحديثي في: ' + '، '.join(os.path.abspath(f) for f in tried) + '\n'
+             'ولّدها أولًا بالأمر المذكور في README (قسم «بيانات الباحث الحديثي»).')
 
 def page_hadith(lang):
     s, H = S[lang], HAD[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
