@@ -1773,36 +1773,35 @@ from privacy import PRIVACY, UPDATED as PRIV_UPDATED
 HAD = {
  'ar': dict(nav='الباحث الحديثي', title='الباحث الحديثي',
    sub='تحقَّق من صحة الحديث قبل أن تنشره أو تستدلَّ به.',
-   lead='اكتب طرفًا من الحديث أو كلمةً منه. البحث يجري في هذه الصفحة في موسوعة الأحاديث المترجمة '
-        '(HadeethEnc.com): تجد المتن والشرح والدرجة والتخريج والفوائد ومعاني الكلمات كما وردت في المصدر.',
+   lead='اكتب طرفًا من الحديث أو كلمةً منه. يجري البحث في هذه الصفحة في مجموعة مترجمة مختارة: '
+        'تجد المتن والشرح والدرجة والتخريج والفوائد ومعاني الكلمات كما وردت في المصدر.',
    ph='اكتب طرفًا من الحديث…', btn='ابحث',
-   note='تنبيه: النصوص من موسوعة الأحاديث المترجمة كما نُشرت دون أي تعديل، وقد يكون لفظ الحديث فيها مختصرًا. '
+   note='تنبيه: النصوص منقولة من المصدر كما نُشرت دون أي تعديل، وقد يكون لفظ الحديث فيه مختصرًا. '
         'والمجموعة مختارة وليست كل كتب السنة، فعدم ظهور الحديث لا يعني أنه غير صحيح. '
         'وهذا الموقع لا يصدر فتاوى ولا أحكامًا على الأحاديث، بل ينقل درجة الحديث كما في المصدر.',
    wideh='البحث الموسَّع في الدرر السنية',
-   widep='إن لم تجد الحديث هنا فابحث عنه في الموسوعة الحديثية لموقع الدرر السنية، وهي أوسع. '
-         'يفتح البحث في موقعهم في تبويب جديد.',
+   widep='إن لم تجد الحديث هنا فابحث عنه في الموسوعة الحديثية الأوسع. يفتح البحث في تبويب جديد.',
    wideph='اكتب طرفًا من الحديث…', widebtn='ابحث في الدرر السنية',
    adab='آدابٌ قبل النشر', adabs=[
      'لا تنسب إلى النبي صلى الله عليه وسلم شيئًا لم تتحقق منه؛ فالكذب عليه ليس كالكذب على غيره.',
      'إن لم تجد الحديث فلا تحكم بوضعه، بل اسأل أهل العلم؛ فعدم الوجود في موضع ليس عدمًا في كل موضع.',
      'انقل درجة الحديث كما قالها العالم، ولا تختر منها ما يوافق هواك.',
    ],
-   credit='الأحاديث وشروحها ودرجاتها وتخريجها وفوائدها ومعاني كلماتها من موسوعة الأحاديث المترجمة '
-          '(HadeethEnc.com)، والبحث الموسَّع بواسطة الدرر السنية.'),
+   credit='الأحاديث وشروحها ودرجاتها وتخريجها وفوائدها ومعاني كلماتها من موسوعة الأحاديث النبوية المترجمة '
+          '(HadeethEnc.com) — إصدار البيانات v{v}، تحديث {d}. والبحث الموسَّع بواسطة الدرر السنية.'),
  'tr': dict(nav='Hadis arama', title='Hadis arama',
    sub='Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.',
-   lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz. Arama bu sayfada, Tercüme Edilmiş Hadisler '
-        'Ansiklopedisi\'nde (HadeethEnc.com) yapılır: metni, açıklamayı, dereceyi, tahrici, çıkarımları ve '
-        'kelime anlamlarını kaynakta geçtiği gibi bulursun.',
+   lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz. Arama bu sayfada, seçme bir tercüme '
+        'koleksiyonunda yapılır: metni, açıklamayı, dereceyi, tahrici, çıkarımları ve kelime '
+        'anlamlarını kaynakta geçtiği gibi bulursun.',
    ph='Hadisin bir bölümünü yaz…', btn='Ara',
-   note='Uyarı: Metinler Tercüme Edilmiş Hadisler Ansiklopedisi\'nden hiçbir değişiklik yapılmadan aktarılmıştır; '
+   note='Uyarı: Metinler kaynaktan hiçbir değişiklik yapılmadan aktarılmıştır; '
         'hadisin lafzı orada kısaltılmış olabilir. Koleksiyon seçmedir, tüm hadis kitaplarını kapsamaz; '
         'bir hadisin burada çıkmaması onun sahih olmadığı anlamına gelmez. Bu site fetva veya hadis hükmü vermez; '
         'hadisin derecesini kaynakta olduğu gibi aktarır.',
    wideh='Dorar es-Seniyye\'de genişletilmiş arama',
-   widep='Hadisi burada bulamazsan, daha geniş olan Dorar es-Seniyye sitesinin Hadis Ansiklopedisi\'nde ara. '
-         'Arama onların sitesinde yeni bir sekmede açılır.',
+   widep='Hadisi burada bulamazsan, daha geniş olan Hadis Ansiklopedisi\'nde ara. '
+         'Arama yeni bir sekmede açılır.',
    wideph='Hadisin bir bölümünü yaz…', widebtn='Dorar es-Seniyye\'de ara',
    adab='Paylaşmadan önceki edepler', adabs=[
      'Doğrulamadığın bir sözü Peygamber sallallahu aleyhi ve selleme nispet etme; ona yalan söylemek başkasına yalan söylemek gibi değildir.',
@@ -1810,15 +1809,32 @@ HAD = {
      'Hadisin derecesini âlimin söylediği gibi naklet, içinden hevâna uyanı seçme.',
    ],
    credit='Hadisler, açıklamaları, dereceleri, tahricleri, çıkarımları ve kelime anlamları Tercüme Edilmiş Hadisler '
-          'Ansiklopedisi\'nden (HadeethEnc.com); genişletilmiş arama Dorar es-Seniyye aracılığıyla.'),
+          'Ansiklopedisi\'nden (HadeethEnc.com) — veri sürümü v{v}, güncelleme {d}. '
+          'Genişletilmiş arama Dorar es-Seniyye aracılığıyla.'),
 }
 
 DORAR_SEARCH = 'https://dorar.net/hadith/search'   # النافذة الرسمية: q نص البحث، وst=w كما في كود الدرر
+
+def hadith_version(lang):
+    """رقم إصدار بيانات الموسوعة الحديثية وتاريخ تحديثه، كما سجّلهما مولّد البيانات.
+
+    شروط المصدر توجب ذكر المصدر ورقم الإصدار، فالبناء يتوقف إن لم يجد بيان البيانات
+    بدل أن ينشر الصفحة بلا نسبة كاملة. تولَّد البيانات بـ hadith-finder/tools/build_data.py.
+    """
+    f = f'{OUT}/hadith/manifest.json'
+    try:
+        m = json.load(open(f, encoding='utf-8'))['files'][lang]
+        return m['version'], m['updated']
+    except Exception as e:
+        sys.exit(f'لم أجد بيانات الباحث الحديثي ({f}): {e}\n'
+                 'ولّدها أولًا بالأمر المذكور في README (قسم «بيانات الباحث الحديثي»).')
 
 def page_hadith(lang):
     s, H = S[lang], HAD[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
     other = 'tr/hadith.html' if lang == 'ar' else '../hadith.html'
     adabs = ''.join(f'<li>{E(x)}</li>' for x in H['adabs'])
+    hv, hd = hadith_version(lang)
+    credit = H['credit'].format(v=hv, d=hd)
     return head(lang, f'{H["title"]} · {s["brand"]}', depth, H['sub']) + bar(lang, depth, other) + f"""<main id="main">
 <section class="phead">{ORN}<div class="wrap">
   <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><span>{E(H['title'])}</span></nav>
@@ -1850,7 +1866,7 @@ def page_hadith(lang):
     <h2>{E(H['adab'])}</h2>
     <ol>{adabs}</ol>
   </article>
-  <p class="hadcredit">{E(H['credit'])}</p>
+  <p class="hadcredit">{E(credit)}</p>
 </div></section>
 </main>
 """ + footer(lang, depth) + f"""<script src="{u}assets/hadith-core.js"></script>

@@ -658,6 +658,12 @@ footer .flinks { display: inline-flex; gap: 18px; flex-wrap: wrap; }
 .hadmore { margin: 6px 0 0; }
 
 /* البحث الموسَّع في الدرر السنية، وآداب النشر */
+/* البحث الموسَّع بجوار النتائج: يظهر حين لا يوجد الحديث في المتن، ويحمل عبارة البحث معه */
+.haddorar { margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface2); }
+.haddorar p { margin: 0 0 10px; font-family: var(--uf); font-size: 14.5px; line-height: 1.8; color: var(--body); }
+.haddorar .btn { display: inline-flex; }
+.hadempty .haddorar { margin-top: 14px; background: var(--card); }
+
 .hadwide { margin: 34px 0 0; border-top: 1px solid var(--line); padding-top: 22px; }
 .hadwide h2 { margin: 0; font-family: var(--hf); font-size: 22px; color: var(--ink); }
 .hadwide p { margin: 8px 0 0; font-family: var(--uf); font-size: 15px; line-height: 1.85; color: var(--body); }

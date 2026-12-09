@@ -28,12 +28,14 @@
       explHead: 'وردت كلماتك في شرح أحاديث أخرى',
       explSub: 'هذه ليست نص الحديث نفسه، ولا نعرض درجتها هنا. لا تعتمد عليها دليلًا على وجود الحديث.',
       grade: 'الدرجة', takhrij: 'التخريج', expl: 'الشرح', benefits: 'الفوائد', wm: 'معاني الكلمات',
-      more: 'عرض المزيد', open: 'افتح الحديث في HadeethEnc.com', src: 'المصدر',
+      more: 'عرض المزيد', openSrc: 'افتح الحديث في المصدر',
       loadingMore: 'جارٍ التحميل…', failMore: 'تعذّر تحميل هذا القسم. أعد المحاولة.',
       noneHere: 'لا يوجد هذا القسم لهذا الحديث في المصدر.',
       emptyT: 'لم نجد حديثًا بهذه الكلمات في هذه المجموعة.',
       emptyP: 'قد يكون اللفظ مختلفًا؛ جرّب كلمات أقل، أو كلمات من أول الحديث. وعدم وجوده هنا لا يعني أنه غير صحيح.',
-      emptyW: 'وللبحث في كتب السنة كلها استعمل البحث الموسَّع في الدرر السنية أسفل الصفحة.',
+      dorarP: 'ابحث عن عبارتك في الموسوعة الحديثية الأوسع، في تبويب جديد:',
+      dorarBtn: 'ابحث في الدرر السنية',
+      dorarNoAr: 'البحث الموسَّع يجري في النص العربي.',
       scopeTr: '',
       notr: 'هذا الحديث لا ترجمة تركية له بعد؛ يظهر بالعربية.',
       otherLang: 'بحثتَ بكلمات عربية، فالنتائج من النص العربي.',
@@ -57,12 +59,14 @@
       explHead: 'Kelimeleriniz başka hadislerin şerhinde geçiyor',
       explSub: 'Bunlar hadisin kendi metni değildir; dereceleri burada gösterilmez. Hadisin var olduğuna delil sayılmaz.',
       grade: 'Derece', takhrij: 'Tahric', expl: 'Açıklama', benefits: 'Çıkarımlar', wm: 'Kelime anlamları',
-      more: 'Daha fazla göster', open: 'Hadisi HadeethEnc.com’da aç', src: 'Kaynak',
+      more: 'Daha fazla göster', openSrc: 'Hadisi kaynağında aç',
       loadingMore: 'Yükleniyor…', failMore: 'Bu bölüm yüklenemedi. Yeniden deneyin.',
       noneHere: 'Bu hadis için bu bölüm kaynakta yok.',
       emptyT: 'Bu koleksiyonda bu kelimelerle bir hadis bulamadık.',
       emptyP: 'Lafız farklı olabilir; daha az kelime veya hadisin başından kelimeler deneyin. Burada bulunmaması sahih olmadığı anlamına gelmez.',
-      emptyW: 'Tüm hadis kitaplarında aramak için sayfanın altındaki Dorar es-Seniyye genişletilmiş aramasını kullanın.',
+      dorarP: 'İfadeni daha geniş olan Hadis Ansiklopedisi\'nde, yeni bir sekmede ara:',
+      dorarBtn: 'Dorar es-Seniyye\'de ara',
+      dorarNoAr: 'Genişletilmiş arama Arapça metinde yapılır.',
       scopeTr: 'Türkçe arama yalnızca Türkçe çevirisi olan hadisleri kapsar (%N%). Diğerlerini bulmak için Arapça kelimelerle de deneyin.',
       notr: 'Bu hadisin Türkçe çevirisi henüz yok; Arapça gösteriliyor.',
       otherLang: 'Arapça kelimelerle aradınız; sonuçlar Arapça metinden geliyor.',
@@ -216,15 +220,36 @@
       // معاني الكلمات موجودة في المصدر العربي فقط
       if (hasField('ar', 'word_meanings')) c.appendChild(lazySection(e.id, 'ar', 'word_meanings', s.wm, lang === 'tr' ? s.wmNote : null));
     }
-    var href = safeLink(main, dlang), src = el('p', 'hadsrc');
-    src.appendChild(document.createTextNode(s.src + ': HadeethEnc.com'));
+    var href = safeLink(main, dlang);
     if (href) {
-      src.appendChild(document.createTextNode(' · '));
-      var a2 = document.createElement('a'); a2.href = href; a2.target = '_blank'; a2.rel = 'noopener noreferrer'; a2.textContent = s.open;
-      src.appendChild(a2);
+      var src = el('p', 'hadsrc');
+      var a2 = document.createElement('a'); a2.href = href; a2.target = '_blank'; a2.rel = 'noopener noreferrer'; a2.textContent = s.openSrc;
+      src.appendChild(a2); c.appendChild(src);
     }
-    c.appendChild(src);
     return c;
+  }
+
+  // البحث الموسَّع في الدرر السنية: العنوان والمعاملات من نموذج الصفحة نفسه (st=w وq)، فلا يتكرر تعريفها.
+  var wideForm = document.querySelector('.hadwide form');
+  function dorarURL(text) {
+    if (!wideForm) return null;
+    var u = wideForm.getAttribute('action'); if (!u) return null;
+    if (!text) return u;
+    var st = wideForm.querySelector('input[name="st"]'), p = '';
+    if (st && st.value) p = 'st=' + encodeURIComponent(st.value) + '&';
+    return u + '?' + p + 'q=' + encodeURIComponent(text);
+  }
+  // عبارة البحث تُنقل تلقائيًا إن كانت عربية؛ والموسوعة الحديثية تبحث في النص العربي.
+  function dorarBlock() {
+    var text = last && last.qlang === 'ar' ? last.q : '';
+    var href = dorarURL(text); if (!href) return null;
+    var b = el('div', 'haddorar');
+    b.appendChild(el('p', '', text ? s.dorarP : s.dorarNoAr));
+    var a = document.createElement('a');
+    a.className = 'btn ghost'; a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = s.dorarBtn;
+    b.appendChild(a);
+    return b;
   }
 
   var moreBtn = null, shown = 0;
@@ -236,6 +261,7 @@
       if (i === last.nMain && last.nMain < hits.length) {
         var hd = el('p', 'hadsechd', s.explHead); hd.setAttribute('data-state', 'in-explanation');
         hd.appendChild(el('small', '', s.explSub)); out.appendChild(hd);
+        if (last.nMain === 0) { var dw = dorarBlock(); if (dw) out.appendChild(dw); }
       }
       var cd = card(e, hits[i], i >= last.nMain, i); if (cd) out.appendChild(cd);
     }
@@ -295,7 +321,7 @@
       if (last.truncated) e.appendChild(el('p', '', s.cut(C.MAXQ)));
       if (lang === 'tr' && last.qlang !== 'ar' && meta) e.appendChild(el('p', '', s.scopeTr.replace('%N%', String(meta.tr.count) + ' / ' + String(meta.ar.count))));
       e.appendChild(el('p', '', s.emptyP));
-      e.appendChild(el('p', '', s.emptyW));
+      var db = dorarBlock(); if (db) e.appendChild(db);
       out.appendChild(e); out.setAttribute('data-state', 'not-found'); out.setAttribute('data-q', last.q); say('');
       return;
     }
@@ -310,7 +336,7 @@
 
   function run() {
     var text = q.value.replace(/\s+/g, ' ').trim(), my = ++runSeq;
-    if (dq) dq.value = text;
+    if (dq && C.isArabicQuery(text)) dq.value = text;
     if (!meta) return;
     if (text.length < 2) {
       last = null; out.textContent = ''; out.removeAttribute('data-state'); out.removeAttribute('data-q');
