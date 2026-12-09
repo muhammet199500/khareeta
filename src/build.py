@@ -1848,6 +1848,7 @@ html[lang=ar] body {{ word-spacing: .14em; }}
         t = t.replace('<div id="crumb"></div></div><a id="brand"', tl + '<div id="crumb"></div></div><a id="brand"', 1)
         assert 'class="tasksl"' in t, 'map tasks button failed'
     assert 'id="more"' in t and 'moreMenu' in t and 'class="home"' in t and 'id="brand" href' in t, 'map patch failed'
+    t = t.replace('</head>', '<style>' + open(f'{ROOT}/maps/map-hx.css', encoding='utf-8').read() + '</style>\n</head>', 1)   # الهوية الجديدة
     mg = map_gloss(lang)
     if mg:
         dsrc = '<script src="data.js"></script>' if lang == 'ar' else '<script src="data_tr.js"></script>'

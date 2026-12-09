@@ -333,7 +333,7 @@ body:focus{outline:none}
       const x0 = p.x + s * p.w / 2, x1 = n.x - s * n.w / 2, dx = Math.abs(x1 - x0) * .55;
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       path.setAttribute('d', `M${x0 + OX} ${p.y + OY} C${x0 + s * dx + OX} ${p.y + OY} ${x1 - s * dx + OX} ${n.y + OY} ${x1 + OX} ${n.y + OY}`);
-      path.setAttribute('stroke', { 1: '#85601C', 2: '#A88848', 3: '#BFA672' }[n.depth]);
+      path.style.stroke = 'var(--lk' + n.depth + ')';
       path.setAttribute('stroke-width', { 1: 6, 2: 4, 3: 3 }[n.depth]);
       svg.appendChild(path);
       n.path = path; n.len = path.getTotalLength();
