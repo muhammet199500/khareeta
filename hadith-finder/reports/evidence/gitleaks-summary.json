@@ -1,0 +1,19 @@
+{
+ "tool": "gitleaks 8.28.0 (linux_x64 tarball sha256 a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb, from official release checksums.txt)",
+ "scope": "git history of muhammet199500/khareeta, 147 commits at scan time, --redact",
+ "findings_total": 153,
+ "by_rule": {
+  "generic-api-key": 153
+ },
+ "top_level_dirs": {
+  "docs": 152,
+  "src": 1
+ },
+ "distinct_secret_fingerprints_redacted": "values not stored",
+ "classification": "153/153 نتيجة = رمز Cloudflare Web Analytics beacon العام المضمَّن عمدًا في صفحات HTML المنشورة (152 ملفًا في docs/ وسطر واحد في src/build.py الذي يولّدها؛ تحققتُ من السياق مع إخفاء القيمة). مفتاح Supabase «publishable» العام رُصد بفحص grep تكميلي لا بـgitleaks. لا مفتاح خاص ولا سر.",
+ "limits": "supplementary grep covered branch tips only; tool run on history reachable at scan time; reports with match fields are NOT stored in the repo.",
+ "reports_other": {
+  "search-worker dir": 0,
+  "hadith-page dir": 0
+ }
+}

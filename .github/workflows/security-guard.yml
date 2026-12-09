@@ -58,6 +58,11 @@ jobs:
       - name: التأكد من عودة المستودع نظيفًا بعد الاختبارين
         run: python3 src/tools/check_private.py --git
 
+      - name: اختبارات نواة الباحث الحديثي (بيانات اصطناعية، لا نص من المصدر)
+        run: |
+          python3 -I -m unittest discover -s hadith-finder/tests -p "test_*.py"
+          node --test "hadith-finder/tests/core.test.mjs"
+
       - name: البناء الكامل مع الحاجز مفعَّلًا
         run: |
           python3 -m pip install --quiet markdown segno
