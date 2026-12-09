@@ -63,7 +63,7 @@
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? b.dataset.on : b.dataset.off;
     });
     $$('.lrow').forEach(r => { const p = r.querySelector('.lprog'); r.classList.toggle('complete', !!(p && (o[p.dataset.lesson] || {}).lesson)); });
-    journey(o);
+    journey(o); seriesPath(o);
     const r = $('#progReset'); if (r) r.hidden = !Object.keys(o).length;
   }
   /* صفحة الدرس: محطات الطريق الأربع (اقرأ، راجع، أجب، اختبر) وزرّ «تابع» يُحسبان من تقدّم الطالب المحفوظ على جهازه */
@@ -92,6 +92,22 @@
     const a = ord[0] || $('.hxst a.tool'), k = toolOf(a)[1], lab = d['l' + k[0].toUpperCase() + k.slice(1)];
     g.href = a.href;
     $('span', g).textContent = (ord[0] ? (any ? g.dataset.g1 : g.dataset.g0) : g.dataset.g2) + ': ' + lab;
+  }
+  /* صفحة السلسلة: شريط دروسها (أتممتَ كم؟) وزرّ «تابع» إلى أول درس لم يُنهِه الطالب */
+  function seriesPath(o) {
+    const J = $('.hxsj'); if (!J) return;
+    const lis = $$('li[data-lesson]', J), d = J.dataset; let fin = 0, cur = null;
+    lis.forEach(li => {
+      const ok = !!(o[li.dataset.lesson] || {}).lesson;
+      if (ok) fin++; else if (!cur) cur = li;
+      li.dataset.state = ok ? 'done' : (li === cur ? 'here' : 'todo');
+    });
+    const h = $('.hint', J);
+    if (h) h.textContent = !fin ? d.h0 : cur ? d.h1.replace('{k}', num(fin)).replace('{m}', num(lis.length)) : d.h2;
+    const g = $('.hxgo'); if (!g || !lis.length) return;
+    const t = cur || lis[lis.length - 1], any = fin > 0 || Object.keys(o).some(k => lis.some(li => li.dataset.lesson === k));
+    g.href = $('a', t).href;
+    $('span', g).textContent = (cur ? (any ? d.g1 : d.g0) : d.g2) + ': ' + t.dataset.t;
   }
   /* the student presses «I finished» themselves; pressing again undoes it */
   $$('.donebtn[data-done]').forEach(b => b.addEventListener('click', () => {

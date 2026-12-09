@@ -831,13 +831,30 @@ def qa_cards(lang, items, start=1):
     return '\n'.join(out)
 
 # ------------------------------------------------------------------ pages
+SER_C = {  # لون كل سلسلة (من لوحة ألوان السلاسل): (فاتح، داكن، لون الزر، تظليل خفيف)
+ 'la-ilaha': ('#2F4A35', '#9CC7A8', '#1F3D2F', '#E6EFE8'), 'tawhid': ('#244A52', '#8EC0C8', '#1D3C43', '#E3EEF0'),
+ 'usul-thalatha': ('#7A3E26', '#E0A486', '#5E2F1C', '#F6E7DF'), 'fiqh-muyassar': ('#6B4A1A', '#D8BE86', '#43331F', '#F6EFE0'),
+ 'riyad': ('#5A3B26', '#D3AE8C', '#4A3020', '#F3E9E0'), 'kabair': ('#5A1A26', '#E09AA6', '#4A1520', '#F5E3E6'), 'wajeez': ('#24305A', '#A7B5E3', '#1D2749', '#E5E8F3'),
+}
+LSER = {
+ 'ar': dict(go0='ابدأ', go1='تابع', go2='راجع', hint0='ابدأ من الدرس الأول', hint1='أتممتَ {k} من {m} دروس', hint2='أتممتَ كل الدروس المنشورة',
+            meta='{a} · {b}', secs='أقسام السلسلة', pts='نقاط القسم', lessons='دروس القسم', lessonsS='افتح الدرس، أو ادخل مباشرة إلى إحدى أدواته.', back='رجوع',
+            path='دروسك في هذه السلسلة'),
+ 'tr': dict(go0='Başla', go1='Devam', go2='Gözden geçir', hint0='İlk dersten başlayın', hint1='{m} dersten {k} tanesini bitirdiniz', hint2='Yayımlanan bütün dersleri bitirdiniz',
+            meta='{a} · {b}', secs='Serinin bölümleri', pts='Bölümün hususları', lessons='Bölümün dersleri', lessonsS='Dersi açın ya da araçlarından birine doğrudan geçin.', back='Geri',
+            path='Bu seridekş dersleriniz'),
+}
+LSER['tr']['path'] = 'Bu serideki dersleriniz'
+
 def page_series(lang, X=None):
-    """page of a live series: its sections, then the section that has lessons, with its lessons"""
+    """صفحة سلسلة منشورة بالهوية الجديدة: غلاف السلسلة بلونها، شريط دروسها، الأقسام، ثم دروس القسم بأغلفتها"""
     X = X or MAIN; PAGE = X['page']; SEC = next(sec for sec in X['sections'] if sec['lessons']); LS = SEC['lessons']
-    s = S[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth); sx = SECT[SEC['key']][lang]
+    s = S[lang]; y = LSER[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth); sx = SECT[SEC['key']][lang]
     other = f'tr/{PAGE}' if lang == 'ar' else f'../{PAGE}'
     lb = LIB[lang]
-    latest = [L for L in LS if L['live']][-1]
+    acc, accD, btn, tint = SER_C.get(X['slug'], SER_C['la-ilaha'])
+    live = [L for L in LS if L['live']]
+    desc = lambda L: L['descAr'] if lang == 'ar' else L['descTr']
     pts = []
     for i, p in enumerate(sx['points']):
         L = LS[i]
@@ -851,65 +868,59 @@ def page_series(lang, X=None):
         n = DIG(lang, L['num'])
         if L['live']:
             b = f'{L["slug"]}/'
-            chips = []
-            chips.append((I['text'], s['chipText'], f'{b}text.html'))
-            chips += [(I['slides'], s['chipSlides'], f'{b}slides.html'), (I['map'], s['chipMap'], f'map.html#l{L["n"]}'), (I['qa'], s['chipQA'], f'{b}qa.html'), (I['quiz'], s['chipQuiz'], f'{b}quiz.html')]
+            chips = [(I['text'], s['chipText'], f'{b}text.html'), (I['slides'], s['chipSlides'], f'{b}slides.html'), (I['map'], s['chipMap'], f'map.html#l{L["n"]}'),
+                     (I['qa'], s['chipQA'], f'{b}qa.html'), (I['quiz'], s['chipQuiz'], f'{b}quiz.html')]
             if (L['n'], lang) in SUM: chips.append((I['sum'], s['chipSum'], f'{b}summary.html'))
             ch = ''.join(f'<a class="chip" href="{h}">{ic}{E(t)}</a>' for ic, t, h in chips)
-            rows.append(f'''<li class="lrow live"><span class="n">{n}</span><div><h3><a href="{b}index.html">{E(L[lang])}</a></h3><p>{E(L["descAr"] if lang == "ar" else L["descTr"])}</p><div class="chips">{ch}</div><p class="lprog" data-lesson="{L['n']}" hidden></p></div><a class="pill" href="{b}index.html">{E(s["open"])}</a></li>''')
+            rows.append(f'<li class="lrow live"><a class="lth" href="{b}index.html" tabindex="-1" aria-hidden="true">{hx_lcover(L, lang, u)}</a><div class="lb"><p class="no">{E(s["lesson"])} {n}</p>'
+                        f'<h3><a href="{b}index.html">{E(L[lang])}</a></h3><p class="ds">{E(desc(L))}</p><div class="chips">{ch}</div><p class="lprog" data-lesson="{L["n"]}" hidden></p></div>'
+                        f'<a class="pill" href="{b}index.html">{E(s["open"])}</a></li>')
         else:
-            rows.append(f'''<li class="lrow"><span class="n">{n}</span><div><h3>{E(L[lang])}</h3><p>{E(s["lesson"])} {n}</p></div><span class="pill">{E(s["soon"])}</span></li>''')
-    b = f'{latest["slug"]}/'
-    meal = f'<p class="meal">{E(latest["verseTr"])}</p>' if lang == 'tr' else ''
+            rows.append(f'<li class="lrow"><span class="lth soonth"><b>{n}</b></span><div class="lb"><p class="no">{E(s["lesson"])} {n}</p><h3>{E(L[lang])}</h3></div><span class="pill">{E(s["soon"])}</span></li>')
     secs = []
     for sec in X['sections']:
-        ls = sec['lessons']; live = [L for L in ls if L['live']]
-        meta = f'{lessons_count(lang, len(ls))} · {published(lang, len(live))}' if ls else lb['sectionSoon']
+        ls = sec['lessons']; lv = [L for L in ls if L['live']]
+        meta = f'{lessons_count(lang, len(ls))} · {published(lang, len(lv))}' if ls else lb['sectionSoon']
         inner = f'<span class="k">{E(lb["section"])}</span><span class="t">{E(sec[lang])}</span><span class="m">{E(meta)}</span>'
-        secs.append(f'<li class="live"><a href="#{sec["key"]}">{inner}</a></li>' if live else f'<li>{inner}</li>')
+        secs.append(f'<li class="live"><a href="#{sec["key"]}">{inner}</a></li>' if lv else f'<li>{inner}</li>')
     cat = dict((c, ar if lang == 'ar' else tr) for c, ar, tr in CATS)[X['cat']]
     slead = X.get('leadAr' if lang == 'ar' else 'leadTr') or lb['sLead']
-    squote = X.get('quoteAr' if lang == 'ar' else 'quoteTr') or lb['sQuote']
-    smeal_t = (X.get('mealTr', '') if lang == 'tr' else '') if 'quoteAr' in X else lb['sQuoteMeal']
-    smeal = f'<p class="smeal">{E(smeal_t)}</p>' if smeal_t else ''
     tools2 = (tool('quiz', (QALL[lang]['btn'], QALL[lang]['btnS']), 'quiz-all.html') if X.get('quizAll') else '') + tool('qa', (CARDS[lang]['title'], CARDS[lang]['sub']), 'cards.html')
-    return head(lang, f'{X[lang]} · {s["brand"]}', depth, slead) + bar(lang, depth, other) + f'''<main id="main">
-<section class="hero">{ORN}<div class="wrap"><div class="in">
-  <div class="emblem"><img src="{u}media/logo.webp" alt="{E(s['brand'])}"></div>
-  <div><nav class="crumbs hero-crumbs" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><a href="index.html#series">{E(cat)}</a></nav><h1>{E(X[lang])}</h1><p class="lead">{E(slead)}</p>
-  <p class="quote">{squote}</p>{smeal}</div>
-</div></div></section>
-
-<section class="band"><div class="wrap">
-  <h2>{E(lb['sectionsT'])}</h2><p class="sub">{E(lb['sectionsS'])}</p>
-  <ol class="points secs">{''.join(secs)}</ol>
+    nodes = ''.join((f'<li data-lesson="{L["n"]}" data-t="{E(L[lang])}"><a href="{L["slug"]}/index.html" aria-label="{E(L[lang])}"><i></i><b>{DIG(lang, L["num"])}</b></a></li>' if L['live']
+                     else f'<li class="soon"><span><i></i><b>{DIG(lang, L["num"])}</b></span></li>') for L in LS)
+    first = live[0]
+    cov = hx_cover(X['slug'], lang, u)
+    head_ = head(lang, f'{X[lang]} · {s["brand"]}', depth, slead)
+    assert head_.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
+    head_ = head_.replace('<body tabindex="-1">', f'<body tabindex="-1" class="hx hxser" style="--ser:{acc};--serD:{accD};--serB:{btn};--serT:{tint}">', 1)
+    chev = CHEV
+    return head_ + bar(lang, depth, other) + f'''<main id="main">
+<nav class="crumbs hxcr" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><a href="index.html#series">{E(cat)}</a><span class="sep">›</span><span>{E(X[lang])}</span></nav>
+<section class="hxsh1"><div class="wrap">
+  <div class="hxscv"><a class="hxback" href="index.html#series" aria-label="{E(y['back'])}">{chev}</a>{cov}</div>
+  <div class="hxstx">
+    <p class="eb">{E(cat)}</p><h1>{E(X[lang])}</h1><p class="lead">{E(slead)}</p>
+    <p class="meta">{E(published(lang, len(live)) if len(live) == len(LS) else y['meta'].format(a=lessons_count(lang, len(LS)), b=published(lang, len(live))))}</p>
+    <div class="hxsj" data-h0="{E(y['hint0'])}" data-h1="{E(y['hint1'])}" data-h2="{E(y['hint2'])}" data-g0="{E(y['go0'])}" data-g1="{E(y['go1'])}" data-g2="{E(y['go2'])}"><div class="top"><h2>{E(y['path'])}</h2><p class="hint" aria-live="polite"></p></div><ol>{nodes}</ol></div>
+    <div class="acts"><a class="hxgo" href="{first['slug']}/index.html"><span>{E(y['go0'])}: {E(first[lang])}</span>{chev}</a></div>
+  </div>
 </div></section>
 
-<section class="band tight sect" id="{SEC['key']}"><div class="wrap">
+<section class="hxsc"><div class="wrap">
+  <h2>{E(lb['sectionsT'])}</h2><p class="sub">{E(lb['sectionsS'])}</p>
+  <ol class="hxsecs">{''.join(secs)}</ol>
+</div></section>
+
+<section class="hxsl" id="{SEC['key']}"><div class="wrap">
   <div class="secthead"><p class="eb">{E(lb['section'])}</p><h2>{E(sx['short'])}</h2><p class="sub">{E(sx['lead'])}</p>
   <p class="squote">{E(sx['quote'])}<small>{E(sx['quoteRef'])}</small></p></div>
-  <h3 class="h3s">{E(sx['pointsT'])}</h3><p class="sub">{E(sx['pointsS'])}</p>
-  <ol class="points">{''.join(pts)}</ol>
-<h3 class="h3s">{E(s['latestT'])}</h3><p class="sub">{E(s['latestS'])}</p>
-  <article class="open brief">
-    <div>
-      <span class="num">{E(s['lesson'])} {DIG(lang, latest['num'])}</span>
-      <h3><a href="{b}index.html">{E(latest[lang])}</a></h3>
-      <p>{E(latest['descAr'] if lang == 'ar' else latest['descTr'])}</p>
-      <p class="verse" lang="ar" dir="rtl">{E(latest['verse'])}</p>{meal}
-      <a class="btn" href="{b}index.html">{E(s['open'])} <span aria-hidden="true">{'←' if lang == 'ar' else '→'}</span></a>
-    </div>
-  </article>
   <h3 class="h3s" id="lessons">{E(s['listT'])}</h3><p class="sub">{E(s['listS'])}</p>
-  <ol class="list">{''.join(rows)}</ol>
-  <div class="tools grid" style="margin-top:18px">
-    {tools2}
-  </div>
+  <ol class="hxlist">{''.join(rows)}</ol>
+  <div class="hxtl2">{tools2}</div>
   <p class="reset-wrap"><button class="linkbtn" id="progReset" type="button" hidden>{E(s['progReset'])}</button></p>
 </div></section>
-
 </main>
-''' + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 # ------------------------------------------------------------------ weekly tasks (daily task + reminders)
 # src/tasks.json holds the weeks; each day: date (YYYY-MM-DD), ar, tr, and an optional href to a page of the site.
@@ -1233,7 +1244,7 @@ def hx_lcover(L, lang, base):
     def div(top):
         return f'<span class="dv" style="top:{top};left:{cx};width:{g["divW"]}"><i></i></span>'
     t = ''.join(at(l['top'], 't', l['t'], g['tSize']) for l in g['lines'])
-    return (f'<div class="lcov" aria-hidden="true" style="--img:url({base}assets/lessons/{g["img"]}.jpg)">'
+    return (f'<div class="lcov" aria-hidden="true" style="--img:url(lessons/{g["img"]}.jpg)">'
             + at(g['catTop'], 'c', g['cat'], g['catSize']) + div(g['d1']) + t + div(g['d2']) + at(g['subTop'], 's', g['sub'], g['subSize']) + '</div>')
 
 def page_hub(lang, L):
@@ -1267,7 +1278,7 @@ def page_hub(lang, L):
     sharebox = f'<section class="hxsh"><h2>{E(x["share"])}</h2><div class="rows">{rows}</div></section>' if rows else ''
     vid = player(lang, L, P['media'][:-6])
     g0 = LCOV[lang].get(str(n))
-    soonbg = f' style="--img:url({base}assets/lessons/{g0["img"]}.jpg)"' if g0 else ''
+    soonbg = f' style="--img:url(lessons/{g0["img"]}.jpg)"' if g0 else ''
     soon = (f'<div class="vsoon"{soonbg}><span class="bdg">{E(x["soon"])}</span><span class="pl">{PLAY}</span>'
             f'<b>{E(x["vT"])}</b><small>{E(x["vS"])}</small></div>')
     video = f'<section class="hxvid"><h2>{E(x["vT"])}</h2>{soon if 'class="wip"' in vid else vid}</section>'
