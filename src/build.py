@@ -1711,13 +1711,12 @@ def hifz_btn(lang, L, P, s):
 def page_summary(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2; n = L['n']
     base = f'summary-{L["slug"]}-{lang}'
-    return head(lang, f'{s["tSum"][0]} · {L[lang]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=f'\n<link rel="stylesheet" href="{P["assets"]}summary.css">', image=share_img(lang, L)) + bar(lang, depth, P['other']('summary.html')) + '<main id="main">\n' + phead(lang, L, s['tSum'][0], L[lang], s['tSum'][0]) + f'''
-<section class="band sum-band"><div class="wrap">
+    return hx_body(head(lang, f'{s["tSum"][0]} · {L[lang]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=f'\n<link rel="stylesheet" href="{P["assets"]}summary.css">', image=share_img(lang, L)), ' hxsum') + bar(lang, depth, P['other']('summary.html')) + '<main id="main">\n' + hx_ihead(lang, L, s['tSum'][0], L[lang], s['tSum'][0]) + f'''<section class="hxtb sum-band"><div class="wrap">
   <div class="sum-tools"><button class="btn" type="button" onclick="print()">{E(s['sumPrint'])}</button><a class="btn line" href="{P['media']}{base}.pdf" download>{E(s['sumPdf'])}</a><a class="btn line" href="{P['media']}{base}.jpg" download>{E(s['sumImg'])}</a>{hifz_btn(lang, L, P, s)}<p class="note">{E(s['sumHelp'])}{(' ' + E(s['sumHifzHelp'])) if hifz_btn(lang, L, P, s) else ''}</p></div>
   <div class="sheet-wrap" id="sheetWrap">{sheet(lang, L, P['media'])}</div>
 </div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n' + """<script>
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n' + """<script>
 (() => { const w = document.getElementById('sheetWrap'), sh = document.getElementById('sheet');
   const fit = () => { const z = Math.min(1, w.clientWidth / 794); sh.style.zoom = z; };
   fit(); addEventListener('resize', fit); })();
