@@ -542,7 +542,8 @@
     if (ctx === 'fav') return favs().filter(function (id) { return POS.has(id); });
     if (ctx === 'q') return last ? last.hits.slice(0, last.nMain).map(function (h) { return h.id; }) : [];
     var m = /^c(\d{1,6})$/.exec(ctx);
-    if (m && CAT) return (CAT.lists[m[1]] || []).filter(function (id) { return POS.has(id); });
+    // أحاديث الباب بترتيب ملف البيانات نفسه، كترتيب «جميع الأحاديث»
+    if (m && CAT) return (CAT.lists[m[1]] || []).filter(function (id) { return POS.has(id); }).sort(function (a, b) { return POS.get(a) - POS.get(b); });
     return [];
   }
   function listInto(box, ids, ctx) {
