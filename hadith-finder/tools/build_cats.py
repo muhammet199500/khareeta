@@ -79,8 +79,11 @@ def build_lang(src, our_ids, lang):
     keep_ids = {c["id"] for c in kept}
     parent_of = {str(c["id"]): (str(c["parent_id"]) if c.get("parent_id") is not None else None) for c in cats}
     for c in kept:
-        p = c["parent"]
+        p, seen = c["parent"], {c["id"]}
         while p is not None and p not in keep_ids:
+            if p in seen:
+                fail(f"تسلسل أصول دائري عند التصنيف {c['id']} في {lang}")
+            seen.add(p)
             p = parent_of.get(p)
         c["parent"] = p
     covered = set()
@@ -98,11 +101,16 @@ def main():
     a = ap.parse_args()
 
     raw = open(a.src, "rb").read()
-    src = json.loads(raw.decode("utf-8"))
+    try:
+        src = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as e:
+        fail(f"ملف المدخل ليس JSON صالحًا: {e}")
+    if not isinstance(src, dict):
+        fail("ملف المدخل ليس كائن JSON")
     if not str(src.get("source", "")).startswith("https://hadeethenc.com/api/"):
         fail("مصدر الملف ليس واجهة HadeethEnc")
     fetched = str(src.get("fetched_at", ""))
-    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})T", fetched)
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})", fetched)
     if not m:
         fail("تاريخ الجلب غير صالح")
     man_path = os.path.join(a.data, "manifest.json")
@@ -117,9 +125,10 @@ def main():
         our = {d["id"] for d in data["docs"]}
         out["langs"][lang], report[lang] = build_lang(src, our, lang)
 
-    name = "hadith-cats.v%s%s%s.json" % m.groups()
+    name = "hadith-cats.v%s%s%s.%s%s.json" % m.groups()   # التاريخ والساعة: جلب جديد في اليوم نفسه لا يُخدَم من نسخة قديمة
     body = dumps(out).encode("utf-8")
-    old = man.get("cats", {}).get("file")
+    old = man.get("cats") if isinstance(man.get("cats"), dict) else {}
+    old = old.get("file")
     with open(os.path.join(a.data, name), "wb") as f:
         f.write(body)
     if old and old != name and os.path.exists(os.path.join(a.data, old)):

@@ -79,7 +79,7 @@ def main(argv=None):
         old = json.load(open(os.path.join(a.out, "manifest.json"), encoding="utf-8")).get("cats")
     except (OSError, ValueError):
         old = None
-    if old and os.path.exists(os.path.join(a.out, old.get("file", ""))):
+    if isinstance(old, dict) and old.get("file") and os.path.isfile(os.path.join(a.out, old["file"])):
         manifest["cats"] = old
     with open(os.path.join(a.out, "manifest.json"), "w", encoding="utf-8", newline="") as f:
         f.write(dumps(manifest))

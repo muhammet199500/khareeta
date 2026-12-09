@@ -674,14 +674,14 @@ footer .flinks { display: inline-flex; gap: 18px; flex-wrap: wrap; }
 
 /* ---------- الموسوعة الحديثية: التبويبات، حديث اليوم، التصفح، القراءة، المفضلة ---------- */
 .hadview[hidden], .hadtop[hidden] { display: none; }
-.hadtop { display: grid; gap: 10px; margin: 0 0 18px; }
+.hadtop { display: grid; gap: 10px; margin: 18px 0 0; }
 .hadtop:empty { display: none; }
 .hadday { display: grid; gap: 6px; text-decoration: none; color: var(--on-primary); background: var(--primary);
   border-radius: var(--radius); padding: 18px 20px; }
 .hadday .k { font-family: var(--uf); font-size: 13px; font-weight: 700; opacity: .85; }
 .hadday .t { font-family: var(--af); font-size: 19px; line-height: 1.8; }
 html[lang=tr] .hadday .t { font-family: var(--uf); font-size: 17px; line-height: 1.6; font-weight: 600; }
-.hadday .g { font-family: var(--uf); font-size: 13px; opacity: .85; }
+.hadday .g { font-family: var(--uf); font-size: 13px; line-height: 1.6; opacity: .85; white-space: pre-line; }
 .hadday .go { justify-self: start; margin-top: 4px; font-family: var(--uf); font-size: 14px; font-weight: 700;
   background: var(--on-primary); color: var(--primary); border-radius: 3px; padding: 7px 14px; }
 :root[data-theme=dark] .hadday { background: #17382A; color: #EDEAE0; }
@@ -722,11 +722,11 @@ html[lang=tr] .hadday .t { font-family: var(--uf); font-size: 17px; line-height:
 .hadrow .no { grid-row: span 2; min-width: 2.2em; font-family: var(--uf); font-size: 12.5px; color: var(--muted); }
 .hadrow .t { font-family: var(--af); font-size: 17px; line-height: 1.75; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 html[lang=tr] .hadrow .t { font-family: var(--uf); font-size: 15.5px; line-height: 1.55; }
-.hadrow .g { font-family: var(--uf); font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hadrow .g { font-family: var(--uf); font-size: 12.5px; line-height: 1.6; color: var(--muted); white-space: pre-line; }
 .hadrow.g-ok .g { color: var(--primary); }
 .hadacts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
 .hadacts .btn { min-height: 40px; padding: 0 14px; font-size: 14px; border-width: 1px; border-color: var(--line2); color: var(--ink2); }
-.hadacts .btn[aria-pressed=true] { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+.hadacts .btn[data-on] { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
 .hadacts .hadopen { color: var(--primary); border-color: var(--primary); }
 .hadrbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; }
 .hadrbar .pos { font-family: var(--uf); font-size: 13px; color: var(--muted); white-space: nowrap; }
@@ -744,7 +744,7 @@ html[lang=tr] .hadrow .t { font-family: var(--uf); font-size: 15.5px; line-heigh
   .hadday { padding: 16px; } .hadday .t { font-size: 18px; }
   .hadcats { grid-template-columns: 1fr; }
   /* السابق والتالي ثابتان أسفل الشاشة في الهاتف، فلا يحتاج القارئ إلى التمرير إليهما */
-  #hadVRead { padding-bottom: 76px; }
+  body.had-reading { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .hadpn { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; margin: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     background: var(--bg); border-top: 1px solid var(--line); }
 }

@@ -131,9 +131,8 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
   <h1>Hadis arama</h1><p>Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.</p>
 </div></section>
 <section class="band"><div class="wrap">
-  <div class="hadtop" id="hadTop"></div>
-  <nav class="hadtabs" id="hadTabs" aria-label="Hadis arama">
-    <a href="#" data-v="search" aria-current="page">Arama</a><a href="#browse" data-v="browse">Göz at</a><a href="#fav" data-v="fav">Kaydedilenler</a>
+  <nav class="hadtabs" id="hadTabs" aria-label="Hadis arama bölümleri">
+    <a href="#search" data-v="search" aria-current="page">Arama</a><a href="#browse" data-v="browse">Göz at</a><a href="#fav" data-v="fav">Kaydedilenler</a>
   </nav>
   <div id="hadVSearch" class="hadview">
   <div class="hadcard" id="hadApp" data-base="../">
@@ -145,6 +144,7 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
     </form>
     <p class="hadmsg" id="hadStatus" role="status" hidden></p>
   </div>
+  <div class="hadtop" id="hadTop"></div>
   <div id="hadOut" class="hadout"></div>
   </div>
   <div id="hadVBrowse" class="hadview" hidden></div>
