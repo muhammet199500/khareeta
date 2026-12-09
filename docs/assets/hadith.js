@@ -230,7 +230,12 @@
   }
 
   // البحث الموسَّع في الدرر السنية: العنوان والمعاملات من نموذج الصفحة نفسه (st=w وq)، فلا يتكرر تعريفها.
-  var wideForm = document.querySelector('.hadwide form');
+  var wideSec = document.querySelector('.hadwide'), wideForm = wideSec && wideSec.querySelector('form');
+  var inlineWide = false;
+  function showWide(on) {
+    if (!wideSec) return;
+    if (on) wideSec.removeAttribute('hidden'); else wideSec.setAttribute('hidden', '');
+  }
   function dorarURL(text) {
     if (!wideForm) return null;
     var u = wideForm.getAttribute('action'); if (!u) return null;
@@ -243,6 +248,7 @@
   function dorarBlock() {
     var text = last && last.qlang === 'ar' ? last.q : '';
     var href = dorarURL(text); if (!href) return null;
+    inlineWide = true;
     var b = el('div', 'haddorar');
     b.appendChild(el('p', '', text ? s.dorarP : s.dorarNoAr));
     var a = document.createElement('a');
@@ -305,7 +311,7 @@
   function loadFailed() {
     out.textContent = ''; out.setAttribute('data-state', 'data-load-failed');
     var b = el('div', 'hadempty'); b.setAttribute('role', 'alert');
-    b.appendChild(el('p', '', s.fail));
+    b.appendChild(el('p', '', s.fail)); showWide(true);
     var r = el('button', 'btn ghost', s.retry); r.type = 'button';
     r.onclick = function () { out.textContent = ''; out.removeAttribute('data-state'); if (!meta) boot(); else run(); };
     b.appendChild(r); out.appendChild(b); say('');
@@ -313,7 +319,8 @@
 
   function render() {
     out.textContent = ''; moreBtn = null; out.removeAttribute('data-state'); out.removeAttribute('data-q');
-    if (!last) return;
+    inlineWide = false;
+    if (!last) { showWide(true); return; }
     var hits = last.hits;
     if (!hits.length) {
       var e = el('div', 'hadempty'); e.setAttribute('role', 'status'); e.setAttribute('data-state', 'not-found');
@@ -322,7 +329,8 @@
       if (lang === 'tr' && last.qlang !== 'ar' && meta) e.appendChild(el('p', '', s.scopeTr.replace('%N%', String(meta.tr.count) + ' / ' + String(meta.ar.count))));
       e.appendChild(el('p', '', s.emptyP));
       var db = dorarBlock(); if (db) e.appendChild(db);
-      out.appendChild(e); out.setAttribute('data-state', 'not-found'); out.setAttribute('data-q', last.q); say('');
+      out.appendChild(e); out.setAttribute('data-state', 'not-found'); out.setAttribute('data-q', last.q);
+      showWide(!inlineWide); say('');
       return;
     }
     shown = Math.min(shown > 0 ? shown : PAGE, hits.length);
@@ -330,7 +338,7 @@
     out.appendChild(rh); setCount();
     if (lang === 'tr' && last.qlang === 'ar') out.appendChild(el('p', 'hint', s.otherLang));
     if (last.truncated) out.appendChild(el('p', 'hint', s.cut(C.MAXQ)));
-    addCards(0, shown); placeMore();
+    addCards(0, shown); placeMore(); showWide(!inlineWide);
     out.setAttribute('data-state', 'results'); out.setAttribute('data-q', last.q); say('');
   }
 
@@ -340,7 +348,7 @@
     if (!meta) return;
     if (text.length < 2) {
       last = null; out.textContent = ''; out.removeAttribute('data-state'); out.removeAttribute('data-q');
-      say(text ? s.tooShort : s.ready); return;
+      showWide(true); say(text ? s.tooShort : s.ready); return;
     }
     // الكتابة ثم الضغط على الزر لا تعيد البحث نفسه مرتين، فلا تُعاد رسم النتائج بلا سبب
     if (last && last.q === text && out.getAttribute('data-q') === text) { say(''); return; }

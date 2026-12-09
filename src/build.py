@@ -1773,8 +1773,7 @@ from privacy import PRIVACY, UPDATED as PRIV_UPDATED
 HAD = {
  'ar': dict(nav='الباحث الحديثي', title='الباحث الحديثي',
    sub='تحقَّق من صحة الحديث قبل أن تنشره أو تستدلَّ به.',
-   lead='اكتب طرفًا من الحديث أو كلمةً منه. يجري البحث في هذه الصفحة في مجموعة مترجمة مختارة: '
-        'تجد المتن والشرح والدرجة والتخريج والفوائد ومعاني الكلمات كما وردت في المصدر.',
+   lead='اكتب طرفًا من الحديث أو كلمةً منه.',
    ph='اكتب طرفًا من الحديث…', btn='ابحث',
    note='تنبيه: النصوص منقولة من المصدر كما نُشرت دون أي تعديل، وقد يكون لفظ الحديث فيه مختصرًا. '
         'والمجموعة مختارة وليست كل كتب السنة، فعدم ظهور الحديث لا يعني أنه غير صحيح. '
@@ -1791,9 +1790,7 @@ HAD = {
           '(HadeethEnc.com) — إصدار البيانات v{v}، تحديث {d}. والبحث الموسَّع بواسطة الدرر السنية.'),
  'tr': dict(nav='Hadis arama', title='Hadis arama',
    sub='Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.',
-   lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz. Arama bu sayfada, seçme bir tercüme '
-        'koleksiyonunda yapılır: metni, açıklamayı, dereceyi, tahrici, çıkarımları ve kelime '
-        'anlamlarını kaynakta geçtiği gibi bulursun.',
+   lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz.',
    ph='Hadisin bir bölümünü yaz…', btn='Ara',
    note='Uyarı: Metinler kaynaktan hiçbir değişiklik yapılmadan aktarılmıştır; '
         'hadisin lafzı orada kısaltılmış olabilir. Koleksiyon seçmedir, tüm hadis kitaplarını kapsamaz; '
