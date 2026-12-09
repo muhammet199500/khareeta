@@ -1056,6 +1056,34 @@ def today_band(lang):
 
 SEARCH_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
 
+COVERS = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/home_covers.json', encoding='utf-8'))
+COVKEY = {'la-ilaha': 'haqiqa', 'tawhid': 'kitab', 'fiqh-muyassar': 'fiqh', 'usul-thalatha': 'usul', 'kabair': 'kabair', 'riyad': 'riyad', 'wajeez': 'wajiz'}
+
+def hx_cover(slug, lang, u):
+    """غلاف السلسلة بالتصميم الجديد: الصورة، وفوقها نصّها في مواضعه المعتمدة (الصورة بلا كتابة)"""
+    k = COVKEY.get(slug)
+    if not k: return ''
+    g = COVERS[lang][k]
+    t = ''.join(f'<span class="t" style="top:{l["top"]};width:{g["w"]};font-size:{g["tSize"]}">{E(l["t"])}</span>' for l in g['lines'])
+    return (f'<span class="hxcov" aria-hidden="true" style="--img:url(home/cov-{k}.jpg)">'
+            f'<span class="c" style="top:{g["catTop"]};font-size:{g["catSize"]}">{E(g["cat"])}</span>{t}'
+            f'<span class="s" style="top:{g["subTop"]};font-size:{g["subSize"]}">{E(g["sub"])}</span></span>')
+
+def hx_nav(lang, depth, active):
+    """شريط التنقل السفلي في الهاتف (الهوية الجديدة): الرئيسية، السلاسل، الواجبات، الباحث الحديثي"""
+    s = S[lang]; home = home_of(lang, depth); root = home[:-len('index.html')]
+    nav = [(home, s['home']), (home + '#series', LIB[lang]['nav']), (root + 'tasks.html', TS[lang]['nav']), (root + 'hadith.html', HAD[lang]['nav'])]
+    links = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if i == active else ""}>{E(t)}</a>' for i, (h, t) in enumerate(nav))
+    label = 'التنقل في الموقع' if lang == 'ar' else 'Site içinde gezinme'
+    return f'<nav class="hxnav" aria-label="{E(label)}">{links}</nav>'
+
+TOOLS_HX = {
+  'ar': dict(h='أدوات المنصة', items=[('map', 'الخرائط', 'خريطة ذهنية لكل درس', 'map.html'), ('matn', 'الباحث الحديثي', 'تحقّق من حديث سمعته', 'hadith.html'),
+        ('quiz', 'الواجبات', 'واجب يومي وأسبوعي', 'tasks.html'), ('qa', 'الاختبارات', 'اختبر نفسك في كل درس', 'quiz-all.html')]),
+  'tr': dict(h='Platformun araçları', items=[('map', 'Haritalar', 'Her ders için zihin haritası', 'map.html'), ('matn', 'Hadis Araştırıcı', 'Duyduğun bir hadisi doğrula', 'hadith.html'),
+        ('quiz', 'Ödevler', 'Günlük ve haftalık ödev', 'tasks.html'), ('qa', 'Testler', 'Her derste kendini dene', 'quiz-all.html')]),
+}
+
 def page_library(lang):
     """home page: every series, with search, category filter, «continue where you stopped» and the latest lessons"""
     s, lb = S[lang], LIB[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
@@ -1078,9 +1106,9 @@ def page_library(lang):
             title = f'<a href="{x["page"]}">{E(x[lang])}</a>'
         else:
             # not available yet: one short card (title + state), so the student reaches the lessons sooner
-            cards.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}"><div class="cover"><div class="top"><p class="tag">{E(catname[x['cat']])}</p><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div><h3>{E(x[lang])}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div></li>''')
+            cards.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u)}<div class="cover"><div class="top"><p class="tag">{E(catname[x['cat']])}</p><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div><h3>{E(x[lang])}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div></li>''')
             continue
-        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}"><div class="cover"><p class="tag">{E(catname[x['cat']])}</p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div>
+        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u)}<div class="cover"><p class="tag">{E(catname[x['cat']])}</p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div>
 <div class="bd">{body}</div></li>''')
     # latest lessons, newest first, from every live series
     rows, cont = [], {}
@@ -1094,21 +1122,25 @@ def page_library(lang):
     rows.reverse(); rows = rows[:5]
     redirect = f'''<script>{{ const h = location.hash, m = /^#l(\\d+)$/.exec(h); if (m) location.replace('map.html' + h); else if (h === '#lessons') location.replace('{MAIN_PAGE}#lessons'); }}</script>'''
     data = json.dumps(cont, ensure_ascii=False).replace('</', '<\\/')
-    return head(lang, f'{s["brand"]} · {lb["title"]}', depth, lb['lead']) + redirect + bar(lang, depth, other) + f'''<main id="main" class="lib">
-<section class="hero">{ORN}<div class="wrap"><div class="in">
-  <div class="emblem"><img src="{u}media/logo.webp" alt="{E(s['brand'])}"></div>
+    T = TOOLS_HX[lang]
+    tools = ''.join(f'<li><a href="{h}"><span class="ti" aria-hidden="true">{HAD_I if k == "matn" else I[k]}</span><span><b>{E(t)}</b><small>{E(d)}</small></span></a></li>' for k, t, d, h in T['items'])
+    page = head(lang, f'{s["brand"]} · {lb["title"]}', depth, lb['lead'])
+    assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
+    page = page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxhome">', 1)
+    return page + redirect + bar(lang, depth, other) + f'''<main id="main" class="lib">
+<section class="hero hxhero" style="--hero:url(home/hero.jpg)"><div class="wrap"><div class="in">
   <div><p class="eb">{E(s['eb'])}</p><h1>{E(lb['hero'])}</h1><p class="lead">{E(lb['lead'])}</p>
   <label class="srch">{SEARCH_I}<input id="libQ" type="search" placeholder="{E(lb['search'])}" aria-label="{E(lb['search'])}" autocomplete="off"></label></div>
 </div></div></section>
 
-{today_band(lang)}<section class="band tight" id="cardBand" data-due="{E(CARDS[lang]['homeDue'])}" data-none="{E(CARDS[lang]['homeNone'])}" hidden><div class="wrap">
+<div class="hxpair">{today_band(lang)}<section class="band" id="contBand" hidden><div class="wrap">
+  <h2>{E(lb['contT'])}</h2>
+  <div class="cont"><span class="ic">{I['text']}</span><div><p class="where" id="contW"></p><h3 id="contT"></h3><p class="lprog" id="contP" hidden></p></div><a class="btn" id="contA" href="#">{E(lb['contB'])}</a></div>
+</div></section></div>
+<section class="band tight" id="cardBand" data-due="{E(CARDS[lang]['homeDue'])}" data-none="{E(CARDS[lang]['homeNone'])}" hidden><div class="wrap">
   <div class="cont cardcont"><span class="ic">{I['quiz']}</span><div><p class="where">{E(CARDS[lang]['homeT'])}</p><h3 id="cardMsg"></h3></div><a class="btn" href="cards.html">{E(CARDS[lang]['homeB'])}</a></div>
 </div></section>
 
-<section class="band" id="contBand" hidden><div class="wrap">
-  <h2>{E(lb['contT'])}</h2>
-  <div class="cont"><span class="ic">{I['text']}</span><div><p class="where" id="contW"></p><h3 id="contT"></h3><p class="lprog" id="contP" hidden></p></div><a class="btn" id="contA" href="#">{E(lb['contB'])}</a></div>
-</div></section>
 
 <section class="band tight" id="latest"><div class="wrap"><details class="ldd" id="latestDD">
   <summary><h2>{E(lb['latestT'])}</h2><span class="cnt">{DIG(lang, len(rows))}</span><span class="chev" aria-hidden="true"></span></summary>
@@ -1128,6 +1160,11 @@ def page_library(lang):
   <p class="noresult" id="noResult" hidden>{E(lb['noResult'])}</p>
 </div></section>
 
+<section class="band tight" id="toolsBand"><div class="wrap">
+  <h2>{E(T['h'])}</h2>
+  <ul class="hxtools">{tools}</ul>
+</div></section>
+
 <section class="band tight" id="teaserBand"><div class="wrap">
   <div class="teaser">
     <div class="vbox player" data-soon="{E(s['tzSoon'])}" data-logo="{u}media/logo.webp"><video controls preload="metadata" playsinline poster="{u}media/poster-teaser.jpg" data-check><source src="{u}media/teaser.mp4" type="video/mp4"></video></div>
@@ -1136,7 +1173,7 @@ def page_library(lang):
 </div></section>
 </main>
 <script type="application/json" id="libData">{data}</script>
-''' + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
+''' + footer(lang, depth) + hx_nav(lang, depth, 0) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 def lesson_paths(lang, L):
     """relative links from a lesson folder page (l1/x.html or tr/l1/x.html)"""
@@ -1784,8 +1821,7 @@ HAD = {
      'إن لم تجد الحديث فلا تحكم بوضعه، بل اسأل أهل العلم؛ فعدم الوجود في موضع ليس عدمًا في كل موضع.',
      'انقل درجة الحديث كما قالها العالم، ولا تختر منها ما يوافق هواك.',
    ],
-   credit='الأحاديث وشروحها ودرجاتها وتخريجها وفوائدها ومعاني كلماتها من موسوعة الأحاديث النبوية المترجمة '
-          '(HadeethEnc.com) — إصدار البيانات v{v}، تحديث {d}. والبحث الموسَّع بواسطة الدرر السنية.'),
+   credit='المصدر: \u2066HadeethEnc.com\u2069 · إصدار البيانات \u2066v{v}\u2069 (\u2066{d}\u2069)'),
  'tr': dict(nav='Hadis arama', title='Hadis arama',
    sub='Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.',
    lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz.',
@@ -1800,9 +1836,7 @@ HAD = {
      'Hadisi bulamazsan uydurma olduğuna hükmetme, ilim ehline sor; bir yerde bulunmaması her yerde yok olması değildir.',
      'Hadisin derecesini âlimin söylediği gibi naklet, içinden hevâna uyanı seçme.',
    ],
-   credit='Hadisler, açıklamaları, dereceleri, tahricleri, çıkarımları ve kelime anlamları Tercüme Edilmiş Hadisler '
-          'Ansiklopedisi\'nden (HadeethEnc.com) — veri sürümü v{v}, güncelleme {d}. '
-          'Genişletilmiş arama Dorar es-Seniyye aracılığıyla.'),
+   credit='Kaynak: HadeethEnc.com · veri sürümü v{v} ({d})'),
 }
 
 DORAR_SEARCH = 'https://dorar.net/hadith/search'   # النافذة الرسمية: q نص البحث، وst=w كما في كود الدرر
@@ -1839,7 +1873,7 @@ def page_hadith(lang):
     page = head(lang, f'{H["title"]} · {s["brand"]}', depth, H['sub'])
     assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
     navl = 'التنقل في الموقع' if lang == 'ar' else 'Site içinde gezinme'
-    return page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx">', 1) + bar(lang, depth, other) + f"""<main id="main">
+    return page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxhad">', 1) + bar(lang, depth, other) + f"""<main id="main">
 <section class="band"><div class="wrap">
   <div class="hxhead"><h1>{E(H['title'])}</h1><p>{E(H['sub'])}</p></div>
   <nav class="hadtabs" id="hadTabs" aria-label="{E(H['tabsl'])}">
@@ -1875,7 +1909,7 @@ def page_hadith(lang):
     <h2>{E(H['adab'])}</h2>
     <ol>{adabs}</ol>
   </article>
-  <p class="hadcredit">{E(credit)}</p>
+  <p class="hadcredit" dir="auto">{E(credit)}</p>
 </div></section>
 </main>
 <nav class="hxnav" aria-label="{E(navl)}">{hxnav}</nav>

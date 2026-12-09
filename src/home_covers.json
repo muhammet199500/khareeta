@@ -1,0 +1,262 @@
+{
+"ar": {
+"haqiqa": {
+"cat": "العقيدة",
+"sub": "دروس منهجية",
+"catTop": "23.82%",
+"subTop": "70.03%",
+"lines": [
+{
+"t": "حَقِيقَةُ لا إِلَهَ إِلَّا اللَّهُ",
+"top": "47.32%"
+}
+],
+"tSize": "5.63cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "47.8%"
+},
+"kitab": {
+"cat": "العقيدة",
+"sub": "للشيخ محمد بن عبد الوهاب",
+"catTop": "23.56%",
+"subTop": "70.09%",
+"lines": [
+{
+"t": "شَرْحُ كِتَابِ",
+"top": "39.94%"
+},
+{
+"t": "التَّوْحِيدِ",
+"top": "54.50%"
+}
+],
+"tSize": "6.40cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "44.5%"
+},
+"usul": {
+"cat": "العقيدة",
+"sub": "للشيخ محمد بن عبد الوهاب",
+"catTop": "28.23%",
+"subTop": "65.82%",
+"lines": [
+{
+"t": "الأُصُولُ الثَّلَاثَةُ",
+"top": "47.42%"
+}
+],
+"tSize": "6.40cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "46.5%"
+},
+"fiqh": {
+"cat": "الفقه",
+"sub": "كتاب الطهارة",
+"catTop": "23.52%",
+"subTop": "70.79%",
+"lines": [
+{
+"t": "الفِقْهُ المُيَسَّرُ",
+"top": "47.55%"
+}
+],
+"tSize": "6.40cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "46.2%"
+},
+"riyad": {
+"cat": "الحديث",
+"sub": "للإمام النووي",
+"catTop": "26.53%",
+"subTop": "68.19%",
+"lines": [
+{
+"t": "رِيَاضُ الصَّالِحِينَ",
+"top": "47.76%"
+}
+],
+"tSize": "5.76cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "43.1%"
+},
+"kabair": {
+"cat": "الكبائر",
+"sub": "للإمام الذهبي",
+"catTop": "23.03%",
+"subTop": "70.04%",
+"lines": [
+{
+"t": "شَرْحُ كِتَابِ",
+"top": "39.65%"
+},
+{
+"t": "الكَبَائِرِ",
+"top": "54.21%"
+}
+],
+"tSize": "6.40cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "46.1%"
+},
+"wajiz": {
+"cat": "العقيدة",
+"sub": "شرح المتن",
+"catTop": "29.19%",
+"subTop": "65.20%",
+"lines": [
+{
+"t": "شَرْحُ الوَجِيزِ",
+"top": "41.44%"
+},
+{
+"t": "فِي عَقِيدَةِ السَّلَفِ",
+"top": "53.75%"
+}
+],
+"tSize": "5.41cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "48.8%"
+}
+},
+"tr": {
+"haqiqa": {
+"cat": "Akide",
+"sub": "Yöntemli dersler",
+"catTop": "23.82%",
+"subTop": "70.03%",
+"lines": [
+{
+"t": "Lâ ilâhe illallah’ın",
+"top": "42.46%"
+},
+{
+"t": "Hakikati",
+"top": "52.18%"
+}
+],
+"tSize": "4.27cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "47.8%"
+},
+"kitab": {
+"cat": "Akide",
+"sub": "Muhammed b. Abdülvehhâb",
+"catTop": "23.56%",
+"subTop": "70.09%",
+"lines": [
+{
+"t": "Kitâbu’t-Tevhîd",
+"top": "41.95%"
+},
+{
+"t": "Şerhi",
+"top": "52.50%"
+}
+],
+"tSize": "4.64cqw",
+"catSize": "3.27cqw",
+"subSize": "2.30cqw",
+"w": "44.5%"
+},
+"usul": {
+"cat": "Akide",
+"sub": "Muhammed b. Abdülvehhâb",
+"catTop": "28.23%",
+"subTop": "65.82%",
+"lines": [
+{
+"t": "Üç Esas",
+"top": "47.42%"
+}
+],
+"tSize": "4.91cqw",
+"catSize": "3.27cqw",
+"subSize": "2.43cqw",
+"w": "46.5%"
+},
+"fiqh": {
+"cat": "Fıkıh",
+"sub": "Taharet Kitabı",
+"catTop": "23.52%",
+"subTop": "70.79%",
+"lines": [
+{
+"t": "el-Fıkhu’l-",
+"top": "41.97%"
+},
+{
+"t": "Müyesser",
+"top": "53.14%"
+}
+],
+"tSize": "4.91cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "46.2%"
+},
+"riyad": {
+"cat": "Hadis",
+"sub": "İmam Nevevî",
+"catTop": "26.53%",
+"subTop": "68.19%",
+"lines": [
+{
+"t": "Riyâzu’s-Sâlihîn",
+"top": "47.76%"
+}
+],
+"tSize": "4.23cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "43.1%"
+},
+"kabair": {
+"cat": "Kebâir",
+"sub": "İmam Zehebî",
+"catTop": "23.03%",
+"subTop": "70.04%",
+"lines": [
+{
+"t": "Kitâbu’l-Kebâir",
+"top": "41.46%"
+},
+{
+"t": "Şerhi",
+"top": "52.40%"
+}
+],
+"tSize": "4.81cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "46.1%"
+},
+"wajiz": {
+"cat": "Akide",
+"sub": "Metin şerhi",
+"catTop": "29.19%",
+"subTop": "65.20%",
+"lines": [
+{
+"t": "el-Vecîz fî",
+"top": "43.29%"
+},
+{
+"t": "Akîdeti’s-Selef Şerhi",
+"top": "51.90%"
+}
+],
+"tSize": "3.78cqw",
+"catSize": "3.27cqw",
+"subSize": "2.75cqw",
+"w": "48.8%"
+}
+}
+}
