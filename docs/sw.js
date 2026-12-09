@@ -6,7 +6,7 @@
    comes from the new publish. Anything not saved yet is fetched from the network (and saved).
    A request that asks for fresh data (cache: 'no-cache' / 'no-store' / 'reload') still goes to the network first.
    Fonts and pictures: saved copy first. Videos are never saved (too large). */
-const VERSION = 'cc4215075ffc';
+const VERSION = '828d2cf90cc6';
 const CACHE = 'wt-' + VERSION;
 const PRECACHE = [
  "./",

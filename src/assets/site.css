@@ -1841,3 +1841,82 @@ body.hxtsk .tprivate { font-family: var(--hx-ui); font-size: 13px; color: var(--
   body.hxtsk .hxcr a { color: var(--hx-mu); }
   body.hxtsk .hxcr span:last-child { color: var(--hx-ink); font-weight: 600; }
 }
+
+/* ====== صفحتا الاختبار العام والبطاقات (hxqz) ====== */
+body.hxqz { --tk: #1F5A45; --tkb: #1F4A38; --tkbi: #FFFFFF; --tkt: #E3EFE8; --tkl: #BFD8CB; --tkw: #8A5A12; --tkwb: #F7EBD0; --tkr: #A8402A; --tkrb: #F8E4DE; }
+:root[data-theme=dark] body.hxqz { --tk: #A9D3BC; --tkb: #A9D3BC; --tkbi: #10261E; --tkt: rgba(169,211,188,0.12); --tkl: rgba(169,211,188,0.35); --tkw: #E0C58C; --tkwb: rgba(224,197,140,0.12); --tkr: #F0A590; --tkrb: rgba(240,165,144,0.12); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) body.hxqz { --tk: #A9D3BC; --tkb: #A9D3BC; --tkbi: #10261E; --tkt: rgba(169,211,188,0.12); --tkl: rgba(169,211,188,0.35); --tkw: #E0C58C; --tkwb: rgba(224,197,140,0.12); --tkr: #F0A590; --tkrb: rgba(240,165,144,0.12); } }
+
+body.hxqz .bar { background: var(--hx-pill); color: #F4F1E8; border-bottom: 0; }
+body.hxqz .bar .wrap { min-height: 64px; }
+body.hxqz .brand { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 19px; color: #E3CB9C; }
+body.hxqz .bar nav a { color: rgba(244,241,232,0.86); font-family: var(--hx-ui); border-radius: 20px; }
+body.hxqz .bar nav a:hover { background: rgba(244,241,232,0.10); color: #fff; }
+body.hxqz .bar nav a.hide-s:first-child { background: transparent; color: rgba(244,241,232,0.86); font-weight: 500; }
+body.hxqz .bar nav a.tasks-nav { background: transparent; color: rgba(244,241,232,0.86); font-weight: 500; }
+body.hxqz .bar nav .tbtn { color: #F4F1E8; }
+body.hxqz .bar nav a.lang { border: 1.5px solid #D9B26A; color: #F4F1E8; border-radius: 20px; }
+body.hxqz .bar nav a.lang:hover { background: #D9B26A; color: #0F2E2A; }
+body.hxqz h1, body.hxqz h2, body.hxqz h3 { font-family: var(--hx-h); color: var(--hx-ink); }
+
+body.hxqz .hxth .wrap, body.hxqz .hxtb .wrap { max-width: 880px; padding-inline: max(4vw, 16px); }
+body.hxqz .hxth { padding: 26px 0 6px; }
+body.hxqz .hxth h1 { font-size: clamp(34px, 4.4vw, 50px); font-weight: 700; line-height: 1.25; margin: 0 0 8px; }
+html[lang=tr] body.hxqz .hxth h1 { font-size: clamp(32px, 4vw, 46px); line-height: 1.12; }
+body.hxqz .hxth p { font-family: var(--hx-ui); font-size: 15.5px; line-height: 1.9; color: var(--hx-mu); margin: 0; max-width: 60ch; }
+body.hxqz .hxtb { padding: 18px 0 30px; }
+body.hxqz .hxcr { display: none; }
+
+/* بطاقة الأسئلة: فاتحة بدل الشريط الداكن القديم، وتُعاد ألوان المتغيّرات داخلها فتتبع الهوية الجديدة */
+body.hxqz .quiz { --onband: var(--hx-ink); --goldl: var(--tk); --mint: var(--hx-mu); --okonband: var(--tk); --badonband: var(--tkr); --ink: var(--hx-ink); --ink2: var(--hx-mu); --surface: var(--hx-bg); --surface2: var(--hx-card2);
+  --line2: var(--hx-line); --primary: var(--tk); --primary-soft: var(--tkt); --on-primary: var(--tkbi); --rubric: var(--tkr); --rubric-soft: var(--tkrb); --on-rubric: var(--hx-ink); --tint: var(--tkt);
+  background: var(--hx-card); color: var(--hx-ink); border: 1px solid var(--hx-line); border-radius: 26px; padding: 22px 20px 20px; box-shadow: var(--hx-shadow); }
+body.hxqz .quiz .qprog { font-family: var(--hx-ui); font-size: 14px; font-weight: 600; color: var(--hx-mu); margin: 0 0 10px; }
+body.hxqz .quiz .bar2 { height: 8px; border-radius: 4px; background: var(--hx-line); margin: 0 0 20px; }
+body.hxqz .quiz .bar2 i { background: var(--tk); border-radius: 4px; }
+body.hxqz .quiz .qtext { font-family: var(--hx-h); font-weight: 700; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.7; color: var(--hx-ink); margin: 0 0 18px; }
+body.hxqz .quiz .qopts { gap: 10px; }
+body.hxqz .quiz .qopt { min-height: 60px; padding: 12px 14px; border-radius: 20px; border: 1.5px solid var(--hx-line); background: var(--hx-bg); color: var(--hx-ink); font-family: var(--hx-ui); font-size: 16px; line-height: 1.7; }
+body.hxqz .quiz .qopt:hover:not(:disabled) { border-color: var(--tk); }
+body.hxqz .quiz .ql { width: 36px; height: 36px; background: var(--tkt); color: var(--tk); font-family: var(--hx-ui); }
+body.hxqz .quiz .qopt.right { border-color: var(--tk); background: var(--tkt); }
+body.hxqz .quiz .qopt.right .ql { background: var(--tkb); color: var(--tkbi); }
+body.hxqz .quiz .qopt.bad { border-color: var(--tkr); background: var(--tkrb); color: var(--hx-ink); }
+body.hxqz .quiz .qopt.bad .ql { background: var(--tkr); color: #fff; }
+body.hxqz .quiz .qfb { font-family: var(--hx-ui); font-size: 15.5px; line-height: 1.9; }
+body.hxqz .quiz .qfb p { color: var(--hx-ink); opacity: .85; }
+body.hxqz .quiz .qfb .ok { color: var(--tk); opacity: 1; }
+body.hxqz .quiz .qfb .no { color: var(--tkr); opacity: 1; }
+body.hxqz .quiz .acts { gap: 10px; margin-top: 18px; }
+body.hxqz .quiz .acts .btn:not(.ghost):not(.dark):not(.line), body.hxqz .quiz .acts .btn:not(.ghost):not(.dark):not(.line):hover { min-height: 52px; padding: 0 26px; border-radius: 26px; border: 0; background: var(--tkb); color: var(--tkbi); font-family: var(--hx-ui); font-weight: 700; font-size: 16px; }
+body.hxqz .quiz .acts .btn.ghost { min-height: 52px; padding: 0 24px; border-radius: 26px; border: 1.5px solid var(--tkb); background: transparent; color: var(--tk); font-family: var(--hx-ui); font-weight: 700; font-size: 16px; }
+body.hxqz .quiz .score { font-family: var(--hx-h); font-weight: 700; font-size: clamp(28px, 4vw, 40px); color: var(--hx-ink); }
+body.hxqz .quiz #qmsg, body.hxqz .quiz #cDoneS { font-family: var(--hx-ui); font-size: 15.5px; color: var(--hx-mu); }
+body.hxqz .quiz #qwrongT { font-family: var(--hx-ui); font-weight: 700; color: var(--tkr); }
+body.hxqz .quiz .review li { background: var(--hx-card2); border-radius: 16px; padding: 12px 16px; font-family: var(--hx-ui); font-size: 15px; line-height: 1.85; color: var(--hx-ink); }
+body.hxqz .quiz .review li b { color: var(--tkr); }
+body.hxqz .quiz .review .ans { color: var(--tk); }
+body.hxqz .quiz .qlang { margin: 0 0 12px; justify-content: flex-start; }
+body.hxqz .quiz .qlang button { min-height: 40px; padding: 0 18px; border-radius: 20px; border: 1.5px solid var(--hx-line); background: var(--hx-bg); color: var(--hx-ink); }
+body.hxqz .quiz .qtip { border-radius: 18px; border: 1px solid var(--tkl); background: var(--tkt); color: var(--hx-ink); font-family: var(--hx-ui); }
+body.hxqz .qtip-new { border-radius: 10px; background: var(--tkb); color: var(--tkbi); }
+body.hxqz .qtip-x { background: var(--hx-card2); color: var(--hx-ink); }
+/* البطاقات */
+body.hxqz .cstat { font-family: var(--hx-ui); font-size: 13.5px; color: var(--hx-mu); margin: 0 0 12px; }
+body.hxqz .quiz .ctag { font-family: var(--hx-ui); font-size: 13px; font-weight: 700; color: var(--tk); margin: 0 0 8px; }
+body.hxqz .quiz .ca { font-family: var(--hx-ui); font-size: 16px; line-height: 2; color: var(--hx-ink); background: var(--tkt); border-radius: 18px; padding: 14px 16px; margin: 0 0 4px; }
+body.hxqz .note { font-family: var(--hx-ui); font-size: 13px; color: var(--hx-mu); text-align: center; margin-top: 16px; }
+@media (max-width: 760px) {
+  body.hxqz .bar { background: var(--hx-bg); color: var(--hx-ink); box-shadow: none; }
+  body.hxqz .brand { color: var(--hx-deep); font-size: 17px; }
+  body.hxqz .brand span { display: inline; }
+  body.hxqz .bar nav .tbtn { color: var(--hx-ink); }
+  body.hxqz .bar nav a.lang { border: 1.5px solid var(--hx-line); color: var(--hx-ink); min-width: 44px; padding-inline: 12px; justify-content: center; }
+  body.hxqz .hxth { padding-top: 10px; }
+}
+@media (min-width: 761px) {
+  body.hxqz .hxcr { display: block; max-width: 880px; margin: 0 auto; padding: 22px max(4vw, 16px) 0; font-size: 13.5px; }
+  body.hxqz .hxcr a { color: var(--hx-mu); }
+  body.hxqz .hxcr span:last-child { color: var(--hx-ink); font-weight: 600; }
+}
+body.hx .hxcr .sep { margin-inline: 8px; color: var(--hx-mu); }

@@ -2081,14 +2081,13 @@ def page_cards(lang):
                            lessons={L['n']: f'{s["lesson"]} {DIG(lang, L["num"])}: {L[lang]}' for L in ALL_LIVE},
                            t=c), ensure_ascii=False).replace('</', '<\\/')
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(c["title"])}</span>'
-    back = ('→ ' if lang == 'ar' else '← ') + E(c['backHome'])
-    return head(lang, f'{c["title"]} · {s["brand"]}', depth, c['sub']) + bar(lang, depth, other) + f'''<main id="main">
-<section class="phead">{ORN}<div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb">{crumbs}</nav>
+    head_ = head(lang, f'{c["title"]} · {s["brand"]}', depth, c['sub']).replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxqz">', 1)
+    return head_ + bar(lang, depth, other) + f'''<main id="main">
+<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<section class="hxth"><div class="wrap">
   <h1>{E(c['title'])}</h1><p>{E(c['sub'])}</p>
-  <a class="btn ghost back" href="index.html">{back}</a>
 </div></section>
-<section class="band"><div class="wrap narrow">
+<section class="hxtb"><div class="wrap">
   <p class="cstat" id="cStat" hidden></p>
   <div class="quiz" id="cards" aria-live="polite">
     <div id="cBox" hidden>
@@ -2113,7 +2112,7 @@ def page_cards(lang):
 </div></section>
 </main>
 <script type="application/json" id="cardData">{data}</script>
-''' + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
 def quiz_lang(lang):
     """the in-quiz language switch: a button for the other language, and both languages' result-screen labels"""
@@ -2125,14 +2124,13 @@ def page_quiz_all(lang):
     s, qa = S[lang], QALL[lang]; depth = 0 if lang == 'ar' else 1
     other = 'tr/quiz-all.html' if lang == 'ar' else '../quiz-all.html'
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><a href="{MAIN_PAGE}#taghut">{E(MAIN[lang])}</a><span class="sep">›</span><span>{E(qa["title"])}</span>'
-    back = ('→ ' if lang == 'ar' else '← ') + E(qa['backHome'])
-    return head(lang, f'{qa["title"]} · {s["brand"]}', depth, qa['sub']) + bar(lang, depth, other) + f'''<main id="main">
-<section class="phead">{ORN}<div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb">{crumbs}</nav>
+    head_ = head(lang, f'{qa["title"]} · {s["brand"]}', depth, qa['sub']).replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxqz">', 1)
+    return head_ + bar(lang, depth, other) + f'''<main id="main">
+<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<section class="hxth"><div class="wrap">
   <h1>{E(qa['title'])}</h1><p>{E(qa['sub'])}</p>
-  <a class="btn ghost back" href="{MAIN_PAGE}#lessons">{back}</a>
 </div></section>
-<section class="band"><div class="wrap narrow">
+<section class="hxtb"><div class="wrap">
   <div class="quiz" id="quiz" data-lesson="all" data-count="15"{quiz_lang(lang)[0]} aria-live="polite">
     {quiz_lang(lang)[1]}<div id="qcard">
       <p class="qprog"><span id="qprog"></span><span id="qscoreNow"></span></p>
@@ -2153,7 +2151,7 @@ def page_quiz_all(lang):
   </div>
 </div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
 # بصمة SHA-256 لمفتاح توقيع تطبيق Google Play، مثل '14:6D:E9:...' — تُستخرج كما في guide/android-play.md
 PLAY_SHA256 = ''
