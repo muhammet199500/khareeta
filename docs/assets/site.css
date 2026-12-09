@@ -1660,8 +1660,10 @@ body.hxser .hxpts .m { font-family: var(--hx-ui); font-size: 12px; color: var(--
 body.hxser .hxlist { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
 body.hxser .lrow { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px; border: 1px solid var(--hx-line); border-radius: 22px; background: var(--hx-card); box-shadow: none; }
 body.hxser .lrow.complete { border-color: var(--sc); background: var(--stint); }
-body.hxser .lth { display: block; width: 92px; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 14px rgba(40,35,20,0.18); }
-body.hxser .lth .lcov { position: relative; display: block; aspect-ratio: 640 / 794; overflow: hidden; container-type: inline-size; background: var(--img) center / cover no-repeat; font-family: var(--hx-h); color: #FFF6E2; }
+body.hxser .lth { display: block; position: relative; width: 92px; aspect-ratio: 640 / 794; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 14px rgba(40,35,20,0.18); }
+/* الغلاف المصغّر يُرسم بعرض 368px ثم يُصغَّر كله، فلا يرفع المتصفح الخطوط الصغيرة إلى حدّه الأدنى (8px) فتتداخل */
+body.hxser .lth { --ths: calc(92 / 368); }
+body.hxser .lth .lcov { position: absolute; top: 0; left: 0; width: 368px; transform: scale(var(--ths)); transform-origin: 0 0; display: block; aspect-ratio: 640 / 794; overflow: hidden; container-type: inline-size; background: var(--img) center / cover no-repeat; font-family: var(--hx-h); color: #FFF6E2; }
 body.hxser .lth .lcov > span { position: absolute; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; line-height: 1.2; }
 body.hxser .lth .lcov .c, body.hxser .lth .lcov .s { color: #F3E3BE; font-weight: 500; line-height: 1; }
 body.hxser .lth .lcov .t { color: #fff; font-weight: 700; }
@@ -1712,7 +1714,7 @@ body.hxser .reset-wrap { text-align: center; margin: 18px 0 0; }
   body.hxser .hxscv { order: 2; }
   body.hxser .hxsj { border: 1px solid var(--hx-line); background: var(--hx-card); border-radius: 22px; padding: 16px 22px 12px; }
   body.hxser .lrow { grid-template-columns: 120px minmax(0, 1fr) auto; align-items: center; padding: 16px 20px; gap: 22px; }
-  body.hxser .lth { width: 120px; }
+  body.hxser .lth { width: 120px; --ths: calc(120 / 368); }
   body.hxser .lrow .pill { grid-column: auto; padding: 0 28px; }
 }
 @media (max-width: 760px) {
