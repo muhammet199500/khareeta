@@ -1849,6 +1849,16 @@ html[lang=ar] body {{ word-spacing: .14em; }}
         assert 'class="tasksl"' in t, 'map tasks button failed'
     assert 'id="more"' in t and 'moreMenu' in t and 'class="home"' in t and 'id="brand" href' in t, 'map patch failed'
     t = t.replace('</head>', '<style>' + open(f'{ROOT}/maps/map-hx.css', encoding='utf-8').read() + '</style>\n</head>', 1)   # الهوية الجديدة
+    # زرّ الوضع الفاتح/الداكن في الخريطة (الاختيار نفسه الذي تحفظه بقية الصفحات: wt.theme)
+    thL = (S[lang]['themeDark'], S[lang]['themeLight'])
+    thb = lambda cls: f'<button class="mthm {cls}" type="button" aria-label="{E(thL[0])}" title="{E(thL[0])}" data-dark="{E(thL[0])}" data-light="{E(thL[1])}">{THEME_I}</button>'
+    t = re.sub(r'(<div class="lrow"><a class="lang"[^>]*>[^<]*</a>)', lambda m: m.group(1) + thb('mthm-i'), t, count=1)
+    t = re.sub(r'(<div id="top"><div class="tl"><a class="lang"[^>]*>[^<]*</a>)', lambda m: m.group(1) + thb('mthm-t'), t, count=1)
+    assert t.count('class="mthm ') == 2, 'map theme button failed'
+    t = t.replace('</body>', """<script>(()=>{const mq=matchMedia('(prefers-color-scheme: dark)');const cur=()=>document.documentElement.dataset.theme||(mq.matches?'dark':'light');
+const bs=[...document.querySelectorAll('.mthm')];const label=()=>bs.forEach(b=>{const x=cur()==='dark'?b.dataset.light:b.dataset.dark;b.setAttribute('aria-label',x);b.title=x});
+bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('wt.theme',n)}catch(x){}label()}));
+if(mq.addEventListener)mq.addEventListener('change',label);label()})();</script>\n</body>""", 1)
     mg = map_gloss(lang)
     if mg:
         dsrc = '<script src="data.js"></script>' if lang == 'ar' else '<script src="data_tr.js"></script>'

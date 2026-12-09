@@ -94,3 +94,14 @@ html[lang=ar] .ov .big { font-family: 'Amiri', serif; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) #jamia { background: var(--card); color: var(--ink); } }
 .ov .acts button.mapdone { color: #E3EFE8; border-color: rgba(227,239,232,.8); background: transparent; }
 .ov .acts button.mapdone.on { background: #E3EFE8; color: #123C30; border-color: #E3EFE8; }
+/* زرّ الوضع الفاتح/الداكن */
+.mthm { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--pill); color: var(--pillOn); display: inline-grid; place-items: center; padding: 0; flex: none; pointer-events: auto; cursor: pointer; }
+.mthm svg { width: 20px; height: 20px; }
+.mthm .i-sun { display: none; }
+:root[data-theme=dark] .mthm .i-moon { display: none; }
+:root[data-theme=dark] .mthm .i-sun { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .mthm .i-moon { display: none; } :root:not([data-theme=light]) .mthm .i-sun { display: block; } }
+.mthm:hover { background: var(--pillOn); color: var(--pillInk); box-shadow: inset 0 0 0 1.5px var(--pillInk); }
+.ov .mthm { background: transparent; color: var(--onband); border: 1.5px solid rgba(255,255,255,.55); }
+.ov .mthm:hover { background: var(--onband); color: var(--band); box-shadow: none; }
+.ov .lrow { gap: 8px; }
