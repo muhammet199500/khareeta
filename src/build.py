@@ -1034,14 +1034,14 @@ def page_tasks(lang):
     s, t = S[lang], TS[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
     other = 'tr/tasks.html' if lang == 'ar' else '../tasks.html'
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(t["title"])}</span>'
-    back = ('→ ' if lang == 'ar' else '← ') + E(t['backHome'])
-    return head(lang, f'{t["title"]} · {s["brand"]}', depth, t['sub']) + bar(lang, depth, other) + f'''<main id="main" class="tasks-page" {tasks_attrs(lang)}>
-<section class="phead">{ORN}<div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb">{crumbs}</nav>
+    head_ = head(lang, f'{t["title"]} · {s["brand"]}', depth, t['sub'])
+    head_ = head_.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxtsk">', 1)
+    return head_ + bar(lang, depth, other) + f'''<main id="main" class="tasks-page" {tasks_attrs(lang)}>
+<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<section class="hxth"><div class="wrap">
   <h1>{E(t['title'])}</h1><p>{E(t['sub'])}</p>
-  <a class="btn ghost back" href="index.html">{back}</a>
 </div></section>
-<section class="band"><div class="wrap">
+<section class="hxtb"><div class="wrap">
   <div class="wksk" id="wkSk" aria-hidden="true"></div>
   <div id="wkIntro"></div>
   <div class="rcard" data-rcard="page" hidden></div>
@@ -1050,10 +1050,9 @@ def page_tasks(lang):
   <div id="wkFinal"></div>
   <p class="tprivate">{E(t['private'])}</p>
   <p class="noresult" id="taskEmpty" hidden>{E(t['empty'])}</p>
-  <p class="backrow"><a class="btn back2" href="index.html">{back}</a></p>
 </div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 2) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 def today_band(lang):
     """card on the home page with today's task (filled by site.js); only when tasks are published"""
