@@ -6,7 +6,7 @@
    comes from the new publish. Anything not saved yet is fetched from the network (and saved).
    A request that asks for fresh data (cache: 'no-cache' / 'no-store' / 'reload') still goes to the network first.
    Fonts and pictures: saved copy first. Videos are never saved (too large). */
-const VERSION = '7b8451b4262b';
+const VERSION = 'fe2d9d0f71c7';
 const CACHE = 'wt-' + VERSION;
 const PRECACHE = [
  "./",
@@ -52,6 +52,15 @@ const PRECACHE = [
  "assets/hadith-engine.js",
  "assets/hadith-worker.js",
  "assets/hadith.js",
+ "assets/home/cov-fiqh.jpg",
+ "assets/home/cov-haqiqa.jpg",
+ "assets/home/cov-kabair.jpg",
+ "assets/home/cov-kitab.jpg",
+ "assets/home/cov-riyad.jpg",
+ "assets/home/cov-usul.jpg",
+ "assets/home/cov-wajiz.jpg",
+ "assets/home/hero.jpg",
+ "assets/home/task.jpg",
  "assets/site.css",
  "assets/site.js",
  "assets/slides.css",
