@@ -131,6 +131,11 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
   <h1>الباحث الحديثي</h1><p>تحقَّق من صحة الحديث قبل أن تنشره أو تستدلَّ به.</p>
 </div></section>
 <section class="band"><div class="wrap">
+  <div class="hadtop" id="hadTop"></div>
+  <nav class="hadtabs" id="hadTabs" aria-label="الباحث الحديثي">
+    <a href="#" data-v="search" aria-current="page">البحث</a><a href="#browse" data-v="browse">التصفح</a><a href="#fav" data-v="fav">المفضلة</a>
+  </nav>
+  <div id="hadVSearch" class="hadview">
   <div class="hadcard" id="hadApp" data-base="">
     <p class="hadlead">اكتب طرفًا من الحديث أو كلمةً منه.</p>
     <form class="hadform" id="hadForm">
@@ -141,6 +146,10 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
     <p class="hadmsg" id="hadStatus" role="status" hidden></p>
   </div>
   <div id="hadOut" class="hadout"></div>
+  </div>
+  <div id="hadVBrowse" class="hadview" hidden></div>
+  <div id="hadVFav" class="hadview" hidden></div>
+  <div id="hadVRead" class="hadview" hidden></div>
   <p class="hadnote">تنبيه: النصوص منقولة من المصدر كما نُشرت دون أي تعديل، وقد يكون لفظ الحديث فيه مختصرًا. والمجموعة مختارة وليست كل كتب السنة، فعدم ظهور الحديث لا يعني أنه غير صحيح. وهذا الموقع لا يصدر فتاوى ولا أحكامًا على الأحاديث، بل ينقل درجة الحديث كما في المصدر.</p>
   <section class="hadwide">
     <h2>البحث الموسَّع في الدرر السنية</h2>

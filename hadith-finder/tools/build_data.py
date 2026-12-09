@@ -74,6 +74,13 @@ def main(argv=None):
             "more_non_empty": more["meta"]["non_empty"],
             "more_sha256": hs.sha256_file(mout_path), "more_bytes": os.path.getsize(mout_path),
         }
+    # ملف التصنيفات يولّده build_cats.py؛ يبقى مسجَّلًا ما دام موجودًا (ويُعاد توليده بعد تحديث البيانات)
+    try:
+        old = json.load(open(os.path.join(a.out, "manifest.json"), encoding="utf-8")).get("cats")
+    except (OSError, ValueError):
+        old = None
+    if old and os.path.exists(os.path.join(a.out, old.get("file", ""))):
+        manifest["cats"] = old
     with open(os.path.join(a.out, "manifest.json"), "w", encoding="utf-8", newline="") as f:
         f.write(dumps(manifest))
     for lang in hs.LANGS:

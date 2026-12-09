@@ -131,6 +131,11 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
   <h1>Hadis arama</h1><p>Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.</p>
 </div></section>
 <section class="band"><div class="wrap">
+  <div class="hadtop" id="hadTop"></div>
+  <nav class="hadtabs" id="hadTabs" aria-label="Hadis arama">
+    <a href="#" data-v="search" aria-current="page">Arama</a><a href="#browse" data-v="browse">Göz at</a><a href="#fav" data-v="fav">Kaydedilenler</a>
+  </nav>
+  <div id="hadVSearch" class="hadview">
   <div class="hadcard" id="hadApp" data-base="../">
     <p class="hadlead">Hadisin bir bölümünü veya içinden bir kelimeyi yaz.</p>
     <form class="hadform" id="hadForm">
@@ -141,6 +146,10 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
     <p class="hadmsg" id="hadStatus" role="status" hidden></p>
   </div>
   <div id="hadOut" class="hadout"></div>
+  </div>
+  <div id="hadVBrowse" class="hadview" hidden></div>
+  <div id="hadVFav" class="hadview" hidden></div>
+  <div id="hadVRead" class="hadview" hidden></div>
   <p class="hadnote">Uyarı: Metinler kaynaktan hiçbir değişiklik yapılmadan aktarılmıştır; hadisin lafzı orada kısaltılmış olabilir. Koleksiyon seçmedir, tüm hadis kitaplarını kapsamaz; bir hadisin burada çıkmaması onun sahih olmadığı anlamına gelmez. Bu site fetva veya hadis hükmü vermez; hadisin derecesini kaynakta olduğu gibi aktarır.</p>
   <section class="hadwide">
     <h2>Dorar es-Seniyye&#x27;de genişletilmiş arama</h2>

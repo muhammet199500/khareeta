@@ -1775,6 +1775,7 @@ HAD = {
    sub='تحقَّق من صحة الحديث قبل أن تنشره أو تستدلَّ به.',
    lead='اكتب طرفًا من الحديث أو كلمةً منه.',
    ph='اكتب طرفًا من الحديث…', btn='ابحث',
+   tabs=('البحث', 'التصفح', 'المفضلة'),
    note='تنبيه: النصوص منقولة من المصدر كما نُشرت دون أي تعديل، وقد يكون لفظ الحديث فيه مختصرًا. '
         'والمجموعة مختارة وليست كل كتب السنة، فعدم ظهور الحديث لا يعني أنه غير صحيح. '
         'وهذا الموقع لا يصدر فتاوى ولا أحكامًا على الأحاديث، بل ينقل درجة الحديث كما في المصدر.',
@@ -1792,6 +1793,7 @@ HAD = {
    sub='Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.',
    lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz.',
    ph='Hadisin bir bölümünü yaz…', btn='Ara',
+   tabs=('Arama', 'Göz at', 'Kaydedilenler'),
    note='Uyarı: Metinler kaynaktan hiçbir değişiklik yapılmadan aktarılmıştır; '
         'hadisin lafzı orada kısaltılmış olabilir. Koleksiyon seçmedir, tüm hadis kitaplarını kapsamaz; '
         'bir hadisin burada çıkmaması onun sahih olmadığı anlamına gelmez. Bu site fetva veya hadis hükmü vermez; '
@@ -1843,6 +1845,11 @@ def page_hadith(lang):
   <h1>{E(H['title'])}</h1><p>{E(H['sub'])}</p>
 </div></section>
 <section class="band"><div class="wrap">
+  <div class="hadtop" id="hadTop"></div>
+  <nav class="hadtabs" id="hadTabs" aria-label="{E(H['title'])}">
+    <a href="#" data-v="search" aria-current="page">{E(H['tabs'][0])}</a><a href="#browse" data-v="browse">{E(H['tabs'][1])}</a><a href="#fav" data-v="fav">{E(H['tabs'][2])}</a>
+  </nav>
+  <div id="hadVSearch" class="hadview">
   <div class="hadcard" id="hadApp" data-base="{u}">
     <p class="hadlead">{E(H['lead'])}</p>
     <form class="hadform" id="hadForm">
@@ -1853,6 +1860,10 @@ def page_hadith(lang):
     <p class="hadmsg" id="hadStatus" role="status" hidden></p>
   </div>
   <div id="hadOut" class="hadout"></div>
+  </div>
+  <div id="hadVBrowse" class="hadview" hidden></div>
+  <div id="hadVFav" class="hadview" hidden></div>
+  <div id="hadVRead" class="hadview" hidden></div>
   <p class="hadnote">{E(H['note'])}</p>
   <section class="hadwide">
     <h2>{E(H['wideh'])}</h2>

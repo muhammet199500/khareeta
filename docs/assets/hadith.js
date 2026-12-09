@@ -167,6 +167,8 @@
     return !!n;
   }
 
+  function mt(dlang) { return last && last.match && dlang === last.qlang ? last.match : null; }
+
   // e = {id, ar, tr}؛ weak = وردت الكلمات في الشرح فقط: لا درجة ولا متن، ويُفتح الشرح
   function card(e, hit, weak, n) {
     var ar = e.ar, tr = e.tr, useTr = lang === 'tr' && !!tr, main = useTr ? tr : (ar || tr);
@@ -175,11 +177,11 @@
     var gc = gcls(main.grade, dlang), c = el('article', weak ? 'hadcard-r weak' : 'hadcard-r ' + gc);
     c.setAttribute('data-id', e.id);
     if (weak) c.setAttribute('data-state', 'in-explanation');
-    else if (hit.partial) c.setAttribute('data-state', 'approximate');
+    else if (hit && hit.partial) c.setAttribute('data-state', 'approximate');
 
     var h = el('h3', '');
-    h.appendChild(el('span', 'no', (n + 1) + ' -'));
-    hl(h, main.title, last.match && dlang === last.qlang ? last.match : null);
+    if (hit) h.appendChild(el('span', 'no', (n + 1) + ' -'));
+    hl(h, main.title, hit ? mt(dlang) : null);
     if (!useTr) { h.setAttribute('lang', 'ar'); h.setAttribute('dir', 'rtl'); }
     c.appendChild(h);
 
@@ -188,33 +190,36 @@
       var g = el('span', 'badge grade ' + gc, s.grade + ': ' + main.grade); g.setAttribute('dir', 'auto'); b.appendChild(g);
       var tk = el('span', 'badge', s.takhrij + ': ' + main.takhrij); tk.setAttribute('dir', 'auto'); b.appendChild(tk);
     }
-    var wk = hit.partial ? null : hit.single ? 'w1_' + hit.where : hit.phrase ? 'w_' + hit.where : 'w_scatter';
-    b.appendChild(el('span', weak ? 'badge where' : (hit.partial || (!hit.phrase && !hit.single)) ? 'badge where warn' : 'badge where',
-      hit.partial ? s.partial(hit.matched, hit.of) : s[wk]));
+    if (hit) {
+      var wk = hit.partial ? null : hit.single ? 'w1_' + hit.where : hit.phrase ? 'w_' + hit.where : 'w_scatter';
+      b.appendChild(el('span', weak ? 'badge where' : (hit.partial || (!hit.phrase && !hit.single)) ? 'badge where warn' : 'badge where',
+        hit.partial ? s.partial(hit.matched, hit.of) : s[wk]));
+    }
     c.appendChild(b);
 
     if (!weak) {
-      var t = hl(el('p', 'htext' + (useTr ? '' : ' ar')), main.hadith_text, last.match && dlang === last.qlang ? last.match : null);
+      var t = hl(el('p', 'htext' + (useTr ? '' : ' ar')), main.hadith_text, hit ? mt(dlang) : null);
       if (!useTr) { t.setAttribute('lang', 'ar'); t.setAttribute('dir', 'rtl'); }
       c.appendChild(t);
       // النص العربي المرافق للترجمة التركية: يُظلَّل إن كان البحث بالعربية (العيب 5-ب)
       if (useTr) {
         var arText = ar ? ar.hadith_text : tr.hadith_text_ar;
         if (arText) {
-          var a = hl(el('p', 'hadar'), arText, last.qlang === 'ar' ? last.match : null);
+          var a = hl(el('p', 'hadar'), arText, hit && last && last.qlang === 'ar' ? last.match : null);
           a.setAttribute('lang', 'ar'); a.setAttribute('dir', 'rtl'); c.appendChild(a);
         }
       }
       if (lang === 'tr' && !tr) { var nt = el('p', 'hint', s.notr); nt.setAttribute('data-state', 'translation-unavailable'); c.appendChild(nt); }
     }
     if (main.explanation) {
-      var dt = el('details'); if (weak) dt.open = true;
+      var dt = el('details'); if (weak || !hit) dt.open = true;
       dt.appendChild(el('summary', '', s.expl));
       var exw = el('div', 'hadsec');
-      var ex = hl(el('p', 'expl'), main.explanation, last.match && dlang === last.qlang ? last.match : null);
+      var ex = hl(el('p', 'expl'), main.explanation, hit ? mt(dlang) : null);
       if (!useTr) { ex.setAttribute('dir', 'rtl'); ex.setAttribute('lang', 'ar'); }
       exw.appendChild(ex); dt.appendChild(exw); c.appendChild(dt);
     }
+    if (!weak && hit) c.appendChild(searchActions(e.id));
     if (!weak) {
       if (hasField(dlang, 'benefits')) c.appendChild(lazySection(e.id, dlang, 'benefits', s.benefits, null));
       // معاني الكلمات موجودة في المصدر العربي فقط
@@ -380,9 +385,294 @@
         say(s.ready);
         var u = new URLSearchParams(location.search).get('q');
         if (u) { q.value = u.slice(0, 300); run(); }
+        return afterBoot();
       })
       .catch(loadFailed);
   }
+
+
+  // ================================================ الموسوعة: التصفح والقراءة والمفضلة وحديث اليوم
+  // كل ما يلي يقرأ من البيانات نفسها عبر المحرك نفسه، ولا يغيّر نصًّا. والحفظ (المفضلة وآخر موضع) في هذا الجهاز فقط.
+  var T = {
+    ar: {
+      today: 'حديث اليوم', cont: 'تابع القراءة', read: 'اقرأ الحديث', openRead: 'اقرأ',
+      all: 'جميع الأحاديث', allSub: function (n) { return 'عدد الأحاديث: ' + n + '، بترتيب المصدر'; },
+      cats: 'أبواب الموسوعة', catsSub: 'بتصنيف موسوعة الأحاديث النبوية المترجمة نفسها',
+      catsNone: 'تصنيفات المصدر لم تُضَف بعد. تصفّح جميع الأحاديث الآن.',
+      sub: 'الأبواب الفرعية', inCat: function (n) { return 'عدد الأحاديث: ' + n; }, showAll: function (n) { return 'عرض أحاديث هذا الباب كلها (' + n + ')'; },
+      back: 'رجوع', browse: 'التصفح', pos: function (i, n) { return i + ' من ' + n; },
+      prev: 'السابق', next: 'التالي', fav: 'احفظ', faved: 'محفوظ', copy: 'انسخ', copied: 'نُسخ الحديث مع درجته وتخريجه',
+      copyFail: 'تعذّر النسخ. حدِّد النص وانسخه يدويًا.',
+      favH: 'المفضلة', favEmpty: 'لم تحفظ حديثًا بعد. اضغط «احفظ» في أي حديث ليظهر هنا.',
+      favNote: 'المفضلة محفوظة في هذا الجهاز وهذا المتصفح فقط.',
+      notFound: 'هذا الحديث غير موجود في هذه المجموعة.', loading: 'جارٍ التحميل…', more: 'عرض المزيد',
+      gradeL: 'الدرجة', takhrijL: 'التخريج',
+      srcL: 'المصدر: موسوعة الأحاديث النبوية المترجمة (HadeethEnc.com)',
+      ctx: { all: 'جميع الأحاديث', fav: 'المفضلة', q: 'نتائج البحث', c: 'الباب' }
+    },
+    tr: {
+      today: 'Günün hadisi', cont: 'Okumaya devam et', read: 'Hadisi oku', openRead: 'Oku',
+      all: 'Bütün hadisler', allSub: function (n) { return 'Kaynaktaki sırayla ' + n + ' hadis'; },
+      cats: 'Ansiklopedinin bölümleri', catsSub: 'Tercüme Edilmiş Hadisler Ansiklopedisi\'nin kendi tasnifiyle',
+      catsNone: 'Kaynağın tasnifi henüz eklenmedi. Şimdilik bütün hadislere göz atabilirsin.',
+      sub: 'Alt bölümler', inCat: function (n) { return n + ' hadis'; }, showAll: function (n) { return 'Bu bölümün bütün hadislerini göster (' + n + ')'; },
+      back: 'Geri', browse: 'Göz at', pos: function (i, n) { return i + ' / ' + n; },
+      prev: 'Önceki', next: 'Sonraki', fav: 'Kaydet', faved: 'Kaydedildi', copy: 'Kopyala', copied: 'Hadis, derecesi ve tahriciyle kopyalandı',
+      copyFail: 'Kopyalanamadı. Metni seçip elle kopyala.',
+      favH: 'Kaydedilenler', favEmpty: 'Henüz hadis kaydetmedin. Bir hadiste «Kaydet»e basınca burada görünür.',
+      favNote: 'Kaydedilenler yalnızca bu cihazda ve bu tarayıcıda saklanır.',
+      notFound: 'Bu hadis bu koleksiyonda yok.', loading: 'Yükleniyor…', more: 'Daha fazla göster',
+      gradeL: 'Derece', takhrijL: 'Tahric',
+      srcL: 'Kaynak: Tercüme Edilmiş Hadisler Ansiklopedisi (HadeethEnc.com)',
+      ctx: { all: 'Bütün hadisler', fav: 'Kaydedilenler', q: 'Arama sonuçları', c: 'Bölüm' }
+    }
+  }[lang];
+
+  var V = { search: document.getElementById('hadVSearch'), browse: document.getElementById('hadVBrowse'),
+            fav: document.getElementById('hadVFav'), read: document.getElementById('hadVRead') };
+  var topBox = document.getElementById('hadTop'), tabs = document.getElementById('hadTabs');
+  var IDX = null, POS = new Map(), CAT = null, catTried = false, LIST_PAGE = 40;
+
+  // ------------------------------------------------ الحفظ في الجهاز (لا يُرسل شيء إلى أي جهة)
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  var FK = 'had.fav.' + lang, LK = 'had.last.' + lang;
+  function favs() { var f = store(FK); return Array.isArray(f) ? f.filter(function (x) { return /^[0-9]{1,7}$/.test(x); }) : []; }
+  function isFav(id) { return favs().indexOf(id) >= 0; }
+  function toggleFav(id) { var f = favs(), i = f.indexOf(id); if (i >= 0) f.splice(i, 1); else f.unshift(id); store(FK, f); return i < 0; }
+
+  var ICON = {
+    bm: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>',
+    bmOn: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+    chevS: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+    chevE: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
+  };
+  // السهم «التالي» يشير إلى جهة القراءة: يسارًا في العربية، ويمينًا في التركية
+  var NEXT_I = lang === 'ar' ? ICON.chevE : ICON.chevS, PREV_I = lang === 'ar' ? ICON.chevS : ICON.chevE;
+  function iconBtn(cls, svg, label) {
+    var b = el('button', 'btn ghost ' + cls); b.type = 'button';
+    b.insertAdjacentHTML('afterbegin', svg); b.appendChild(el('span', '', label)); return b;
+  }
+  function toast(t) {
+    var x = document.getElementById('hadToast');
+    if (!x) { x = el('p', 'hadtoast'); x.id = 'hadToast'; x.setAttribute('role', 'status'); document.body.appendChild(x); }
+    x.textContent = t; x.classList.add('on'); clearTimeout(x._t); x._t = setTimeout(function () { x.classList.remove('on'); }, 2600);
+  }
+
+  // ------------------------------------------------ النسخ: النص والدرجة والتخريج والمصدر، كما وردت
+  function copyText(e) {
+    var useTr = lang === 'tr' && !!e.tr, d = useTr ? e.tr : (e.ar || e.tr), dl = useTr ? 'tr' : 'ar', parts = [d.title, '', d.hadith_text];
+    if (useTr) { var arT = e.ar ? e.ar.hadith_text : e.tr.hadith_text_ar; if (arT) parts.push('', arT); }
+    parts.push('', T.gradeL + ': ' + d.grade, T.takhrijL + ': ' + d.takhrij, '', T.srcL);
+    var href = safeLink(d, dl); if (href) parts.push(href);
+    return parts.join('\n');
+  }
+  function doCopy(text) {
+    function fallback() {
+      var ta = el('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (x) {}
+      ta.remove(); toast(ok ? T.copied : T.copyFail);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast(T.copied); }, fallback);
+    else fallback();
+  }
+  function favBtn(id) {
+    var b = iconBtn('hadfav', isFav(id) ? ICON.bmOn : ICON.bm, isFav(id) ? T.faved : T.fav);
+    b.setAttribute('aria-pressed', isFav(id) ? 'true' : 'false');
+    b.onclick = function () {
+      var on = toggleFav(id); b.textContent = '';
+      b.insertAdjacentHTML('afterbegin', on ? ICON.bmOn : ICON.bm); b.appendChild(el('span', '', on ? T.faved : T.fav));
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
+    return b;
+  }
+  // سطر الأدوات في بطاقة نتيجة البحث: قراءة الحديث وحده (بالسابق والتالي بين النتائج) وحفظه
+  function searchActions(id) {
+    var r = el('div', 'hadacts');
+    var a = el('a', 'btn ghost hadopen', T.openRead); a.href = '#h/' + id + '/q';
+    r.appendChild(a); r.appendChild(favBtn(id)); return r;
+  }
+
+  // ------------------------------------------------ الفهرس (ترتيب المصدر) وحديث اليوم
+  function ensureIndex() {
+    if (IDX) return Promise.resolve(IDX);
+    return call('index', { lang: lang }).then(function (r) {
+      IDX = r.rows; IDX.forEach(function (x, i) { POS.set(x.id, i); }); return IDX;
+    });
+  }
+  function dayNo() { var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+  // اختيار ثابت لليوم كله، ويختلف من يوم إلى يوم، ومتباعد في ترتيب المصدر
+  function todayItem() { return IDX && IDX.length ? IDX[(dayNo() * 2654435761 % 4294967296) % IDX.length] : null; }
+  function rowLink(x, ctx, no) {
+    var a = el('a', 'hadrow ' + gcls(x.grade, lang)); a.href = '#h/' + x.id + '/' + ctx;
+    if (no != null) a.appendChild(el('span', 'no', String(no)));
+    var t = el('span', 't', x.title); if (lang === 'ar') t.setAttribute('dir', 'rtl'); a.appendChild(t);
+    var g = el('span', 'g', x.grade); g.setAttribute('dir', 'auto'); a.appendChild(g);
+    return a;
+  }
+  function renderTop() {
+    topBox.textContent = '';
+    var td = todayItem(); if (!td) return;
+    var a = el('a', 'hadday'); a.href = '#h/' + td.id + '/all';
+    a.appendChild(el('span', 'k', T.today));
+    var t = el('span', 't', td.title); if (lang === 'ar') t.setAttribute('dir', 'rtl'); a.appendChild(t);
+    var g = el('span', 'g', T.gradeL + ': ' + td.grade); g.setAttribute('dir', 'auto'); a.appendChild(g);
+    a.appendChild(el('span', 'go', T.read));
+    topBox.appendChild(a);
+    var lr = store(LK);
+    if (lr && /^[0-9]{1,7}$/.test(lr.id) && POS.has(lr.id)) {
+      var x = IDX[POS.get(lr.id)], c = el('a', 'hadcont'); c.href = '#h/' + lr.id + '/' + (lr.ctx || 'all');
+      c.appendChild(el('span', 'k', T.cont)); var ct = el('span', 't', x.title); if (lang === 'ar') ct.setAttribute('dir', 'rtl'); c.appendChild(ct);
+      c.insertAdjacentHTML('beforeend', NEXT_I);
+      topBox.appendChild(c);
+    }
+  }
+
+  // ------------------------------------------------ قوائم السياق: جميع الأحاديث، الباب، المفضلة، نتائج البحث
+  function ctxIds(ctx) {
+    if (ctx === 'all') return IDX.map(function (x) { return x.id; });
+    if (ctx === 'fav') return favs().filter(function (id) { return POS.has(id); });
+    if (ctx === 'q') return last ? last.hits.slice(0, last.nMain).map(function (h) { return h.id; }) : [];
+    var m = /^c(\d{1,6})$/.exec(ctx);
+    if (m && CAT) return (CAT.lists[m[1]] || []).filter(function (id) { return POS.has(id); });
+    return [];
+  }
+  function listInto(box, ids, ctx) {
+    var ol = el('div', 'hadlistv'), shown = 0, mb = null;
+    box.appendChild(ol);
+    function more() {
+      var to = Math.min(shown + LIST_PAGE, ids.length);
+      for (var i = shown; i < to; i++) { var x = IDX[POS.get(ids[i])]; if (x) ol.appendChild(rowLink(x, ctx, i + 1)); }
+      shown = to;
+      if (mb) { mb.remove(); mb = null; }
+      if (shown < ids.length) { mb = el('button', 'btn ghost hadmore', T.more); mb.type = 'button'; mb.onclick = more; box.appendChild(mb); }
+    }
+    more();
+  }
+  function head(box, title, sub, backHref) {
+    var h = el('div', 'hadvh');
+    if (backHref) { var b = el('a', 'hadback', T.back); b.href = backHref; b.insertAdjacentHTML('afterbegin', PREV_I); h.appendChild(b); }
+    h.appendChild(el('h2', '', title)); if (sub) h.appendChild(el('p', '', sub));
+    box.appendChild(h);
+  }
+  function loadCats() {
+    if (catTried) return Promise.resolve(CAT);
+    return call('cats', { lang: lang }).then(function (r) { catTried = true; CAT = r; return r; }, function () { return null; });
+  }
+  function kids(pid) { return CAT ? CAT.cats.filter(function (c) { return (c.parent || null) === pid; }) : []; }
+  function catRow(c) {
+    var a = el('a', 'hadcat'); a.href = '#browse/c' + c.id;
+    a.appendChild(el('span', 't', c.title)); a.appendChild(el('span', 'n', T.inCat(c.n)));
+    a.insertAdjacentHTML('beforeend', NEXT_I); return a;
+  }
+  function renderBrowse(cid, full) {
+    var box = V.browse; box.textContent = '';
+    if (!cid) {
+      head(box, T.browse, null, null);
+      var all = el('a', 'hadcat hadall'); all.href = '#browse/all';
+      all.appendChild(el('span', 't', T.all)); all.appendChild(el('span', 'n', T.allSub(IDX.length)));
+      all.insertAdjacentHTML('beforeend', NEXT_I); box.appendChild(all);
+      var ch = el('h3', 'hadsub', T.cats); box.appendChild(ch);
+      var roots = kids(null);
+      if (!roots.length) { box.appendChild(el('p', 'hint', T.catsNone)); return; }
+      box.appendChild(el('p', 'hint', T.catsSub));
+      var g = el('div', 'hadcats'); roots.forEach(function (c) { g.appendChild(catRow(c)); }); box.appendChild(g);
+      return;
+    }
+    if (cid === 'all') { head(box, T.all, T.allSub(IDX.length), '#browse'); listInto(box, ctxIds('all'), 'all'); return; }
+    var c = CAT && CAT.cats.filter(function (x) { return x.id === cid; })[0];
+    if (!c) { head(box, T.browse, T.notFound, '#browse'); return; }
+    var ids = ctxIds('c' + cid), sub = kids(cid);
+    head(box, c.title, T.inCat(ids.length), c.parent ? '#browse/c' + c.parent : '#browse');
+    if (sub.length) {
+      box.appendChild(el('h3', 'hadsub', T.sub));
+      var g2 = el('div', 'hadcats'); sub.forEach(function (x) { g2.appendChild(catRow(x)); }); box.appendChild(g2);
+      if (!full) { var sa = el('a', 'btn ghost hadmore', T.showAll(ids.length)); sa.href = '#browse/c' + cid + '/all'; box.appendChild(sa); return; }
+      box.appendChild(el('h3', 'hadsub', T.ctx.c + ': ' + T.inCat(ids.length)));
+    }
+    listInto(box, ids, 'c' + cid);
+  }
+  function renderFav() {
+    var box = V.fav; box.textContent = '';
+    var ids = ctxIds('fav');
+    head(box, T.favH, ids.length ? T.inCat(ids.length) : null, null);
+    if (!ids.length) box.appendChild(el('p', 'hadempty', T.favEmpty));
+    else listInto(box, ids, 'fav');
+    box.appendChild(el('p', 'hint', T.favNote));
+  }
+
+  // ------------------------------------------------ قراءة حديث واحد، بالسابق والتالي في سياقه
+  function ctxBack(ctx) {
+    if (ctx === 'fav') return '#fav'; if (ctx === 'q') return '#'; if (ctx === 'all') return '#browse/all';
+    var m = /^c(\d{1,6})$/.exec(ctx); return m ? '#browse/c' + m[1] : '#browse';
+  }
+  function ctxName(ctx) {
+    var m = /^c(\d{1,6})$/.exec(ctx);
+    if (m && CAT) { var c = CAT.cats.filter(function (x) { return x.id === m[1]; })[0]; if (c) return c.title; }
+    return T.ctx[ctx] || T.ctx.all;
+  }
+  function renderRead(id, ctx) {
+    var box = V.read; box.textContent = ''; box.appendChild(el('p', 'hint', T.loading));
+    var need = lang === 'ar' ? ['ar'] : ['tr'];
+    return call('docs', { ids: [id], need: need }).then(function (rows) {
+      var r = rows[0] || {}, e = { id: id, ar: r.ar || null, tr: r.tr || null, got: {} };
+      box.textContent = '';
+      if (!e.ar && !e.tr) { head(box, T.notFound, null, ctxBack(ctx)); return; }
+      var ids = ctxIds(ctx), i = ids.indexOf(id);
+      if (i < 0 && ctx !== 'all') { ctx = 'all'; ids = ctxIds('all'); i = ids.indexOf(id); }
+      var bar = el('div', 'hadrbar');
+      var bk = el('a', 'hadback', ctxName(ctx)); bk.href = ctxBack(ctx); bk.insertAdjacentHTML('afterbegin', PREV_I); bar.appendChild(bk);
+      if (i >= 0) bar.appendChild(el('span', 'pos', T.pos(i + 1, ids.length)));
+      box.appendChild(bar);
+      var cd = card(e, null, false, 0); if (cd) { cd.classList.add('hadread'); box.appendChild(cd); }
+      var acts = el('div', 'hadacts'); acts.appendChild(favBtn(id));
+      var cp = iconBtn('hadcopy', ICON.copy, T.copy); cp.onclick = function () { doCopy(copyText(e)); }; acts.appendChild(cp);
+      if (cd) cd.insertBefore(acts, cd.querySelector('details') || null);
+      var nav = el('nav', 'hadpn'); nav.setAttribute('aria-label', T.prev + ' / ' + T.next);
+      function pn(j, label, icon, cls) {
+        var a = el('a', 'btn ghost ' + cls);
+        if (j >= 0 && j < ids.length) { a.href = '#h/' + ids[j] + '/' + ctx; } else { a.setAttribute('aria-disabled', 'true'); a.tabIndex = -1; }
+        if (cls === 'prev') { a.insertAdjacentHTML('afterbegin', icon); a.appendChild(el('span', '', label)); }
+        else { a.appendChild(el('span', '', label)); a.insertAdjacentHTML('beforeend', icon); }
+        return a;
+      }
+      nav.appendChild(pn(i - 1, T.prev, PREV_I, 'prev')); nav.appendChild(pn(i + 1, T.next, NEXT_I, 'next'));
+      box.appendChild(nav);
+      store(LK, { id: id, ctx: ctx });
+      var h3 = box.querySelector('h3'); if (h3) { h3.tabIndex = -1; h3.focus({ preventScroll: true }); }
+    }).catch(function () { box.textContent = ''; box.appendChild(el('p', 'hadempty', s.fail)); });
+  }
+
+  // ------------------------------------------------ التوجيه بعنوان الصفحة (#browse، #fav، #h/المعرّف/السياق)
+  var curView = 'search';
+  function show(v) {
+    curView = v;
+    Object.keys(V).forEach(function (k) { if (V[k]) V[k].hidden = k !== v; });
+    var tv = v === 'read' ? (/^#h\/\d+\/fav/.test(location.hash) ? 'fav' : /^#h\/\d+\/q/.test(location.hash) ? 'search' : 'browse') : v;
+    Array.prototype.forEach.call(tabs.querySelectorAll('a'), function (a) {
+      if (a.getAttribute('data-v') === tv) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    topBox.hidden = v !== 'search';
+    if (v !== 'search') showWide(false); else showWide(!inlineWide);
+  }
+  function route() {
+    var h = location.hash, m;
+    if ((m = /^#h\/(\d{1,7})(?:\/(all|fav|q|c\d{1,6}))?$/.exec(h))) {
+      show('read'); var ctx = m[2] || 'all';
+      (/^c/.test(ctx) ? loadCats() : Promise.resolve()).then(function () { return renderRead(m[1], ctx); })
+        .then(function () { window.scrollTo(0, 0); });
+      return;
+    }
+    if ((m = /^#browse(?:\/(all|c(\d{1,6})(\/all)?))?$/.exec(h))) {
+      show('browse');
+      loadCats().then(function () { renderBrowse(m[1] === 'all' ? 'all' : m[2] || null, !!m[3]); window.scrollTo(0, 0); });
+      return;
+    }
+    if (h === '#fav') { show('fav'); renderFav(); window.scrollTo(0, 0); return; }
+    show('search'); renderTop();
+  }
+  window.addEventListener('hashchange', route);
+  function afterBoot() { return ensureIndex().then(function () { renderTop(); route(); }); }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); q.blur(); });
   var tm;
