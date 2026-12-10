@@ -2067,3 +2067,7 @@ body.hx .hxcov > span.t, body.hx .lcov > span.t { font-size: max(var(--fs), 11px
 body.hx .hxq { margin: 4px 0 16px; padding-inline-start: 14px; border-inline-start: 2px solid var(--hx-accLine); max-width: 52ch; }
 body.hx .hxq .a { font-family: var(--qf); font-size: 20px; line-height: 2; color: var(--hx-acc); margin: 0; }
 body.hx .hxq .m { font-family: var(--hx-ui); font-size: 14px; line-height: 1.7; color: var(--hx-mu); margin: 2px 0 0; }
+
+/* رابط الدرر السنية في أعلى نتائج الباحث الحديثي */
+body.hx .haddorar-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--hx-accLine); border-radius: 14px; background: var(--hx-accBg); font-family: var(--hx-ui); font-size: 14.5px; color: var(--hx-ink); }
+body.hx .haddorar-top a { color: var(--hx-acc); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

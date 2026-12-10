@@ -35,6 +35,8 @@
       emptyP: 'قد يكون اللفظ مختلفًا؛ جرّب كلمات أقل، أو كلمات من أول الحديث. وعدم وجوده هنا لا يعني أنه غير صحيح.',
       dorarP: 'ابحث عن عبارتك في الموسوعة الحديثية الأوسع، في تبويب جديد:',
       dorarBtn: 'ابحث في الدرر السنية',
+      dorarTopP: 'لم تجد حديثك بين النتائج؟',
+      dorarTopBtn: 'ابحث عنه في الدرر السنية',
       dorarNoAr: 'البحث الموسَّع يجري في النص العربي.',
       scopeTr: '',
       notr: 'هذا الحديث لا ترجمة تركية له بعد؛ يظهر بالعربية.',
@@ -65,6 +67,8 @@
       emptyP: 'Lafız farklı olabilir; daha az kelime veya hadisin başından kelimeler deneyin. Burada bulunmaması sahih olmadığı anlamına gelmez.',
       dorarP: 'İfadeni daha geniş olan Hadis Ansiklopedisi\'nde, yeni bir sekmede ara:',
       dorarBtn: 'Dorar es-Seniyye\'de ara',
+      dorarTopP: 'Hadisini sonuçlarda bulamadın mı?',
+      dorarTopBtn: 'Dorar es-Seniyye\'de ara',
       dorarNoAr: 'Genişletilmiş arama Arapça metinde yapılır.',
       scopeTr: 'Türkçe arama yalnızca Türkçe çevirisi olan hadisleri kapsar (%N%). Diğerlerini bulmak için Arapça kelimelerle de deneyin.',
       notr: 'Bu hadisin Türkçe çevirisi henüz yok; Arapça gösteriliyor.',
@@ -257,6 +261,18 @@
     return b;
   }
 
+  // رابط مختصر في أعلى النتائج: من لم يجد حديثه لا ينزل إلى آخر القائمة ليصل إلى الدرر السنية
+  function dorarTop() {
+    var text = last && last.qlang === 'ar' ? last.q : '';
+    var href = text ? dorarURL(text) : null; if (!href) return null;
+    var b = el('p', 'haddorar-top');
+    b.appendChild(el('span', '', s.dorarTopP + ' '));
+    var a = document.createElement('a');
+    a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = s.dorarTopBtn;
+    b.appendChild(a);
+    return b;
+  }
+
   var moreBtn = null, shown = 0;
   function addCards(from, to) {
     var hits = last.hits, i;
@@ -335,6 +351,7 @@
     shown = Math.min(shown > 0 ? shown : PAGE, hits.length);
     var rh = el('h2', 'hadrh', s.rh); last.cnt = el('small', '', ''); rh.appendChild(last.cnt);
     out.appendChild(rh); setCount();
+    var dt = dorarTop(); if (dt) out.appendChild(dt);
     if (lang === 'tr' && last.qlang === 'ar') out.appendChild(el('p', 'hint', s.otherLang));
     if (last.truncated) out.appendChild(el('p', 'hint', s.cut(C.MAXQ)));
     addCards(0, shown); placeMore(); showWide(!inlineWide);
