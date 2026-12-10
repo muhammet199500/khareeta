@@ -266,24 +266,39 @@ async function fingerprint(buf) {
   const h = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
   return Array.from(h.slice(0, 5), b => b.toString(16).padStart(2, '0')).join('');
 }
-/* save a copy only when its content is exactly this publish's version (a CDN can still serve the old file
-   for a few minutes after a publish: such a copy is used, but not saved). If the content still differs 45 minutes
-   after this version was first seen (something on the way changes the files), it is saved anyway, so offline use
-   never stops working. Returns 'ok', 'mismatch' or 'error'. */
+/* a copy is saved ONLY when its content is exactly this publish's version. A copy that differs (a CDN still
+   serving the previous publish for a few minutes, or anything on the way that changes files) is shown to the
+   student as the server sent it, but never saved: saved copies of two publishes are never mixed.
+   Returns 'ok', 'mismatch' or 'error'. */
 const META = () => SCOPE + '__sw_meta.json';
-async function since() {
+const WAIT_PUBLISH = 30 * 60000;
+/* a small note per publish: when it was first seen, and which files did not match (so the background saving
+   does not download them again and again; they are tried again after six hours) */
+async function meta() {
   try {
-    const d = await caches.open(DATAC), r = await d.match(META()), m = r ? await r.json() : null;
-    if (m && m.version === VERSION) return m.since;
-    await d.put(META(), new Response(JSON.stringify({ version: VERSION, since: Date.now() }), { headers: { 'Content-Type': 'application/json' } }));
+    const r = await (await caches.open(DATAC)).match(META()), m = r ? await r.json() : null;
+    if (m && m.version === VERSION) return m;
   } catch (e) {}
-  return Date.now();
+  return null;
+}
+async function saveMeta(m) {
+  try { await (await caches.open(DATAC)).put(META(), new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/json' } })); return true; }
+  catch (e) { return false; }
+}
+async function since() {
+  const m = await meta(); if (m) return m.since;
+  // if the note cannot be saved (storage full), the waiting is not imposed at all: no one may be held on an old version
+  return (await saveMeta({ version: VERSION, since: Date.now(), miss: {} })) ? Date.now() : 0;
+}
+async function noteMismatch(p) {
+  const m = (await meta()) || { version: VERSION, since: Date.now(), miss: {} };
+  m.miss = m.miss || {}; m.miss[p] = Date.now(); await saveMeta(m);
 }
 async function keep(c, p, res) {
   try {
     if (!res || !res.ok || res.type !== 'basic' || !REV[p]) return 'error';
     const buf = await res.clone().arrayBuffer();
-    if (await fingerprint(buf) !== REV[p] && Date.now() - await since() < 45 * 60000) return 'mismatch';
+    if (await fingerprint(buf) !== REV[p]) { await noteMismatch(p); return 'mismatch'; }
     const h = new Headers(); const ct = res.headers.get('Content-Type'); if (ct) h.set('Content-Type', ct);
     await c.put(key(p), new Response(buf, { status: 200, headers: h }));
     return 'ok';
@@ -313,10 +328,12 @@ self.addEventListener('install', e => {
     await since();
     const got = [];
     for (let i = 0; i < CORE.length; i += 4) got.push(...await Promise.all(CORE.slice(i, i + 4).map(p => ensure(c, p))));
-    // a CDN still serving the previous publish (the first minutes after a publish): the install waits for it — it fails,
-    // the browser retries later, and the previous version keeps serving meanwhile. After 45 minutes keep() saves the
-    // copy anyway, so this can never block forever. A network or storage error does not block the install.
-    if (got.includes('mismatch')) throw new Error('the server still has the previous publish');
+    // The server still serving the previous publish (the first minutes after a publish): the install waits — it
+    // fails, the browser retries at the next page opened, and the previous version keeps serving its own complete
+    // set meanwhile. This waiting is limited to WAIT_PUBLISH: after it, this version takes over WITHOUT the copies that
+    // never matched (nothing mismatched is ever saved); those files then come from the server until a matching copy
+    // arrives, so no one is ever kept on an old version. A network or storage error never blocks the install.
+    if (got.includes('mismatch') && Date.now() - await since() < WAIT_PUBLISH) throw new Error('the server still has the previous publish');
     await self.skipWaiting();
   })());
 });
@@ -355,9 +372,14 @@ async function warm(lang) {
     const mine = p => lang === 'tr' ? (p.startsWith('tr/') || !/\.html$/.test(p)) : !p.startsWith('tr/');
     const rank = p => /\.html$/.test(p) ? 0 : /\.woff2$/.test(p) ? 2 : 1;   // pages first, fonts last
     const list = Object.keys(REV).filter(mine).sort((a, b) => rank(a) - rank(b));
+    // a newer publish waiting to take over must never be held up by this background work: stop at once
+    const newer = () => !!(self.registration.installing || self.registration.waiting);
+    const miss = ((await meta()) || {}).miss || {};
     for (const p of list) {
+      if (newer()) return;
+      if (miss[p] && Date.now() - miss[p] < 6 * 3600000) continue;   // did not match recently: not downloaded again now
       if (await c.match(key(p))) continue;
-      while (Date.now() < quietUntil || busy > 0) await sleep(800);
+      while (Date.now() < quietUntil || busy > 0) { if (newer()) return; await sleep(800); }
       await ensure(c, p);
       await sleep(120);
     }
