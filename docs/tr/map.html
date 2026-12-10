@@ -1,40 +1,900 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" translate="no">
+<html translate="no" lang="tr" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate"><link rel="alternate" hreflang="ar" href="../map.html"><style>html.lgo{background:#F5F4EF url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}html.lgo body{visibility:hidden}@media (prefers-color-scheme:dark){html.lgo{background:#0F1312 url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}}html.lgo::after{content:"";position:fixed;top:0;left:0;height:3px;width:35%;background:#1E4A37;animation:lgoB 1.1s ease-in-out infinite}@media (prefers-color-scheme:dark){html.lgo::after{background:#7FAF94}}@keyframes lgoB{from{transform:translateX(-100%)}to{transform:translateX(300%)}}</style><script>try{(function(){var n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='back_forward')return;var w=sessionStorage.getItem('wt.lang'),d=document.documentElement;if(!w||w===d.lang)return;var l=document.querySelector('link[rel=alternate][hreflang="'+w+'"]');if(l){window.__langGo=1;d.classList.add('lgo');setTimeout(function(){d.classList.remove('lgo')},5000);location.replace(l.href+location.hash)}})()}catch(e){}</script><style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style><script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/*/","/"]},"eagerness":"moderate"}]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>وتواصوا بالحق · مغلقة مؤقتًا</title>
-<link rel="icon" href="/media/icon-192.png">
-<link rel="stylesheet" href="/assets/fonts.css">
+<title>Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati</title>
+<meta property="og:title" content="Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati">
+<meta property="og:description" content="Şeyh Muhammed b. Abdülvehhab’ın (rahimehullah) tâğutu inkârın keyfiyeti hakkındaki sözü üzerine beş ders. Her ders için: video, yazılı ders, sunum, etkileşimli harita, soru-cevap ve anladığını ölçen bir test.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ve Tevâsav bi’l-Hak">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://tevhidim.com/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../media/logo.webp" type="image/webp">
+<meta name="theme-color" content="#F5F4EF">
+<link rel="manifest" href="../tr/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ve Tevâsav bi’l-Hak">
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(() => {}));</script>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<script>try{var t=localStorage.getItem('wt.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-html,body{margin:0;height:100%}
-body{display:grid;place-items:center;background:radial-gradient(520px 320px at 80% 10%,rgba(217,178,106,.14),transparent 70%),radial-gradient(rgba(217,178,106,.18) 1px,transparent 1.4px) 0 0/22px 22px,#0F2E2A;color:#F7F3EA;font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;text-align:center}
-main{padding:40px 24px;max-width:520px}
-img{width:120px;height:120px;object-fit:contain}
-h1{margin:18px 0 0;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:30px;line-height:1.5;color:#D9B26A}
-p{margin:10px 0 0;font-size:17px;line-height:1.9;color:#DCE6E1}
-.sep{display:flex;align-items:center;gap:8px;width:60%;margin:28px auto}
-.sep span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(217,178,106,.6),transparent)}
-.sep i{width:5px;height:5px;border-radius:3px;background:#D9B26A}
-.tr h2{margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:24px;color:#D9B26A}
-.tr p{font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif;font-size:16px}
+/* VOICE: calm, scholarly, a teacher's board in a study circle
+   IDEA: a lesson tree drawn on parchment that grows branch by branch as the teacher speaks
+   PICTURE: the mind map itself fills the screen; cards open beside it with the verse and its meaning
+   Kimlik: «Çağdaş İlim Platformu» — eylem için yeşil, konum için koyu kırmızı, altın yalnız logoda
+   Başlıklar Source Serif 4, metin IBM Plex Sans, âyetler Amiri
+   LAYOUT: full-bleed map, thin top bar, card on the left (bottom sheet on phones), controls along the bottom */
+:root { --qxf: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; color-scheme: light; --ink: #14181A; --parch: #F5F4EF; --card: #FFFFFF; --gold: #1E4A37; --goldl: #1E4A37; --body: #14181A; --line: #E2E0D8; --muted: #646C71;
+  --band: #1E4A37; --onband: #FFFFFF; --ongold: #FFFFFF; --parch2: #EFEDE6; --cline: #CFCCC2;
+  --rubric: #A8402A; --rubric-soft: #F6E7E2;
+  --panel: rgba(255,255,255,.95); --d3bg: #EFEDE6; --d3ink: #14181A; --d3line: #CFCCC2;
+  --stageA: #F5F4EF; --stageB: 245,244,239; --stageC: 239,237,230; --stageD: #EFEDE6; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--parch); color: var(--ink); font: 17px/1.6 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
+
+#stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: grab;
+  background:
+    radial-gradient(ellipse at 55% 45%, var(--stageA) 0%, rgba(var(--stageB),.9) 55%, rgba(var(--stageC),.55) 100%),
+    var(--stageD); }
+#stage.drag { cursor: grabbing; }
+#world { position: absolute; left: 0; top: 0; width: 8000px; height: 5000px; transform-origin: 0 0; will-change: transform; }
+#links { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+#links path { fill: none; stroke-linecap: round; transition: stroke-dashoffset .55s ease, opacity .35s; }
+#links path.dim { opacity: .22; }
+#orn { position: absolute; pointer-events: none; }
+
+.node { position: absolute; direction: ltr; text-align: center; white-space: pre-line; line-height: 1.45;
+  transform: translate(-50%, -50%) scale(.85); opacity: 0; pointer-events: none; cursor: pointer;
+  transition: opacity .25s, transform .25s, box-shadow .3s; user-select: none; }
+.node.on { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; transition-delay: .3s, .3s, 0s; }
+.node.on.dim { opacity: .25; }
+.node.foc { box-shadow: 0 0 0 6px rgba(30,74,55,.9), 0 14px 40px rgba(20,24,26,.25); }
+.node .more { display: inline-block; margin-inline-start: 10px; font-size: .7em; color: var(--goldl); vertical-align: middle; }
+.node.d2 .more, .node.d3 .more { color: var(--gold); }
+.node.open .more { opacity: .35; }
+.d0 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 56px; color: var(--onband); background: var(--band);
+  border: 5px solid var(--goldl); border-radius: 10px; padding: 30px 54px; line-height: 1.35; box-shadow: 0 18px 50px rgba(20,24,26,.28); }
+.d1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 42px; color: var(--onband); background: var(--band);
+  border-radius: 10px; padding: 20px 38px; max-width: 440px; box-shadow: 0 10px 28px rgba(20,24,26,.22); }
+.d1 .n { color: var(--goldl); }
+.d2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 34px; background: var(--card);
+  border: 3px solid var(--gold); border-radius: 10px; padding: 14px 28px; max-width: 500px; box-shadow: 0 6px 16px rgba(20,24,26,.10); }
+.d3 { font-weight: 600; font-size: 27px; color: var(--d3ink); background: var(--d3bg); border: 2px solid var(--d3line); border-radius: 10px; padding: 10px 24px; max-width: 480px; }
+.node.v { font-family: 'Amiri', serif; font-weight: 400; font-size: 32px; }
+.d2.hot, .d3.hot { background: var(--band); color: var(--onband); border-color: var(--goldl); }
+.node.hascard::after { content: ''; position: absolute; top: -7px; left: -7px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--goldl); border: 3px solid var(--parch); }
+
+/* top bar */
+#top { position: fixed; top: 0; left: 0; right: 0; height: calc(60px + env(safe-area-inset-top)); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: env(safe-area-inset-top) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); pointer-events: none; }
+#brand { font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; color: var(--muted); }
+#brand { display: flex; align-items: center; gap: 10px; }
+#brand img { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(20,24,26,.25)); }
+.ov .logo { width: clamp(96px, 11vw, 150px); height: auto; align-self: flex-start; filter: drop-shadow(0 6px 18px rgba(0,0,0,.35)); }
+#crumb { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 17px; color: var(--ink); background: var(--panel);
+  border: 2px solid var(--gold); border-radius: 3px; padding: 4px 18px; white-space: nowrap; }
+#crumb:empty { display: none; }
+
+/* card */
+#card { position: fixed; left: 20px; top: calc(72px + env(safe-area-inset-top)); bottom: 96px; width: clamp(300px, 38vw, 600px); display: flex; align-items: center;
+  pointer-events: none; opacity: 0; transform: translateX(-24px); transition: opacity .35s, transform .35s; }
+#card.open { opacity: 1; transform: none; }
+#card .in { pointer-events: auto; width: 100%; max-height: 100%; overflow: auto; background: var(--card); border: 1px solid var(--cline);
+  border-radius: 3px; padding: 30px 30px 28px; box-shadow: 0 24px 60px rgba(20,24,26,.22); position: relative; }
+#card .x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent;
+  color: var(--muted); font-size: 26px; line-height: 1; }
+#card .x:hover { background: var(--parch2); }
+.ctag { font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; color: var(--gold); margin: 0 48px 6px 0; }
+.ctitle { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.35; margin: 0 0 8px; }
+.cbig { direction: rtl; font-family: 'Amiri', serif; font-weight: 700; font-size: 84px; line-height: 1.6; color: var(--gold); margin: 0; }
+.car { font-family: 'Amiri', serif; font-size: clamp(22px, 2vw, 28px); line-height: 1.9; margin: 4px 0; direction: rtl; text-align: right; }
+.cmeal { font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.55; color: var(--ink); margin: 6px 0; padding-left: 14px; border-left: 3px solid var(--goldl); }
+.cquote { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(21px, 1.9vw, 27px); line-height: 1.5; color: var(--ink); margin: 4px 0; }
+.cref { font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; color: var(--gold); margin: 0; }
+.cbody { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.8; color: var(--body); margin: 0; }
+.sep { height: 2px; background: var(--line); margin: 14px 0; }
+
+/* controls */
+#bar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
+  background: rgba(30,74,55,.97); border-radius: 3px; padding: 6px; box-shadow: 0 8px 24px rgba(20,24,26,.28); max-width: calc(100vw - 20px); }
+#bar { --goldl: #FFFFFF; --ongold: #1E4A37; }
+:root[data-theme=dark] #bar { background: rgba(27,43,36,.97); --goldl: #7FAF94; --ongold: #0F1312; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) #bar { background: rgba(27,43,36,.97); --goldl: #7FAF94; --ongold: #0F1312; } }
+#bar button { min-height: 44px; border: 0; border-radius: 3px; background: transparent; color: var(--onband); padding: 0 16px; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; white-space: nowrap; }
+#bar button:hover { background: rgba(255,255,255,.1); }
+#bar #next { background: var(--goldl); color: var(--ongold); font-weight: 700; padding: 0 22px; }
+#bar #next:hover { opacity: .88; }
+#count { color: var(--onband); font-size: 14px; font-family: 'Source Serif 4', Georgia, serif; padding: 0 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#tools { position: fixed; bottom: 16px; left: 16px; display: flex; flex-direction: column; gap: 6px; }
+#tools button { width: 44px; height: 44px; border: 2px solid var(--line); border-radius: 3px; background: var(--panel); color: var(--ink); font-size: 20px; line-height: 1; }
+#tools button:hover { border-color: var(--gold); }
+#prog { position: fixed; bottom: 0; left: 0; height: 5px; background: var(--gold); transition: width .4s; }
+
+/* overlays */
+.ov { position: fixed; inset: 0; display: none; align-items: flex-start; justify-content: center; padding: 6vh 7vw; z-index: 5; overflow-y: auto; }
+/* على اللوح الأخضر لا يُقرأ الأخضر: الفعلُ أبيض نهارًا، وأخضرُ الليل ليلًا */
+.ov { --goldl: #FFFFFF; --ongold: #1E4A37; }
+:root[data-theme=dark] .ov { --goldl: #7FAF94; --ongold: #0F1312; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .ov { --goldl: #7FAF94; --ongold: #0F1312; } }
+.ov.show { display: flex; animation: fade .4s ease both; }
+@keyframes fade { from { opacity: 0; } }
+.ov .box { margin: auto 0; max-width: 1100px; width: 100%; display: flex; flex-direction: column; gap: 18px; }
+#intro, #close { background: var(--band); color: var(--onband); }
+#jamia { background: var(--goldl); color: var(--ongold); }
+.ov .eb { font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; color: var(--goldl); margin: 0; }
+#jamia .eb { color: var(--ongold); font-weight: 600; }
+.ov h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(38px, 6vw, 84px); line-height: 1.1; margin: 0; }
+.ov .gl { width: 140px; height: 4px; background: var(--goldl); }
+.ov .lead { font-size: clamp(17px, 1.6vw, 22px); color: var(--onband); margin: 0; max-width: 760px; }
+.ov .big { font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(22px, 2.6vw, 38px); line-height: 1.5; margin: 0; }
+.ov .help { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
+.ov .help li { background: rgba(255,255,255,.06); border-radius: 3px; padding: 10px 14px; font-size: 15px; color: var(--onband); }
+.ov .help b { color: var(--onband); font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; }
+.ov .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.ov .acts button { min-height: 48px; border-radius: 3px; padding: 0 28px; border: 2px solid var(--goldl); background: var(--goldl); color: var(--ongold);
+  font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 18px; }
+.ov .acts button.ghost { background: transparent; color: var(--onband); }
+#jamia .acts button { background: var(--band); color: var(--onband); border-color: var(--band); }
+#jamia .acts button.ghost { background: transparent; color: var(--ongold); }
+
+#quiz { background: var(--band); color: var(--onband); }
+.qx { align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 3px; border: 1px solid rgba(255,255,255,.45); background: transparent; color: var(--onband); font-family: var(--qxf); font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
+.qx:hover { background: rgba(30,74,55,.15); }
+.qx span:first-child { color: var(--goldl); font-size: 18px; }
+[hidden] { display: none !important; }
+.qprog { font-size: 15px; color: var(--goldl); margin: 0; }
+.qtext { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.45; margin: 6px 0 16px; }
+.qopts { display: grid; gap: 10px; }
+.qopt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; min-height: 56px; padding: 12px 16px; border-radius: 3px;
+  border: 2px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: var(--onband); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; }
+.qopt:hover:not(:disabled) { border-color: var(--goldl); }
+.qopt:disabled { cursor: default; }
+.ql { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(30,74,55,.18); color: var(--goldl); font-weight: 700; }
+.qopt.right { border-color: #5FBF8F; background: rgba(95,191,143,.16); }
+.qopt.bad { border-color: #E08A72; background: rgba(224,138,114,.14); }
+.qfb { margin-top: 14px; min-height: 1px; }
+.qfb p { margin: 0 0 6px; color: var(--onband); font-size: clamp(15px, 1.3vw, 18px); }
+.qfb .ok { color: #8FE0B5; font-weight: 700; }
+.qfb .no { color: #F2A893; font-weight: 700; }
+.qscore { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(26px, 3vw, 42px); margin: 0; }
+
+@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) {
+  #brand span { display: none; }
+  #card { left: 8px; right: 8px; width: auto; top: auto; bottom: 74px; height: 48vh; align-items: flex-end; transform: translateY(24px); }
+  #bar button.opt { display: none; }
+  #tools { bottom: auto; top: calc(64px + env(safe-area-inset-top)); left: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .node, #links path, #card, .ov.show { transition: none !important; animation: none !important; }
+}
+/* lesson switcher */
+.lsw { display: flex; gap: 4px; background: rgba(20,24,26,.94); border-radius: 3px; padding: 4px; pointer-events: auto; }
+.lsw, .lang { --goldl: #FFFFFF; --ongold: #1E4A37; }
+:root[data-theme=dark] :is(.lsw, .lang) { --goldl: #7FAF94; --ongold: #0F1312; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) :is(.lsw, .lang) { --goldl: #7FAF94; --ongold: #0F1312; } }
+.lsw button { min-height: 36px; border: 0; border-radius: 3px; background: transparent; color: var(--onband); padding: 0 14px; font-size: 15px; white-space: nowrap; }
+.lsw button:hover { background: rgba(255,255,255,.1); }
+.lsw button[aria-pressed=true] { background: var(--goldl); color: var(--ongold); font-weight: 700; }
+.ov .lsw { align-self: flex-start; background: rgba(255,255,255,.08); }
+.ov .lsw button { min-height: 44px; font-size: 16px; padding: 0 18px; }
+#top .tl { display: flex; align-items: center; gap: 10px; min-width: 0; }
+@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) { #top .lsw button { padding: 0 10px; font-size: 13px; } #crumb { display: none; } }
+/* language switch */
+.lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 3px; background: rgba(20,24,26,.94); color: var(--goldl); border: 1px solid var(--goldl); font-family: 'Amiri', serif; font-size: 15px; font-weight: 700; text-decoration: none; pointer-events: auto; white-space: nowrap; }
+.lang:hover { background: var(--goldl); color: var(--ongold); }
+.ov .lrow { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; align-self: flex-start; }
+.ov .lang { background: transparent; font-size: 16px; }
+
+/* the logo as a faint watermark in the corner */
+.wm { position: absolute; z-index: 0; inset-inline-start: 26px; bottom: 96px; width: min(30vmin, 250px); height: auto; opacity: .15; pointer-events: none; user-select: none;
+  filter: grayscale(1) sepia(1) saturate(1.5) brightness(.92); }
+#world { z-index: 1; }
+@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) { .wm { bottom: 104px; inset-inline-start: 16px; width: 34vmin; opacity: .13; } }
+body:focus{outline:none}
+/* night mode: follows the choice saved on the site (wt.theme) or the device setting */
+:root[data-theme=dark] { --ink: #ECEAE4; --parch: #0F1312; --card: #161C1A; --gold: #7FAF94; --goldl: #7FAF94; --body: #ECEAE4; --line: #25302C; --muted: #8F9893; --band: #1B2B24; --onband: #ECEAE4; --ongold: #0F1312; --parch2: #1B2320; --cline: #33403B; --rubric: #E58A6E; --rubric-soft: #201D18; --panel: rgba(22,28,26,.95); --d3bg: #1B2320; --d3ink: #ECEAE4; --d3line: #33403B; --stageA: #161C1A; --stageB: 15,19,18; --stageC: 11,14,13; --stageD: #0F1312; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --ink: #ECEAE4; --parch: #0F1312; --card: #161C1A; --gold: #7FAF94; --goldl: #7FAF94; --body: #ECEAE4; --line: #25302C; --muted: #8F9893; --band: #1B2B24; --onband: #ECEAE4; --ongold: #0F1312; --parch2: #1B2320; --cline: #33403B; --rubric: #E58A6E; --rubric-soft: #201D18; --panel: rgba(22,28,26,.95); --d3bg: #1B2320; --d3ink: #ECEAE4; --d3line: #33403B; --stageA: #161C1A; --stageB: 15,19,18; --stageC: 11,14,13; --stageD: #0F1312; color-scheme: dark; } }
+
+/* site integration + phone fixes */
+html[lang=ar] body { word-spacing: .14em; }
+.ov .acts button.mapdone { background: transparent; color: #9FD0B8; border-color: #9FD0B8; }
+.ov .acts button.mapdone.on { background: #9FD0B8; color: #0F1312; }
+#brand { pointer-events: auto; text-decoration: none; }
+.tasksl { pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 3px; background: var(--band); color: var(--onband); font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; }
+.tasksl svg { width: 17px; height: 17px; }
+.tasksl:hover { opacity: .9; }
+@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) { .tasksl { padding: 0 10px; min-height: 36px; } .tasksl span { display: none; } .tasksl svg { width: 20px; height: 20px; } }
+#brand:hover span { color: var(--ink); }
+#bar .m-only { display: none; }
+#moreMenu { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 6; background: var(--card); border: 1px solid var(--cline); border-radius: 3px; padding: 8px; display: grid; gap: 4px; min-width: 220px; box-shadow: 0 10px 30px rgba(20,24,26,.22); }
+#moreMenu button, #moreMenu a { min-height: 46px; border: 0; border-radius: 3px; background: transparent; color: var(--ink); padding: 0 16px; text-align: start; font-family: var(--qxf); font-size: 16px; text-decoration: none; display: flex; align-items: center; }
+#moreMenu button:hover, #moreMenu a:hover { background: var(--parch2); }
+#toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 6; background: var(--surface); color: var(--ink); border: 1px solid var(--line2); border-radius: 3px; padding: 8px 18px; font-size: 14px; white-space: nowrap; pointer-events: none; transition: opacity .4s; }
+.ov .acts a.home { min-height: 48px; border-radius: 3px; padding: 0 22px; border: 1px solid rgba(236,234,228,.45); color: #ECEAE4; display: inline-flex; align-items: center; text-decoration: none; font-family: var(--qxf); font-size: 17px; }
+@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) {
+  #tools { display: none; }
+  #bar .m-only { display: inline-flex; align-items: center; justify-content: center; font-size: 22px; padding: 0 14px; }
+  #top { background: var(--parch); border-bottom: 1px solid var(--cline); height: calc(66px + env(safe-area-inset-top)); }
+  #brand img { width: 40px; height: 40px; }
+}
 </style>
-<script>
-/* إغلاق مؤقت: يُزال أي نسخة محفوظة من الموقع في جهاز الزائر، فتظهر هذه الرسالة فورًا */
-try{if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})})}if(window.caches){caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}}catch(e){}
-</script>
+<style>.ov .acts a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:17px;text-decoration:none}#top a.hifz{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:3px;background:var(--surface);color:var(--primary);border:1px solid var(--primary);font-family:system-ui,sans-serif;font-size:15px;font-weight:700;text-decoration:none;pointer-events:auto;white-space:nowrap}.ov .acts a.hifz[hidden],#top a.hifz[hidden],#moreMenu a[hidden]{display:none}@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))){#top a.hifz{display:none}}</style>
+<style>/* ===== الهوية الجديدة للخريطة التفاعلية: ألوان الموقع وخطوطه وحوافّه المدوّرة (فوق أنماط الخريطة الأصلية) ===== */
+:root { --hxu: 'Readex Pro', 'Noto Sans Arabic', system-ui, sans-serif; --hxh: 'Noto Naskh Arabic', 'Amiri', serif; --qxf: var(--hxu);
+  --parch: #F4F1E8; --card: #FBFAF5; --line: #E2DCCC; --cline: #DDD5C2; --parch2: #F0EBDC; --muted: #5E6863; --ink: #1F2A26; --body: #1F2A26;
+  --gold: #1F5A45; --band: #1F5A45; --d3bg: #F0EBDC; --d3ink: #1F2A26; --d3line: #DDD5C2; --panel: rgba(251,250,245,.95);
+  --stageA: #F4F1E8; --stageB: 244,241,232; --stageC: 236,231,216; --stageD: #EEE9DB;
+  --lk1: #1F5A45; --lk2: #6E9C86; --lk3: #A9C4B6; --pill: #2B2925; --pillOn: #F4F1E8; --pillInk: #2B2925; --rr: 22px; --jb: #1F5A45; --jbi: #FFFFFF; }
+html[lang=tr] { --hxh: 'EB Garamond', Georgia, serif; }
+:root[data-theme=dark] { --parch: #121310; --card: #1B1B16; --line: #2E2C25; --cline: #3A372E; --parch2: #211F19; --muted: #A9A496; --ink: #EDE8DC; --body: #EDE8DC;
+  --gold: #A9D3BC; --goldl: #A9D3BC; --band: #1A3A2F; --d3bg: #211F19; --d3ink: #EDE8DC; --d3line: #3A372E; --panel: rgba(27,27,22,.95);
+  --stageA: #1B1B16; --stageB: 18,19,16; --stageC: 14,15,12; --stageD: #121310; --lk1: #A9D3BC; --lk2: #6E9F89; --lk3: #476A5B; --pill: #2A2922; --pillOn: #E4D7BD; --pillInk: #16130C; --jb: #A9D3BC; --jbi: #0F1312; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --parch: #121310; --card: #1B1B16; --line: #2E2C25; --cline: #3A372E; --parch2: #211F19; --muted: #A9A496; --ink: #EDE8DC; --body: #EDE8DC;
+  --gold: #A9D3BC; --goldl: #A9D3BC; --band: #1A3A2F; --d3bg: #211F19; --d3ink: #EDE8DC; --d3line: #3A372E; --panel: rgba(27,27,22,.95);
+  --stageA: #1B1B16; --stageB: 18,19,16; --stageC: 14,15,12; --stageD: #121310; --lk1: #A9D3BC; --lk2: #6E9F89; --lk3: #476A5B; --pill: #2A2922; --pillOn: #E4D7BD; --pillInk: #16130C; --jb: #A9D3BC; --jbi: #0F1312; } }
+html, body { font-family: var(--hxu); }
+
+/* العُقد */
+.d0, .d1, .d2 { font-family: var(--hxh); }
+.d3 { font-family: var(--hxu); font-weight: 500; }
+.d0 { border-width: 4px; border-radius: 30px; font-weight: 700; }
+.d1 { border-radius: 24px; font-weight: 700; }
+.d2 { border-width: 2px; border-radius: 20px; font-weight: 600; }
+.d3 { border-radius: 18px; font-size: 26px; }
+.node.foc { box-shadow: 0 0 0 6px rgba(31,90,69,.85), 0 14px 40px rgba(20,24,26,.22); }
+:root[data-theme=dark] .node.foc { box-shadow: 0 0 0 6px rgba(169,211,188,.8), 0 14px 40px rgba(0,0,0,.5); }
+
+/* الشريط العلوي */
+#brand, #crumb { font-family: var(--hxu); }
+#crumb { border: 1.5px solid var(--gold); border-radius: 999px; font-weight: 500; font-size: 15px; padding: 7px 20px; }
+.lang { border-radius: 999px; background: var(--pill); color: var(--pillOn); border: 0; font-family: var(--hxu); font-weight: 600; }
+.lang:hover { background: var(--pillOn); color: var(--pillInk); box-shadow: inset 0 0 0 1.5px var(--pillInk); }
+.lsw { border-radius: 999px; background: var(--pill); padding: 4px; }
+.lsw button { border-radius: 999px; font-family: var(--hxu); font-weight: 500; font-size: 14px; color: var(--pillOn); }
+.lsw button[aria-pressed=true] { background: var(--pillOn); color: var(--pillInk); }
+.tasksl { border-radius: 999px !important; background: var(--gold) !important; color: #FFFFFF !important; font-family: var(--hxu); font-weight: 600 !important; }
+:root[data-theme=dark] .tasksl { color: #0F1312 !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .tasksl { color: #0F1312 !important; } }
+
+/* بطاقة الشرح */
+#card .in { border-radius: 26px; border-color: var(--line); background: var(--card); }
+#card .x { border-radius: 50%; }
+.ctag, .cref { font-family: var(--hxu); color: var(--gold); font-weight: 500; }
+.ctitle { font-family: var(--hxh); font-weight: 700; }
+html[lang=ar] .cbig, html[lang=ar] .cverse { font-family: 'Amiri', serif; }
+.cbody { font-family: var(--hxu); font-size: clamp(15.5px, 1.25vw, 18px); line-height: 1.95; }
+.sep { height: 1px; }
+
+/* شريط التحكم */
+#bar { border-radius: 999px; background: var(--pill); padding: 6px; box-shadow: 0 10px 26px var(--pshadow, rgba(40,46,36,.28)); }
+#bar { --goldl: var(--pillOn); --ongold: var(--pillInk); }
+#bar button { border-radius: 999px; font-family: var(--hxu); font-weight: 500; font-size: 14.5px; color: var(--pillOn); }
+#bar #next { background: var(--pillOn); color: var(--pillInk); font-weight: 700; }
+#count { font-family: var(--hxu); color: var(--pillOn); opacity: .85; font-size: 13px; }
+#tools button { border-radius: 50%; border: 1px solid var(--cline); background: var(--card); color: var(--ink); font-family: var(--hxu); }
+#tools button:hover { border-color: var(--gold); }
+#prog { border-radius: 0 3px 3px 0; background: var(--gold); }
+#moreMenu { border-radius: 22px; background: var(--card); border-color: var(--cline); }
+#moreMenu button, #moreMenu a { border-radius: 14px; font-family: var(--hxu); font-size: 15px; }
+#toast { border-radius: 999px; background: var(--card); font-family: var(--hxu); }
+
+/* الشاشات: البداية والنهاية والاختبار */
+.ov .eb { font-family: var(--hxu); font-weight: 500; font-size: 15px; opacity: .9; letter-spacing: 0; }
+.ov h1 { font-family: var(--hxh); font-weight: 700; line-height: 1.3; }
+.ov .gl { height: 4px; border-radius: 4px; width: 110px; }
+.ov .lead { font-family: var(--hxu); line-height: 1.95; }
+.ov .help li { border-radius: 18px; font-family: var(--hxu); background: rgba(255,255,255,.08); line-height: 1.8; }
+.ov .help b { font-family: var(--hxu); font-weight: 600; }
+.ov .acts button, .ov .acts a.home, .ov .acts a.hifz, .ov .acts button.mapdone { border-radius: 999px !important; min-height: 50px; font-family: var(--hxu) !important; font-weight: 600; font-size: 16px; }
+.ov .acts button.ghost { background: transparent; }
+.ov .big { font-family: var(--hxh); line-height: 2; }
+html[lang=ar] .ov .big { font-family: 'Amiri', serif; }
+#top a.hifz { border-radius: 999px !important; font-family: var(--hxu) !important; }
+.qx { border-radius: 999px; font-family: var(--hxu); }
+.qtext, .qscore { font-family: var(--hxh); line-height: 1.6; }
+.qopt { border-radius: 20px; font-family: var(--hxu); }
+.ql { font-family: var(--hxu); }
+.wm { opacity: .12; }
+
+/* الصفحة الصغيرة */
+@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) {
+  #top { background: var(--parch); border-bottom: 1px solid var(--cline); }
+  #card { left: 10px; right: 10px; }
+  #card .in { border-radius: 24px; }
+}
+.d0 .more, .d1 .more, .d1 .n, .d2.hot .more, .d3.hot .more { color: var(--onband); opacity: .75; }
+.ov .lang { background: transparent; color: var(--onband); border: 1.5px solid rgba(255,255,255,.55); font-weight: 600; }
+.ov .lang:hover { background: var(--onband); color: var(--band); box-shadow: none; }
+.ov .lsw { background: rgba(255,255,255,.1); }
+.ov .lsw button { color: var(--onband); }
+.ov .lsw button[aria-pressed=true] { background: var(--onband); color: var(--band); }
+#jamia, :root[data-theme=dark] #jamia { background: var(--card); color: var(--ink); }
+#jamia .eb { color: var(--gold); opacity: 1; font-weight: 600; }
+#jamia .acts button { background: var(--jb); color: var(--jbi); border-color: var(--jb); }
+#jamia .acts button.ghost { background: transparent; color: var(--ink); border-color: var(--cline); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) #jamia { background: var(--card); color: var(--ink); } }
+.ov .acts button.mapdone { color: #E3EFE8; border-color: rgba(227,239,232,.8); background: transparent; }
+.ov .acts button.mapdone.on { background: #E3EFE8; color: #123C30; border-color: #E3EFE8; }
+/* زرّ الوضع الفاتح/الداكن */
+.mthm { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--pill); color: var(--pillOn); display: inline-grid; place-items: center; padding: 0; flex: none; pointer-events: auto; cursor: pointer; }
+.mthm svg { width: 20px; height: 20px; }
+.mthm .i-sun { display: none; }
+:root[data-theme=dark] .mthm .i-moon { display: none; }
+:root[data-theme=dark] .mthm .i-sun { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .mthm .i-moon { display: none; } :root:not([data-theme=light]) .mthm .i-sun { display: block; } }
+.mthm:hover { background: var(--pillOn); color: var(--pillInk); box-shadow: inset 0 0 0 1.5px var(--pillInk); }
+.ov .mthm { background: transparent; color: var(--onband); border: 1.5px solid rgba(255,255,255,.55); }
+.ov .mthm:hover { background: var(--onband); color: var(--band); box-shadow: none; }
+.ov .lrow { gap: 8px; }
+</style>
+<!--gate--><style>html.gated body>*:not(#gate){display:none!important}html.gated{overflow:hidden}
+#gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;overflow-y:auto;color:#ECEAE4;background:#0F1312;animation:gIn .5s ease both}
+#gate.out{animation:gOut .6s ease both}#gate canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#gate .gin{position:relative;width:min(420px,92vw);text-align:center;display:flex;flex-direction:column;align-items:center}
+#gate svg{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:min(232px,60vw);height:auto;overflow:visible;-webkit-mask-image:linear-gradient(#000 40%,transparent 63%);mask-image:linear-gradient(#000 40%,transparent 63%)}
+#gate svg path{fill:none;stroke:rgba(236,234,228,.22);stroke-width:1.6;stroke-dasharray:1400;stroke-dashoffset:1400;animation:gDraw 1.6s .2s ease forwards}#gate svg path.i{stroke-width:1;opacity:.7;animation-delay:.45s}
+#gate .glogo{position:relative;width:min(140px,36vw);margin-top:50px;opacity:0;filter:drop-shadow(0 0 18px rgba(201,169,98,.30));animation:gLogo 1s 1.1s cubic-bezier(.2,.8,.2,1) forwards;transition:filter .8s}
+#gate.glow .glogo{filter:drop-shadow(0 0 34px rgba(201,169,98,.60))}
+#gate .gask{position:relative;margin-top:24px;width:100%;opacity:0;animation:gW .7s 1.7s ease forwards}
+#gate h1{margin:0 0 6px;font-family:var(--hf,serif);color:#ECEAE4;font-size:1.7rem;font-weight:700}
+#gate .gp{margin:0 0 16px;color:#B9C0BC;line-height:1.8}
+#gate form{display:flex;gap:8px}#gate input{flex:1;min-width:0;box-sizing:border-box;font:600 1.15rem/1 var(--uf,sans-serif);letter-spacing:.12em;text-align:center;direction:ltr;text-transform:uppercase;padding:13px;border-radius:3px;border:1px solid #33403B;background:#161C1A;color:#ECEAE4}
+#gate input::placeholder{letter-spacing:.03em;font-weight:400;color:#8F9893}
+#gate button{padding:12px 20px;border:0;border-radius:3px;background:#7FAF94;color:#0F1312;font:700 1.05rem var(--uf,sans-serif);cursor:pointer;white-space:nowrap}
+#gate .glang{position:fixed;top:16px;inset-inline-end:16px;z-index:2;background:transparent;border:1px solid rgba(236,234,228,.25);color:#ECEAE4;padding:7px 16px;font:600 .95rem var(--uf,sans-serif);border-radius:3px;opacity:0;animation:gW .7s 1.7s ease forwards}#gate .glang:hover{background:#7FAF94;color:#0F1312}
+#gate .gerr{color:#E58A6E;min-height:1.6em;margin:10px 0 0}
+#gate .gpic{display:block;width:min(150px,38vw);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:22px auto 0;border:2px solid #7FAF94;opacity:0;animation:gLogo 1s .3s ease forwards}
+#gate .gt{position:relative;margin:26px 0 0;font-family:var(--af,serif);font-size:1.12rem;line-height:1.9;color:#ECEAE4}
+#gate[lang=tr] .gp{font-family:var(--uf,sans-serif)}#gate[lang=tr] h1,#gate[lang=tr] .ghi{font-family:var(--uf,sans-serif);font-weight:700}
+#gate[lang=tr] .gt{font-family:var(--uf,sans-serif);font-size:1.05rem;line-height:1.7}
+#gate .gln{display:block;margin-bottom:.35em}#gate .ghi{color:#7FAF94;font-family:var(--hf,serif);font-size:1.3em}
+#gate .gwd{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(6px);animation:gW .55s ease forwards}
+#gate .ggo{margin-top:24px;min-width:150px;opacity:0;animation:gW .6s ease forwards}
+@keyframes gIn{from{opacity:0}}@keyframes gOut{to{opacity:0;transform:scale(1.03)}}@keyframes gDraw{to{stroke-dashoffset:0}}
+@keyframes gLogo{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes gW{to{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){#gate,#gate *{animation-duration:.01s!important;animation-delay:0s!important}}</style><script>(function(){var A="https://juccuedpppkvrzycwlah.supabase.co",AK="sb_publishable_IqMoUhGRNw6JTcirtVQYcw_IKCj26Si",WS="5a85405b4c91bbaf",IT=200000,U="../",TT={"ar": {"title": "أهلًا بك", "prompt": "اكتب رقم الدخول الخاص بك.", "b": "دخول", "e": "الرقم غير صحيح. تأكد منه وأعد المحاولة.", "u": "هذا الرقم استُعمل من قبل على جهاز آخر، وهو لمرة واحدة. اطلب رقمًا جديدًا من صاحب المشروع.", "n": "تعذّر الاتصال الآن. تأكد من الإنترنت وأعد المحاولة.", "hi": "بارك الله فيك يا {n}،", "body": "أنت من أوائل من كُتب لهم أن يدخلوا هذا المشروع، فاحرص أن تكون ممّن يبنونه.", "ask": "مشروعٌ نرجو من الله أن يجعله صرحًا يخدم المسلمين، ويترك لنا أثرًا في الأرض تنتفع به الأجيال.", "go": "ابدأ", "hiF": "بارك الله فيكِ يا {n}،", "bodyF": "أنتِ من أوائل من كُتب لهم أن يدخلوا هذا المشروع، فاحرصي أن تكوني ممّن يبنونه.", "goF": "ابدئي"}, "tr": {"title": "Hoş geldin", "prompt": "Sana özel giriş numaranı yaz.", "b": "Giriş", "e": "Numara geçersiz. Kontrol edip tekrar dene.", "u": "Bu numara daha önce başka bir cihazda kullanıldı; tek kullanımlıktır. Proje sahibinden yeni bir numara iste.", "n": "Şu an bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.", "hi": "Allah seni mübarek kılsın, {n}.", "body": "Bu projeye ilk girme nasibine erenlerdensin; onu inşa edenlerden olmaya gayret et.", "ask": "Allah'ın onu Müslümanlara hizmet eden sağlam bir yapı kılmasını ve bizden geriye, nesillerin faydalanacağı bir eser bırakmasını umuyoruz.", "go": "Başla"}},PL="tr",GN=1,LW='tvh_w',LD='tvh_d',d=document.documentElement,pre='',W=null,DV='',L=PL;
+try{var q=new URL(location.href);pre=(q.searchParams.get('c')||'').slice(0,20);if(pre){q.searchParams.delete('c');history.replaceState(null,'',q.pathname+q.search+q.hash)}}catch(e){}
+var enc=new TextEncoder();function hx(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+function rnd(){return hx(crypto.getRandomValues(new Uint8Array(16)))}
+try{W=JSON.parse(localStorage.getItem(LW)||'null')}catch(e){}
+try{DV=localStorage.getItem(LD)||'';if(!DV){DV=rnd();localStorage.setItem(LD,DV)}}catch(e){DV=rnd()}
+if(W&&W.k&&(W.g||1)===GN&&!pre)return;
+if(W&&W.k&&(W.g||1)!==GN){W=null;try{localStorage.removeItem(LW)}catch(e){}}
+d.classList.add('gated');
+try{if(PL==='ar'&&/^tr/i.test(navigator.language||''))L='tr'}catch(e){}
+function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function der(c){return crypto.subtle.importKey('raw',enc.encode(c),'PBKDF2',false,['deriveBits']).then(function(km){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(WS+':v2'),iterations:IT},km,512)}).then(function(b){return{kid:hx(b.slice(32,48)),raw:b.slice(0,32)}})}
+function claim(D){return fetch(A+'/rest/v1/rpc/claim_welcome',{method:'POST',headers:AK.indexOf('sb_')?{'apikey':AK,'Authorization':'Bearer '+AK,'Content-Type':'application/json'}:{'apikey':AK,'Content-Type':'application/json'},body:JSON.stringify({p_kid:D.kid,p_dev:DV})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function key(D){return crypto.subtle.importKey('raw',D.raw,{name:'AES-GCM'},false,['decrypt'])}
+function dec(D,R){return key(D).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(R.iv)},k,b64(R.ct))}).then(function(p){return JSON.parse(new TextDecoder().decode(p))})}
+var AC=null;function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
+function voice(D,l){var a=new Uint8Array(37);a.set(new Uint8Array(D.raw));a.set(enc.encode('audio'),32);
+ return crypto.subtle.digest('SHA-256',a).then(function(h){return fetch(U+'media/w/'+hx(h).slice(0,24)+'-'+l+'.bin')}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
+ .then(function(b){return key(D).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))})})
+ .then(function(m){var X=ac();if(!X)throw 0;return new Promise(function(ok,no){X.decodeAudioData(m,ok,no)})})}
+function photo(D){var a=new Uint8Array(37);a.set(new Uint8Array(D.raw));a.set(enc.encode('audio'),32);
+ return crypto.subtle.digest('SHA-256',a).then(function(h){return fetch(U+'media/w/'+hx(h).slice(0,24)+'-img.bin')}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
+ .then(function(b){return key(D).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))})})
+ .then(function(m){return URL.createObjectURL(new Blob([m],{type:'image/jpeg'}))})}
+function say(buf){var X=ac();if(!X||!buf)return;var go=function(){var s=X.createBufferSource();s.buffer=buf;s.connect(X.destination);s.start(X.currentTime+.05)};
+ if(X.state==='running'){go();return}X.resume().then(function(){if(X.state==='running')go()}).catch(function(){});
+ setTimeout(function(){if(X.state!=='running'){var u=function(){document.removeEventListener('pointerdown',u,true);X.resume().then(go)};document.addEventListener('pointerdown',u,true)}},250)}
+function fw(g){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var cv=g.querySelector('canvas'),r=Math.min(2,devicePixelRatio||1),Wd=innerWidth,Ht=innerHeight;cv.width=Wd*r;cv.height=Ht*r;var x=cv.getContext('2d');x.scale(r,r);
+ var C=['#7FAF94','#ECEAE4','#A3C7B4','#DCE8E2','#5D7F6E'],sm=Wd<600,B=[],P=[],M=[],R=Math.random;
+ var plan=[[.1,0],[.6,1],[1.1,2],[1.7,0],[2.3,3],[3.0,1],[3.5,2],[4.2,0],[4.9,3],[5.5,1],[6.3,4],[6.35,4],[6.45,4]];
+ plan.forEach(function(q,i){var fin=i>=10;B.push({t:q[0],k:q[1],x:Wd*(fin?[.3,.7,.5][i-10]:.15+.7*R()),y:Ht*(fin?[.22,.22,.14][i-10]:.12+.28*R()),c:C[i*3-Math.floor(i*3/5)*5],d:0})});
+ function burst(b){var n=sm?62:90,k=b.k;for(var i=0;i<n;i++){var a=k==1?i/n*6.283:R()*6.283,v=k==1?3.8:(k==2?1.2+R()*2.6:1.6+R()*3.8),c=(k==3&&i*2>n)?'#DCE8E2':(R()<.75?b.c:C[Math.floor(R()*5)]);
+  P.push({x:b.x,y:b.y,px:b.x,py:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:c,t:b.s,l:(k==2?2.6:1.5)+R()*.9,g:k==2?.025:.045,dr:k==2?.985:.972,w:k==2?1.6:2.3})}
+  for(var j=0;j<(sm?8:14);j++)M.push({x:b.x+(R()-.5)*120,y:b.y+(R()-.5)*80,vy:.15+R()*.35,t:b.s,l:4+R()*3,r:.6+R()*1.2})}
+ var t0=performance.now();(function f(now){var s=(now-t0)/1000;if(!g.isConnected)return;x.clearRect(0,0,Wd,Ht);x.globalCompositeOperation='lighter';
+ B.forEach(function(b){var k=(s-b.t)/.6;if(k<0)return;if(k<1){var e=1-(1-k)*(1-k),yy=Ht+10-(Ht+10-b.y)*e,xx=b.x+(1-e)*18*Math.sin(b.t*7);x.globalAlpha=.9;x.fillStyle=b.c;x.beginPath();x.arc(xx,yy,1.9,0,7);x.fill();x.globalAlpha=.18;x.fillRect(xx-.9,yy,1.8,46);if(R()<.5){x.globalAlpha=.5;x.fillRect(xx+(R()-.5)*4,yy+10+R()*20,1.2,1.2)}}
+  else if(!b.d){b.d=1;b.s=s;burst(b);x.globalAlpha=.35;var gr=x.createRadialGradient(b.x,b.y,0,b.x,b.y,70);gr.addColorStop(0,'rgba(236,234,228,.85)');gr.addColorStop(1,'rgba(236,234,228,0)');x.fillStyle=gr;x.fillRect(b.x-70,b.y-70,140,140)}});
+ P.forEach(function(p){var age=s-p.t,al=1-age/p.l;if(al<=0)return;p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=p.dr;p.vy=p.vy*p.dr+p.g;
+  if(al<.35&&R()<.5)return;x.globalAlpha=Math.min(1,al*1.3);x.strokeStyle=p.c;x.lineWidth=p.w;x.beginPath();x.moveTo(p.px,p.py);x.lineTo(p.x,p.y);x.stroke();x.fillStyle=p.c;x.fillRect(p.x-1,p.y-1,2,2)});
+ M.forEach(function(m){var age=s-m.t,al=Math.min(1,age*2)*(1-age/m.l);if(al<=0)return;m.y-=m.vy;x.globalAlpha=al*.55;x.fillStyle='#A3C7B4';x.beginPath();x.arc(m.x+Math.sin(age*1.7+m.r*9)*6,m.y,m.r,0,7);x.fill()});
+ P=P.filter(function(p){return s-p.t<p.l});x.globalCompositeOperation='source-over';
+ if(s<14)requestAnimationFrame(f);else x.clearRect(0,0,Wd,Ht)})(t0)}
+document.addEventListener('DOMContentLoaded',function(){var g=document.createElement('div');g.id='gate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
+g.innerHTML='<canvas aria-hidden="true"></canvas><button type="button" class="glang"></button><div class="gin"><svg viewBox="0 0 360 520" aria-hidden="true"><path d="M10 520V215C10 120 85 52 180 10C275 52 350 120 350 215V520"/><path class="i" d="M30 520V222C30 136 96 74 180 34C264 74 330 136 330 222V520"/></svg><img class="glogo" alt="" src="'+U+'media/logo.webp"><div class="gask"><h1></h1><p class="gp"></p><form autocomplete="off"><input name="c" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="12345678"><button type="submit"></button></form><p class="gerr" aria-live="polite"></p></div><div class="ghello" hidden><p class="gt"></p><button class="ggo" type="button"></button></div></div>';
+document.body.appendChild(g);var f=g.querySelector('form'),i=f.elements.c,er=g.querySelector('.gerr'),bt=f.querySelector('button'),go=g.querySelector('.ggo'),busy=0,lb=g.querySelector('.glang');
+function setL(l){L=l;var T=TT[l];g.lang=l;g.dir=l==='ar'?'rtl':'ltr';g.querySelector('h1').textContent=T.title;g.querySelector('.gp').textContent=T.prompt;bt.textContent=T.b;go.textContent=T.go;er.textContent='';
+ var o=l==='ar'?'tr':'ar';lb.textContent=o==='tr'?'Türkçe':'العربية';lb.lang=o}
+lb.addEventListener('click',function(){setL(L==='ar'?'tr':'ar')});setL(L);
+i.value=pre;setTimeout(function(){(pre?bt:i).focus({preventScroll:true})},1800);
+function open(){if(L!==PL){try{var root=new URL(U,location.href).pathname,p=location.pathname,rel=p.slice(root.length);location.href=L==='tr'?root+'tr/'+rel:root+rel.replace(/^tr\//,'');return}catch(e){}}
+ d.classList.remove('gated');g.classList.add('out');setTimeout(function(){g.remove()},600)}
+go.addEventListener('click',open);
+function hello(n,buf,sx,M,I){var T=TT[L],F=sx==='f',p=g.querySelector('.gt'),W2=[],k=0;if(I){var im=document.createElement('img');im.className='gpic';im.alt='';im.src=I;p.parentNode.insertBefore(im,p)}if(L==='ar')n=n.replace(/^أبو /,'أبا ');go.textContent=(F&&T.goF)||T.go;
+ (M&&M.length?M:[((F&&T.hiF)||T.hi).replace('{n}',n),(F&&T.bodyF)||T.body,T.ask]).forEach(function(s,li){var l=document.createElement('span');l.className='gln'+(li?'':' ghi');s.split(' ').forEach(function(w){var sp=document.createElement('span');sp.className='gwd';sp.textContent=w;W2.push(sp);l.appendChild(sp);l.appendChild(document.createTextNode(' '))});p.appendChild(l)});
+ var st=buf?Math.max(.12,buf.duration*.9/W2.length):.14,t0=buf?.2:.5;W2.forEach(function(sp,j){sp.style.animationDelay=(t0+j*st).toFixed(2)+'s'});
+ go.style.animationDelay=(t0+W2.length*st+.4).toFixed(2)+'s';g.querySelector('.gask').hidden=true;lb.hidden=true;g.querySelector('.ghello').hidden=false;g.classList.add('glow');fw(g);say(buf);setTimeout(function(){go.focus({preventScroll:true})},300)}
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;er.textContent='';var c=(i.value||'').replace(/[\u0660-\u0669]/g,function(x){return x.charCodeAt(0)-1632}).replace(/[\u06f0-\u06f9]/g,function(x){return x.charCodeAt(0)-1776}).replace(/[^0-9]/g,''),T=TT[L];
+if(c.length!==8){er.textContent=T.e;i.select();return}busy=1;bt.disabled=true;var X=ac();if(X&&X.state!=='running')X.resume().catch(function(){});
+der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
+ var np=(W&&W.k===D.kid&&W.n&&(W.g||1)===GN)?Promise.resolve(W.n):claim(D).then(function(R){if(R&&R.ok)return dec(D,R).then(function(n){W={k:D.kid,n:n,g:GN};try{localStorage.setItem(LW,JSON.stringify(W))}catch(e){}return n});throw (R&&R.used)?'u':((R&&R.busy)?0:'e')});
+ var cap=function(q){return Promise.race([q,new Promise(function(r){setTimeout(function(){r(null)},5000)})])};
+ return np.then(function(n){return Promise.all([cap(vp),n.p?cap(photo(D).catch(function(){return null})):null]).then(function(r){return{n:n,b:r[0],i:r[1]}})})})
+.then(function(o){hello(o.n[L]||o.n.ar,o.b,o.n.g,o.n.m&&(o.n.m[L]||o.n.m.ar),o.i)},function(x){er.textContent=x==='u'?TT[L].u:(x==='e'?TT[L].e:TT[L].n);i.select()}).then(function(){busy=0;bt.disabled=false})})})})();</script><!--/gate-->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dda53286faab4be6aca43215f29dc4b7"}'></script>
 </head>
-<body>
-<main>
-<img src="/media/logo.webp" alt="وتواصوا بالحق">
-<h1>المنصة مغلقة مؤقتًا</h1>
-<p>نعمل على تحديثها، ونعود قريبًا بإذن الله.</p>
-<div class="sep" aria-hidden="true"><span></span><i></i><span></span></div>
-<div class="tr" lang="tr" dir="ltr">
-<h2>Platform geçici olarak kapalıdır</h2>
-<p>Güncelleme üzerinde çalışıyoruz; inşallah yakında geri döneceğiz.</p>
+<body tabindex="-1">
+<div id="stage">
+  <img class="wm" src="../media/logo.webp" alt="" aria-hidden="true">
+  <div id="world">
+    <div id="orn" aria-hidden="true"></div>
+    <svg id="links" width="8000" height="5000" aria-hidden="true"></svg>
+  </div>
 </div>
-</main>
+
+<div id="top"><div class="tl"><a class="lang" data-base="../map.html" href="../map.html" lang="ar" hreflang="ar" aria-label="النسخة العربية">AR</a><button class="mthm mthm-t" type="button" aria-label="Gece modu" title="Gece modu" data-dark="Gece modu" data-light="Gündüz modu"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a id="hifzT" class="hifz" hidden download>Ezber haritası PDF</a><a class="tasksl" href="tasks.html" aria-label="Ödevler" title="Ödevler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Ödevler</span></a><div id="crumb"></div></div><a id="brand" href="la-ilaha.html" title="Seri sayfası"><img src="../media/logo.webp" alt="وتواصوا بالحق"><span id="brandT">Tâğuta İbadetin Bâtıl Olduğuna İtikad</span></a></div>
+
+<div id="card" aria-live="polite"><div class="in"><button class="x" id="cardX" aria-label="Kartı kapat">×</button><div id="cardBody"></div></div></div>
+
+<div id="tools">
+  <button id="zin" aria-label="Yakınlaştır">+</button>
+  <button id="zout" aria-label="Uzaklaştır">−</button>
+  <button id="fitb" aria-label="Haritayı ekrana sığdır" title="Sığdır">⤢</button>
+</div>
+
+<div id="bar">
+  <button id="prev">Önceki</button>
+  <span id="count"></span>
+  <button id="next">Sonraki</button>
+  <button id="quizb" class="opt"></button>
+  <button id="all" class="opt">Haritanın tamamı</button>
+  <button id="more" class="m-only" aria-haspopup="true" aria-expanded="false" aria-label="Diğer">⋯</button>
+  <button id="reset" class="opt">Baştan</button>
+</div>
+<div id="prog"></div>
+<div id="moreMenu" hidden><button data-m="quizb">Kendini dene</button><button data-m="all">Haritanın tamamı</button><button data-m="reset">Baştan</button><a href="la-ilaha.html">Seri sayfası</a><a id="hifzM" hidden download>Ezber haritası PDF</a></div>
+<div id="toast" hidden>Dalları okumak için iki parmakla yakınlaştırın</div>
+
+<div id="intro" class="ov show"><div class="box">
+  <img class="logo" src="../media/logo.webp" alt="وتواصوا بالحق">
+  <div class="lrow"><a class="lang" data-base="../map.html" href="../map.html" lang="ar" hreflang="ar" aria-label="النسخة العربية">AR</a><button class="mthm mthm-i" type="button" aria-label="Gece modu" title="Gece modu" data-dark="Gece modu" data-light="Gündüz modu"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+  <p class="eb" id="introEb">Tâğutu inkârın keyfiyeti · Birinci husus</p>
+  <h1 id="introH1">Tâğuta İbadetin Bâtıl Olduğuna İtikad</h1>
+  <div class="gl"></div>
+  <p class="lead" id="introLead">Dersin etkileşimli haritası: Birbirinden doğan dallar; itikadın anlamından delillerine ve meselelerine kadar.</p>
+  <ul class="help">
+    <li><b>Sonraki / Önceki</b><br>Dersi adım adım ilerletir. Klavye: boşluk veya → sonraki, ← önceki.</li>
+    <li><b>Herhangi bir dala tıklayın</b><br>Alt dallarını açar; üzerinde yeşil nokta varsa açıklama kartını gösterir.</li>
+    <li><b>Sürükleyin ve yakınlaştırın</b><br>Haritayı sürükleyerek gezinin; fare tekerleği ya da + ve − düğmeleriyle yakınlaştırın.</li>
+  </ul>
+  <div class="acts"><button id="start">Dersi başlat</button><button id="explore" class="ghost">Haritanın tamamını keşfet</button><a class="home" href="la-ilaha.html">Seri sayfası</a><a id="hifzI" class="hifz" hidden download>Ezber haritasını indir (PDF)</a></div>
+</div></div>
+
+<div id="jamia" class="ov"><div class="box">
+  <p class="eb">Öğrencinin ezberleyeceği özet ifade</p>
+  <p class="big" id="jamiaText"></p>
+  <div class="acts"><button data-go="next">Sonraki</button><button class="ghost" data-go="prev">Haritaya dön</button></div>
+</div></div>
+
+<div id="quiz" class="ov"><div class="box">
+  <button id="qx" class="qx"><span aria-hidden="true">←</span> <span id="qxL"></span></button>
+  <p class="eb" id="quizEb"></p>
+  <div id="qcard">
+    <p class="qprog" id="qprog"></p>
+    <p class="qtext" id="qtext"></p>
+    <div id="qopts" class="qopts"></div>
+    <div id="qfb" class="qfb" aria-live="polite"></div>
+    <div class="acts"><button id="qnext" hidden></button></div>
+  </div>
+  <div id="qres" hidden>
+    <p class="qscore" id="qscore"></p>
+    <p class="lead" id="qmsg"></p>
+    <div class="acts"><button id="qcont"></button><button id="qretry" class="ghost"></button><button id="qback" class="ghost"></button></div>
+  </div>
+</div></div>
+
+<div id="close" class="ov"><div class="box">
+  <img class="logo" src="../media/logo.webp" alt="وتواصوا بالحق">
+  <p class="eb">Dersin sonu</p>
+  <p class="big" id="closeText"></p>
+  <div class="gl"></div>
+  <p class="lead">Hamd, âlemlerin Rabbi Allah’a mahsustur.</p>
+  <div class="acts"><button class="mapdone" type="button" data-off="{x} bitirdim" data-on="✓ {x} bitirdiniz" data-x="Haritayı" title="Geri almak için tekrar dokunun"></button><button data-go="map">Haritanın tamamını göster</button><button class="ghost" data-go="restart">Baştan başla</button></div>
+</div></div>
+
+<script src="data_tr.js"></script>
+<script>(function(){var M={"LESSON": {"Tâğutu inkârın keyfiyetinde beş husus vardır; bu derste yalnızca birincisini ele alıyoruz.": "<button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">Tâğutu<\/button> inkârın <button type=\"button\" class=\"gl\" data-k=\"keyfiyet\" aria-expanded=\"false\">keyfiyetinde<\/button> beş husus vardır; bu derste yalnızca birincisini ele alıyoruz.", "Öğrencinin «Allah'tan başkasına yapılan ibadet bâtıldır» cümlesini sadece ezberlemesi değil; anlamını kavraması ve Allah'tan başkasına yöneltilen ibadete karşı kalbinde neyin yerleşmesi gerektiğini bilmesidir.": "Öğrencinin «Allah'tan başkasına yapılan ibadet <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıldır<\/button>» cümlesini sadece ezberlemesi değil; anlamını kavraması ve Allah'tan başkasına yöneltilen ibadete karşı kalbinde neyin yerleşmesi gerektiğini bilmesidir.", "Akd, sözlükte bağlamak, sıkıca düğümlemek ve sağlamlaştırmak demektir. İtikad, kalbin üzerine düğümlendiği ve yerleştiği bir anlamdır; gelip geçici bir düşünce değildir.": "Akd, sözlükte bağlamak, sıkıca düğümlemek ve sağlamlaştırmak demektir. <button type=\"button\" class=\"gl\" data-k=\"itikad\" aria-expanded=\"false\">İtikad<\/button>, kalbin üzerine düğümlendiği ve yerleştiği bir anlamdır; gelip geçici bir düşünce değildir.", "Kalbin, inandığı anlamın doğruluğuna iman etmesidir. İnsan, âlimlerin Allah'tan başkasına ibadetin bâtıl olduğunu söylediğini bilip yine de bunu kalben tasdik etmeyebilir.": "Kalbin, inandığı anlamın doğruluğuna iman etmesidir. İnsan, âlimlerin Allah'tan başkasına ibadetin <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıl<\/button> olduğunu söylediğini bilip yine de bunu kalben tasdik etmeyebilir.", "İtikad, birkaç an sonra kaybolan geçici düşünceden daha sağlamdır. Bu, öğrenmeye ve gözden geçirmeye engel değildir; kastedilen, inandığı sürece kesin olması ve tereddüt etmemesidir.": "<button type=\"button\" class=\"gl\" data-k=\"itikad\" aria-expanded=\"false\">İtikad<\/button>, birkaç an sonra kaybolan geçici düşünceden daha sağlamdır. Bu, öğrenmeye ve gözden geçirmeye engel değildir; kastedilen, inandığı sürece kesin olması ve tereddüt etmemesidir.", "Kalbin tasdik ettiği şeye huzurla bağlanmasıdır. Müslüman sadece bir cümleyi ezberlemiş olmaz; kalbi, ibadete yalnızca Allah'ın layık olduğuna mutmain olur.": "Kalbin tasdik ettiği şeye huzurla bağlanmasıdır. Müslüman sadece bir cümleyi ezberlemiş olmaz; kalbi, ibadete yalnızca Allah'ın layık olduğuna <button type=\"button\" class=\"gl\" data-k=\"mutmain\" aria-expanded=\"false\">mutmain<\/button> olur.", "Zamir Peygamber ﷺ'e döner; onu ve vasıflarını bildiklerini gösterir. Sadece bilmek, kalbî tasdik ve teslimiyetle karıştırılmamalıdır.": "Zamir Peygamber ﷺ'e döner; onu ve <button type=\"button\" class=\"gl\" data-k=\"vasif\" aria-expanded=\"false\">vasıflarını<\/button> bildiklerini gösterir. Sadece bilmek, kalbî tasdik ve teslimiyetle karıştırılmamalıdır.", "«Allah'tan başkasına ibadet bâtıldır» demek, kalpte itikadın bulunduğu anlamına zorunlu olarak gelmez.": "«Allah'tan başkasına ibadet <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıldır<\/button>» demek, kalpte <button type=\"button\" class=\"gl\" data-k=\"itikad\" aria-expanded=\"false\">itikadın<\/button> bulunduğu anlamına zorunlu olarak gelmez.", "Tereddüt içermeyen tasdiktir. Müslüman «Belki Allah'tan başkasına ibadet bâtıldır» ya da «Bence ağır basan, ibadete yalnızca Allah'ın layık olmasıdır» demez; ibadetin yalnızca Allah'ın hakkı olduğuna kesin olarak inanır.": "Tereddüt içermeyen tasdiktir. Müslüman «Belki Allah'tan başkasına ibadet <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıldır<\/button>» ya da «Bence ağır basan, ibadete yalnızca Allah'ın layık olmasıdır» demez; ibadetin yalnızca Allah'ın hakkı olduğuna kesin olarak inanır.", "Muteber deliller ve karineler bulunduğunda, fıkhî içtihat meselelerinin çoğunda ağır basan zanla amel edilir. Ancak iman ve tevhid esaslarında kesin tasdik şarttır.": "Muteber deliller ve karineler bulunduğunda, <button type=\"button\" class=\"gl\" data-k=\"fikih\" aria-expanded=\"false\">fıkhî<\/button> içtihat meselelerinin çoğunda ağır basan zanla amel edilir. Ancak iman ve tevhid esaslarında kesin tasdik şarttır.", "Burada «zannederler», yakînen bilirler demektir. Usul ıstılahı, kelimenin Kur'an'da geçtiği her yere uygulanmaz.": "Burada «zannederler», yakînen bilirler demektir. Usul <button type=\"button\" class=\"gl\" data-k=\"istilah\" aria-expanded=\"false\">ıstılahı<\/button>, kelimenin Kur'an'da geçtiği her yere uygulanmaz.", "İtikadın kalpte bulunması bir şey, hakka uygun olması başka bir şeydir. Tevhidde istenen: kalpte kesinlik ve şeriata uygun bir içerik.": "<button type=\"button\" class=\"gl\" data-k=\"itikad\" aria-expanded=\"false\">İtikadın<\/button> kalpte bulunması bir şey, hakka uygun olması başka bir şeydir. Tevhidde istenen: kalpte kesinlik ve şeriata uygun bir içerik.", "Müslüman, insanlar arasında yaygın olsa, toplum alışmış olsa ya da atalarından miras kalsa bile bu ibadetin bâtıl olduğuna inanır.": "Müslüman, insanlar arasında yaygın olsa, toplum alışmış olsa ya da atalarından miras kalsa bile bu ibadetin <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıl<\/button> olduğuna inanır.", "Delil yönü: Allah, kendisini bırakıp yalvarılan şeyleri bâtıl olarak nitelemiştir. Ayet sadece duayı terk etmeyi değil, itikadî bir hakikati ortaya koyar.": "Delil yönü: Allah, kendisini bırakıp yalvarılan şeyleri <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıl<\/button> olarak nitelemiştir. Ayet sadece duayı terk etmeyi değil, <button type=\"button\" class=\"gl\" data-k=\"itikad\" aria-expanded=\"false\">itikadî<\/button> bir hakikati ortaya koyar.", "Delil yönü: Peygamberlerin daveti Allah'a ibadet ve tâğuttan kaçınma üzerine kuruludur; tâğuttan kaçınmanın temeli, ona yapılan ibadetin bâtıl olduğuna inanmaktır.": "Delil yönü: Peygamberlerin daveti Allah'a ibadet ve <button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">tâğuttan<\/button> kaçınma üzerine kuruludur; tâğuttan kaçınmanın temeli, ona yapılan ibadetin <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıl<\/button> olduğuna inanmaktır.", "Delil yönü: Allah, tâğutu inkârı kendisine imanla birlikte zikretmiştir. Birincisi tâğuta ibadetin bâtıllığına, ikincisi ibadete yalnızca Allah'ın layık olduğuna inanmayı gerektirir.": "Delil yönü: Allah, <button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">tâğutu<\/button> inkârı kendisine imanla birlikte zikretmiştir. Birincisi tâğuta ibadetin <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıllığına<\/button>, ikincisi ibadete yalnızca Allah'ın layık olduğuna inanmayı gerektirir.", "Delil yönü: İbrahim aleyhisselam kavminin mabudlarından uzak olduğunu bildirmiş ve yalnızca Allah'ı istisna etmiştir: O'ndan başkasından nefy, yalnız O'na isbat.": "Delil yönü: İbrahim aleyhisselam kavminin <button type=\"button\" class=\"gl\" data-k=\"mabud\" aria-expanded=\"false\">mabudlarından<\/button> uzak olduğunu bildirmiş ve yalnızca Allah'ı istisna etmiştir: O'ndan başkasından <button type=\"button\" class=\"gl\" data-k=\"nefy\" aria-expanded=\"false\">nefy<\/button>, yalnız O'na <button type=\"button\" class=\"gl\" data-k=\"isbat\" aria-expanded=\"false\">isbat<\/button>.", "Kabirlere ibadetin bilinmediği bir toplumda büyüyen kişi bunu hiç yapmamış olabilir; terki çevre ve alışkanlıktan kaynaklanabilir. Bunu yapan bir topluma taşınırsa etkilenebilir. Bâtıllığına inanan ise bunun bir ülkeye ya da âdete bağlı olmayan, sabit bir şer'î hüküm olduğunu bilir.": "Kabirlere ibadetin bilinmediği bir toplumda büyüyen kişi bunu hiç yapmamış olabilir; terki çevre ve alışkanlıktan kaynaklanabilir. Bunu yapan bir topluma taşınırsa etkilenebilir. <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">Bâtıllığına<\/button> inanan ise bunun bir ülkeye ya da âdete bağlı olmayan, sabit bir şer'î hüküm olduğunu bilir.", "Tâğutu inkâr nefye (Lâ ilâhe), Allah'a iman ise isbata (illallah) karşılık gelir.": "<button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">Tâğutu<\/button> inkâr <button type=\"button\" class=\"gl\" data-k=\"nefy\" aria-expanded=\"false\">nefye<\/button> (Lâ ilâhe), Allah'a iman ise <button type=\"button\" class=\"gl\" data-k=\"isbat\" aria-expanded=\"false\">isbata<\/button> (illallah) karşılık gelir.", "Îsâ aleyhisselam değerli bir peygamberdir; Allah'ı bırakıp ona ibadet etmek bâtıldır ve o, kendisine ibadet edenlerden beridir.": "Îsâ aleyhisselam değerli bir peygamberdir; Allah'ı bırakıp ona ibadet etmek <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıldır<\/button> ve o, kendisine ibadet edenlerden <button type=\"button\" class=\"gl\" data-k=\"beri\" aria-expanded=\"false\">beridir<\/button>."}, "LESSON2": {"Önceki derste birincisini, yani kalbin ameli olan itikadı işledik. Bu derste ikincisini ele alıyoruz: onun amelde görünen sonucu olan terk.": "Önceki derste birincisini, yani kalbin ameli olan <button type=\"button\" class=\"gl\" data-k=\"itikad\" aria-expanded=\"false\">itikadı<\/button> işledik. Bu derste ikincisini ele alıyoruz: onun amelde görünen sonucu olan terk.", "Öğrencinin «tâğuta ibadeti terk etmek» ifadesini sadece ezberlemesi değil; anlamını kavraması, bu esasın hayatında nasıl görüneceğini ve Allah'tan başkasına yöneltilen hangi ibadetleri terk edeceğini bilmesidir.": "Öğrencinin «<button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">tâğuta<\/button> ibadeti terk etmek» ifadesini sadece ezberlemesi değil; anlamını kavraması, bu esasın hayatında nasıl görüneceğini ve Allah'tan başkasına yöneltilen hangi ibadetleri terk edeceğini bilmesidir.", "Tuğyandan, yani haddi aşmaktan türemiştir. Dersimizde kastedilen ibadet yönüdür: Allah'tan başkasına yöneltilen ibadet; biz onu terk ederiz.": "<button type=\"button\" class=\"gl\" data-k=\"tugyan\" aria-expanded=\"false\">Tuğyandan<\/button>, yani haddi aşmaktan türemiştir. Dersimizde kastedilen ibadet yönüdür: Allah'tan başkasına yöneltilen ibadet; biz onu terk ederiz.", "Allah'tan başkasına ibadet duası etmez; O'ndan başkası için kurban kesmez, adak adamaz, secde etmez, tavaf etmez; yalnız Allah'ın gücü yettiği şeylerde ölüden ya da gaipten medet istemez.": "Allah'tan başkasına ibadet duası etmez; O'ndan başkası için kurban kesmez, adak adamaz, secde etmez, tavaf etmez; yalnız Allah'ın gücü yettiği şeylerde ölüden ya da <button type=\"button\" class=\"gl\" data-k=\"gaip\" aria-expanded=\"false\">gaipten<\/button> <button type=\"button\" class=\"gl\" data-k=\"medet\" aria-expanded=\"false\">medet<\/button> istemez.", "Tâğuta ibadeti putlara secdeyle sınırlamak yanlıştır; terk, Allah'tan başkasına yöneltilen ibadetin bütün şekillerini kapsar: dua, kurban, adak, secde ve kalbî ibadetler.": "<button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">Tâğuta<\/button> ibadeti putlara secdeyle sınırlamak yanlıştır; terk, Allah'tan başkasına yöneltilen ibadetin bütün şekillerini kapsar: dua, kurban, adak, secde ve kalbî ibadetler.", "«Allah'tan başkasına kurban kesmenin bâtıl olduğunu biliyorum» der, sonra ailesinin hatırı ya da mevkii için kendi isteğiyle keser. Fiili sözünü bozar; çünkü kesin itikad, gereğiyle amel etmeyi gerektirir.": "«Allah'tan başkasına kurban kesmenin <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıl<\/button> olduğunu biliyorum» der, sonra ailesinin hatırı ya da mevkii için kendi isteğiyle keser. Fiili sözünü bozar; çünkü kesin <button type=\"button\" class=\"gl\" data-k=\"itikad\" aria-expanded=\"false\">itikad<\/button>, gereğiyle amel etmeyi gerektirir.", "Kalbi, Allah'tan başkasına ibadetin bâtıllığına kesin inanır; onu Allah'a kulluk niyetiyle terk eder ve ondan kaçınır; kavmine muhalif olsa da sebat eder, İbrahim (a.s.) ve Ashâb-ı Kehf gibi.": "Kalbi, Allah'tan başkasına ibadetin <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıllığına<\/button> kesin inanır; onu Allah'a kulluk niyetiyle terk eder ve ondan kaçınır; kavmine muhalif olsa da sebat eder, İbrahim (a.s.) ve Ashâb-ı Kehf gibi.", "Kabirlere ibadetin olmadığı bir toplumda yaşadığı için hayatı boyunca katılmadı; bu terk itikad değil âdet olabilir.": "Kabirlere ibadetin olmadığı bir toplumda yaşadığı için hayatı boyunca katılmadı; bu terk <button type=\"button\" class=\"gl\" data-k=\"itikad\" aria-expanded=\"false\">itikad<\/button> değil âdet olabilir.", "İnsanlardan ya da cezadan korktuğu için uzak durur, fiilin bâtıllığına ise inanmaz. İstenen terk, dışarıdan bir sebebin dayattığı değil, tevhid esasından doğan terktir.": "İnsanlardan ya da cezadan korktuğu için uzak durur, fiilin <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıllığına<\/button> ise inanmaz. İstenen terk, dışarıdan bir sebebin dayattığı değil, tevhid esasından doğan terktir.", "Delil yönü: Bütün peygamberlerin daveti iki esasa dayanır: yalnız Allah'a ibadet ve tâğuttan kaçınmak. Kaçınma emri, terk emrinden daha kapsamlıdır.": "Delil yönü: Bütün peygamberlerin daveti iki esasa dayanır: yalnız Allah'a ibadet ve <button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">tâğuttan<\/button> kaçınmak. Kaçınma emri, terk emrinden daha kapsamlıdır.", "Delil yönü: Kaçınmanın ona ibadetten kaçınmak olduğunu açıkça belirtir; terki Allah'a yönelmeyle birlikte zikreder, böylece nefy ve isbat bir araya gelir ve bunu yapanlara müjde verilir.": "Delil yönü: Kaçınmanın ona ibadetten kaçınmak olduğunu açıkça belirtir; terki Allah'a yönelmeyle birlikte zikreder, böylece <button type=\"button\" class=\"gl\" data-k=\"nefy\" aria-expanded=\"false\">nefy<\/button> ve <button type=\"button\" class=\"gl\" data-k=\"isbat\" aria-expanded=\"false\">isbat<\/button> bir araya gelir ve bunu yapanlara müjde verilir.", "Delil yönü: Tâğutu inkârın gereği ona ibadeti terk etmek; Allah'a imanın gereği ise O'nu ibadette birlemektir.": "Delil yönü: <button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">Tâğutu<\/button> inkârın gereği ona ibadeti terk etmek; Allah'a imanın gereği ise O'nu ibadette birlemektir.", "Kelimenin kalpte de amelde de bir gereği vardır. «Lâ ilâhe illallah» deyip sonra ibadeti Allah'tan başkasına yönelten, diliyle isbat ettiğini ameliyle bozmuştur.": "Kelimenin kalpte de amelde de bir gereği vardır. «Lâ ilâhe illallah» deyip sonra ibadeti Allah'tan başkasına yönelten, diliyle <button type=\"button\" class=\"gl\" data-k=\"isbat\" aria-expanded=\"false\">isbat<\/button> ettiğini ameliyle bozmuştur.", "Îsâ (a.s.) kerim bir nebidir; Allah'ı bırakıp ona ibadet etmek bâtıldır, ama o kendisine ibadet edenlerden beridir.": "Îsâ (a.s.) kerim bir nebidir; Allah'ı bırakıp ona ibadet etmek <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıldır<\/button>, ama o kendisine ibadet edenlerden <button type=\"button\" class=\"gl\" data-k=\"beri\" aria-expanded=\"false\">beridir<\/button>.", "İlim ehlinin belirlediği şartları, engelleri ve ölçüleri vardır; sadece tâğuta ibadeti terkin anlamını öğrenmekten çıkarılmaz.": "İlim ehlinin belirlediği şartları, engelleri ve ölçüleri vardır; sadece <button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">tâğuta<\/button> ibadeti terkin anlamını öğrenmekten çıkarılmaz.", "Bir sıkıntıya uğradığında yalnız Allah'a sığınır; bazı insanların alıştığı gibi ölülerden medet ummayı terk eder.": "Bir sıkıntıya uğradığında yalnız Allah'a sığınır; bazı insanların alıştığı gibi ölülerden <button type=\"button\" class=\"gl\" data-k=\"medet\" aria-expanded=\"false\">medet<\/button> ummayı terk eder."}, "LESSON3": {"Önceki iki derste itikadı (kalbin tasdiki) ve terki (azaların ameli) işledik. Bu derste üçüncüsünü ele alıyoruz: buğz; bu da kalbin amellerindendir.": "Önceki iki derste <button type=\"button\" class=\"gl\" data-k=\"itikad\" aria-expanded=\"false\">itikadı<\/button> (kalbin tasdiki) ve terki (<button type=\"button\" class=\"gl\" data-k=\"aza\" aria-expanded=\"false\">azaların<\/button> ameli) işledik. Bu derste üçüncüsünü ele alıyoruz: <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button>; bu da kalbin amellerindendir.", "Kalbin bilmesi ve tasdik etmesi yetmez; Allah'ın sevdiğini sevmesi, Allah'ın buğz ettiğine de buğz etmesi gerekir. Mümin, Allah'tan başkasına ibadete, Allah'ı bırakıp ibadet edilen tâğuta ve ona ibadet edenlere buğz eder; tıpkı İbrahim (aleyhisselâm) ve onunla birlikte olanlar gibi.": "Kalbin bilmesi ve tasdik etmesi yetmez; Allah'ın sevdiğini sevmesi, Allah'ın <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> ettiğine de buğz etmesi gerekir. Mümin, Allah'tan başkasına ibadete, Allah'ı bırakıp ibadet edilen <button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">tâğuta<\/button> ve ona ibadet edenlere buğz eder; tıpkı İbrahim (aleyhisselâm) ve onunla birlikte olanlar gibi.", "«Buğz, sevginin zıddıdır… Bağzâ ise şiddetli buğzdur.»": "«<button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">Buğz<\/button>, sevginin zıddıdır… Bağzâ ise şiddetli buğzdur.»", "«Bizimle sizin aranızda ebedî bir düşmanlık ve buğz başlamıştır.» İbrahim (aleyhisselâm) ve beraberindekiler bunu kavimlerine söylemişlerdi.": "«Bizimle sizin aranızda ebedî bir düşmanlık ve <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> başlamıştır.» İbrahim (aleyhisselâm) ve beraberindekiler bunu kavimlerine söylemişlerdi.", "«Küfrü size çirkin gösterdi.» Hadiste de: «Küfre dönmekten hoşlanmaması.» Kerâhiyet bu konuda buğza yakın bir lafızdır.": "«Küfrü size çirkin gösterdi.» Hadiste de: «Küfre dönmekten hoşlanmaması.» <button type=\"button\" class=\"gl\" data-k=\"kerahiyet\" aria-expanded=\"false\">Kerâhiyet<\/button> bu konuda <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğza<\/button> yakın bir lafızdır.", "Müslümanın kalbiyle Allah'tan başkasına ibadete, Allah'ı bırakıp ibadet edilen tâğuta ve ona ibadet edenlere Allah için ve Allah yolunda buğz etmesidir; o ibadete razı olmaz, onu sevmez ve onun üzerinde olanlarla sevgi bağı kurmaz.": "Müslümanın kalbiyle Allah'tan başkasına ibadete, Allah'ı bırakıp ibadet edilen <button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">tâğuta<\/button> ve ona ibadet edenlere Allah için ve Allah yolunda <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> etmesidir; o ibadete razı olmaz, onu sevmez ve onun üzerinde olanlarla sevgi bağı kurmaz.", "Müslüman onunla Allah'a yaklaşır; çünkü Allah'ın buğz ettiğine ve Allah'ın buğz ettiği kimseye buğzdur. Bu, imanın en sağlam kulplarındandır.": "Müslüman onunla Allah'a yaklaşır; çünkü Allah'ın <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> ettiğine ve Allah'ın buğz ettiği kimseye buğzdur. Bu, imanın en sağlam kulplarındandır.", "Müslümanın şirke ve Allah'tan başkasına yöneltilen her ibadete buğz etmesidir: Allah'tan başkasına dua etmek, onun için kurban kesmek, ona adak adamak, ona secde etmek, ölülerden medet istemek ve benzerleri. Ateşe atılmaktan hoşlanmadığı gibi ondan hoşlanmaz; isimlerle, bayram ve kutlamalarla süslense bile ona razı olmaz ve onu güzel bulmaz.": "Müslümanın şirke ve Allah'tan başkasına yöneltilen her ibadete <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> etmesidir: Allah'tan başkasına dua etmek, onun için kurban kesmek, ona adak adamak, ona secde etmek, ölülerden <button type=\"button\" class=\"gl\" data-k=\"medet\" aria-expanded=\"false\">medet<\/button> istemek ve benzerleri. Ateşe atılmaktan hoşlanmadığı gibi ondan hoşlanmaz; isimlerle, bayram ve kutlamalarla süslense bile ona razı olmaz ve onu güzel bulmaz.", "Şeyh Muhammed b. Abdülvehhab (rahimehullah) «Üç Esas» risalesinde şöyle der: «Tâğutlar çoktur; başları beştir: Allah'ın lânet ettiği İblis, kendisine ibadet edilen ve buna razı olan, insanları kendisine ibadete çağıran, gaybı bildiğini iddia eden ve Allah'ın indirdiğinden başkasıyla hükmeden.» Mümin bunlara buğz eder; çünkü onlar Allah'ın hakkında O'na ortaklık iddia etmiş ve insanları O'ndan başkasına ibadete çağırmışlardır.": "Şeyh Muhammed b. Abdülvehhab (rahimehullah) «Üç Esas» risalesinde şöyle der: «<button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">Tâğutlar<\/button> çoktur; başları beştir: Allah'ın lânet ettiği İblis, kendisine ibadet edilen ve buna razı olan, insanları kendisine ibadete çağıran, <button type=\"button\" class=\"gl\" data-k=\"gayb\" aria-expanded=\"false\">gaybı<\/button> bildiğini iddia eden ve Allah'ın indirdiğinden başkasıyla hükmeden.» Mümin bunlara <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> eder; çünkü onlar Allah'ın hakkında O'na ortaklık iddia etmiş ve insanları O'ndan başkasına ibadete çağırmışlardır.", "«Ben onlara ancak bana emrettiğini söyledim: Benim de Rabbim, sizin de Rabbiniz olan Allah'a ibadet edin.» İsa (aleyhisselâm), melekler ve salihler gibi razı olmayanlar tâğut değildir ve onlara buğz edilmez; aksine sevilir ve dost edinilir. Buğz edilen, onlara Allah'tan başka ibadet edilmesidir.": "«Ben onlara ancak bana emrettiğini söyledim: Benim de Rabbim, sizin de Rabbiniz olan Allah'a ibadet edin.» İsa (aleyhisselâm), melekler ve salihler gibi razı olmayanlar <button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">tâğut<\/button> değildir ve onlara <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> edilmez; aksine sevilir ve dost edinilir. Buğz edilen, onlara Allah'tan başka ibadet edilmesidir.", "«Allah'a ve ahiret gününe iman eden bir topluluğun, babaları, oğulları, kardeşleri ya da akrabaları olsalar bile, Allah'a ve Rasûlü'ne karşı gelenlerle sevgi bağı kurduğunu göremezsin.» Müslüman, Allah'tan başkasına ibadet edenlere şirkleri ve küfürleri sebebiyle buğz eder; en yakın akrabası olsalar bile onları sevmez ve onlarla sevgi bağı kurmaz.": "«Allah'a ve ahiret gününe iman eden bir topluluğun, babaları, oğulları, kardeşleri ya da akrabaları olsalar bile, Allah'a ve Rasûlü'ne karşı gelenlerle sevgi bağı kurduğunu göremezsin.» Müslüman, Allah'tan başkasına ibadet edenlere şirkleri ve küfürleri sebebiyle <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> eder; en yakın akrabası olsalar bile onları sevmez ve onlarla sevgi bağı kurmaz.", "Onlara üzerinde bulundukları şirk sebebiyle buğz eder; şirki bırakıp Allah'ı birlediklerinde buğz da kalkar.": "Onlara üzerinde bulundukları şirk sebebiyle <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> eder; şirki bırakıp Allah'ı birlediklerinde buğz da kalkar.", "Allah'tan başkasına ibadetten hoşlanmamak ve ondan nefret etmek, kalbinde ona karşı bir meyil bulmamak; ona razı olmamak ve onu güzel görmemek; onu gördüğünde Allah için üzülmek ve kıskanmak, ortadan kalkmasını istemek; tâğutu ve ona ibadet edenleri sevmemek, onlarla sevgi bağı kurmamak.": "Allah'tan başkasına ibadetten hoşlanmamak ve ondan nefret etmek, kalbinde ona karşı bir meyil bulmamak; ona razı olmamak ve onu güzel görmemek; onu gördüğünde Allah için üzülmek ve kıskanmak, ortadan kalkmasını istemek; <button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">tâğutu<\/button> ve ona ibadet edenleri sevmemek, onlarla sevgi bağı kurmamak.", "«Biz sizden ve Allah'ı bırakıp ibadet ettiklerinizden uzağız.» Şirki ve ehlini övmemek, onların üzerinde bulunduğu şeyi güzel göstermemek; onun bâtıllığını açıklamak ve ondan ve ehlinden beri olduğunu söylemek.": "«Biz sizden ve Allah'ı bırakıp ibadet ettiklerinizden uzağız.» Şirki ve ehlini övmemek, onların üzerinde bulunduğu şeyi güzel göstermemek; onun <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıllığını<\/button> açıklamak ve ondan ve ehlinden <button type=\"button\" class=\"gl\" data-k=\"beri\" aria-expanded=\"false\">beri<\/button> olduğunu söylemek.", "İtikad kalpteki asıldır; terk onun bedende görünen sonucudur; buğz ise kalbin hissettiği sonucudur.": "<button type=\"button\" class=\"gl\" data-k=\"itikad\" aria-expanded=\"false\">İtikad<\/button> kalpteki asıldır; terk onun bedende görünen sonucudur; <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> ise kalbin hissettiği sonucudur.", "Bir adam Allah'tan başkası için kurban kesmez ve kabirleri tavaf etmez; fakat insanları şirk kutlamalarında gördüğünde buna sevinir, havasını sever ve ehlini över. Azalarıyla terk etmiştir, fakat kalbi Allah'ın buğz ettiğine buğz etmemiştir. Bir şeyi güzel bulan kalp, onu yapmaya yakındır.": "Bir adam Allah'tan başkası için kurban kesmez ve kabirleri tavaf etmez; fakat insanları şirk kutlamalarında gördüğünde buna sevinir, havasını sever ve ehlini över. <button type=\"button\" class=\"gl\" data-k=\"aza\" aria-expanded=\"false\">Azalarıyla<\/button> terk etmiştir, fakat kalbi Allah'ın <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> ettiğine buğz etmemiştir. Bir şeyi güzel bulan kalp, onu yapmaya yakındır.", "Kalbi, Allah'tan başkasına ibadetin bâtıl olduğuna kesin olarak inanır; azalarıyla onu terk eder; ona buğz eder, tâğuta ve ehline de Allah yolunda buğz eder; tıpkı İbrahim (aleyhisselâm) ve onunla birlikte olanlar gibi.": "Kalbi, Allah'tan başkasına ibadetin <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıl<\/button> olduğuna kesin olarak inanır; <button type=\"button\" class=\"gl\" data-k=\"aza\" aria-expanded=\"false\">azalarıyla<\/button> onu terk eder; ona <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> eder, <button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">tâğuta<\/button> ve ehline de Allah yolunda buğz eder; tıpkı İbrahim (aleyhisselâm) ve onunla birlikte olanlar gibi.", "«İbrahim'de ve onunla birlikte olanlarda sizin için güzel bir örnek vardır…» Delil yönü: Kavimlerinden ve Allah'ı bırakıp ibadet ettikleri şeylerden beri olduklarını söylediler, müşrik kavimleriyle aralarındaki buğzu açıkça ilan ettiler; Allah bunu müminler için güzel örnek kıldı. Ayet bâtıl mabudlara ve onlara ibadet edenlere buğza delildir; sınırı «bir olan Allah'a iman edinceye kadar»dır.": "«İbrahim'de ve onunla birlikte olanlarda sizin için güzel bir örnek vardır…» Delil yönü: Kavimlerinden ve Allah'ı bırakıp ibadet ettikleri şeylerden <button type=\"button\" class=\"gl\" data-k=\"beri\" aria-expanded=\"false\">beri<\/button> olduklarını söylediler, müşrik kavimleriyle aralarındaki <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğzu<\/button> açıkça ilan ettiler; Allah bunu müminler için güzel örnek kıldı. Ayet <button type=\"button\" class=\"gl\" data-k=\"batil\" aria-expanded=\"false\">bâtıl<\/button> <button type=\"button\" class=\"gl\" data-k=\"mabud\" aria-expanded=\"false\">mabudlara<\/button> ve onlara ibadet edenlere buğza delildir; sınırı «bir olan Allah'a iman edinceye kadar»dır.", "Delil yönü: Allah, insanların kendisine en yakını olsa bile, Allah'a ve Rasûlü'ne karşı gelenle sevgi bağı kuran kimseden imanı nefyetmiştir. Meveddet kalbin sevgisidir; mümin şirk ehlini sevmez, aksine onlara Allah yolunda buğz eder.": "Delil yönü: Allah, insanların kendisine en yakını olsa bile, Allah'a ve Rasûlü'ne karşı gelenle sevgi bağı kuran kimseden imanı <button type=\"button\" class=\"gl\" data-k=\"nefy\" aria-expanded=\"false\">nefyetmiştir<\/button>. <button type=\"button\" class=\"gl\" data-k=\"meveddet\" aria-expanded=\"false\">Meveddet<\/button> kalbin sevgisidir; mümin şirk ehlini sevmez, aksine onlara Allah yolunda <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> eder.", "«Gördünüz mü neye ibadet ediyormuşsunuz; siz ve eski atalarınız? İşte onlar benim düşmanımdır; ancak âlemlerin Rabbi müstesna.» Delil yönü: Ataların mabudu olsa bile Allah'ı bırakıp ibadet edilen her şeye düşmanlığını ilan etti, yalnız âlemlerin Rabbini istisna etti; sözünde nefy ile isbat bir araya geldi.": "«Gördünüz mü neye ibadet ediyormuşsunuz; siz ve eski atalarınız? İşte onlar benim düşmanımdır; ancak âlemlerin Rabbi müstesna.» Delil yönü: Ataların <button type=\"button\" class=\"gl\" data-k=\"mabud\" aria-expanded=\"false\">mabudu<\/button> olsa bile Allah'ı bırakıp ibadet edilen her şeye düşmanlığını ilan etti, yalnız âlemlerin Rabbini istisna etti; sözünde <button type=\"button\" class=\"gl\" data-k=\"nefy\" aria-expanded=\"false\">nefy<\/button> ile <button type=\"button\" class=\"gl\" data-k=\"isbat\" aria-expanded=\"false\">isbat<\/button> bir araya geldi.", "«Fakat Allah size imanı sevdirdi, onu kalplerinizde süsledi; küfrü, fıskı ve isyanı size çirkin gösterdi. İşte doğru yolda olanlar onlardır.» Delil yönü: Küfre karşı hoşnutsuzluğu müminlere nimet saydı ve onları bununla «doğru yolda olanlar» diye niteledi. Allah'tan başkasına ibadet küfrün en büyüğüdür.": "«Fakat Allah size imanı sevdirdi, onu kalplerinizde süsledi; küfrü, <button type=\"button\" class=\"gl\" data-k=\"fisk\" aria-expanded=\"false\">fıskı<\/button> ve isyanı size çirkin gösterdi. İşte doğru yolda olanlar onlardır.» Delil yönü: Küfre karşı hoşnutsuzluğu müminlere nimet saydı ve onları bununla «doğru yolda olanlar» diye niteledi. Allah'tan başkasına ibadet küfrün en büyüğüdür.", "«Üç şey kimde bulunursa imanın tadını bulur: Allah ve Rasûlü'nün ona her şeyden sevgili olması, bir kimseyi yalnız Allah için sevmesi ve ateşe atılmaktan hoşlanmadığı gibi küfre dönmekten hoşlanmaması.» Delil yönü: Küfürden hoşlanmamayı iman hasletlerinden saydı ve onu ateşe atılmaktan hoşlanmamaya benzetti.": "«Üç şey kimde bulunursa imanın tadını bulur: Allah ve Rasûlü'nün ona her şeyden sevgili olması, bir kimseyi yalnız Allah için sevmesi ve ateşe atılmaktan hoşlanmadığı gibi küfre dönmekten hoşlanmaması.» Delil yönü: Küfürden hoşlanmamayı iman <button type=\"button\" class=\"gl\" data-k=\"haslet\" aria-expanded=\"false\">hasletlerinden<\/button> saydı ve onu ateşe atılmaktan hoşlanmamaya benzetti.", "«Kim Allah için sever, Allah için buğz eder, Allah için verir ve Allah için vermezse imanını kemale erdirmiş olur.» Delil yönü: Allah için buğz etmeyi imanı kemale erdirmekten saydı. Allah için buğz edilen şeylerin en büyüğü şirk ve ehlidir.": "«Kim Allah için sever, Allah için <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> eder, Allah için verir ve Allah için vermezse imanını kemale erdirmiş olur.» Delil yönü: Allah için buğz etmeyi imanı kemale erdirmekten saydı. Allah için buğz edilen şeylerin en büyüğü şirk ve ehlidir.", "«Sizden kim bir münker görürse onu eliyle değiştirsin; gücü yetmezse diliyle; buna da gücü yetmezse kalbiyle. Bu da imanın en zayıfıdır.» Delil yönü: Kalple reddetmek, yani kalbin münkere buğz etmesi, kimseden düşmez. Allah'tan başkasına ibadet münkerlerin en büyüğüdür; ona kalben buğz her Müslümana her hâlde vaciptir.": "«Sizden kim bir <button type=\"button\" class=\"gl\" data-k=\"munker\" aria-expanded=\"false\">münker<\/button> görürse onu eliyle değiştirsin; gücü yetmezse diliyle; buna da gücü yetmezse kalbiyle. Bu da imanın en zayıfıdır.» Delil yönü: Kalple reddetmek, yani kalbin münkere <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> etmesi, kimseden düşmez. Allah'tan başkasına ibadet münkerlerin en büyüğüdür; ona kalben buğz her Müslümana her hâlde <button type=\"button\" class=\"gl\" data-k=\"vacip\" aria-expanded=\"false\">vaciptir<\/button>.", "Her birinin kalpte bir gereği vardır: bilgi ve tasdik, sevgi ve buğz. Nefy «Lâ ilâhe», kalbin duygusunda Allah'tan başkasına ibadete, tâğuta ve ehline buğzu gerektirir. İsbat «illallah» ise Allah'ı ve tevhid ehlini sevmeyi gerektirir.": "Her birinin kalpte bir gereği vardır: bilgi ve tasdik, sevgi ve <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button>. <button type=\"button\" class=\"gl\" data-k=\"nefy\" aria-expanded=\"false\">Nefy<\/button> «Lâ ilâhe», kalbin duygusunda Allah'tan başkasına ibadete, <button type=\"button\" class=\"gl\" data-k=\"tagut\" aria-expanded=\"false\">tâğuta<\/button> ve ehline buğzu gerektirir. <button type=\"button\" class=\"gl\" data-k=\"isbat\" aria-expanded=\"false\">İsbat<\/button> «illallah» ise Allah'ı ve tevhid ehlini sevmeyi gerektirir.", "«İnsanlardan bazıları Allah'tan başkasını O'na denk tutar, onları Allah'ı sever gibi severler. İman edenlerin Allah'a sevgisi ise daha güçlüdür.» Allah'ı gerçekten seven, Allah'ın buğz ettiğine ve buğz ettiği kimseye buğz eder.": "«İnsanlardan bazıları Allah'tan başkasını O'na denk tutar, onları Allah'ı sever gibi severler. İman edenlerin Allah'a sevgisi ise daha güçlüdür.» Allah'ı gerçekten seven, Allah'ın <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> ettiğine ve buğz ettiği kimseye buğz eder.", "«Allah tek olarak anıldığında ahirete inanmayanların kalpleri daralır; O'ndan başkaları anıldığında ise hemen sevinirler.» Onların kalpleri tevhidden nefret eder ve şirke sevinir; muvahhidin kalbi ise tevhide sevinir ve şirkten nefret eder.": "«Allah tek olarak anıldığında ahirete inanmayanların kalpleri daralır; O'ndan başkaları anıldığında ise hemen sevinirler.» Onların kalpleri tevhidden nefret eder ve şirke sevinir; <button type=\"button\" class=\"gl\" data-k=\"muvahhid\" aria-expanded=\"false\">muvahhidin<\/button> kalbi ise tevhide sevinir ve şirkten nefret eder.", "Akrabaları arasında Allah'tan başkasına ibadet eden biri varsa, onun üzerinde bulunduğu şirke buğz eder, bu hâli üzerine onunla sevgi bağı kurmaz; akrabalık onu, onun şirkine razı olmaya sürüklemez.": "Akrabaları arasında Allah'tan başkasına ibadet eden biri varsa, onun üzerinde bulunduğu şirke <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> eder, bu hâli üzerine onunla sevgi bağı kurmaz; akrabalık onu, onun şirkine razı olmaya sürüklemez.", "İsa (aleyhisselâm), melekler ve salihler gibi; buğz edilen, onlara Allah'tan başka ibadet edilmesidir, kendileri değil (Mâide, 117).": "İsa (aleyhisselâm), melekler ve salihler gibi; <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğz<\/button> edilen, onlara Allah'tan başka ibadet edilmesidir, kendileri değil (Mâide, 117).", "«Bir topluluğa olan buğzunuz sizi adaletsizliğe sürüklemesin. Adaletli olun; bu, takvaya daha yakındır.»": "«Bir topluluğa olan <button type=\"button\" class=\"gl\" data-k=\"bugz\" aria-expanded=\"false\">buğzunuz<\/button> sizi adaletsizliğe sürüklemesin. Adaletli olun; bu, takvaya daha yakındır.»"}};Object.keys(M).forEach(function(v){var o=window[v],m=M[v];if(!o)return;(function walk(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(walk);return}if(x.card){["body","big"].forEach(function(k){var s=x.card[k];if(s&&m[s])x.card[k]=m[s]})}walk(x.root);walk(x.branches);walk(x.children)})(o)})})();</script>
+<script>
+{
+  /* every lesson has a number n (fiqh lessons: 101, 102 …); the switcher shows the lessons of the same series */
+  const ALLL = window.LESSONS || [window.LESSON];
+  ALLL.forEach((x, i) => { if (x.n == null) x.n = i + 1; if (!x.series) x.series = 'taghut'; });
+  const mL = /^#l(\d+)/.exec(location.hash);
+  const L0 = (mL && ALLL.find(x => x.n === +mL[1])) || ALLL[0];
+  const LS = ALLL.filter(x => x.series === L0.series);
+  const LI = LS.indexOf(L0);
+  const OX = 4000, OY = 2500, L = LS[LI];
+  const AR = ['1','2','3','4','5','6','7','8','9'];
+  const toAr = n => String(n);
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), world = $('world'), svg = $('links');
+
+  /* ---------- tree ---------- */
+  const nodes = [], byId = {};
+  function mk(d, depth, parent, side, branch) {
+    const n = { id: d.id, label: d.label, depth, parent, side, branch, card: d.card || null, v: !!d.v, hot: !!d.hot, children: [] };
+    nodes.push(n); byId[n.id] = n;
+    (d.children || []).forEach(c => n.children.push(mk(c, depth + 1, n, side, branch)));
+    return n;
+  }
+  const root = mk(L.root, 0, null, 0, null);
+  L.branches.forEach((b, i) => { const n = mk(b, 1, root, i < Math.ceil(L.branches.length / 2) ? 1 : -1, b.id); n.num = AR[i]; root.children.push(n); });
+
+  nodes.forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'node d' + n.depth + (n.v ? ' v' : '') + (n.hot ? ' hot' : '') + (n.card ? ' hascard' : '');
+    el.innerHTML = (n.depth === 1 ? '<span class="n">' + n.num + ' · </span>' : '') + n.label.replace(/</g, '&lt;')
+      + (n.children.length && n.depth ? '<span class="more">▸</span>' : '');
+    el.setAttribute('role', 'button'); el.tabIndex = -1;
+    el.addEventListener('click', e => { e.stopPropagation(); if (!moved) clickNode(n); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clickNode(n); } });
+    world.appendChild(el); n.el = el;
+  });
+
+  function layout() {
+    nodes.forEach(n => { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; });
+    const maxW = [0, 0, 0, 0];
+    nodes.forEach(n => { maxW[n.depth] = Math.max(maxW[n.depth], n.w); });
+    const edge = [0, root.w / 2 + 130]; edge[2] = edge[1] + maxW[1] + 150; edge[3] = edge[2] + maxW[2] + 130;
+    const gap = { 1: 80, 2: 28, 3: 18 };
+    const H = n => { const own = n.h + gap[n.depth]; return n.children.length ? Math.max(own, n.children.reduce((s, c) => s + H(c), 0)) : own; };
+    const place = (n, top) => {
+      const h = H(n);
+      if (!n.children.length) { n.y = top + h / 2; return; }
+      let y = top + (h - n.children.reduce((s, c) => s + H(c), 0)) / 2;
+      n.children.forEach(c => { place(c, y); y += H(c); });
+      n.y = (n.children[0].y + n.children[n.children.length - 1].y) / 2;
+    };
+    [1, -1].forEach(side => {
+      const bs = root.children.filter(b => b.side === side);
+      let y = -bs.reduce((s, b) => s + H(b), 0) / 2;
+      bs.forEach(b => { place(b, y); y += H(b); });
+    });
+    root.x = 0; root.y = 0;
+    svg.innerHTML = '';
+    nodes.forEach(n => {
+      if (n.depth) n.x = n.side * (edge[n.depth] + n.w / 2);
+      n.el.style.left = (n.x + OX) + 'px'; n.el.style.top = (n.y + OY) + 'px';
+      if (!n.parent) return;
+      const p = n.parent, s = n.side;
+      const x0 = p.x + s * p.w / 2, x1 = n.x - s * n.w / 2, dx = Math.abs(x1 - x0) * .55;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M${x0 + OX} ${p.y + OY} C${x0 + s * dx + OX} ${p.y + OY} ${x1 - s * dx + OX} ${n.y + OY} ${x1 + OX} ${n.y + OY}`);
+      path.style.stroke = 'var(--lk' + n.depth + ')';
+      path.setAttribute('stroke-width', { 1: 6, 2: 4, 3: 3 }[n.depth]);
+      svg.appendChild(path);
+      n.path = path; n.len = path.getTotalLength();
+      path.style.strokeDasharray = n.len + ' ' + (n.len + 10);
+      path.style.strokeDashoffset = n.len;
+    });
+    $('orn').style.left = (OX - 700) + 'px'; $('orn').style.top = (OY - 700) + 'px';
+  }
+
+  /* ---------- camera ---------- */
+  const cam = { cx: 0, cy: 0, z: .6 };
+  let anim = null, camSpec = null;
+  const narrow = () => innerWidth <= 760;
+  function region() {
+    const W = innerWidth, H = innerHeight, cardOpen = $('card').classList.contains('open');
+    if (cardOpen && !narrow()) { const cw = $('card').getBoundingClientRect().right; return [cw + 30, 70, W - 24, H - 90]; }
+    if (cardOpen && narrow()) return [12, 64, W - 12, H - innerHeight * .48 - 84];
+    return [24, 70, W - 24, H - 90];
+  }
+  function bbox(list) {
+    let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+    list.forEach(n => { a = Math.min(a, n.x - n.w / 2); c = Math.max(c, n.x + n.w / 2); b = Math.min(b, n.y - n.h / 2); d = Math.max(d, n.y + n.h / 2); });
+    return [a, b, c, d];
+  }
+  function target(spec) {
+    const r = region(), [a, b, c, d] = bbox(spec.nodes), pad = 50;
+    const z = Math.min((r[2] - r[0]) / (c - a + 2 * pad), (r[3] - r[1]) / (d - b + 2 * pad), spec.zmax || 1);
+    return { cx: (a + c) / 2 - ((r[0] + r[2]) / 2 - innerWidth / 2) / z, cy: (b + d) / 2 - ((r[1] + r[3]) / 2 - innerHeight / 2) / z, z };
+  }
+  function draw() {
+    world.style.transform = `translate(${innerWidth / 2 - (cam.cx + OX) * cam.z}px, ${innerHeight / 2 - (cam.cy + OY) * cam.z}px) scale(${cam.z})`;
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function moveTo(spec, ms) {
+    camSpec = spec;
+    const t = target(spec), f = { ...cam }, t0 = performance.now(), dur = reduce ? 0 : (ms || 750);
+    cancelAnimationFrame(anim);
+    const step = now => {
+      const x = dur ? Math.min(1, (now - t0) / dur) : 1, e = x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      cam.cx = f.cx + (t.cx - f.cx) * e; cam.cy = f.cy + (t.cy - f.cy) * e;
+      cam.z = Math.exp(Math.log(f.z) + (Math.log(t.z) - Math.log(f.z)) * e);
+      draw(); if (x < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  }
+
+  /* ---------- visibility ---------- */
+  function setShown(set) {
+    nodes.forEach(n => {
+      const on = set.has(n);
+      n.el.classList.toggle('on', on);
+      n.el.tabIndex = on ? 0 : -1;
+      if (n.path) n.path.style.strokeDashoffset = on ? 0 : n.len;
+      n.el.classList.toggle('open', n.children.length > 0 && n.children.every(c => set.has(c)));
+    });
+    shown = set;
+  }
+  function setDim(branch) {
+    nodes.forEach(n => {
+      const d = !!branch && n !== root && n.branch !== branch;
+      n.el.classList.toggle('dim', d);
+      if (n.path) n.path.classList.toggle('dim', d);
+    });
+  }
+  function setFocus(n) { nodes.forEach(m => m.el.classList.toggle('foc', m === n)); }
+  function openCard(n) {
+    const c = n.card; let h = '';
+    if (c.tag) h += `<p class="ctag">${c.tag}</p>`;
+    if (c.title) h += `<p class="ctitle">${c.title}</p>`;
+    if (c.big) h += `<p class="cbig">${c.big}</p>`;
+    if (c.ar) h += `<p class="car" lang="ar" dir="rtl">${c.ar}</p>`;
+    if (c.meal) h += `<p class="cmeal">${c.meal}</p>`;
+    if (c.quote) h += `<p class="cquote">${c.quote}</p>`;
+    if (c.ref) h += `<p class="cref">${c.ref}</p>`;
+    if (c.body && (c.ar || c.big || c.quote)) h += '<div class="sep"></div>';
+    if (c.body) h += `<p class="cbody">${c.body}</p>`;
+    $('cardBody').innerHTML = h;
+    $('card').classList.add('open'); $('card').querySelector('.in').scrollTop = 0;
+  }
+  function closeCard() { $('card').classList.remove('open'); setFocus(null); }
+
+  /* ---------- guided steps ---------- */
+  const steps = [];
+  const crumbOf = b => b ? b.num + ' · ' + b.label : 'Ders haritası';
+  steps.push({ reveal: [root], cam: { nodes: [root], zmax: .9 }, crumb: '' });
+  steps.push({ reveal: root.children, cam: { nodes: [root, ...root.children], zmax: .7 }, crumb: 'Ders haritası' });
+  function kids(p, b) {
+    const k = p.children; let i = 0;
+    while (i < k.length) {
+      const c = k[i];
+      if (!c.card && !c.children.length) {
+        const run = []; while (i < k.length && !k[i].card && !k[i].children.length) run.push(k[i++]);
+        steps.push({ reveal: run, cam: { nodes: [p, ...k] }, act: b }); continue;
+      }
+      if (c.card) steps.push({ reveal: [c], card: c, cam: { nodes: [c], zmax: 1 }, act: b });
+      else steps.push({ reveal: [c], cam: { nodes: [p, ...k] }, act: b });
+      if (c.children.length) kids(c, b);
+      i++;
+    }
+  }
+  root.children.forEach(b => {
+    steps.push({ reveal: [], cam: { nodes: [root, b], zmax: .8 }, act: b });
+    kids(b, b);
+    steps.push({ reveal: [], cam: 'sofar', crumb: 'Ders haritası' });
+  });
+  steps.push({ reveal: [], cam: { nodes: nodes, zmax: .6 }, crumb: 'Ders haritasının tamamı' });
+  steps.push({ reveal: [], overlay: 'jamia' });
+  steps.push({ reveal: [], overlay: 'quiz' });
+  steps.push({ reveal: [], overlay: 'close' });
+
+  let cur = -1, shown = new Set(), extra = new Set();
+  function goTo(k) {
+    k = Math.max(0, Math.min(steps.length - 1, k)); const prevCur = cur; cur = k;
+    const set = new Set(extra);
+    for (let i = 0; i <= k; i++) steps[i].reveal.forEach(n => set.add(n));
+    setShown(set);
+    const s = steps[k];
+    ['intro', 'jamia', 'quiz', 'close'].forEach(id => $(id).classList.toggle('show', s.overlay === id));
+    if (s.overlay === 'quiz') { if (prevCur !== k) quizFrom = prevCur; startQuiz(); }
+    setDim(s.act ? s.act.id : null);
+    $('crumb').textContent = s.crumb !== undefined ? s.crumb : crumbOf(s.act);
+    if (s.card) { openCard(s.card); setFocus(s.card); } else closeCard();
+    if (s.cam === 'sofar') moveTo({ nodes: [...set], zmax: .6 }, 900);
+    else if (s.cam) moveTo(s.cam);
+    $('count').textContent = toAr(k + 1) + ' / ' + toAr(steps.length);
+    $('prog').style.width = (100 * (k + 1) / steps.length) + '%';
+    $('prev').disabled = k === 0;
+  }
+  const next = () => goTo(cur + 1), prev = () => goTo(cur - 1);
+
+  /* ---------- free exploration ---------- */
+  function clickNode(n) {
+    setDim(null);
+    const hidden = n.children.filter(c => !shown.has(c));
+    if (n.card) {
+      hidden.forEach(c => extra.add(c));
+      setShown(new Set([...shown, ...hidden]));
+      openCard(n); setFocus(n); $('crumb').textContent = crumbOf(n.branch ? byId[n.branch] : null);
+      moveTo({ nodes: [n, ...n.children], zmax: 1 });
+      return;
+    }
+    closeCard();
+    if (hidden.length) {
+      hidden.forEach(c => extra.add(c));
+      setShown(new Set([...shown, ...hidden]));
+      moveTo({ nodes: [n, ...n.children], zmax: 1 });
+    } else if (n.children.length) {
+      const s = new Set(shown), drop = m => m.children.forEach(c => { s.delete(c); extra.delete(c); drop(c); });
+      drop(n); setShown(s);
+      moveTo({ nodes: n.parent ? [n.parent, ...n.parent.children] : [n, ...n.children], zmax: 1 });
+    }
+    $('crumb').textContent = n.depth ? crumbOf(n.branch ? byId[n.branch] : null) : 'Ders haritası';
+  }
+  function showAll() {
+    nodes.forEach(n => extra.add(n));
+    ['intro', 'jamia', 'quiz', 'close'].forEach(id => $(id).classList.remove('show'));
+    setShown(new Set(nodes)); setDim(null); closeCard();
+    $('crumb').textContent = 'Ders haritasının tamamı';
+    moveTo({ nodes, zmax: .6 }, 900);
+  }
+  function restart() { extra.clear(); goTo(0); $('intro').classList.add('show'); }
+
+  /* ---------- pan & zoom ---------- */
+  const ptrs = new Map(); let moved = false, pinch = null, last = null;
+  stage.addEventListener('pointerdown', e => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false; cancelAnimationFrame(anim);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: cam.z }; }
+    last = { x: e.clientX, y: e.clientY };
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 2 && pinch) {
+      const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, pinch.z * d / pinch.d / cam.z); moved = true; return;
+    }
+    const dx = e.clientX - last.x, dy = e.clientY - last.y;
+    if (Math.abs(dx) + Math.abs(dy) > 3 || moved) {
+      if (!moved) { stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); }
+      moved = true; cam.cx -= dx / cam.z; cam.cy -= dy / cam.z; last = { x: e.clientX, y: e.clientY }; draw();
+    }
+  });
+  const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; stage.classList.remove('drag'); setTimeout(() => { moved = false; }, 0); };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  function zoomAt(px, py, f) {
+    const z2 = Math.max(.06, Math.min(2.2, cam.z * f));
+    const wx = cam.cx + (px - innerWidth / 2) / cam.z, wy = cam.cy + (py - innerHeight / 2) / cam.z;
+    cam.z = z2; cam.cx = wx - (px - innerWidth / 2) / z2; cam.cy = wy - (py - innerHeight / 2) / z2; draw();
+  }
+  stage.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anim); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * .0015)); }, { passive: false });
+  stage.addEventListener('click', e => { if (e.target === stage || e.target === world) { if (!moved) closeCard(); } });
+
+  /* ---------- buttons & keys ---------- */
+  $('next').onclick = next; $('prev').onclick = prev; $('all').onclick = showAll; $('reset').onclick = restart;
+  $('cardX').onclick = closeCard;
+  $('zin').onclick = () => { cancelAnimationFrame(anim); zoomAt(innerWidth / 2, innerHeight / 2, 1.3); };
+  $('zout').onclick = () => { cancelAnimationFrame(anim); zoomAt(innerWidth / 2, innerHeight / 2, 1 / 1.3); };
+  $('fitb').onclick = () => moveTo({ nodes: [...shown], zmax: .9 });
+  $('start').onclick = () => { $('intro').classList.remove('show'); goTo(0); };
+  $('explore').onclick = showAll;
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+    const g = b.dataset.go;
+    if (g === 'next') next(); else if (g === 'prev') prev(); else if (g === 'map') showAll(); else restart();
+  });
+  addEventListener('keydown', e => {
+    if ($('quiz').classList.contains('show')) { if (e.key === 'Escape') backFromQuiz(); return; }
+    if (e.target.closest && e.target.closest('button, [role=button]') && (e.key === 'Enter' || e.key === ' ')) return;
+    if ($('intro').classList.contains('show') && [' ', 'Enter', 'ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); $('start').click(); return; }
+    if ([' ', 'ArrowRight', 'ArrowDown', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Escape') closeCard();
+    else if (e.key === '+' || e.key === '=') $('zin').click();
+    else if (e.key === '-') $('zout').click();
+  });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (camSpec) moveTo(camSpec, 0); }, 120); });
+
+
+  /* ---------- quiz ---------- */
+  const U = L.ui, Q = L.quiz, LET = U.letters || ['A', 'B', 'C', 'D'];
+  let qi = 0, qs = 0, answered = false;
+  $('quizb').textContent = U.quizBtn; $('quizEb').textContent = U.quizEb;
+  $('qretry').textContent = U.retry; $('qcont').textContent = U.cont; $('qback').textContent = U.back;
+  function renderQ() {
+    answered = false;
+    const it = Q[qi];
+    $('qprog').textContent = U.qOf(U.digits(qi + 1), U.digits(Q.length));
+    $('qtext').textContent = it.q;
+    $('qopts').innerHTML = it.o.map((t, i) => `<button class="qopt" data-i="${i}"><span class="ql">${LET[i]}</span><span>${t}</span></button>`).join('');
+    $('qopts').querySelectorAll('.qopt').forEach(b => { b.onclick = () => answer(+b.dataset.i); });
+    $('qfb').innerHTML = ''; $('qnext').hidden = true; $('qres').hidden = true; $('qcard').hidden = false;
+  }
+  function answer(i) {
+    if (answered) return; answered = true;
+    const it = Q[qi], ok = i === it.a; if (ok) qs++;
+    $('qopts').querySelectorAll('.qopt').forEach((b, k) => { b.disabled = true; if (k === it.a) b.classList.add('right'); else if (k === i) b.classList.add('bad'); });
+    $('qfb').innerHTML = `<p class="${ok ? 'ok' : 'no'}">${ok ? U.correct : U.wrong}</p><p>${it.x}</p>`;
+    $('qnext').textContent = qi + 1 < Q.length ? U.next : U.finish; $('qnext').hidden = false; $('qnext').focus();
+  }
+  $('qnext').onclick = () => { if (qi + 1 < Q.length) { qi++; renderQ(); $('quiz').scrollTop = 0; } else showRes(); };
+  function showRes() {
+    $('qcard').hidden = true; $('qres').hidden = false;
+    $('qscore').textContent = U.score(U.digits(qs), U.digits(Q.length));
+    $('qmsg').textContent = qs === Q.length ? U.great : qs >= Q.length - 2 ? U.good : U.review;
+    $('qcont').focus();
+  }
+  function startQuiz() { qi = 0; qs = 0; renderQ(); }
+  $('qretry').onclick = startQuiz;
+  $('qcont').onclick = () => next();
+  let quizFrom = null;
+  const quizIdx = () => steps.findIndex(s => s.overlay === 'quiz');
+  function backFromQuiz() { goTo(quizFrom !== null && quizFrom !== quizIdx() ? quizFrom : quizIdx() - 1); }
+  $('qback').onclick = backFromQuiz;
+  $('qx').onclick = backFromQuiz;
+  $('qxL').textContent = U.back;
+  $('quizb').onclick = () => goTo(quizIdx());
+
+  /* ---------- lessons ---------- */
+  if (L.eb) $('introEb').textContent = L.eb;
+  if (L.h1) $('introH1').textContent = L.h1;
+  if (L.lead) $('introLead').textContent = L.lead;
+  $('brandT').textContent = L.title;
+  document.title = L.title + ' · Ders Haritası';
+  /* كل خريطة تابعة لدرسها: لا تنقّل بين دروس السلسلة من داخل الخريطة */
+  addEventListener('hashchange', () => { const m = /^#l(\d+)/.exec(location.hash); if ((m ? +m[1] : 1) !== L.n) location.reload(); });
+
+  document.querySelectorAll('.lang').forEach(a => { a.href = a.dataset.base + location.hash; });
+
+
+  /* ---------- phone: more menu + pinch hint ---------- */
+  const mm = $('moreMenu'), mb = $('more');
+  mb.onclick = e => { e.stopPropagation(); mm.hidden = !mm.hidden; mb.setAttribute('aria-expanded', !mm.hidden); };
+  mm.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mm.hidden = true; mb.setAttribute('aria-expanded', false); $(b.dataset.m).click(); });
+  addEventListener('click', e => { if (!mm.hidden && !e.target.closest('#moreMenu')) { mm.hidden = true; mb.setAttribute('aria-expanded', false); } });
+  let tt; const toast = () => { if (!narrow()) return; const t = $('toast'); t.hidden = false; t.style.opacity = 1; clearTimeout(tt); tt = setTimeout(() => { t.style.opacity = 0; setTimeout(() => { t.hidden = true; }, 400); }, 3200); };
+  $('all').addEventListener('click', toast); $('explore').addEventListener('click', toast);
+  if (L.home) document.querySelectorAll('#brand, #moreMenu a, .ov .acts a.home').forEach(a => { a.href = L.home; });
+  /* progress: the lesson's map counts as seen once the student starts it (kept on this device only) */
+  const db = document.querySelector('#close .mapdone');
+  if (db) {
+    const K = 'wt.progress.v1', rd = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } };
+    const paintDone = () => { const on = !!(rd()[L.n] || {}).map; db.textContent = on ? db.dataset.on.replace('{x}', db.dataset.x) : db.dataset.off.replace('{x}', db.dataset.x); db.classList.toggle('on', on); db.setAttribute('aria-pressed', on); };
+    db.onclick = () => { const o = rd(), l = o[L.n] = o[L.n] || {}; if (l.map) delete l.map; else l.map = 1; try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} paintDone(); };
+    paintDone();
+  }
+
+  $('jamiaText').textContent = L.jamia;
+  $('closeText').textContent = L.closing;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    layout(); goTo(0); $('intro').classList.add('show');
+  });
+}
+</script>
+<script>(()=>{const H={"105": "../media/hifz-f5-tr.pdf"};const A=window.LESSONS||[window.LESSON];const m=/^#l(\d+)/.exec(location.hash);const n=m?+m[1]:(A[0]&&A[0].n)||1;const f=H[n];if(!f)return;["hifzI","hifzT","hifzM"].forEach(i=>{const a=document.getElementById(i);if(a){a.href=f;a.hidden=false;}});})();</script>
+<script>(()=>{const mq=matchMedia('(prefers-color-scheme: dark)');const cur=()=>document.documentElement.dataset.theme||(mq.matches?'dark':'light');
+const bs=[...document.querySelectorAll('.mthm')];const label=()=>bs.forEach(b=>{const x=cur()==='dark'?b.dataset.light:b.dataset.dark;b.setAttribute('aria-label',x);b.title=x});
+bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('wt.theme',n)}catch(x){}label()}));
+if(mq.addEventListener)mq.addEventListener('change',label);label()})();</script>
+<style>.gl{all:unset;cursor:pointer;color:inherit;border-bottom:1.5px dotted var(--primary);padding:0 1px 1px}
+.gl:hover,.gl.on,.gl:focus-visible{background:var(--primary-soft)}
+.glpop{position:absolute;z-index:30;max-width:320px;background:var(--surface);color:var(--ink);font:500 15px/1.75 var(--uf);padding:10px 14px;border-radius:3px;box-shadow:0 6px 18px rgba(20,24,26,.18);border:1px solid var(--line2)}
+.glpop b{color:var(--primary);display:block;font-family:var(--af);font-size:1.2em;margin-bottom:2px}
+.glpop .ar2{display:block;font-family:var(--af);direction:rtl;text-align:right;opacity:.85;margin-top:4px}
+.glpop small{display:block;color:var(--onband3);font-size:.8em;margin-top:6px}
+.glpop{position:absolute;z-index:60;font:500 16px/1.8 system-ui,-apple-system,'Segoe UI',sans-serif;--onband3:#646C71}.glpop b{font-family:'Amiri',serif}.glpop .ar2{font-family:'Amiri',serif}</style><script type="application/json" id="glData">{"tagut": {"w": "Tâğut", "m": "Kulun Allah’a karşı haddini aştığı her şey: Allah’ı bırakıp kendisine ibadet edilen (ve buna razı olan), uyulan veya itaat edilen.", "src": "Bu dersteki tanım (İbnü’l-Kayyim)"}, "keyfiyet": {"w": "Keyfiyet", "m": "Bir şeyin nasıl olduğu, nasıl yapıldığı."}, "batil": {"w": "Bâtıl", "m": "Geçersiz, boş; haktan uzak olan."}, "itikad": {"w": "İtikad", "m": "Kalbin bir şeye kesin olarak inanması; kalbe yerleşen ve sarsılmayan inanç.", "src": "Bu dersteki tanım"}, "mutmain": {"w": "Mutmain", "m": "Kalbi yatışmış, emin ve huzurlu."}, "vasif": {"w": "Vasıf", "m": "Özellik. Suyun üç vasfı: kokusu, tadı ve rengi."}, "fikih": {"w": "Fıkıh", "m": "Sözlükte «anlamak». Dinde: amelle ilgili şer’î hükümleri ayrıntılı delilleriyle bilmek.", "src": "Bu dersteki tanım"}, "istilah": {"w": "Istılah", "m": "Bir ilmin kendi içinde kullandığı özel anlam (terim anlamı). «Istılahta» = dinî terim olarak."}, "mabud": {"w": "Mabud", "m": "İbadet edilen."}, "nefy": {"w": "Nefy", "m": "Reddetmek, olumsuzlamak. «Lâ ilâhe» (hiçbir ilah yoktur) kısmı nefydir.", "src": "Bu dersteki tanım"}, "isbat": {"w": "İsbat", "m": "Kabul edip ortaya koymak. «illallah» (ancak Allah) kısmı isbattır.", "src": "Bu dersteki tanım"}, "beri": {"w": "Beri olmak", "m": "Uzak olmak, ilgisini kesmek."}, "tugyan": {"w": "Tuğyan", "m": "Haddi aşmak, taşkınlık."}, "gaip": {"w": "Gaip", "m": "Orada bulunmayan, uzakta olan."}, "medet": {"w": "Medet istemek", "m": "Sıkıntı anında yardım istemek."}, "aza": {"w": "Azalar", "m": "Beden organları: el, dil, ayak gibi."}, "bugz": {"w": "Buğz", "m": "Sevmemek, hoşlanmamak; sevginin zıddı.", "src": "Bu dersteki tanım"}, "kerahiyet": {"w": "Kerâhiyet", "m": "Hoşlanmamak."}, "gayb": {"w": "Gayb", "m": "İnsanların göremediği ve bilemediği şeyler; onları ancak Allah bilir."}, "meveddet": {"w": "Meveddet", "m": "Kalpten sevgi ve dostluk bağı."}, "fisk": {"w": "Fısk", "m": "Allah’ın emrinin dışına çıkmak; büyük günah işlemek."}, "haslet": {"w": "Haslet", "m": "Güzel huy, özellik."}, "munker": {"w": "Münker", "m": "Dinin kötü saydığı ve yasakladığı iş."}, "vacip": {"w": "Vacip", "m": "Yapılması zorunlu olan."}, "muvahhid": {"w": "Muvahhid", "m": "Allah’ı birleyen, ibadeti yalnız O’na yapan kimse."}}</script><script>(function(){var G=JSON.parse(document.getElementById('glData').textContent),pop=null,cur=null;
+function close(){if(pop)pop.remove();pop=null;if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false')}cur=null}
+document.addEventListener('click',function(e){var b=e.target.closest('.gl');if(!b){if(!e.target.closest('.glpop'))close();return}
+if(cur===b){close();return}close();var g=G[b.dataset.k];if(!g)return;cur=b;b.classList.add('on');b.setAttribute('aria-expanded','true');
+pop=document.createElement('div');pop.className='glpop';pop.setAttribute('role','status');
+var t=document.createElement('b');t.textContent=g.w;pop.appendChild(t);pop.appendChild(document.createTextNode(g.m));
+if(g.ar){var a=document.createElement('span');a.className='ar2';a.lang='ar';a.textContent=g.ar;pop.appendChild(a)}
+if(g.src){var sm=document.createElement('small');sm.textContent=g.src;pop.appendChild(sm)}document.body.appendChild(pop);
+var r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);pop.style.maxWidth=w+'px';
+var x=r.left+r.width/2-pop.offsetWidth/2+scrollX;x=Math.max(12+scrollX,Math.min(x,innerWidth-pop.offsetWidth-12+scrollX));
+pop.style.left=x+'px';var h=pop.offsetHeight,y=r.bottom+8;if(y+h>innerHeight-8&&r.top-h-8>8)y=r.top-h-8;pop.style.top=(y+scrollY)+'px'});
+addEventListener('keydown',function(e){if(e.key==='Escape')close()});addEventListener('resize',close)})();</script><script>(function(){function c(){if(document.querySelector(".glpop"))document.body.click()}addEventListener("scroll",c,true);addEventListener("click",function(e){var t=e.target;if(t===document.body||(t.closest&&(t.closest(".gl")||t.closest(".glpop"))))return;c()},true)})()</script>
+<script id="langSwap">(function(){var K='wt.lang',d=document.documentElement;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang[hreflang]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{sessionStorage.setItem(K,a.getAttribute('hreflang'))}catch(x){}location.replace(a.href)});
+function back(e){if(window.__langGo)return;var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(e&&e.persisted)&&!(n&&n.type==='back_forward'))return;var w;try{w=sessionStorage.getItem(K)}catch(x){return}if(!w||w===d.lang)return;var a=document.querySelector('a.lang[hreflang="'+w+'"]');if(a&&a.href){d.classList.add('lgo');setTimeout(function(){d.classList.remove('lgo')},5000);location.replace(a.href)}}
+back();addEventListener('pageshow',function(e){if(e.persisted){d.classList.remove('lgo');back(e)}})})();</script>
 </body>
 </html>

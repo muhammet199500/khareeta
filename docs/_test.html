@@ -1,40 +1,46 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl" translate="no">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>وتواصوا بالحق · مغلقة مؤقتًا</title>
-<link rel="icon" href="/media/icon-192.png">
-<link rel="stylesheet" href="/assets/fonts.css">
-<style>
-html,body{margin:0;height:100%}
-body{display:grid;place-items:center;background:radial-gradient(520px 320px at 80% 10%,rgba(217,178,106,.14),transparent 70%),radial-gradient(rgba(217,178,106,.18) 1px,transparent 1.4px) 0 0/22px 22px,#0F2E2A;color:#F7F3EA;font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;text-align:center}
-main{padding:40px 24px;max-width:520px}
-img{width:120px;height:120px;object-fit:contain}
-h1{margin:18px 0 0;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:30px;line-height:1.5;color:#D9B26A}
-p{margin:10px 0 0;font-size:17px;line-height:1.9;color:#DCE6E1}
-.sep{display:flex;align-items:center;gap:8px;width:60%;margin:28px auto}
-.sep span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(217,178,106,.6),transparent)}
-.sep i{width:5px;height:5px;border-radius:3px;background:#D9B26A}
-.tr h2{margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:24px;color:#D9B26A}
-.tr p{font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif;font-size:16px}
-</style>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>تجربة الإشعار</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5F4EF;color:#4A5257;font-family:'Noto Sans Arabic',Tahoma,sans-serif}
+main{width:100%;max-width:420px;padding:28px 22px;box-sizing:border-box}h1{color:#14181A;font-size:24px;margin:0 0 6px}p{line-height:1.8;margin:0 0 14px}
+input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border-radius:3px;border:1px solid #CFCCC2;background:#FFFFFF;color:#14181A;margin-bottom:14px}
+button{font:inherit;font-size:17px;font-weight:600;background:#1E4A37;color:#FFFFFF;border:0;border-radius:3px;padding:12px 28px;cursor:pointer;width:100%}button:disabled{opacity:.5}
+#msg{min-height:3em;margin-top:16px;color:#1E4A37}#st{font-size:15px;opacity:.85}</style></head>
+<body><main><h1>تجربة الإشعار</h1><p id="st"></p>
+<input id="sec" type="password" autocomplete="off" placeholder="كلمة السر" aria-label="كلمة السر">
+<button id="go" type="button">أرسل لي إشعارًا تجريبيًا</button><p id="msg" role="status"></p></main>
 <script>
-/* إغلاق مؤقت: يُزال أي نسخة محفوظة من الموقع في جهاز الزائر، فتظهر هذه الرسالة فورًا */
-try{if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})})}if(window.caches){caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}}catch(e){}
-</script>
-</head>
-<body>
-<main>
-<img src="/media/logo.webp" alt="وتواصوا بالحق">
-<h1>المنصة مغلقة مؤقتًا</h1>
-<p>نعمل على تحديثها، ونعود قريبًا بإذن الله.</p>
-<div class="sep" aria-hidden="true"><span></span><i></i><span></span></div>
-<div class="tr" lang="tr" dir="ltr">
-<h2>Platform geçici olarak kapalıdır</h2>
-<p>Güncelleme üzerinde çalışıyoruz; inşallah yakında geri döneceğiz.</p>
-</div>
-</main>
-</body>
-</html>
+(function () {
+  var API = 'https://khareeta.wtawasaw.workers.dev', IDKEY = 'wt.remind.id', SETTINGS = new URL('__wt_settings.json', location.href).href;
+  var $ = function (i) { return document.getElementById(i); };
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  function myId() { try { return JSON.parse(localStorage.getItem(IDKEY)); } catch (e) { return null; } }
+  function state() {
+    var ok = 'Notification' in window && Notification.permission === 'granted' && myId();
+    $('st').textContent = ok ? 'هذا الجهاز مشترك في التذكير، ويمكن تجربته.' : 'هذا الجهاز غير مشترك بعد. افتح صفحة الواجبات وفعّل التذكير ووافق على الإذن، ثم ارجع هنا.';
+    return !!ok;
+  }
+  async function mark(on) {
+    var c = await caches.open('wt-settings'), r = await c.match(SETTINGS), v = r ? await r.json() : {};
+    if (on) v.test = Date.now(); else delete v.test;
+    await c.put(SETTINGS, new Response(JSON.stringify(v), { headers: { 'Content-Type': 'application/json' } }));
+  }
+  state();
+  $('go').addEventListener('click', async function () {
+    var msg = $('msg'), btn = $('go'); msg.textContent = '';
+    if (!state()) { msg.textContent = 'فعّل التذكير أولًا من صفحة الواجبات.'; return; }
+    if (!$('sec').value) { msg.textContent = 'اكتب كلمة السر.'; return; }
+    btn.disabled = true; msg.textContent = 'جارٍ الإرسال…'; var sent = false;
+    try {
+      await navigator.serviceWorker.ready; await mark(true);
+      var r = await fetch(API + '/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: myId(), secret: $('sec').value }) });
+      var d = await r.json().catch(function () { return {}; });
+      if (r.ok) { sent = true; msg.textContent = 'أُرسل. انتظر بضع ثوانٍ ثم انظر إلى الشاشة المنسدلة.'; }
+      else {
+        msg.textContent = r.status === 403 ? 'كلمة السر غير صحيحة.' : r.status === 503 ? 'لم تُضبط كلمة السر في Cloudflare بعد.' : r.status === 410 || r.status === 404 ? 'اشتراك هذا الجهاز انتهى. أوقف التذكير ثم فعّله من جديد في صفحة الواجبات.' : 'تعذّر الإرسال (' + r.status + ').';
+      }
+    } catch (e) { msg.textContent = 'تعذّر الاتصال. تحقق من الإنترنت.'; }
+    if (!sent) { try { await mark(false); } catch (x) {} }
+    btn.disabled = false;
+  });
+})();
+</script></body></html>
