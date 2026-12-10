@@ -1916,6 +1916,8 @@ def write_app_files():
     files.sort()
     # كل ملف ببصمة محتواه: النشر الجديد لا يُنزِّل على أجهزة الطلاب إلا ما تغيّر فعلًا
     rev = {rel: hashlib.sha256(open(os.path.join(OUT, rel), 'rb').read()).hexdigest()[:10] for rel in files}
+    bad = [f for f in rev if re.search(r'[#?%\s]', f)]
+    if bad: raise SystemExit('أسماء ملفات لا تصلح للحفظ دون إنترنت: ' + ', '.join(bad[:5]))
     h = hashlib.sha1(json.dumps(rev, sort_keys=True).encode())
     # الهيكل الصغير الذي يُحفظ عند التثبيت؛ وبقية المكتبة تُحفظ عند فتحها، ثم بهدوء في الخلفية بلغة الطالب
     core = [f for f in ('index.html', 'tr/index.html', 'tasks.json', 'assets/site.css', 'assets/site.js', 'assets/fonts.css',

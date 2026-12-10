@@ -12,7 +12,7 @@
    - hadith encyclopedia data (large, versioned file names) is kept across publishes and downloaded only when the
      encyclopedia is opened.
    Videos are never saved (too large). */
-const VERSION = '9ac2418f4e9a';
+const VERSION = '551c80bf61bb';
 const REV = {
 "assets/arch.svg": "b4ecf97255",
 "assets/deck-ar.css": "b4d10d4cb9",
@@ -76,7 +76,7 @@ const REV = {
 "assets/lessons/c-2.jpg": "9c2af98bb5",
 "assets/lessons/c-3.jpg": "3ca0545d6d",
 "assets/site.css": "e7b5567a43",
-"assets/site.js": "2e901544cf",
+"assets/site.js": "5833a1651a",
 "assets/slides.css": "bdec2bb192",
 "assets/slides.js": "5d783656b3",
 "assets/summary.css": "527c4a2f1c",
@@ -251,7 +251,7 @@ const REV = {
 };
 const CORE = ["index.html", "tr/index.html", "tasks.json", "assets/site.css", "assets/site.js", "assets/fonts.css", "media/logo-160.webp", "media/icon-192.png", "manifest.webmanifest", "tr/manifest.webmanifest"];
 const DATA = ["hadith/hadith-ar-more.v1.8.0.json", "hadith/hadith-ar.v1.8.0.json", "hadith/hadith-cats.v20261209.1833.json", "hadith/hadith-tr-more.v1.71.0.json", "hadith/hadith-tr.v1.71.0.json"];
-const FILES = 'wt-files', DATAC = 'wt-data', CACHE = FILES;
+const FILES = 'wt-files', DATAC = 'wt-data';
 const SCOPE = self.registration.scope, SCOPE_PATH = new URL(SCOPE).pathname;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function rel(url) {
@@ -267,19 +267,31 @@ async function fingerprint(buf) {
   return Array.from(h.slice(0, 5), b => b.toString(16).padStart(2, '0')).join('');
 }
 /* save a copy only when its content is exactly this publish's version (a CDN can still serve the old file
-   for a few minutes after a publish: such a copy is used, but not saved) */
+   for a few minutes after a publish: such a copy is used, but not saved). If the content still differs 45 minutes
+   after this version was first seen (something on the way changes the files), it is saved anyway, so offline use
+   never stops working. Returns 'ok', 'mismatch' or 'error'. */
+const META = () => SCOPE + '__sw_meta.json';
+async function since() {
+  try {
+    const d = await caches.open(DATAC), r = await d.match(META()), m = r ? await r.json() : null;
+    if (m && m.version === VERSION) return m.since;
+    await d.put(META(), new Response(JSON.stringify({ version: VERSION, since: Date.now() }), { headers: { 'Content-Type': 'application/json' } }));
+  } catch (e) {}
+  return Date.now();
+}
 async function keep(c, p, res) {
   try {
-    if (!res || !res.ok || res.type !== 'basic' || !REV[p]) return;
+    if (!res || !res.ok || res.type !== 'basic' || !REV[p]) return 'error';
     const buf = await res.clone().arrayBuffer();
-    if (await fingerprint(buf) !== REV[p]) return;
+    if (await fingerprint(buf) !== REV[p] && Date.now() - await since() < 45 * 60000) return 'mismatch';
     const h = new Headers(); const ct = res.headers.get('Content-Type'); if (ct) h.set('Content-Type', ct);
     await c.put(key(p), new Response(buf, { status: 200, headers: h }));
-  } catch (e) {}
+    return 'ok';
+  } catch (e) { return 'error'; }
 }
 async function ensure(c, p) {
-  if (await c.match(key(p))) return;
-  try { await keep(c, p, await fetch(SCOPE + p, { cache: 'no-cache', priority: 'low' })); } catch (e) {}
+  if (await c.match(key(p))) return 'ok';
+  try { return await keep(c, p, await fetch(SCOPE + p, { cache: 'no-cache', priority: 'low' })); } catch (e) { return 'error'; }
 }
 
 self.addEventListener('install', e => {
@@ -293,12 +305,18 @@ self.addEventListener('install', e => {
         try {
           const u = new URL(req.url), p = rel(u); if (!p) continue;
           const res = await old.match(req);
-          if (p.startsWith('hadith/') && DATA.includes(p)) { await (await caches.open(DATAC)).put(SCOPE + p, res); continue; }
+          if (p.startsWith('hadith/') && (DATA.includes(p) || p === 'hadith/manifest.json')) { await (await caches.open(DATAC)).put(SCOPE + p, res); continue; }
           if (REV[p] && !(await c.match(key(p)))) await keep(c, p, res);
         } catch (err) {}
       }
     }
-    for (let i = 0; i < CORE.length; i += 4) await Promise.all(CORE.slice(i, i + 4).map(p => ensure(c, p)));
+    await since();
+    const got = [];
+    for (let i = 0; i < CORE.length; i += 4) got.push(...await Promise.all(CORE.slice(i, i + 4).map(p => ensure(c, p))));
+    // a CDN still serving the previous publish (the first minutes after a publish): the install waits for it — it fails,
+    // the browser retries later, and the previous version keeps serving meanwhile. After 45 minutes keep() saves the
+    // copy anyway, so this can never block forever. A network or storage error does not block the install.
+    if (got.includes('mismatch')) throw new Error('the server still has the previous publish');
     await self.skipWaiting();
   })());
 });
@@ -316,23 +334,30 @@ self.addEventListener('activate', e => {
     const d = await caches.open(DATAC);
     for (const req of await d.keys()) {
       const p = rel(new URL(req.url));
-      if (p && p !== 'hadith/manifest.json' && !DATA.includes(p)) await d.delete(req);
+      if (p && p !== 'hadith/manifest.json' && p !== '__sw_meta.json' && !DATA.includes(p)) await d.delete(req);
     }
+    // a saved encyclopedia list that names data files no longer kept is dropped (it is fetched again next time)
+    try {
+      const m = await d.match(SCOPE + 'hadith/manifest.json');
+      if (m) { const names = (await m.text()).match(/hadith-[^"\\/]+?\.json/g) || [];
+        if (names.some(n => !DATA.includes('hadith/' + n))) await d.delete(SCOPE + 'hadith/manifest.json'); }
+    } catch (err) {}
     await self.clients.claim();
   })());
 });
 
 /* the rest of the library, saved quietly in the background (asked for by a page a few seconds after it loads) */
-let warming = false, quietUntil = 0;
+let warming = false, quietUntil = 0, busy = 0;      // busy: the student's own requests still loading
 async function warm(lang) {
   if (warming) return; warming = true;
   try {
     const c = await caches.open(FILES);
     const mine = p => lang === 'tr' ? (p.startsWith('tr/') || !/\.html$/.test(p)) : !p.startsWith('tr/');
-    const list = Object.keys(REV).filter(mine).sort((a, b) => (/\.html$/.test(b) - /\.html$/.test(a)));
+    const rank = p => /\.html$/.test(p) ? 0 : /\.woff2$/.test(p) ? 2 : 1;   // pages first, fonts last
+    const list = Object.keys(REV).filter(mine).sort((a, b) => rank(a) - rank(b));
     for (const p of list) {
       if (await c.match(key(p))) continue;
-      while (Date.now() < quietUntil) await sleep(800);
+      while (Date.now() < quietUntil || busy > 0) await sleep(800);
       await ensure(c, p);
       await sleep(120);
     }
@@ -354,15 +379,24 @@ self.addEventListener('fetch', e => {
   const nav = req.mode === 'navigate';
   if (nav) quietUntil = Date.now() + 4000;              // the background saving steps aside while a page opens
   const p = rel(url);
+  busy++; const done = () => { busy = Math.max(0, busy - 1); };
+  const respond = r => { Promise.resolve(r).then(done, done); e.respondWith(r); };
 
   // hadith encyclopedia data: versioned file names, kept across publishes, saved copy first
   if (p && p.startsWith('hadith/')) {
+    quietUntil = Math.max(quietUntil, Date.now() + 20000);   // large download for the student: the background saving waits
     if (p === 'hadith/manifest.json') {
-      e.respondWith(fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(DATAC).then(d => d.put(SCOPE + p, copy)); } return res; })
-        .catch(() => caches.open(DATAC).then(d => d.match(SCOPE + p)).then(hit => hit || Response.error())));
+      const savedM = () => caches.open(DATAC).then(d => d.match(SCOPE + p));
+      const net = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(DATAC).then(d => d.put(SCOPE + p, copy))); } return res; });
+      e.waitUntil(net.catch(() => {}));
+      respond(new Promise(resolve => {
+        let done = false; const finish = r => { if (!done) { done = true; resolve(r); } };
+        const timer = setTimeout(() => savedM().then(hit => { if (hit) finish(hit); }).catch(() => {}), WAIT);
+        net.then(r => { clearTimeout(timer); finish(r); }, () => { clearTimeout(timer); savedM().then(hit => finish(hit || Response.error()), () => finish(Response.error())); });
+      }));
       return;
     }
-    e.respondWith(caches.open(DATAC).then(d => d.match(SCOPE + p).then(hit => hit || fetch(req).then(res => {
+    respond(caches.open(DATAC).then(d => d.match(SCOPE + p).then(hit => hit || fetch(req).then(res => {
       if (res.ok && res.type === 'basic' && DATA.includes(p)) { const copy = res.clone(); e.waitUntil(d.put(SCOPE + p, copy)); }
       return res;
     }))));
@@ -372,11 +406,14 @@ self.addEventListener('fetch', e => {
   const known = p && REV[p];
   const saved = () => known ? caches.open(FILES).then(c => c.match(key(p))) : Promise.resolve(null);
   const fallback = () => saved().catch(() => null)
-    .then(hit => hit || (nav ? caches.open(FILES).then(c => c.match(key(/^tr\//.test(p || '') ? 'tr/index.html' : 'index.html'))) : null))
-    .catch(() => null)
     .then(hit => hit || (nav ? offlinePage(url) : Response.error()));
-  const fromNetwork = () => fetch(req).then(res => {
-    if (known) e.waitUntil(caches.open(FILES).then(c => keep(c, p, res.clone())));
+  // known files are checked with the server (an ETag makes it cheap), never taken from the browser's own HTTP cache,
+  // which could still hold the previous publish for up to ten minutes
+  const netFetch = () => !known ? fetch(req)
+    : nav ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
+    : fetch(new Request(req, { cache: 'no-cache' }));
+  const fromNetwork = () => netFetch().then(res => {
+    if (known) { const copy = res.clone(); e.waitUntil(caches.open(FILES).then(c => keep(c, p, copy))); }   // clone now: the body goes to the page
     // a page reached through a redirect cannot be handed back as is: the browser would show an error
     if (nav && res.redirected) return res.blob().then(b => new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers }));
     return res;
@@ -394,9 +431,16 @@ self.addEventListener('fetch', e => {
     });
   };
   const fresh = req.cache === 'no-cache' || req.cache === 'no-store' || req.cache === 'reload';
-  if (fresh || !known) { e.respondWith(viaNetwork()); return; }
+  if (!known && /\.(png|jpe?g|webp|svg|ico|woff2)$/i.test(url.pathname)) {
+    respond(caches.open(FILES).then(c => c.match(url.origin + url.pathname).then(hit => hit || fetch(req).then(res => {
+      if (res.ok && res.type === 'basic') { const copy = res.clone(); e.waitUntil(c.put(url.origin + url.pathname, copy)); }
+      return res;
+    }))));
+    return;
+  }
+  if (fresh || !known) { respond(viaNetwork()); return; }
   // the saved copy of this publish is shown at once; anything not saved yet comes from the network and is saved
-  e.respondWith(saved().catch(() => null).then(hit => hit || viaNetwork()));
+  respond(saved().catch(() => null).then(hit => hit || viaNetwork()));
 });
 const WAIT = 2500;
 
@@ -412,7 +456,7 @@ function offlinePage(url) {
 @media (prefers-color-scheme:dark){body{background:#0F1312;color:#B9C0BC}h1{color:#ECEAE4}button{background:#7FAF94;color:#0F1312}a{color:#7FAF94}}
 main{padding:32px 24px;max-width:420px}img{width:120px;height:auto;margin-bottom:12px}h1{color:#14181A;font-size:24px;margin:0 0 10px}p{font-size:17px;line-height:1.7;margin:0 0 26px}
 button{font:inherit;font-size:17px;font-weight:600;background:#1E4A37;color:#FFFFFF;border:0;border-radius:3px;padding:12px 30px;cursor:pointer}a{display:block;margin-top:18px;color:#1E4A37;font-size:15px}</style></head>
-<body><main><img src="${self.registration.scope}media/logo.webp" alt=""><h1>${t.h}</h1><p>${t.p}</p><button onclick="location.reload()">${t.b}</button><a href="${root}index.html">${t.home}</a></main></body></html>`;
+<body><main><img src="${self.registration.scope}media/logo-160.webp" alt=""><h1>${t.h}</h1><p>${t.p}</p><button onclick="location.reload()">${t.b}</button><a href="${root}index.html">${t.home}</a></main></body></html>`;
   return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
