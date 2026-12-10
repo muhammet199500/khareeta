@@ -11,6 +11,8 @@ from docqa_tr import DOCQA_TR
 from summaries import SUM
 from sharh import SHARH, GLOSS, GLOSS_TR_SRC, BOOK
 import sozluk, gate
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
+import check_private
 import io, segno
 SITE = 'https://tevhidim.com/'
 
@@ -394,10 +396,6 @@ def published(lang, n):
 def sections_count(lang, n):
     return ar_count(n, 'قسم واحد', 'قسمان', 'أقسام', 'قسمًا') if lang == 'ar' else f'{n} bölüm'
 
-FONTS = {
- 'ar': 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400..700&family=Reem+Kufi:wght@400..700&display=swap',
- 'tr': 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:wght@500..700&family=Source+Sans+3:wght@400..700&display=swap',
-}
 ORN = ''  # backgrounds of .hero/.phead are drawn in CSS (glow + fine dots)
 I = {
  'text': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 11h5"/></svg>',
@@ -411,8 +409,8 @@ I = {
 }
 
 # ------------------------------------------------------------------ helpers
-PRELOAD = {'ar': ['noto-naskh-arabic-arabic-wght-normal.woff2', 'reem-kufi-arabic-wght-normal.woff2'],
-           'tr': ['source-sans-3-latin-wght-normal.woff2', 'eb-garamond-latin-wght-normal.woff2']}
+PRELOAD = {'ar': ['noto-sans-arabic-arabic-wght-normal.woff2', 'markazi-text-arabic-wght-normal.woff2'],
+           'tr': ['ibm-plex-sans-arabic-latin-400-normal.woff2', 'source-serif-4-latin-wght-normal.woff2']}
 def preload(lang, u):
     return '\n'.join(f'<link rel="preload" href="{u}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in PRELOAD[lang])
 
@@ -463,7 +461,7 @@ def head(lang, title, depth, desc='', extra='', image=None):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc or S[lang]['lead'])}">
 {og_tags(lang, title, desc or S[lang]['lead'], image)}
-<meta name="theme-color" content="#0F2E2A">
+<meta name="theme-color" content="#F5F4EF">
 {app_tags(lang, u)}
 <link rel="icon" href="{u}media/logo.webp" type="image/webp">
 <link rel="apple-touch-icon" href="{u}media/apple-touch-icon.png">
@@ -479,10 +477,11 @@ def bar(lang, depth, other):
     """other: href to the same page in the other language (relative to this page)."""
     s, u = S[lang], up(depth)
     olang = 'tr' if lang == 'ar' else 'ar'
-    olabel = 'Türkçe' if lang == 'ar' else 'العربية'
+    olabel = 'TR' if lang == 'ar' else 'AR'   # زر مختصر؛ الاسم الكامل في aria-label
+    olong = 'Türkçe sürüm' if lang == 'ar' else 'النسخة العربية'
     return f'''<header class="bar"><div class="wrap">
   <a class="brand" href="{home_of(lang, depth)}"><img src="{root_up(lang, depth)}media/logo.webp" alt="{E(s['brand'])}"><span>{E(s['brand'])}</span></a>
-  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}">{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series">{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth)}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}">{olabel}</a></nav>
+  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}">{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series">{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth)}{hadith_link(lang, depth)}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}" aria-label="{olong}" title="{olong}">{olabel}</a></nav>
 </div></header>
 '''
 
@@ -490,7 +489,14 @@ TASK_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 
 def tasks_link(lang, depth):
     if not HAS_TASKS: return ''
-    return f'<a class="tasks-nav" href="{home_of(lang, depth)[:-len("index.html")]}tasks.html">{TASK_I}{E(TS[lang]["nav"])}</a>'
+    lb = E(TS[lang]['nav'])
+    return f'<a class="tasks-nav" href="{home_of(lang, depth)[:-len("index.html")]}tasks.html" aria-label="{lb}" title="{lb}">{TASK_I}<span class="nvt">{lb}</span></a>'
+
+HAD_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>'
+
+def hadith_link(lang, depth):
+    lb = E(HAD[lang]['nav'])
+    return f'<a class="tasks-nav had-nav" href="{home_of(lang, depth)[:-len("index.html")]}hadith.html" aria-label="{lb}" title="{lb}">{HAD_I}<span class="nvt">{lb}</span></a>'
 
 def root_up(lang, depth):
     return up(depth)
@@ -539,13 +545,13 @@ def done_btn(lang, n, k, cls='donebtn'):
     return f'<button class="{cls}" type="button" data-done="{n}:{k}" data-off="{E(off)}" data-on="{E(on)}" title="{E(s["doneUndo"])}" aria-pressed="false">{E(off)}</button>'
 
 LISTEN_CSS = """<style>
-.listen{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.listen{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 18px}
 .listen h2{font-family:var(--uf);font-size:17px;margin:0 0 2px;color:var(--ink)}
 .listen p{font-family:var(--uf);font-size:14px;color:var(--muted);margin:0 0 10px}
 .listen audio{width:100%;display:block}
 .listen .sp{display:flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--uf);font-size:14px;color:var(--muted);flex-wrap:wrap}
-.listen .sp button{min-height:36px;min-width:52px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
-.listen .sp button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.listen .sp button{min-height:36px;min-width:52px;border-radius:3px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.listen .sp button[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
 </style>"""
 LISTEN_JS = """<script>(function(){var b=document.querySelector('.listen');if(!b)return;var a=b.querySelector('audio');
 b.querySelectorAll('.sp button').forEach(function(x){x.addEventListener('click',function(){a.playbackRate=+x.dataset.r;
@@ -566,13 +572,13 @@ def listen_box(lang, L, P):
 SPEAK_LESSONS = {'l2'}
 SPEAK_CSS = """<style>
 .spk .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.spk .pp{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:30px;border:0;background:var(--ink);color:var(--card);font:600 16px var(--uf);cursor:pointer}
+.spk .pp{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:3px;border:0;background:var(--primary);color:var(--on-primary);font:600 16px var(--uf);cursor:pointer}
 .spk .pp svg{width:18px;height:18px}.spk .pp .i2{display:none}.spk .pp[aria-pressed=true] .i1{display:none}.spk .pp[aria-pressed=true] .i2{display:inline}
 .spk .pp:disabled{opacity:.5;cursor:default}
-.spk .msg{margin:10px 0 0;color:#9a3b2f;font-weight:600}
-.spk-fab{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(-50%);z-index:50;display:none;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:30px;border:0;background:var(--ink);color:var(--card);font:600 16px var(--uf);box-shadow:0 8px 24px rgba(15,46,42,.35);cursor:pointer}
+.spk .msg{margin:10px 0 0;color:var(--rubric);font-weight:600}
+.spk-fab{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(-50%);z-index:50;display:none;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:3px;border:0;background:var(--primary);color:var(--on-primary);font:600 16px var(--uf);box-shadow:0 8px 24px rgba(20,24,26,.25);cursor:pointer}
 html[dir=rtl] .spk-fab{transform:translateX(50%)}.spk-fab svg{width:18px;height:18px}.spk-fab.on{display:inline-flex}
-.spk-on{background:rgba(217,178,106,.26);border-radius:8px;box-shadow:0 0 0 6px rgba(217,178,106,.26);transition:background .2s}
+.spk-on{background:var(--primary-soft);border-radius:3px;box-shadow:0 0 0 6px var(--primary-soft);transition:background .2s}
 </style>"""
 SPEAK_JS = r"""<script>(function(){var B=document.querySelector('.spk');if(!B)return;
 var S=window.speechSynthesis,LG=B.dataset.lang,TAG=LG==='ar'?'ar-SA':'tr-TR',msg=B.querySelector('.msg'),pb=B.querySelector('.pp'),lb=pb.querySelector('.lb');
@@ -826,13 +832,30 @@ def qa_cards(lang, items, start=1):
     return '\n'.join(out)
 
 # ------------------------------------------------------------------ pages
+SER_C = {  # لون كل سلسلة (من لوحة ألوان السلاسل): (فاتح، داكن، لون الزر، تظليل خفيف)
+ 'la-ilaha': ('#2F4A35', '#9CC7A8', '#1F3D2F', '#E6EFE8'), 'tawhid': ('#244A52', '#8EC0C8', '#1D3C43', '#E3EEF0'),
+ 'usul-thalatha': ('#7A3E26', '#E0A486', '#5E2F1C', '#F6E7DF'), 'fiqh-muyassar': ('#6B4A1A', '#D8BE86', '#43331F', '#F6EFE0'),
+ 'riyad': ('#5A3B26', '#D3AE8C', '#4A3020', '#F3E9E0'), 'kabair': ('#5A1A26', '#E09AA6', '#4A1520', '#F5E3E6'), 'wajeez': ('#24305A', '#A7B5E3', '#1D2749', '#E5E8F3'),
+}
+LSER = {
+ 'ar': dict(go0='ابدأ', go1='تابع', go2='راجع', hint0='ابدأ من الدرس الأول', hint1='أتممتَ {k} من {m} دروس', hint2='أتممتَ كل الدروس المنشورة',
+            meta='{a} · {b}', secs='أقسام السلسلة', pts='نقاط القسم', lessons='دروس القسم', lessonsS='افتح الدرس، أو ادخل مباشرة إلى إحدى أدواته.', back='رجوع',
+            path='دروسك في هذه السلسلة'),
+ 'tr': dict(go0='Başla', go1='Devam', go2='Gözden geçir', hint0='İlk dersten başlayın', hint1='{m} dersten {k} tanesini bitirdiniz', hint2='Yayımlanan bütün dersleri bitirdiniz',
+            meta='{a} · {b}', secs='Serinin bölümleri', pts='Bölümün hususları', lessons='Bölümün dersleri', lessonsS='Dersi açın ya da araçlarından birine doğrudan geçin.', back='Geri',
+            path='Bu seridekş dersleriniz'),
+}
+LSER['tr']['path'] = 'Bu serideki dersleriniz'
+
 def page_series(lang, X=None):
-    """page of a live series: its sections, then the section that has lessons, with its lessons"""
+    """صفحة سلسلة منشورة بالهوية الجديدة: غلاف السلسلة بلونها، شريط دروسها، الأقسام، ثم دروس القسم بأغلفتها"""
     X = X or MAIN; PAGE = X['page']; SEC = next(sec for sec in X['sections'] if sec['lessons']); LS = SEC['lessons']
-    s = S[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth); sx = SECT[SEC['key']][lang]
+    s = S[lang]; y = LSER[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth); sx = SECT[SEC['key']][lang]
     other = f'tr/{PAGE}' if lang == 'ar' else f'../{PAGE}'
     lb = LIB[lang]
-    latest = [L for L in LS if L['live']][-1]
+    acc, accD, btn, tint = SER_C.get(X['slug'], SER_C['la-ilaha'])
+    live = [L for L in LS if L['live']]
+    desc = lambda L: L['descAr'] if lang == 'ar' else L['descTr']
     pts = []
     for i, p in enumerate(sx['points']):
         L = LS[i]
@@ -846,65 +869,64 @@ def page_series(lang, X=None):
         n = DIG(lang, L['num'])
         if L['live']:
             b = f'{L["slug"]}/'
-            chips = []
-            chips.append((I['text'], s['chipText'], f'{b}text.html'))
-            chips += [(I['slides'], s['chipSlides'], f'{b}slides.html'), (I['map'], s['chipMap'], f'map.html#l{L["n"]}'), (I['qa'], s['chipQA'], f'{b}qa.html'), (I['quiz'], s['chipQuiz'], f'{b}quiz.html')]
+            chips = [(I['text'], s['chipText'], f'{b}text.html'), (I['slides'], s['chipSlides'], f'{b}slides.html'), (I['map'], s['chipMap'], f'map.html#l{L["n"]}'),
+                     (I['qa'], s['chipQA'], f'{b}qa.html'), (I['quiz'], s['chipQuiz'], f'{b}quiz.html')]
             if (L['n'], lang) in SUM: chips.append((I['sum'], s['chipSum'], f'{b}summary.html'))
             ch = ''.join(f'<a class="chip" href="{h}">{ic}{E(t)}</a>' for ic, t, h in chips)
-            rows.append(f'''<li class="lrow live"><span class="n">{n}</span><div><h3><a href="{b}index.html">{E(L[lang])}</a></h3><p>{E(L["descAr"] if lang == "ar" else L["descTr"])}</p><div class="chips">{ch}</div><p class="lprog" data-lesson="{L['n']}" hidden></p></div><a class="pill" href="{b}index.html">{E(s["open"])}</a></li>''')
+            rows.append(f'<li class="lrow live"><a class="lth" href="{b}index.html" tabindex="-1" aria-hidden="true">{hx_lcover(L, lang, u)}</a><div class="lb"><p class="no">{E(s["lesson"])} {n}</p>'
+                        f'<h3><a href="{b}index.html">{E(L[lang])}</a></h3><p class="ds">{E(desc(L))}</p><div class="chips">{ch}</div><p class="lprog" data-lesson="{L["n"]}" hidden></p></div>'
+                        f'<a class="pill" href="{b}index.html">{E(s["open"])}</a></li>')
         else:
-            rows.append(f'''<li class="lrow"><span class="n">{n}</span><div><h3>{E(L[lang])}</h3><p>{E(s["lesson"])} {n}</p></div><span class="pill">{E(s["soon"])}</span></li>''')
-    b = f'{latest["slug"]}/'
-    meal = f'<p class="meal">{E(latest["verseTr"])}</p>' if lang == 'tr' else ''
+            rows.append(f'<li class="lrow"><span class="lth soonth"><b>{n}</b></span><div class="lb"><p class="no">{E(s["lesson"])} {n}</p><h3>{E(L[lang])}</h3></div><span class="pill">{E(s["soon"])}</span></li>')
     secs = []
     for sec in X['sections']:
-        ls = sec['lessons']; live = [L for L in ls if L['live']]
-        meta = f'{lessons_count(lang, len(ls))} · {published(lang, len(live))}' if ls else lb['sectionSoon']
+        ls = sec['lessons']; lv = [L for L in ls if L['live']]
+        meta = f'{lessons_count(lang, len(ls))} · {published(lang, len(lv))}' if ls else lb['sectionSoon']
         inner = f'<span class="k">{E(lb["section"])}</span><span class="t">{E(sec[lang])}</span><span class="m">{E(meta)}</span>'
-        secs.append(f'<li class="live"><a href="#{sec["key"]}">{inner}</a></li>' if live else f'<li>{inner}</li>')
+        secs.append(f'<li class="live"><a href="#{sec["key"]}">{inner}</a></li>' if lv else f'<li>{inner}</li>')
     cat = dict((c, ar if lang == 'ar' else tr) for c, ar, tr in CATS)[X['cat']]
     slead = X.get('leadAr' if lang == 'ar' else 'leadTr') or lb['sLead']
-    squote = X.get('quoteAr' if lang == 'ar' else 'quoteTr') or lb['sQuote']
-    smeal_t = (X.get('mealTr', '') if lang == 'tr' else '') if 'quoteAr' in X else lb['sQuoteMeal']
-    smeal = f'<p class="smeal">{E(smeal_t)}</p>' if smeal_t else ''
     tools2 = (tool('quiz', (QALL[lang]['btn'], QALL[lang]['btnS']), 'quiz-all.html') if X.get('quizAll') else '') + tool('qa', (CARDS[lang]['title'], CARDS[lang]['sub']), 'cards.html')
-    return head(lang, f'{X[lang]} · {s["brand"]}', depth, slead) + bar(lang, depth, other) + f'''<main id="main">
-<section class="hero">{ORN}<div class="wrap"><div class="in">
-  <div class="emblem"><img src="{u}media/logo.webp" alt="{E(s['brand'])}"></div>
-  <div><nav class="crumbs hero-crumbs" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><a href="index.html#series">{E(cat)}</a></nav><h1>{E(X[lang])}</h1><p class="lead">{E(slead)}</p>
-  <p class="quote">{squote}</p>{smeal}</div>
-</div></div></section>
-
-<section class="band"><div class="wrap">
-  <h2>{E(lb['sectionsT'])}</h2><p class="sub">{E(lb['sectionsS'])}</p>
-  <ol class="points secs">{''.join(secs)}</ol>
+    nodes = ''.join((f'<li data-lesson="{L["n"]}" data-t="{E(L[lang])}"><a href="{L["slug"]}/index.html" aria-label="{E(L[lang])}"><i></i><b>{DIG(lang, L["num"])}</b></a></li>' if L['live']
+                     else f'<li class="soon"><span><i></i><b>{DIG(lang, L["num"])}</b></span></li>') for L in LS)
+    first = live[0]
+    cov = hx_cover(X['slug'], lang, u)
+    sq_ar = X.get('quoteAr') or lb['sQuote']
+    sq_tr = X.get('quoteTr') or lb['sQuote']
+    sq_m = X.get('mealTr') or lb['sQuoteMeal']
+    sq = hx_verse(sq_tr if lang == 'tr' else sq_ar, sq_m if lang == 'tr' else '')
+    head_ = head(lang, f'{X[lang]} · {s["brand"]}', depth, slead)
+    assert head_.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
+    head_ = head_.replace('<body tabindex="-1">', f'<body tabindex="-1" class="hx hxser" style="--ser:{acc};--serD:{accD};--serB:{btn};--serT:{tint}">', 1)
+    chev = CHEV
+    return head_ + bar(lang, depth, other) + f'''<main id="main">
+<nav class="crumbs hxcr" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><a href="index.html#series">{E(cat)}</a><span class="sep">›</span><span>{E(X[lang])}</span></nav>
+<section class="hxsh1"><div class="wrap">
+  <div class="hxscv"><a class="hxback" href="index.html#series" aria-label="{E(y['back'])}">{chev}</a>{cov}</div>
+  <div class="hxstx">
+    <p class="eb">{E(cat)}</p><h1>{E(X[lang])}</h1><p class="lead">{E(slead)}</p>
+    {sq}
+    <p class="meta">{E(published(lang, len(live)) if len(live) == len(LS) else y['meta'].format(a=lessons_count(lang, len(LS)), b=published(lang, len(live))))}</p>
+    <div class="hxsj" data-h0="{E(y['hint0'])}" data-h1="{E(y['hint1'])}" data-h2="{E(y['hint2'])}" data-g0="{E(y['go0'])}" data-g1="{E(y['go1'])}" data-g2="{E(y['go2'])}"><div class="top"><h2>{E(y['path'])}</h2><p class="hint" aria-live="polite"></p></div><ol>{nodes}</ol></div>
+    <div class="acts"><a class="hxgo" href="{first['slug']}/index.html"><span>{E(y['go0'])}: {E(first[lang])}</span>{chev}</a></div>
+  </div>
 </div></section>
 
-<section class="band tight sect" id="{SEC['key']}"><div class="wrap">
+<section class="hxsc"><div class="wrap">
+  <h2>{E(lb['sectionsT'])}</h2><p class="sub">{E(lb['sectionsS'])}</p>
+  <ol class="hxsecs">{''.join(secs)}</ol>
+</div></section>
+
+<section class="hxsl" id="{SEC['key']}"><div class="wrap">
   <div class="secthead"><p class="eb">{E(lb['section'])}</p><h2>{E(sx['short'])}</h2><p class="sub">{E(sx['lead'])}</p>
   <p class="squote">{E(sx['quote'])}<small>{E(sx['quoteRef'])}</small></p></div>
-  <h3 class="h3s">{E(sx['pointsT'])}</h3><p class="sub">{E(sx['pointsS'])}</p>
-  <ol class="points">{''.join(pts)}</ol>
-<h3 class="h3s">{E(s['latestT'])}</h3><p class="sub">{E(s['latestS'])}</p>
-  <article class="open brief">
-    <div>
-      <span class="num">{E(s['lesson'])} {DIG(lang, latest['num'])}</span>
-      <h3><a href="{b}index.html">{E(latest[lang])}</a></h3>
-      <p>{E(latest['descAr'] if lang == 'ar' else latest['descTr'])}</p>
-      <p class="verse" lang="ar" dir="rtl">{E(latest['verse'])}</p>{meal}
-      <a class="btn" href="{b}index.html">{E(s['open'])} <span aria-hidden="true">{'←' if lang == 'ar' else '→'}</span></a>
-    </div>
-  </article>
   <h3 class="h3s" id="lessons">{E(s['listT'])}</h3><p class="sub">{E(s['listS'])}</p>
-  <ol class="list">{''.join(rows)}</ol>
-  <div class="tools grid" style="margin-top:18px">
-    {tools2}
-  </div>
+  <ol class="hxlist">{''.join(rows)}</ol>
+  <div class="hxtl2">{tools2}</div>
   <p class="reset-wrap"><button class="linkbtn" id="progReset" type="button" hidden>{E(s['progReset'])}</button></p>
 </div></section>
-
 </main>
-''' + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 # ------------------------------------------------------------------ weekly tasks (daily task + reminders)
 # src/tasks.json holds the weeks; each day: date (YYYY-MM-DD), ar, tr, and an optional href to a page of the site.
@@ -924,7 +946,8 @@ TS = {
     rDenied='الإشعارات ممنوعة لهذا الموقع في إعدادات المتصفح. اسمح بها ثم أعد المحاولة.',
     rErr='تعذّر تفعيل التذكير الآن. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.',
     nTitle='واجب اليوم · وتواصوا بالحق', nDone='أنهيتُ',
-    goalT='هدف الواجب', stepsT='طريقة التنفيذ', trackT='متابعة اليوم', tSeg='أتممتُ المقطع', tKept='تركتُ السب والشتم',
+    goalT='هدف الواجب', stepsT='طريقة التنفيذ', trackT='متابعة اليوم', tSeg='أتممتُ واجب كتاب الكبائر', tKept='أتممتُ واجب درس الإنسانية',
+    privQ='جوابك عن هذا السؤال يبقى على جهازك، ولا يدخل في الملف الذي ترسله للمعلّم.', amalT='واجب كتاب الكبائر · عمل', ilmT='واجب درس الإنسانية · علم', tatbiqT='واجب درس الإنسانية · عمل',
     yes='نعم', no='لا', why='سبب الإخفاق إن وقع', whyPh='اكتب السبب باختصار…', counterT='عدد الألفاظ اليوم',
     cmp='يوم الاثنين: {a} · اليوم: {b}', todayTag='اليوم', pledgeT='تعهّد', pledgeOn='✓ تعهّدتُ', pledgeOff='أتعهّد',
     notePh='اكتب هنا…', private='ما تكتبه هنا يُحفظ على جهازك فقط، ولا يراه أحد إلا إذا أرسلته أنت.',
@@ -945,7 +968,8 @@ TS = {
     rDenied='Bu site için bildirimler tarayıcı ayarlarında engellenmiş. İzin verip yeniden deneyin.',
     rErr='Hatırlatma şu an açılamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.',
     nTitle='Bugünün ödevi · Ve Tevâsav bi’l-Hak', nDone='Bitirdim',
-    goalT='Ödevin amacı', stepsT='Nasıl uygulanır', trackT='Günün takibi', tSeg='Bölümü bitirdim', tKept='Sövmeyi ve hakareti bıraktım',
+    goalT='Ödevin amacı', stepsT='Nasıl uygulanır', trackT='Günün takibi', tSeg='Kebâir kitabı ödevini bitirdim', tKept='Hümanizm dersi ödevini bitirdim',
+    privQ='Bu soruya verdiğin cevap cihazında kalır; hocana gönderdiğin dosyaya girmez.', amalT='Kebâir kitabı ödevi · amel', ilmT='Hümanizm dersi ödevi · ilim', tatbiqT='Hümanizm dersi ödevi · amel',
     yes='Evet', no='Hayır', why='Aksama olduysa sebebi', whyPh='Sebebi kısaca yaz…', counterT='Bugünkü söz sayısı',
     cmp='Pazartesi: {a} · Bugün: {b}', todayTag='Bugün', pledgeT='Söz', pledgeOn='✓ Söz verdim', pledgeOff='Söz veriyorum',
     notePh='Buraya yaz…', private='Buraya yazdıkların yalnızca cihazında saklanır; sen göndermedikçe kimse görmez.',
@@ -967,11 +991,11 @@ def page_test():
     not saved offline, noindex); the secret word lives in Cloudflare as TEST_SECRET. Arabic only on purpose."""
     return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>تجربة الإشعار</title>
-<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F2E2A;color:#C6D6D0;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif}}
-main{{width:100%;max-width:420px;padding:28px 22px;box-sizing:border-box}}h1{{color:#F3DFA8;font-size:24px;margin:0 0 6px}}p{{line-height:1.8;margin:0 0 14px}}
-input{{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1px solid #3a5a54;background:#143b36;color:#fff;margin-bottom:14px}}
-button{{font:inherit;font-size:17px;font-weight:600;background:#D9B26A;color:#0F2E2A;border:0;border-radius:30px;padding:12px 28px;cursor:pointer;width:100%}}button:disabled{{opacity:.5}}
-#msg{{min-height:3em;margin-top:16px;color:#F3DFA8}}#st{{font-size:15px;opacity:.85}}</style></head>
+<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5F4EF;color:#4A5257;font-family:'Noto Sans Arabic',Tahoma,sans-serif}}
+main{{width:100%;max-width:420px;padding:28px 22px;box-sizing:border-box}}h1{{color:#14181A;font-size:24px;margin:0 0 6px}}p{{line-height:1.8;margin:0 0 14px}}
+input{{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border-radius:3px;border:1px solid #CFCCC2;background:#FFFFFF;color:#14181A;margin-bottom:14px}}
+button{{font:inherit;font-size:17px;font-weight:600;background:#1E4A37;color:#FFFFFF;border:0;border-radius:3px;padding:12px 28px;cursor:pointer;width:100%}}button:disabled{{opacity:.5}}
+#msg{{min-height:3em;margin-top:16px;color:#1E4A37}}#st{{font-size:15px;opacity:.85}}</style></head>
 <body><main><h1>تجربة الإشعار</h1><p id="st"></p>
 <input id="sec" type="password" autocomplete="off" placeholder="كلمة السر" aria-label="كلمة السر">
 <button id="go" type="button">أرسل لي إشعارًا تجريبيًا</button><p id="msg" role="status"></p></main>
@@ -1016,14 +1040,14 @@ def page_tasks(lang):
     s, t = S[lang], TS[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
     other = 'tr/tasks.html' if lang == 'ar' else '../tasks.html'
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(t["title"])}</span>'
-    back = ('→ ' if lang == 'ar' else '← ') + E(t['backHome'])
-    return head(lang, f'{t["title"]} · {s["brand"]}', depth, t['sub']) + bar(lang, depth, other) + f'''<main id="main" class="tasks-page" {tasks_attrs(lang)}>
-<section class="phead">{ORN}<div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb">{crumbs}</nav>
+    head_ = head(lang, f'{t["title"]} · {s["brand"]}', depth, t['sub'])
+    head_ = head_.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxtsk">', 1)
+    return head_ + bar(lang, depth, other) + f'''<main id="main" class="tasks-page" {tasks_attrs(lang)}>
+<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<section class="hxth"><div class="wrap">
   <h1>{E(t['title'])}</h1><p>{E(t['sub'])}</p>
-  <a class="btn ghost back" href="index.html">{back}</a>
 </div></section>
-<section class="band"><div class="wrap">
+<section class="hxtb"><div class="wrap">
   <div class="wksk" id="wkSk" aria-hidden="true"></div>
   <div id="wkIntro"></div>
   <div class="rcard" data-rcard="page" hidden></div>
@@ -1032,10 +1056,9 @@ def page_tasks(lang):
   <div id="wkFinal"></div>
   <p class="tprivate">{E(t['private'])}</p>
   <p class="noresult" id="taskEmpty" hidden>{E(t['empty'])}</p>
-  <p class="backrow"><a class="btn back2" href="index.html">{back}</a></p>
 </div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 2) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 def today_band(lang):
     """card on the home page with today's task (filled by site.js); only when tasks are published"""
@@ -1048,6 +1071,34 @@ def today_band(lang):
 '''
 
 SEARCH_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+
+COVERS = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/home_covers.json', encoding='utf-8'))
+COVKEY = {'la-ilaha': 'haqiqa', 'tawhid': 'kitab', 'fiqh-muyassar': 'fiqh', 'usul-thalatha': 'usul', 'kabair': 'kabair', 'riyad': 'riyad', 'wajeez': 'wajiz'}
+
+def hx_cover(slug, lang, u):
+    """غلاف السلسلة بالتصميم الجديد: الصورة، وفوقها نصّها في مواضعه المعتمدة (الصورة بلا كتابة)"""
+    k = COVKEY.get(slug)
+    if not k: return ''
+    g = COVERS[lang][k]
+    t = ''.join(f'<span class="t" style="top:{l["top"]};width:{g["w"]};--fs:{g["tSize"]}">{E(l["t"])}</span>' for l in g['lines'])
+    return (f'<span class="hxcov" aria-hidden="true" style="--img:url(home/cov-{k}.jpg)">'
+            f'<span class="c" style="top:{g["catTop"]};--fs:{g["catSize"]}">{E(g["cat"])}</span>{t}'
+            f'<span class="s" style="top:{g["subTop"]};--fs:{g["subSize"]}">{E(g["sub"])}</span></span>')
+
+def hx_nav(lang, depth, active):
+    """شريط التنقل السفلي في الهاتف (الهوية الجديدة): الرئيسية، السلاسل، الواجبات، الباحث الحديثي"""
+    s = S[lang]; home = home_of(lang, depth); root = home[:-len('index.html')]
+    nav = [(home, s['home']), (home + '#series', LIB[lang]['nav']), (root + 'tasks.html', TS[lang]['nav']), (root + 'hadith.html', HAD[lang]['nav'])]
+    links = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if i == active else ""}>{E(t)}</a>' for i, (h, t) in enumerate(nav))
+    label = 'التنقل في الموقع' if lang == 'ar' else 'Site içinde gezinme'
+    return f'<nav class="hxnav" aria-label="{E(label)}">{links}</nav>'
+
+TOOLS_HX = {
+  'ar': dict(h='أدوات المنصة', items=[('map', 'الخرائط', 'خريطة ذهنية لكل درس', 'map.html'), ('matn', 'الباحث الحديثي', 'تحقّق من حديث سمعته', 'hadith.html'),
+        ('quiz', 'الواجبات', 'واجب يومي وأسبوعي', 'tasks.html'), ('qa', 'الاختبارات', 'اختبر نفسك في كل درس', 'quiz-all.html')]),
+  'tr': dict(h='Platformun araçları', items=[('map', 'Haritalar', 'Her ders için zihin haritası', 'map.html'), ('matn', 'Hadis Araştırıcı', 'Duyduğun bir hadisi doğrula', 'hadith.html'),
+        ('quiz', 'Ödevler', 'Günlük ve haftalık ödev', 'tasks.html'), ('qa', 'Testler', 'Her derste kendini dene', 'quiz-all.html')]),
+}
 
 def page_library(lang):
     """home page: every series, with search, category filter, «continue where you stopped» and the latest lessons"""
@@ -1071,9 +1122,9 @@ def page_library(lang):
             title = f'<a href="{x["page"]}">{E(x[lang])}</a>'
         else:
             # not available yet: one short card (title + state), so the student reaches the lessons sooner
-            cards.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}"><div class="cover"><div class="top"><p class="tag">{E(catname[x['cat']])}</p><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div><h3>{E(x[lang])}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div></li>''')
+            cards.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u)}<div class="cover"><div class="top"><p class="tag">{E(catname[x['cat']])}</p><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div><h3>{E(x[lang])}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div></li>''')
             continue
-        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}"><div class="cover"><p class="tag">{E(catname[x['cat']])}</p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div>
+        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u)}<div class="cover"><p class="tag">{E(catname[x['cat']])}</p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div>
 <div class="bd">{body}</div></li>''')
     # latest lessons, newest first, from every live series
     rows, cont = [], {}
@@ -1087,21 +1138,25 @@ def page_library(lang):
     rows.reverse(); rows = rows[:5]
     redirect = f'''<script>{{ const h = location.hash, m = /^#l(\\d+)$/.exec(h); if (m) location.replace('map.html' + h); else if (h === '#lessons') location.replace('{MAIN_PAGE}#lessons'); }}</script>'''
     data = json.dumps(cont, ensure_ascii=False).replace('</', '<\\/')
-    return head(lang, f'{s["brand"]} · {lb["title"]}', depth, lb['lead']) + redirect + bar(lang, depth, other) + f'''<main id="main" class="lib">
-<section class="hero">{ORN}<div class="wrap"><div class="in">
-  <div class="emblem"><img src="{u}media/logo.webp" alt="{E(s['brand'])}"></div>
+    T = TOOLS_HX[lang]
+    tools = ''.join(f'<li><a href="{h}"><span class="ti" aria-hidden="true">{HAD_I if k == "matn" else I[k]}</span><span><b>{E(t)}</b><small>{E(d)}</small></span></a></li>' for k, t, d, h in T['items'])
+    page = head(lang, f'{s["brand"]} · {lb["title"]}', depth, lb['lead'])
+    assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
+    page = page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxhome">', 1)
+    return page + redirect + bar(lang, depth, other) + f'''<main id="main" class="lib">
+<section class="hero hxhero" style="--hero:url(home/hero.jpg)"><div class="wrap"><div class="in">
   <div><p class="eb">{E(s['eb'])}</p><h1>{E(lb['hero'])}</h1><p class="lead">{E(lb['lead'])}</p>
   <label class="srch">{SEARCH_I}<input id="libQ" type="search" placeholder="{E(lb['search'])}" aria-label="{E(lb['search'])}" autocomplete="off"></label></div>
 </div></div></section>
 
-{today_band(lang)}<section class="band tight" id="cardBand" data-due="{E(CARDS[lang]['homeDue'])}" data-none="{E(CARDS[lang]['homeNone'])}" hidden><div class="wrap">
+<div class="hxpair">{today_band(lang)}<section class="band" id="contBand" hidden><div class="wrap">
+  <h2>{E(lb['contT'])}</h2>
+  <div class="cont"><span class="ic">{I['text']}</span><div><p class="where" id="contW"></p><h3 id="contT"></h3><p class="lprog" id="contP" hidden></p></div><a class="btn" id="contA" href="#">{E(lb['contB'])}</a></div>
+</div></section></div>
+<section class="band tight" id="cardBand" data-due="{E(CARDS[lang]['homeDue'])}" data-none="{E(CARDS[lang]['homeNone'])}" hidden><div class="wrap">
   <div class="cont cardcont"><span class="ic">{I['quiz']}</span><div><p class="where">{E(CARDS[lang]['homeT'])}</p><h3 id="cardMsg"></h3></div><a class="btn" href="cards.html">{E(CARDS[lang]['homeB'])}</a></div>
 </div></section>
 
-<section class="band" id="contBand" hidden><div class="wrap">
-  <h2>{E(lb['contT'])}</h2>
-  <div class="cont"><span class="ic">{I['text']}</span><div><p class="where" id="contW"></p><h3 id="contT"></h3><p class="lprog" id="contP" hidden></p></div><a class="btn" id="contA" href="#">{E(lb['contB'])}</a></div>
-</div></section>
 
 <section class="band tight" id="latest"><div class="wrap"><details class="ldd" id="latestDD">
   <summary><h2>{E(lb['latestT'])}</h2><span class="cnt">{DIG(lang, len(rows))}</span><span class="chev" aria-hidden="true"></span></summary>
@@ -1121,6 +1176,11 @@ def page_library(lang):
   <p class="noresult" id="noResult" hidden>{E(lb['noResult'])}</p>
 </div></section>
 
+<section class="band tight" id="toolsBand"><div class="wrap">
+  <h2>{E(T['h'])}</h2>
+  <ul class="hxtools">{tools}</ul>
+</div></section>
+
 <section class="band tight" id="teaserBand"><div class="wrap">
   <div class="teaser">
     <div class="vbox player" data-soon="{E(s['tzSoon'])}" data-logo="{u}media/logo.webp"><video controls preload="metadata" playsinline poster="{u}media/poster-teaser.jpg" data-check><source src="{u}media/teaser.mp4" type="video/mp4"></video></div>
@@ -1129,7 +1189,7 @@ def page_library(lang):
 </div></section>
 </main>
 <script type="application/json" id="libData">{data}</script>
-''' + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
+''' + footer(lang, depth) + hx_nav(lang, depth, 0) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 def lesson_paths(lang, L):
     """relative links from a lesson folder page (l1/x.html or tr/l1/x.html)"""
@@ -1158,48 +1218,136 @@ def phead(lang, L, title, sub, crumbs_extra=None):
 </div></section>
 '''
 
+def hx_ihead(lang, L, title, sub, crumb):
+    """رأس صفحات الدرس الداخلية بالهوية الجديدة: فتات خبز (للشاشات الواسعة) + زر رجوع إلى الدرس + العنوان"""
+    s = S[lang]; X, SEC = where_of(L); k = L['num']
+    cr = (f'<a href="../index.html">{E(s["home"])}</a><span class="sep">›</span><a href="../{X["page"]}#{SEC["key"]}">{E(X[lang])}</a><span class="sep">›</span>'
+          f'<a href="index.html">{E(s["lesson"])} {DIG(lang, k)}</a><span class="sep">›</span><span>{E(crumb)}</span>')
+    bk = f'<a class="hxbk" href="index.html">{CHEV}<span>{E(s["lesson"])} {DIG(lang, k)} · {E(L[lang])}</span></a>'
+    return (f'<nav class="crumbs hxcr" aria-label="breadcrumb">{cr}</nav>\n'
+            f'<section class="hxth"><div class="wrap">{bk}<h1>{E(title)}</h1>' + (f'<p>{E(sub)}</p>' if sub else '') + '</div></section>\n')
+
+def hx_body(page, extra=''):
+    assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
+    return page.replace('<body tabindex="-1">', f'<body tabindex="-1" class="hx hxqz hxin{extra}">', 1)
+
+LCOV = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/lesson_covers.json', encoding='utf-8'))
+
+LSS = {
+ 'ar': dict(st=['اقرأ', 'راجع', 'أجب', 'اختبر'], none='لم تبدأ بعد', done='مكتملة', here='أنت هنا · {c} من {n}', part='{c} من {n}',
+            ofn='الدرس {k} من {m}', path='طريق الدرس', pathAria='محطات الدرس', go0='ابدأ', go1='تابع', go2='راجع', written='الدرس المكتوب',
+            tools='أدوات الدرس', toolsSub='مرتَّبة على محطات الطريق الأربع: اقرأ، ثم راجع، ثم أجب، ثم اختبر.',
+            soon='قريبًا إن شاء الله', vT='فيديو الدرس', vS='يُضاف في النسخ القادمة، وبقية الدرس جاهزة الآن', share='للطباعة والمشاركة',
+            doneNote='اضغطه بعد أن تمرّ على محطات الطريق الأربع.', back='رجوع', nextL='الدرس التالي', prevL='الدرس السابق'),
+ 'tr': dict(st=['Oku', 'Tekrar et', 'Cevapla', 'Sına'], none='Henüz başlanmadı', done='Tamamlandı', here='Buradasın · {c}/{n}', part='{c}/{n}',
+            ofn='Ders {k} / {m}', path='Dersin yolu', pathAria='Dersin durakları', go0='Başla', go1='Devam', go2='Gözden geçir', written='Yazılı ders',
+            tools='Dersin araçları', toolsSub='Dört durağa göre sıralı: önce oku, sonra tekrar et, cevapla, sına.',
+            soon='Yakında, inşallah', vT='Ders videosu', vS='Sonraki sürümlerde eklenecek; dersin geri kalanı şimdiden hazır', share='Yazdırma ve paylaşma',
+            doneNote='Dört durağı da gezdikten sonra dokunun.', back='Geri', nextL='Sonraki ders', prevL='Önceki ders'),
+}
+CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
+
+def video_ready(L, lang):
+    v = L.get('videoTr' if lang == 'tr' else 'video')
+    return bool(v) and os.path.exists(os.path.join(OUT, 'media', v))
+
+def hx_verse(ar, tr=''):
+    """الآية أو الحديث بشكل هادئ تحت مقدّمة الصفحة: النص العربي، وتحته المعنى بالتركية إن وُجد"""
+    if not ar: return ''
+    ar = ar if ar.startswith('<') else f'<span lang="ar" dir="rtl">{E(ar)}</span>'
+    return f'<div class="hxq"><p class="a">{ar}</p>' + (f'<p class="m">{E(tr)}</p>' if tr else '') + '</div>'
+
+def hx_lcover(L, lang, base):
+    """غلاف الدرس بالتصميم الجديد: الصورة بلا كتابة، وفوقها النص في مواضعه المعتمدة"""
+    g = LCOV[lang].get(str(L['n']))
+    if not g: return ''
+    cx = g['cx']
+    def at(top, cls, txt, size):
+        return f'<span class="{cls}" style="top:{top};left:{cx};--fs:{size}">{E(txt)}</span>'
+    def div(top):
+        return f'<span class="dv" style="top:{top};left:{cx};width:{g["divW"]}"><i></i></span>'
+    t = ''.join(at(l['top'], 't', l['t'], g['tSize']) for l in g['lines'])
+    return (f'<div class="lcov" aria-hidden="true" style="--img:url(lessons/{g["img"]}.jpg)">'
+            + at(g['catTop'], 'c', g['cat'], g['catSize']) + div(g['d1']) + t + div(g['d2']) + at(g['subTop'], 's', g['sub'], g['subSize']) + '</div>')
+
 def page_hub(lang, L):
-    s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
-    n = L['n']
-    tools = []
-    tools.append(tool('text', s['tText'], P['text'], True))
-    tools += [tool('slides', s['tSlides'], P['slides']), tool('map', s['tMap'], P['map']), tool('qa', s['tQA'], P['qa']), tool('quiz', s['tQuiz'], P['quiz'])]
-    if L['n'] in SHARH:
-        tools.insert(1, tool('text', s['tSharh'], 'sharh.html'))
-    if (L['n'], lang) in SUM:
-        tools.append(tool('sum', s['tSum'], 'summary.html'))
-    sh = share_img(lang, L)
-    if sh:
-        tools.append(tool('share', s['tShare'], f'{P["media"]}{sh}').replace('<a class="tool" href=', '<a class="tool" download href=', 1))
-    meal = f'<p class="meal">{E(L["verseTr"])}</p>' if lang == 'tr' else ''
-    path = ''.join(f'<li>{E(x)}</li>' for x in s['path'])
+    s = S[lang]; x = LSS[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
+    n = L['n']; base = up(depth)
     SL = sect_live(L); idx = SL.index(L); X, SEC = where_of(L)
+    desc = L['descAr'] if lang == 'ar' else L['descTr']
+    st_tools = [
+        [tool('text', s['tText'], P['text'])] + ([tool('text', s['tSharh'], 'sharh.html')] if L['n'] in SHARH else []),
+        [tool('slides', s['tSlides'], P['slides']), tool('map', s['tMap'], P['map'])],
+        [tool('qa', s['tQA'], P['qa'])],
+        [tool('quiz', s['tQuiz'], P['quiz'])],
+    ]
+    stations = ''
+    for i, ts in enumerate(st_tools):
+        cnt = len(ts)
+        if i == 0 and not video_ready(L, lang):
+            ts = ts + [f'<span class="tool soonv" aria-disabled="true"><span class="ic">{PLAY}</span><span><b>{E(x["vT"])}</b><small>{E(x["soon"])}</small></span><em>{E(x["soon"])}</em></span>']
+        stations += (f'<section class="hxst" data-st="{i}"><header><span class="no">{DIG(lang, i+1)}</span>'
+                     f'<h3>{E(x["st"][i])}</h3><span class="stat" data-none="{E(x["none"])}" data-done="{E(x["done"])}" data-here="{E(x["here"])}" data-part="{E(x["part"])}">{E(x["none"])}</span></header>'
+                     f'<div class="tg">{"".join(ts)}</div></section>')
+    nodes = ''.join(f'<li data-st="{i}"><i></i><b>{E(t)}</b></li>' for i, t in enumerate(x['st']))
+    labs = ' '.join(f'data-l-{k}="{E(v)}"' for k, v in {'text': s['tText'][0], 'slides': s['tSlides'][0], 'map': s['tMap'][0], 'qa': s['tQA'][0], 'quiz': s['tQuiz'][0]}.items())
+    hint = f'data-h0="{E(LSH[lang][0])}" data-h1="{E(LSH[lang][1])}" data-h2="{E(LSH[lang][2])}"'
+    sh = share_img(lang, L)
+    rows = ''
+    if (L['n'], lang) in SUM:
+        rows += f'<a class="row" href="summary.html"><span class="ic">{I["sum"]}</span><span><b>{E(s["tSum"][0])}</b><small>{E(s["tSum"][1])}</small></span>{CHEV}</a>'
+    if sh:
+        rows += f'<a class="row" download href="{P["media"]}{sh}"><span class="ic">{I["share"]}</span><span><b>{E(s["tShare"][0])}</b><small>{E(s["tShare"][1])}</small></span>{CHEV}</a>'
+    sharebox = f'<section class="hxsh"><h2>{E(x["share"])}</h2><div class="rows">{rows}</div></section>' if rows else ''
+    vid = player(lang, L, P['media'][:-6])
+    g0 = LCOV[lang].get(str(n))
+    soonbg = f' style="--img:url(lessons/{g0["img"]}.jpg)"' if g0 else ''
+    soon = (f'<div class="vsoon"{soonbg}><span class="bdg">{E(x["soon"])}</span><span class="pl">{PLAY}</span>'
+            f'<b>{E(x["vT"])}</b><small>{E(x["vS"])}</small></div>')
+    video = f'<section class="hxvid"><h2>{E(x["vT"])}</h2>{soon if 'class="wip"' in vid else vid}</section>'
     pager = ''
-    if idx > 0:
-        pv = SL[idx-1]; pager += f'<a href="../{pv["slug"]}/index.html"><small>{E(s["prev"])}</small><b>{E(pv[lang])}</b></a>'
     if idx < len(SL) - 1:
-        nx = SL[idx+1]; pager += f'<a class="nx" href="../{nx["slug"]}/index.html"><small>{E(s["next"])}</small><b>{E(nx[lang])}</b></a>'
-    return head(lang, f'{L[lang]} · {SEC[lang]} · {X[lang]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], image=share_img(lang, L)) + bar(lang, depth, P['other']('index.html')) + '<main id="main">\n' + phead(lang, L, L[lang], L['descAr'] if lang == 'ar' else L['descTr']) + f'''
-<section class="band"><div class="wrap">
-  <article class="open">
-    {player(lang, L, P['media'][:-6])}
-    <div>
-      <p class="verse" lang="ar" dir="rtl">{E(L['verse'])}</p>{meal}
-      <h3 style="font-size:20px;margin-top:4px">{E(s['pathT'])}</h3>
-      <ol class="prose" style="font-size:16.5px;line-height:1.8;margin:0;padding-inline-start:1.3em">{path}</ol>
-    </div>
-  </article>
+        nx = SL[idx+1]; pager += f'<a class="nx" href="../{nx["slug"]}/index.html"><span><small>{E(x["nextL"])} · {E(s["lesson"])} {DIG(lang, nx["num"])}</small><b>{E(nx[lang])}</b></span>{CHEV}</a>'
+    if idx > 0:
+        pv = SL[idx-1]; pager += f'<a class="pv" href="../{pv["slug"]}/index.html"><span><small>{E(x["prevL"])} · {E(s["lesson"])} {DIG(lang, pv["num"])}</small><b>{E(pv[lang])}</b></span>{CHEV}</a>'
+    total = len(where_of(L)[1]['lessons'])
+    ofn = x['ofn'].format(k=DIG(lang, L['num']), m=DIG(lang, total))
+    cov = hx_lcover(L, lang, base)
+    cr = (f'<a href="../index.html">{E(s["home"])}</a><span class="sep">›</span><a href="../{X["page"]}">{E(X[lang])}</a><span class="sep">›</span>'
+          f'<a href="../{X["page"]}#{SEC["key"]}">{E(SEC[lang])}</a><span class="sep">›</span><span>{E(s["lesson"])} {DIG(lang, L["num"])}: {E(L[lang])}</span>')
+    eb = (LCOV[lang].get(str(n)) or {}).get('sub') or f'{X[lang]} · {SEC[lang]}'
+    back = f'<a class="hxback" href="../{X["page"]}#{SEC["key"]}" aria-label="{E(x["back"])}">{CHEV}</a>'
+    page = head(lang, f'{L[lang]} · {SEC[lang]} · {X[lang]}', depth, desc, image=share_img(lang, L))
+    assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
+    page = page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxless">', 1)
+    return page + bar(lang, depth, P['other']('index.html')) + f'''<main id="main" data-lesson="{n}">
+<nav class="crumbs hxcr" aria-label="breadcrumb">{cr}</nav>
+<section class="hxlh"><div class="wrap">
+  <div class="hxcvw">{back}{cov}</div>
+  <div class="hxtx">
+    <p class="eb">{E(eb)}</p><h1>{E(L[lang])}</h1><p class="lead">{E(desc)}</p>
+    {hx_verse(L.get('verse'), L.get('verseTr') if lang == 'tr' else '')}
+    <p class="meta">{E(ofn)}</p>
+    <div class="hxj" {labs} {hint} data-all="{E(x['done'])}"><div class="top"><h2>{E(x['path'])}</h2><p class="hint" aria-live="polite"></p></div><ol aria-label="{E(x['pathAria'])}">{nodes}</ol></div>
+    <div class="acts"><a class="hxgo" href="{P['text']}" data-g0="{E(x['go0'])}" data-g1="{E(x['go1'])}" data-g2="{E(x['go2'])}"><span>{E(x['go0'])}: {E(s['tText'][0])}</span>{CHEV}</a><a class="hxwr" href="{P['text']}">{E(x['written'])}</a></div>
+  </div>
 </div></section>
 
-<section class="band tight"><div class="wrap">
-  <h2>{E(s['toolsT'])}</h2>
-  <p class="prog" data-lesson="{n}" hidden></p>
-  <div class="tools grid">{''.join(tools)}</div>
-  <div class="lesson-done"><p>{E(s['doneHint'])}</p>{done_btn(lang, n, 'lesson', 'donebtn big')}</div>
+<section class="hxtl"><div class="wrap">
+  <div class="hd"><h2>{E(x['tools'])}</h2><p>{E(x['toolsSub'])}</p></div>
+  <div class="hxsts">{stations}</div>
 </div></section>
-{f'<section class="band tight"><div class="wrap"><nav class="pager">{pager}</nav></div></section>' if pager else ''}
+
+<section class="hxbt"><div class="wrap">
+  <div class="c1">{video}</div>
+  <div class="c2">{sharebox}<div class="dn">{done_btn(lang, n, 'lesson', 'donebtn big')}<p>{E(x['doneNote'])}</p></div><nav class="hxpg">{pager}</nav></div>
+</div></section>
 </main>
-''' + footer(lang, depth) + dialog(lang) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + dialog(lang) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+
+LSH = {'ar': ('ابدأ من محطة «اقرأ»', 'أنهيتَ {k} من {m} محطات · أنت الآن في: {c}', 'أنهيتَ المحطات الأربع'),
+       'tr': ('«Oku» durağından başlayın', '{m} duraktan {k} tanesini bitirdiniz · şimdi: {c}', 'Dört durağı da bitirdiniz')}
 
 
 _YES, _NO = {'نعم', 'Evet'}, {'لا', 'Hayır'}
@@ -1331,37 +1479,37 @@ def page_text(lang, L):
     gl = (f'<p class="hint">{E(s["glHint"])}</p>' if gdata else '')
     gjs = (f'<script type="application/json" id="glData">' + json.dumps(gdata, ensure_ascii=False).replace('</', '<\\/') + '</script>' + SHARH_JS) if gdata else ''
     tocl = ''.join(f'<li><a href="#{i}">{E(t)}</a></li>' for i, t in toc)
-    return head(lang, f'{L[lang]} · {s["tText"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=('\n' + GL_CSS) if gdata else '', image=share_img(lang, L)) + bar(lang, depth, P['other']('text.html')) + f'<main id="main" data-lesson="{n}" data-page="text">\n' + phead(lang, L, L[lang], s['textSub'], s['tText'][0]) + f'''
-<section class="band"><div class="wrap"><div class="doc">
+    return hx_body(head(lang, f'{L[lang]} · {s["tText"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=('\n' + GL_CSS) if gdata else '', image=share_img(lang, L)), ' hxtxt') + bar(lang, depth, P['other']('text.html')) + f'<main id="main" data-lesson="{n}" data-page="text">\n' + hx_ihead(lang, L, L[lang], s['textSub'], s['tText'][0]) + f'''
+<section class="hxtb"><div class="wrap"><div class="doc">
   <article class="prose">{listen_box(lang, L, P)}{fs_ctl(lang)}{gl}{body}
-    <div class="endcta"><p>{E(s['textEnd'])}</p><div style="display:flex;gap:8px;flex-wrap:wrap">{done_btn(lang, n, 'text')}<a class="btn" href="qa.html">{E(s['tQA'][0])}</a><a class="btn ghost" href="quiz.html">{E(s['tQuiz'][0])}</a></div></div>
+    <div class="endcta"><p>{E(s['textEnd'])}</p><div class="eacts">{done_btn(lang, n, 'text')}<a class="btn" href="qa.html">{E(s['tQA'][0])}</a><a class="btn ghost" href="quiz.html">{E(s['tQuiz'][0])}</a></div></div>
   </article>
   <aside class="toc"><details open><summary>{E(s['toc'])} <span aria-hidden="true">▾</span></summary><ol>{tocl}</ol></details></aside>
 </div></div></section>
 {gjs}
 </main>
-''' + footer(lang, depth) + '''<script>if (innerWidth < 960) document.querySelector('.toc details').open = false;</script>''' + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + '''<script>if (innerWidth < 960) document.querySelector('.toc details').open = false;</script>''' + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
 
 SHARH_CSS = """<style>
 .sh-src{font-size:.88em;color:var(--muted);margin:0 0 6px}
 .sh-p{margin:18px 0 26px}
 .matn{background:var(--parch2);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-family:var(--af);font-size:1.14em;line-height:1.95;color:var(--ink);direction:rtl;text-align:right}
-.matn .pg{display:block;font-family:var(--uf);font-size:.68em;color:var(--gold);margin-bottom:4px}
+.matn .pg{display:block;font-family:var(--uf);font-size:.68em;color:var(--muted);margin-bottom:4px}
 .matn .ayah{font-size:1.04em}
 .sh-tr{margin:10px 4px 0;line-height:1.8}
-.sh-tr small{display:block;font-family:var(--uf);font-weight:700;color:var(--gold);font-size:.78em;margin-bottom:2px}
-.gl{all:unset;cursor:pointer;color:inherit;border-bottom:2px dotted var(--goldl);padding:0 1px 1px;border-radius:3px}
-.gl:hover,.gl.on,.gl:focus-visible{background:rgba(217,178,106,.22)}
-.glpop{position:absolute;z-index:30;max-width:320px;background:var(--band);color:var(--onband);font:500 15px/1.75 var(--uf);padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);border:1px solid var(--goldl)}
-.glpop b{color:var(--goldl);display:block;font-family:var(--af);font-size:1.15em;margin-bottom:2px}
+.sh-tr small{display:block;font-family:var(--uf);font-weight:700;color:var(--muted);font-size:.78em;margin-bottom:2px}
+.gl{all:unset;cursor:pointer;color:inherit;border-bottom:1.5px dotted var(--primary);padding:0 1px 1px}
+.gl:hover,.gl.on,.gl:focus-visible{background:var(--primary-soft)}
+.glpop{position:absolute;z-index:30;max-width:320px;background:var(--surface);color:var(--ink);font:500 15px/1.75 var(--uf);padding:10px 14px;border-radius:3px;box-shadow:0 6px 18px rgba(20,24,26,.18);border:1px solid var(--line2)}
+.glpop b{color:var(--primary);display:block;font-family:var(--af);font-size:1.2em;margin-bottom:2px}
 .glpop .ar2{display:block;font-family:var(--af);direction:rtl;text-align:right;opacity:.85;margin-top:4px}
 .glpop small{display:block;color:var(--onband3);font-size:.8em;margin-top:6px}
 .sh-fn{margin:8px 4px 0;font-size:.9em}
-.sh-fn summary{cursor:pointer;color:var(--gold);font-family:var(--uf);font-weight:600}
+.sh-fn summary{cursor:pointer;color:var(--primary);font-family:var(--uf);font-weight:600}
 .sh-fn ol{list-style:none;margin:6px 0 0;padding:0;font-family:var(--af);direction:rtl;text-align:right;line-height:1.9;color:var(--body)}
-.sh-note{margin:8px 4px 0;padding:8px 12px;border-inline-start:3px solid var(--goldl);background:rgba(217,178,106,.1);border-radius:6px;font-size:.92em}
+.sh-note{margin:8px 4px 0;padding:8px 12px;border-inline-start:3px solid var(--primary);background:var(--primary-soft);border-radius:3px;font-size:.92em}
 .sh-sharh{margin:12px 4px 0}
-.sh-sharh .lbl{font-family:var(--uf);font-weight:700;color:var(--gold)}
+.sh-sharh .lbl{font-family:var(--uf);font-weight:700;color:var(--primary)}
 .sh-audio{width:100%;margin-top:10px}
 .sh-gl dt{font-family:var(--af);font-size:1.15em;color:var(--ink);margin-top:12px;font-weight:700}
 .sh-gl dd{margin:2px 0 0}
@@ -1411,24 +1559,24 @@ def page_sharh(lang, L):
         gdata[k] = dict(w=g['w'], m=g['ar'], src=g['src']) if lang == 'ar' else dict(w=g['w'], m=g['tr'], ar=g['ar'], src=GLOSS_TR_SRC.get(g['src'], g['src']))
     gl = ''.join(f'<dt lang="ar">{E(d["w"])}</dt><dd>{E(d["m"])}' + (f'<br><span class="ar" lang="ar" dir="rtl">{E(d["ar"])}</span>' if lang == 'tr' else '') + f' <small>({E(s["sharhGlSrc"])}: {E(d["src"])})</small></dd>' for d in gdata.values())
     data = json.dumps(gdata, ensure_ascii=False).replace('</', '<\\/')
-    top = head(lang, f'{L[lang]} · {s["tSharh"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra='\n' + SHARH_CSS, image=share_img(lang, L)) + bar(lang, depth, P['other']('sharh.html'))
-    top += f'<main id="main" data-lesson="{n}" data-page="sharh">\n' + phead(lang, L, L[lang], s['sharhSub'], s['tSharh'][0])
+    top = hx_body(head(lang, f'{L[lang]} · {s["tSharh"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra='\n' + SHARH_CSS, image=share_img(lang, L)), ' hxtxt hxshr') + bar(lang, depth, P['other']('sharh.html'))
+    top += f'<main id="main" data-lesson="{n}" data-page="sharh">\n' + hx_ihead(lang, L, L[lang], s['sharhSub'], s['tSharh'][0])
     body = f'''
-<section class="band"><div class="wrap narrow">
+<section class="hxtb"><div class="wrap">
   <article class="prose">{fs_ctl(lang)}
     <p class="sh-src">{E(s['sharhSrc'].format(b=BOOK[lang]))}</p>
     <p class="hint">{E(s['sharhHint'])}</p>
     {''.join(out)}
     <h2>{E(s['sharhGl'])}</h2>
     <dl class="sh-gl">{gl}</dl>
-    <div class="endcta"><p>{E(L[lang])}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="text.html">{E(s['tText'][0])}</a><a class="btn ghost" href="index.html">{E(s['backLesson'])}</a></div></div>
+    <div class="endcta"><p>{E(L[lang])}</p><div class="eacts"><a class="btn" href="text.html">{E(s['tText'][0])}</a><a class="btn ghost" href="index.html">{E(s['backLesson'])}</a></div></div>
   </article>
 </div></section>
 <script type="application/json" id="glData">{data}</script>
 {SHARH_JS}
 </main>
 '''
-    return top + body + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+    return top + body + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
 
 def page_qa(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
@@ -1441,21 +1589,20 @@ def page_qa(lang, L):
         g2 = [dict(q=q, a=a, tf=tf) for q, a, tf in DQ[L['n']]]
         total += len(g2)
         groups += f'<section class="qgroup"><h2>{E(s["qaG2"])}</h2><ol class="qlist">{qa_cards(lang, g2, len(g1) + 1)}</ol></section>'
-    return head(lang, f'{s["qaT"]} · {L[lang]}', depth, image=share_img(lang, L)) + bar(lang, depth, P['other']('qa.html')) + f'<main id="main" data-lesson="{L["n"]}" data-page="qa">\n' + phead(lang, L, s['qaT'], f'{L[lang]} · ' + s['qaS'], s['qaT']) + f'''
-<section class="band"><div class="wrap narrow">
+    return hx_body(head(lang, f'{s["qaT"]} · {L[lang]}', depth, image=share_img(lang, L))) + bar(lang, depth, P['other']('qa.html')) + f'''<main id="main" data-lesson="{L["n"]}" data-page="qa">
+''' + hx_ihead(lang, L, s['qaT'], f'{L[lang]} · ' + s['qaS'], s['qaT']) + f'''<section class="hxtb"><div class="wrap">
   <p class="hint">{E(s['qaHint'])}</p>
   <div class="qa-tools">{fs_ctl(lang)}<span class="count">{E(s['qaCount'].format(n=DIG(lang, total)))}</span><button class="btn line" id="qaAll" type="button">{E(s['qaAll'])}</button></div>
   {groups}
-  <div class="endcta"><p>{E(L[lang])}</p><div style="display:flex;gap:8px;flex-wrap:wrap">{done_btn(lang, L['n'], 'qa')}<a class="btn" href="quiz.html">{E(s['tQuiz'][0])}</a><a class="btn ghost" href="index.html">{E(s['backLesson'])}</a></div></div>
+  <div class="endcta"><p>{E(L[lang])}</p><div class="eacts">{done_btn(lang, L['n'], 'qa')}<a class="btn" href="quiz.html">{E(s['tQuiz'][0])}</a><a class="btn ghost" href="index.html">{E(s['backLesson'])}</a></div></div>
 </div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
 
 def page_quiz(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
     data = '../data.js' if lang == 'ar' else '../data_tr.js'
-    return head(lang, f'{s["quizT"]} · {L[lang]}', depth, image=share_img(lang, L)) + bar(lang, depth, P['other']('quiz.html')) + f'<main id="main" data-lesson="{L["n"]}" data-page="quiz">\n' + phead(lang, L, s['quizT'], f'{L[lang]} · ' + s['quizS'], s['quizT']) + f'''
-<section class="band"><div class="wrap narrow">
+    return hx_body(head(lang, f'{s["quizT"]} · {L[lang]}', depth, image=share_img(lang, L))) + bar(lang, depth, P['other']('quiz.html')) + f'<main id="main" data-lesson="{L["n"]}" data-page="quiz">\n' + hx_ihead(lang, L, s['quizT'], f'{L[lang]} · ' + s['quizS'], s['quizT']) + f'''<section class="hxtb"><div class="wrap">
   <div class="quiz" id="quiz" data-lesson="{L['n']}"{quiz_lang(lang)[0]} aria-live="polite">
     {quiz_lang(lang)[1]}<div id="qcard">
       <p class="qprog"><span id="qprog"></span><span id="qscoreNow"></span></p>
@@ -1469,14 +1616,14 @@ def page_quiz(lang, L):
       <svg class="ring" id="qring" viewBox="0 0 120 120" aria-hidden="true"></svg>
       <p class="score" id="qscore"></p>
       <p id="qmsg" style="color:var(--mint);margin:0"></p>
-      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--goldl)">{E(s['wrongT'])}</p>
+      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--rubric)">{E(s['wrongT'])}</p>
       <ul class="review" id="qwrong"></ul>
       <div class="acts">{done_btn(lang, L['n'], 'quiz')}<button class="btn" id="qretry">{E(s['retry'])}</button><a class="btn ghost" id="qtoqa" href="qa.html">{E(s['toQA'])}</a><a class="btn ghost" id="qback" href="index.html">{E(s['backLesson'])}</a></div>
     </div>
   </div>
 </div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{data}"></script>\n<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{data}"></script>\n<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
 
 def page_slides(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
@@ -1489,8 +1636,8 @@ def page_slides(lang, L):
         t = re.sub(r'<aside>.*?</aside>', '', t, flags=re.S)
         t = t.replace('>تنبيه للمعلم<', '>تنبيه<').replace('>Öğretmene not<', '>Not<')
         secs.append(t)
-    hf = "'IBM Plex Sans Arabic', Tahoma, sans-serif" if lang == 'ar' else "'Source Sans 3', Arial, sans-serif"
-    bf = "'IBM Plex Sans Arabic', Tahoma, sans-serif" if lang == 'ar' else "'Source Sans 3', Arial, sans-serif"
+    hf = "'Markazi Text', Tahoma, serif" if lang == 'ar' else "'Source Serif 4', Georgia, serif"
+    bf = "'Noto Sans Arabic', Tahoma, sans-serif" if lang == 'ar' else "'IBM Plex Sans', Arial, sans-serif"
     d = 'rtl' if lang == 'ar' else 'ltr'
     return f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{d}">
@@ -1499,7 +1646,7 @@ def page_slides(lang, L):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(s['slidesT'])} · {E(L[lang])}</title>
 {og_tags(lang, s['slidesT'] + ' · ' + L[lang], L['descAr'] if lang == 'ar' else L['descTr'], share_img(lang, L))}
-<meta name="theme-color" content="#0F2E2A">
+<meta name="theme-color" content="#F5F4EF">
 {app_tags(lang, P['assets'][:-7])}
 <link rel="icon" href="{P['media']}logo.webp" type="image/webp">
 {preload(lang, P['assets'][:-7])}
@@ -1558,7 +1705,7 @@ def sheet(lang, L, media):
         if 'note' in b: h += f'<p class="sh-note">{fx(b["note"])}</p>'
         cards.append(f'<section class="card{" wide" if b.get("wide") else ""}">{h}</section>')
     url = lesson_url(lang, L)
-    qr = segno.make(url, error='m').svg_inline(dark='#0F2E2A', border=0, omitsize=True)
+    qr = segno.make(url, error='m').svg_inline(dark='#14181A', border=0, omitsize=True)
     return f'''<article class="sheet" id="sheet" lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
   <header class="sh-head"><img src="{media}logo.webp" alt="{E(s['brand'])}"><div><p class="sh-eb">{E(d['eb'])}</p><h2 class="sh-title">{E(L[lang])}</h2><p class="sh-sub">{E(d['sub'])}</p></div></header>
   <div class="sh-body">
@@ -1577,13 +1724,12 @@ def hifz_btn(lang, L, P, s):
 def page_summary(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2; n = L['n']
     base = f'summary-{L["slug"]}-{lang}'
-    return head(lang, f'{s["tSum"][0]} · {L[lang]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=f'\n<link rel="stylesheet" href="{P["assets"]}summary.css">', image=share_img(lang, L)) + bar(lang, depth, P['other']('summary.html')) + '<main id="main">\n' + phead(lang, L, s['tSum'][0], L[lang], s['tSum'][0]) + f'''
-<section class="band sum-band"><div class="wrap">
+    return hx_body(head(lang, f'{s["tSum"][0]} · {L[lang]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=f'\n<link rel="stylesheet" href="{P["assets"]}summary.css">', image=share_img(lang, L)), ' hxsum') + bar(lang, depth, P['other']('summary.html')) + '<main id="main">\n' + hx_ihead(lang, L, s['tSum'][0], L[lang], s['tSum'][0]) + f'''<section class="hxtb sum-band"><div class="wrap">
   <div class="sum-tools"><button class="btn" type="button" onclick="print()">{E(s['sumPrint'])}</button><a class="btn line" href="{P['media']}{base}.pdf" download>{E(s['sumPdf'])}</a><a class="btn line" href="{P['media']}{base}.jpg" download>{E(s['sumImg'])}</a>{hifz_btn(lang, L, P, s)}<p class="note">{E(s['sumHelp'])}{(' ' + E(s['sumHifzHelp'])) if hifz_btn(lang, L, P, s) else ''}</p></div>
   <div class="sheet-wrap" id="sheetWrap">{sheet(lang, L, P['media'])}</div>
 </div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n' + """<script>
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n' + """<script>
 (() => { const w = document.getElementById('sheetWrap'), sh = document.getElementById('sheet');
   const fit = () => { const z = Math.min(1, w.clientWidth / 794); sh.style.zoom = z; };
   fit(); addEventListener('resize', fit); })();
@@ -1617,7 +1763,7 @@ def map_gloss(lang):
              'if(x.card){["body","big"].forEach(function(k){var s=x.card[k];if(s&&m[s])x.card[k]=m[s]})}'
              'walk(x.root);walk(x.branches);walk(x.children)})(o)})})();</script>')
     font = "'Amiri',serif" if lang == 'ar' else "system-ui,-apple-system,'Segoe UI',sans-serif"
-    css = (GL_CSS[:-len('</style>')] + f'\n.glpop{{position:absolute;z-index:60;font:500 16px/1.8 {font};--onband3:rgba(247,243,234,.7)}}'
+    css = (GL_CSS[:-len('</style>')] + f'\n.glpop{{position:absolute;z-index:60;font:500 16px/1.8 {font};--onband3:#646C71}}'
            f".glpop b{{font-family:'Amiri',serif}}.glpop .ar2{{font-family:'Amiri',serif}}</style>")
     # close the meaning when the card scrolls or another node is tapped (map nodes stop their clicks from reaching the page)
     close = ('<script>(function(){function c(){if(document.querySelector(".glpop"))document.body.click()}addEventListener("scroll",c,true);'
@@ -1643,8 +1789,8 @@ def page_map(lang):
     t = re.sub(r'(<button id="explore" class="ghost">[^<]*</button>)', lambda m: m.group(1) + f'<a id="hifzI" class="hifz" hidden download>{hzI}</a>', t, count=1)
     t = re.sub(r'(<div id="top"><div class="tl">.*?<a class="lang"[^>]*>[^<]*</a>)', lambda m: m.group(1) + f'<a id="hifzT" class="hifz" hidden download>{hzT}</a>', t, count=1, flags=re.S)
     assert 'id="hifzI"' in t and 'id="hifzT"' in t
-    t = t.replace('</head>', '<style>.ov .acts a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:30px;padding:0 24px;border:2px solid var(--goldl);color:var(--onband);font-family:inherit;font-weight:700;font-size:17px;text-decoration:none}#top a.hifz{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:30px;background:rgba(15,46,42,.94);color:var(--goldl);border:2px solid var(--goldl);font-family:system-ui,sans-serif;font-size:15px;font-weight:700;text-decoration:none;pointer-events:auto;white-space:nowrap}.ov .acts a.hifz[hidden],#top a.hifz[hidden],#moreMenu a[hidden]{display:none}@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))){#top a.hifz{display:none}}</style>\n</head>', 1)
-    t = t.replace('a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:30px;padding:0 24px;border:2px solid var(--goldl);color:var(--onband);font-family:inherit', 'a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:30px;padding:0 24px;border:2px solid var(--goldl);color:var(--onband);font-family:' + ("'Reem Kufi',sans-serif" if lang == 'ar' else "'EB Garamond',Georgia,serif"), 1)
+    t = t.replace('</head>', '<style>.ov .acts a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:inherit;font-weight:700;font-size:17px;text-decoration:none}#top a.hifz{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:3px;background:var(--surface);color:var(--primary);border:1px solid var(--primary);font-family:system-ui,sans-serif;font-size:15px;font-weight:700;text-decoration:none;pointer-events:auto;white-space:nowrap}.ov .acts a.hifz[hidden],#top a.hifz[hidden],#moreMenu a[hidden]{display:none}@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))){#top a.hifz{display:none}}</style>\n</head>', 1)
+    t = t.replace('a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:inherit', 'a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:' + ("'Markazi Text',serif" if lang == 'ar' else "'Source Serif 4',Georgia,serif"), 1)
     t = t.replace('</body>', '<script>(()=>{const H=' + json.dumps(hz) + ';const A=window.LESSONS||[window.LESSON];const m=/^#l(\\d+)/.exec(location.hash);const n=m?+m[1]:(A[0]&&A[0].n)||1;const f=H[n];if(!f)return;["hifzI","hifzT","hifzM"].forEach(i=>{const a=document.getElementById(i);if(a){a.href=f;a.hidden=false;}});})();</script>\n</body>', 1)
     s_ = S[lang]
     mb = f'<button class="mapdone" type="button" data-off="{E(s_["doneOff"])}" data-on="{E(s_["doneOn"])}" data-x="{E(s_["doneWhat"]["map"])}" title="{E(s_["doneUndo"])}"></button>'
@@ -1653,34 +1799,34 @@ def page_map(lang):
     if lang == 'ar':
         t = t.replace('data-base="tr/" href="tr/"', 'data-base="tr/map.html" href="tr/map.html"')
         home, more, quizL, allL, resetL, homeL, pinch = MAIN_PAGE, 'المزيد', 'اختبر فهمك', 'الخريطة كاملة', 'من البداية', 'صفحة السلسلة', 'كبّر بإصبعين لقراءة الفروع'
-        t = t.replace('<title>خريطة دروس صفة الكفر بالطاغوت</title>', '<title>الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله</title>\n' + og_tags('ar', 'الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله', S['ar']['lead']) + '\n<link rel="icon" href="media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#0F2E2A">\n' + app_tags('ar', ''))
+        t = t.replace('<title>خريطة دروس صفة الكفر بالطاغوت</title>', '<title>الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله</title>\n' + og_tags('ar', 'الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله', S['ar']['lead']) + '\n<link rel="icon" href="media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#F5F4EF">\n' + app_tags('ar', ''))
     else:
         t = t.replace('data-base="../" href="../"', 'data-base="../map.html" href="../map.html"')
         home, more, quizL, allL, resetL, homeL, pinch = MAIN_PAGE, 'Diğer', 'Kendini dene', 'Haritanın tamamı', 'Baştan', 'Seri sayfası', 'Dalları okumak için iki parmakla yakınlaştırın'
-        t = t.replace('<title>Tâğutu İnkârın Keyfiyeti · Ders Haritası</title>', '<title>Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati</title>\n' + og_tags('tr', 'Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati', S['tr']['lead']) + '\n<link rel="icon" href="../media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#0F2E2A">\n' + app_tags('tr', '../'))
+        t = t.replace('<title>Tâğutu İnkârın Keyfiyeti · Ders Haritası</title>', '<title>Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati</title>\n' + og_tags('tr', 'Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati', S['tr']['lead']) + '\n<link rel="icon" href="../media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#F5F4EF">\n' + app_tags('tr', '../'))
     # brand → link home
     t = re.sub(r'<div id="brand">(.*?)</div></div>', lambda m: f'<a id="brand" href="{home}" title="{homeL}">{m.group(1)}</a></div>', t, count=1, flags=re.S)
     css = f'''
 /* site integration + phone fixes */
 html[lang=ar] body {{ word-spacing: .14em; }}
-.ov .acts button.mapdone {{ background: transparent; color: #8FE0B5; border-color: #3F8F6A; }}
-.ov .acts button.mapdone.on {{ background: #3F8F6A; color: #fff; }}
+.ov .acts button.mapdone {{ background: transparent; color: #9FD0B8; border-color: #9FD0B8; }}
+.ov .acts button.mapdone.on {{ background: #9FD0B8; color: #0F1312; }}
 #brand {{ pointer-events: auto; text-decoration: none; }}
-.tasksl {{ pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 30px; background: #D9B26A; color: #0F2E2A; font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; }}
+.tasksl {{ pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 3px; background: var(--band); color: var(--onband); font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; }}
 .tasksl svg {{ width: 17px; height: 17px; }}
-.tasksl:hover {{ background: #E6C483; }}
+.tasksl:hover {{ opacity: .9; }}
 @media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) {{ .tasksl {{ padding: 0 10px; min-height: 36px; }} .tasksl span {{ display: none; }} .tasksl svg {{ width: 20px; height: 20px; }} }}
 #brand:hover span {{ color: var(--ink); }}
 #bar .m-only {{ display: none; }}
-#moreMenu {{ position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 6; background: rgba(15,46,42,.98); border-radius: 18px; padding: 8px; display: grid; gap: 4px; min-width: 220px; box-shadow: 0 14px 40px rgba(15,46,42,.4); }}
-#moreMenu button, #moreMenu a {{ min-height: 46px; border: 0; border-radius: 12px; background: transparent; color: #F7F3EA; padding: 0 16px; text-align: start; font-family: var(--qxf); font-size: 16px; text-decoration: none; display: flex; align-items: center; }}
-#moreMenu button:hover, #moreMenu a:hover {{ background: rgba(255,255,255,.1); }}
-#toast {{ position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 6; background: rgba(15,46,42,.95); color: #F7F3EA; border: 1px solid var(--goldl); border-radius: 30px; padding: 8px 18px; font-size: 14px; white-space: nowrap; pointer-events: none; transition: opacity .4s; }}
-.ov .acts a.home {{ min-height: 48px; border-radius: 30px; padding: 0 22px; border: 2px solid rgba(217,178,106,.5); color: #F7F3EA; display: inline-flex; align-items: center; text-decoration: none; font-family: var(--qxf); font-size: 17px; }}
+#moreMenu {{ position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 6; background: var(--card); border: 1px solid var(--cline); border-radius: 3px; padding: 8px; display: grid; gap: 4px; min-width: 220px; box-shadow: 0 10px 30px rgba(20,24,26,.22); }}
+#moreMenu button, #moreMenu a {{ min-height: 46px; border: 0; border-radius: 3px; background: transparent; color: var(--ink); padding: 0 16px; text-align: start; font-family: var(--qxf); font-size: 16px; text-decoration: none; display: flex; align-items: center; }}
+#moreMenu button:hover, #moreMenu a:hover {{ background: var(--parch2); }}
+#toast {{ position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 6; background: var(--surface); color: var(--ink); border: 1px solid var(--line2); border-radius: 3px; padding: 8px 18px; font-size: 14px; white-space: nowrap; pointer-events: none; transition: opacity .4s; }}
+.ov .acts a.home {{ min-height: 48px; border-radius: 3px; padding: 0 22px; border: 1px solid rgba(236,234,228,.45); color: #ECEAE4; display: inline-flex; align-items: center; text-decoration: none; font-family: var(--qxf); font-size: 17px; }}
 @media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) {{
   #tools {{ display: none; }}
   #bar .m-only {{ display: inline-flex; align-items: center; justify-content: center; font-size: 22px; padding: 0 14px; }}
-  #top {{ background: linear-gradient(var(--parch) 72%, rgba(244,238,225,0)); height: calc(66px + env(safe-area-inset-top)); }}
+  #top {{ background: var(--parch); border-bottom: 1px solid var(--cline); height: calc(66px + env(safe-area-inset-top)); }}
   #brand img {{ width: 40px; height: 40px; }}
 }}
 </style>'''
@@ -1715,6 +1861,17 @@ html[lang=ar] body {{ word-spacing: .14em; }}
         t = t.replace('<div id="crumb"></div></div><a id="brand"', tl + '<div id="crumb"></div></div><a id="brand"', 1)
         assert 'class="tasksl"' in t, 'map tasks button failed'
     assert 'id="more"' in t and 'moreMenu' in t and 'class="home"' in t and 'id="brand" href' in t, 'map patch failed'
+    t = t.replace('</head>', '<style>' + open(f'{ROOT}/maps/map-hx.css', encoding='utf-8').read() + '</style>\n</head>', 1)   # الهوية الجديدة
+    # زرّ الوضع الفاتح/الداكن في الخريطة (الاختيار نفسه الذي تحفظه بقية الصفحات: wt.theme)
+    thL = (S[lang]['themeDark'], S[lang]['themeLight'])
+    thb = lambda cls: f'<button class="mthm {cls}" type="button" aria-label="{E(thL[0])}" title="{E(thL[0])}" data-dark="{E(thL[0])}" data-light="{E(thL[1])}">{THEME_I}</button>'
+    t = re.sub(r'(<div class="lrow"><a class="lang"[^>]*>[^<]*</a>)', lambda m: m.group(1) + thb('mthm-i'), t, count=1)
+    t = re.sub(r'(<div id="top"><div class="tl"><a class="lang"[^>]*>[^<]*</a>)', lambda m: m.group(1) + thb('mthm-t'), t, count=1)
+    assert t.count('class="mthm ') == 2, 'map theme button failed'
+    t = t.replace('</body>', """<script>(()=>{const mq=matchMedia('(prefers-color-scheme: dark)');const cur=()=>document.documentElement.dataset.theme||(mq.matches?'dark':'light');
+const bs=[...document.querySelectorAll('.mthm')];const label=()=>bs.forEach(b=>{const x=cur()==='dark'?b.dataset.light:b.dataset.dark;b.setAttribute('aria-label',x);b.title=x});
+bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('wt.theme',n)}catch(x){}label()}));
+if(mq.addEventListener)mq.addEventListener('change',label);label()})();</script>\n</body>""", 1)
     mg = map_gloss(lang)
     if mg:
         dsrc = '<script src="data.js"></script>' if lang == 'ar' else '<script src="data_tr.js"></script>'
@@ -1732,7 +1889,7 @@ def write_app_files():
             'id': './', 'name': f"{s['brand']} · {LIB[lang]['title']}", 'short_name': s['brand'],
             'description': LIB[lang]['lead'], 'lang': lang, 'dir': 'rtl' if lang == 'ar' else 'ltr',
             'start_url': './', 'scope': '../' if lang == 'tr' else './', 'display': 'standalone',
-            'background_color': '#0F2E2A', 'theme_color': '#0F2E2A',
+            'background_color': '#F5F4EF', 'theme_color': '#F5F4EF',
             'icons': [
                 {'src': icons + 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
                 {'src': icons + 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
@@ -1746,6 +1903,7 @@ def write_app_files():
         for f in fn:
             rel = os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, '/')
             if rel.startswith('media/') and rel[6:] not in keep_media: continue
+            if rel.startswith('hadith/'): continue   # بيانات الموسوعة الحديثية: كبيرة، تُحمَّل عند الحاجة لا مسبقًا
             if rel in ('sw.js', '404.html', '.nojekyll') or rel.startswith('.'): continue
             if os.path.basename(rel).startswith('_'): continue   # private pages (e.g. _test.html) are never listed or saved offline
             files.append(rel)
@@ -1759,32 +1917,153 @@ def write_app_files():
 
 from privacy import PRIVACY, UPDATED as PRIV_UPDATED
 
+# ------------------------------------------------------------------ الباحث الحديثي
+# صفحة مستقلة يتحقق الطالب فيها من صحة الحديث قبل نشره، عبر بحث الموسوعة الحديثية
+# في موقع الدرر السنية (dorar.net). البحث يفتح في الموقع نفسه، فلا تُخزَّن عندنا نتائج.
+HAD = {
+ 'ar': dict(nav='الباحث الحديثي', title='الباحث الحديثي',
+   sub='تحقَّق من صحة الحديث قبل أن تنشره أو تستدلَّ به.',
+   lead='اكتب طرفًا من الحديث أو كلمةً منه.',
+   ph='اكتب طرفًا من الحديث…', btn='ابحث',
+   tabs=('البحث', 'التصفح', 'المفضلة'), tabsl='أقسام الباحث الحديثي',
+   zl='حجم الخط', zout='تصغير الخط', zin='تكبير الخط',
+   wideh='البحث الموسَّع في الدرر السنية',
+   widep='إن لم تجد الحديث هنا فابحث عنه في الموسوعة الحديثية الأوسع. يفتح البحث في تبويب جديد.',
+   wideph='اكتب طرفًا من الحديث…', widebtn='ابحث في الدرر السنية',
+   adab='آدابٌ قبل النشر', adabs=[
+     'لا تنسب إلى النبي صلى الله عليه وسلم شيئًا لم تتحقق منه؛ فالكذب عليه ليس كالكذب على غيره.',
+     'إن لم تجد الحديث فلا تحكم بوضعه، بل اسأل أهل العلم؛ فعدم الوجود في موضع ليس عدمًا في كل موضع.',
+     'انقل درجة الحديث كما قالها العالم، ولا تختر منها ما يوافق هواك.',
+   ],
+   credit='المصدر: \u2066HadeethEnc.com\u2069 · إصدار البيانات \u2066v{v}\u2069 (\u2066{d}\u2069)'),
+ 'tr': dict(nav='Hadis arama', title='Hadis arama',
+   sub='Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.',
+   lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz.',
+   ph='Hadisin bir bölümünü yaz…', btn='Ara',
+   tabs=('Arama', 'Göz at', 'Kaydedilenler'), tabsl='Hadis arama bölümleri',
+   zl='Yazı boyutu', zout='Yazıyı küçült', zin='Yazıyı büyüt',
+   wideh='Dorar es-Seniyye\'de genişletilmiş arama',
+   widep='Hadisi burada bulamazsan, daha geniş olan Hadis Ansiklopedisi\'nde ara. '
+         'Arama yeni bir sekmede açılır.',
+   wideph='Hadisin bir bölümünü yaz…', widebtn='Dorar es-Seniyye\'de ara',
+   adab='Paylaşmadan önceki edepler', adabs=[
+     'Doğrulamadığın bir sözü Peygamber sallallahu aleyhi ve selleme nispet etme; ona yalan söylemek başkasına yalan söylemek gibi değildir.',
+     'Hadisi bulamazsan uydurma olduğuna hükmetme, ilim ehline sor; bir yerde bulunmaması her yerde yok olması değildir.',
+     'Hadisin derecesini âlimin söylediği gibi naklet, içinden hevâna uyanı seçme.',
+   ],
+   credit='Kaynak: HadeethEnc.com · veri sürümü v{v} ({d})'),
+}
+
+DORAR_SEARCH = 'https://dorar.net/hadith/search'   # النافذة الرسمية: q نص البحث، وst=w كما في كود الدرر
+
+def hadith_version(lang):
+    """رقم إصدار بيانات الموسوعة الحديثية وتاريخ تحديثه، كما سجّلهما مولّد البيانات.
+
+    شروط المصدر توجب ذكر المصدر ورقم الإصدار، فالبناء يتوقف إن لم يجد بيان البيانات
+    بدل أن ينشر الصفحة بلا نسبة كاملة. تولَّد البيانات بـ hadith-finder/tools/build_data.py.
+    """
+    # مكان البيانات في المستودع: hadith-finder/data (خارج docs فلا تُنشر وحدها)، ويَنسخها البناء إلى مجلد المخرجات.
+    tried = [os.path.join(ROOT, '..', 'hadith-finder', 'data', 'manifest.json')]
+    for f in tried:
+        try:
+            m = json.load(open(f, encoding='utf-8'))['files'][lang]
+            return m['version'], m['updated']
+        except FileNotFoundError:
+            continue
+        except Exception as e:
+            sys.exit(f'بيان بيانات الباحث الحديثي معطوب ({f}): {e}')
+    sys.exit('لم أجد بيانات الباحث الحديثي في: ' + '، '.join(os.path.abspath(f) for f in tried) + '\n'
+             'ولّدها أولًا بالأمر المذكور في README (قسم «بيانات الباحث الحديثي»).')
+
+def page_hadith(lang):
+    s, H = S[lang], HAD[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
+    other = 'tr/hadith.html' if lang == 'ar' else '../hadith.html'
+    adabs = ''.join(f'<li>{E(x)}</li>' for x in H['adabs'])
+    hv, hd = hadith_version(lang)
+    credit = H['credit'].format(v=hv, d=hd)
+    # الهوية الجديدة للمنصة، مطبَّقة على هذه الصفحة أولًا: الأنماط كلها تحت body.hx فلا تمسّ غيرها
+    home = home_of(lang, depth); root = home[:-len('index.html')]
+    nav = [(home, s['home']), (home + '#series', LIB[lang]['nav']), (root + 'tasks.html', TS[lang]['nav']), (root + 'hadith.html', H['nav'])]
+    hxnav = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if i == 3 else ""}>{E(t)}</a>' for i, (h, t) in enumerate(nav))
+    page = head(lang, f'{H["title"]} · {s["brand"]}', depth, H['sub'])
+    assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
+    navl = 'التنقل في الموقع' if lang == 'ar' else 'Site içinde gezinme'
+    return page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxhad">', 1) + bar(lang, depth, other) + f"""<main id="main">
+<section class="band"><div class="wrap">
+  <div class="hxhead"><h1>{E(H['title'])}</h1><p>{E(H['sub'])}</p></div>
+  <nav class="hadtabs" id="hadTabs" aria-label="{E(H['tabsl'])}">
+    <a href="#search" data-v="search" aria-current="page">{E(H['tabs'][0])}</a><a href="#browse" data-v="browse">{E(H['tabs'][1])}</a><a href="#fav" data-v="fav">{E(H['tabs'][2])}</a>
+  </nav>
+  <div class="hadzoom" id="hadZoom" role="group" aria-label="{E(H['zl'])}"><button type="button" data-z="-1" aria-label="{E(H['zout'])}" title="{E(H['zout'])}"><span dir="ltr" aria-hidden="true">أ<small>−</small></span></button><button type="button" data-z="1" aria-label="{E(H['zin'])}" title="{E(H['zin'])}"><span dir="ltr" aria-hidden="true">أ<small>+</small></span></button></div>
+  <div id="hadVSearch" class="hadview">
+  <div class="hadcard" id="hadApp" data-base="{u}">
+    <p class="hadlead">{E(H['lead'])}</p>
+    <form class="hadform" id="hadForm">
+      <label class="vh" for="hadQ">{E(H['ph'])}</label>
+      <input id="hadQ" type="search" autocomplete="off" maxlength="300" placeholder="{E(H['ph'])}">
+      <button class="btn" type="submit">{E(H['btn'])}</button>
+    </form>
+    <p class="hadmsg" id="hadStatus" role="status" hidden></p>
+  </div>
+  <div class="hadtop" id="hadTop"></div>
+  <div id="hadOut" class="hadout"></div>
+  </div>
+  <div id="hadVBrowse" class="hadview" hidden></div>
+  <div id="hadVFav" class="hadview" hidden></div>
+  <div id="hadVRead" class="hadview" hidden></div>
+  <section class="hadwide">
+    <h2>{E(H['wideh'])}</h2>
+    <p>{E(H['widep'])}</p>
+    <form class="hadform" action="{DORAR_SEARCH}" method="get" target="_blank" rel="noopener">
+      <input type="hidden" name="st" value="w">
+      <label class="vh" for="dorarQ">{E(H['wideph'])}</label>
+      <input id="dorarQ" name="q" type="search" dir="auto" autocomplete="off" required placeholder="{E(H['wideph'])}">
+      <button class="btn ghost" type="submit">{E(H['widebtn'])}</button>
+    </form>
+  </section>
+  <article class="prose hadadab">
+    <h2>{E(H['adab'])}</h2>
+    <ol>{adabs}</ol>
+  </article>
+  <p class="hadcredit" dir="auto">{E(credit)}</p>
+</div></section>
+</main>
+<nav class="hxnav" aria-label="{E(navl)}">{hxnav}</nav>
+""" + footer(lang, depth) + f"""<script src="{u}assets/hadith-core.js"></script>
+<script src="{u}assets/hadith-engine.js"></script>
+<script src="{u}assets/hadith.js"></script>
+<script src="{u}assets/site.js"></script>
+</body>
+</html>
+"""
+
 def page_privacy(lang):
     s, P = S[lang], PRIVACY[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
     other = 'tr/privacy.html' if lang == 'ar' else '../privacy.html'
     body = ''.join(f'<h2>{E(h)}</h2>' + ''.join(f'<p>{E(x)}</p>' for x in paras) for h, paras in P['body'])
-    return head(lang, f'{P["title"]} · {s["brand"]}', depth, P['sub']) + bar(lang, depth, other) + f'''<main id="main">
-<section class="phead">{ORN}<div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><span>{E(P['title'])}</span></nav>
+    crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(P["title"])}</span>'
+    return hx_body(head(lang, f'{P["title"]} · {s["brand"]}', depth, P['sub']), ' hxtxt hxpg') + bar(lang, depth, other) + f'''<main id="main">
+<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<section class="hxth"><div class="wrap">
   <h1>{E(P['title'])}</h1><p>{E(P['sub'])}</p>
 </div></section>
-<section class="band"><div class="wrap"><article class="prose policy">
+<section class="hxtb"><div class="wrap"><article class="prose policy">
   <p class="upd">{E(P['updated'])}: {E(PRIV_UPDATED[lang])}</p>
   {body}
 </article></div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 def page_404():
     h = head('ar', 'الصفحة غير موجودة · Sayfa bulunamadı', 0).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">')
-    return h + bar('ar', 0, 'tr/index.html') + f'''<main id="main">
-<section class="phead">{ORN}<div class="wrap">
-  <p class="eb">٤٠٤</p><h1>الصفحة غير موجودة</h1><p>ربما تغيّر الرابط. ابدأ من الصفحة الرئيسية لتجد الدرس الذي تبحث عنه.</p>
-  <p lang="tr" dir="ltr" style="font-family:'Source Sans 3',sans-serif">Sayfa bulunamadı. Aradığınız dersi bulmak için ana sayfadan başlayın.</p>
+    return hx_body(h, ' hxpg') + bar('ar', 0, 'tr/index.html') + f'''<main id="main">
+<section class="hxth"><div class="wrap">
+  <p class="eb404">٤٠٤</p><h1>الصفحة غير موجودة</h1><p>ربما تغيّر الرابط. ابدأ من الصفحة الرئيسية لتجد الدرس الذي تبحث عنه.</p>
+  <p class="tr404" lang="tr" dir="ltr">Sayfa bulunamadı. Aradığınız dersi bulmak için ana sayfadan başlayın.</p>
 </div></section>
-<section class="band"><div class="wrap" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="index.html">الصفحة الرئيسية</a><a class="btn ghost" lang="tr" href="tr/index.html">Ana sayfa</a></div></section>
+<section class="hxtb"><div class="wrap"><div class="acts404"><a class="btn" href="index.html">الصفحة الرئيسية</a><a class="btn line" lang="tr" href="tr/index.html">Ana sayfa</a></div></div></section>
 </main>
-''' + footer('ar', 0) + '</body>\n</html>\n'
+''' + hx_nav('ar', 0, 0) + footer('ar', 0) + '</body>\n</html>\n'
 
 # ------------------------------------------------------------------ memory cards, and the section's whole-quiz
 # بطاقات الحفظ: كل بطاقة سؤال ووجهه الآخر جوابه. ما يذكره الطالب يبتعد موعده، وما ينساه يعود قريبًا.
@@ -1841,14 +2120,13 @@ def page_cards(lang):
                            lessons={L['n']: f'{s["lesson"]} {DIG(lang, L["num"])}: {L[lang]}' for L in ALL_LIVE},
                            t=c), ensure_ascii=False).replace('</', '<\\/')
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(c["title"])}</span>'
-    back = ('→ ' if lang == 'ar' else '← ') + E(c['backHome'])
-    return head(lang, f'{c["title"]} · {s["brand"]}', depth, c['sub']) + bar(lang, depth, other) + f'''<main id="main">
-<section class="phead">{ORN}<div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb">{crumbs}</nav>
+    head_ = head(lang, f'{c["title"]} · {s["brand"]}', depth, c['sub']).replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxqz">', 1)
+    return head_ + bar(lang, depth, other) + f'''<main id="main">
+<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<section class="hxth"><div class="wrap">
   <h1>{E(c['title'])}</h1><p>{E(c['sub'])}</p>
-  <a class="btn ghost back" href="index.html">{back}</a>
 </div></section>
-<section class="band"><div class="wrap narrow">
+<section class="hxtb"><div class="wrap">
   <p class="cstat" id="cStat" hidden></p>
   <div class="quiz" id="cards" aria-live="polite">
     <div id="cBox" hidden>
@@ -1873,7 +2151,7 @@ def page_cards(lang):
 </div></section>
 </main>
 <script type="application/json" id="cardData">{data}</script>
-''' + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
 def quiz_lang(lang):
     """the in-quiz language switch: a button for the other language, and both languages' result-screen labels"""
@@ -1885,14 +2163,13 @@ def page_quiz_all(lang):
     s, qa = S[lang], QALL[lang]; depth = 0 if lang == 'ar' else 1
     other = 'tr/quiz-all.html' if lang == 'ar' else '../quiz-all.html'
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><a href="{MAIN_PAGE}#taghut">{E(MAIN[lang])}</a><span class="sep">›</span><span>{E(qa["title"])}</span>'
-    back = ('→ ' if lang == 'ar' else '← ') + E(qa['backHome'])
-    return head(lang, f'{qa["title"]} · {s["brand"]}', depth, qa['sub']) + bar(lang, depth, other) + f'''<main id="main">
-<section class="phead">{ORN}<div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb">{crumbs}</nav>
+    head_ = head(lang, f'{qa["title"]} · {s["brand"]}', depth, qa['sub']).replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxqz">', 1)
+    return head_ + bar(lang, depth, other) + f'''<main id="main">
+<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<section class="hxth"><div class="wrap">
   <h1>{E(qa['title'])}</h1><p>{E(qa['sub'])}</p>
-  <a class="btn ghost back" href="{MAIN_PAGE}#lessons">{back}</a>
 </div></section>
-<section class="band"><div class="wrap narrow">
+<section class="hxtb"><div class="wrap">
   <div class="quiz" id="quiz" data-lesson="all" data-count="15"{quiz_lang(lang)[0]} aria-live="polite">
     {quiz_lang(lang)[1]}<div id="qcard">
       <p class="qprog"><span id="qprog"></span><span id="qscoreNow"></span></p>
@@ -1906,14 +2183,14 @@ def page_quiz_all(lang):
       <svg class="ring" id="qring" viewBox="0 0 120 120" aria-hidden="true"></svg>
       <p class="score" id="qscore"></p>
       <p id="qmsg" style="color:var(--mint);margin:0"></p>
-      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--goldl)">{E(s['wrongT'])}</p>
+      <p id="qwrongT" style="margin:18px 0 0;font-family:var(--hf);color:var(--rubric)">{E(s['wrongT'])}</p>
       <ul class="review" id="qwrong"></ul>
       <div class="acts"><button class="btn" id="qretry">{E(s['retry'])}</button><a class="btn ghost" id="qbackHome" href="{MAIN_PAGE}#lessons">{E(qa['backHome'])}</a></div>
     </div>
   </div>
 </div></section>
 </main>
-''' + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
 # بصمة SHA-256 لمفتاح توقيع تطبيق Google Play، مثل '14:6D:E9:...' — تُستخرج كما في guide/android-play.md
 PLAY_SHA256 = ''
@@ -1945,26 +2222,26 @@ NEWS_TXT = {
 }
 NEWS_LINE = 'أبو عائشة لديكم، لا خوف عليكم 😊'   # تبقى بالعربية في النسختين
 NEWS_CSS = ('#news{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;'
-            'background:rgba(8,27,24,.62);opacity:0;transition:opacity .25s}#news.on{opacity:1}'
-            '#news .nb{position:relative;width:100%;max-width:420px;max-height:96vh;overflow:auto;background:var(--card,#FCFAF4);color:var(--ink,#0F2E2A);border:1px solid var(--line,#DCD0B6);'
-            'border-radius:22px;padding:26px 20px 18px;box-shadow:0 20px 50px rgba(15,46,42,.35);font-family:var(--uf,sans-serif);text-align:center;'
+            'background:rgba(20,24,26,.55);opacity:0;transition:opacity .25s}#news.on{opacity:1}'
+            '#news .nb{position:relative;width:100%;max-width:420px;max-height:96vh;overflow:auto;background:var(--card,#FFFFFF);color:var(--ink,#14181A);border:1px solid var(--line,#E2E0D8);'
+            'border-radius:6px;padding:26px 20px 18px;box-shadow:0 14px 40px rgba(20,24,26,.20);font-family:var(--uf,sans-serif);text-align:center;'
             'transform:scale(.94);transition:transform .25s}#news.on .nb{transform:none}'
-            '#news .pi{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--ink,#0F2E2A);color:var(--goldl,#D9B26A);box-shadow:0 0 0 6px rgba(217,178,106,.22)}'
+            '#news .pi{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft,#E6EEE9);color:var(--primary,#1E4A37)}'
             '#news .pi svg{width:34px;height:34px;margin-inline-start:4px}'
-            '#news .nt{margin:0 0 4px;font-size:22px;font-weight:700;line-height:1.5}#news .ns{margin:0 0 16px;color:var(--muted,#6F6654);font-size:16px}'
-            '#news .ab{margin:16px 0 0;padding:12px;border-radius:14px;background:var(--parch2,#EFE7D6);border:1.5px solid var(--goldl,#D9B26A);'
-            'font-family:\'IBM Plex Sans Arabic\',sans-serif;direction:rtl;color:var(--gold,#85601C);font-weight:600;font-size:17px;line-height:1.6}'
-            '#news .lg{display:flex;gap:10px}#news .lg button{flex:1;min-height:56px;border-radius:30px;font:700 18px var(--uf,sans-serif);cursor:pointer;'
-            'border:1.5px solid var(--ink,#0F2E2A);background:transparent;color:var(--ink,#0F2E2A)}#news .lg button.me{background:var(--ink,#0F2E2A);color:var(--card,#FCFAF4)}'
-            '#news .lg button[lang=ar]{font-family:\'IBM Plex Sans Arabic\',sans-serif}#news .lg button[lang=tr]{font-family:\'Source Sans 3\',sans-serif}'
-            '#news .lt{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted,#6F6654);font:600 15px var(--uf,sans-serif);text-decoration:underline;cursor:pointer;min-height:40px}'
-            '#news .nv{padding:10px}#news video{display:block;width:100%;max-height:calc(96vh - 90px);aspect-ratio:9/16;object-fit:contain;background:#081B18;border-radius:14px}'
-            '#news .x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(15,46,42,.08);color:var(--ink,#0F2E2A);font:700 22px/1 sans-serif;cursor:pointer;z-index:2}'
-            '#news .nb.nv{overflow:visible}#news .nv .x{top:18px;inset-inline-end:18px;background:rgba(8,27,24,.75);color:var(--goldl,#D9B26A);border:1.5px solid var(--goldl,#D9B26A);box-shadow:0 4px 12px rgba(0,0,0,.3)}'
-            '#newsFab{position:fixed;z-index:8000;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:16px;width:58px;height:58px;border-radius:50%;border:2px solid var(--goldl,#D9B26A);'
-            'background:var(--ink,#0F2E2A);color:var(--goldl,#D9B26A);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:nfab 2.4s ease-in-out infinite}'
+            '#news .nt{margin:0 0 4px;font-size:22px;font-weight:700;line-height:1.5}#news .ns{margin:0 0 16px;color:var(--muted,#646C71);font-size:16px}'
+            '#news .ab{margin:16px 0 0;padding:12px;border-radius:3px;background:var(--parch2,#EFEDE6);border:1px solid var(--primary,#1E4A37);'
+            'font-family:\'Noto Sans Arabic\',sans-serif;direction:rtl;color:var(--primary,#1E4A37);font-weight:600;font-size:17px;line-height:1.6}'
+            '#news .lg{display:flex;gap:10px}#news .lg button{flex:1;min-height:56px;border-radius:3px;font:700 18px var(--uf,sans-serif);cursor:pointer;'
+            'border:1px solid var(--line2,#CFCCC2);background:transparent;color:var(--ink,#14181A)}#news .lg button.me{background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);border-color:var(--primary,#1E4A37)}'
+            '#news .lg button[lang=ar]{font-family:\'Noto Sans Arabic\',sans-serif}#news .lg button[lang=tr]{font-family:\'IBM Plex Sans\',sans-serif}'
+            '#news .lt{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted,#646C71);font:600 15px var(--uf,sans-serif);text-decoration:underline;cursor:pointer;min-height:40px}'
+            '#news .nv{padding:10px}#news video{display:block;width:100%;max-height:calc(96vh - 90px);aspect-ratio:9/16;object-fit:contain;background:#0F1312;border-radius:4px}'
+            '#news .x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,24,26,.06);color:var(--ink,#14181A);font:700 22px/1 sans-serif;cursor:pointer;z-index:2}'
+            '#news .nb.nv{overflow:visible}#news .nv .x{top:18px;inset-inline-end:18px;background:rgba(20,24,26,.70);color:#ECEAE4;border:1px solid rgba(236,234,228,.40);box-shadow:0 4px 12px rgba(0,0,0,.3)}'
+            '#newsFab{position:fixed;z-index:8000;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:16px;width:58px;height:58px;border-radius:50%;border:0;'
+            'background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(20,24,26,.25);animation:nfab 2.4s ease-in-out infinite}'
             '#newsFab svg{width:24px;height:24px;margin-inline-start:3px}'
-            '@keyframes nfab{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 0 rgba(217,178,106,.45)}50%{box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 10px rgba(217,178,106,0)}}'
+            '@keyframes nfab{0%,100%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 0 rgba(30,74,55,.40)}50%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 10px rgba(30,74,55,0)}}'
             '@media (prefers-reduced-motion:reduce){#newsFab{animation:none}}@media print{#newsFab{display:none}}')
 NEWS_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
 
@@ -2009,9 +2286,9 @@ FEAT_TXT = {
                go='Hemen dene', later='Sonra', close='Kapat', href='tr/l1/quiz.html'),
 }
 FEAT_ICON = ('<svg viewBox="0 0 48 48" aria-hidden="true"><text x="13" y="27" text-anchor="middle" font-size="19" font-family="Amiri,serif" fill="currentColor">ع</text>'
-             '<text x="35" y="33" text-anchor="middle" font-size="16" font-weight="700" font-family="\'Source Sans 3\',sans-serif" fill="currentColor">Tr</text>'
+             '<text x="35" y="33" text-anchor="middle" font-size="16" font-weight="700" font-family="\'IBM Plex Sans\',sans-serif" fill="currentColor">Tr</text>'
              '<path d="M20 15h10l-3-3M28 37H18l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-FEAT_CSS = NEWS_CSS + '#news .pi.fe svg{width:46px;height:46px;margin:0}#news .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:30px;background:var(--ink,#0F2E2A);color:var(--card,#FCFAF4);font:700 18px var(--uf,sans-serif);text-decoration:none}#news .ns.fs{line-height:1.7;margin-bottom:18px}'
+FEAT_CSS = NEWS_CSS + '#news .pi.fe svg{width:46px;height:46px;margin:0}#news .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:3px;background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);font:700 18px var(--uf,sans-serif);text-decoration:none}#news .ns.fs{line-height:1.7;margin-bottom:18px}'
 
 def feat_tag(lang, root):
     T = FEAT_TXT[lang]; rtl = ' dir="rtl"' if lang == 'ar' else ''
@@ -2041,8 +2318,10 @@ EARLY_LANG = ("<script>try{(function(){var n=performance.getEntriesByType('navig
               "var w=sessionStorage.getItem('wt.lang'),d=document.documentElement;if(!w||w===d.lang)return;"
               "var l=document.querySelector('link[rel=alternate][hreflang=\"'+w+'\"]');if(l){window.__langGo=1;d.classList.add('lgo');setTimeout(function(){d.classList.remove('lgo')},5000);location.replace(l.href+location.hash)}})()}catch(e){}</script>")
 # while a page hands over to its other-language twin: the site's own loading screen (logo and a moving gold line), never a blank page
-LOADER = ('<style>html.lgo{background:#0F2E2A url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}html.lgo body{visibility:hidden}'
-          'html.lgo::after{content:"";position:fixed;top:0;left:0;height:3px;width:35%;background:#D9B26A;animation:lgoB 1.1s ease-in-out infinite}'
+LOADER = ('<style>html.lgo{background:#F5F4EF url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}html.lgo body{visibility:hidden}'
+          '@media (prefers-color-scheme:dark){html.lgo{background:#0F1312 url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}}'
+          'html.lgo::after{content:"";position:fixed;top:0;left:0;height:3px;width:35%;background:#1E4A37;animation:lgoB 1.1s ease-in-out infinite}'
+          '@media (prefers-color-scheme:dark){html.lgo::after{background:#7FAF94}}'
           '@keyframes lgoB{from{transform:translateX(-100%)}to{transform:translateX(300%)}}</style>')
 FADE = '<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>'
 SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/*/","/"]},"eagerness":"moderate"}]}</script>'
@@ -2083,10 +2362,14 @@ def build():
     # Clean the output, but keep docs/media: videos uploaded there directly are not in src/.
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(OUT):
+        # media: الفيديوهات تُرفع إلى docs/media مباشرة، فلا يحذفها البناء.
+        # بيانات الموسوعة الحديثية مصدرها hadith-finder/data (تُولَّد بـ hadith-finder/tools/build_data.py)،
+        # وتُنسخ إلى المخرجات أدناه من جديد في كل بناء.
         if name == 'media': continue
         p = os.path.join(OUT, name)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     shutil.copytree(f'{ROOT}/assets', f'{OUT}/assets')
+    shutil.copytree(os.path.join(ROOT, '..', 'hadith-finder', 'data'), f'{OUT}/hadith')   # بيانات الباحث الحديثي
     shutil.copy(f'{DECKS}/ar1/deck.css', f'{OUT}/assets/deck-ar.css')
     shutil.copy(f'{DECKS}/tr1/deck.css', f'{OUT}/assets/deck-tr.css')
     # Personal welcome files (media/w) are never published: skip them, remove any left in docs/media,
@@ -2096,6 +2379,7 @@ def build():
     shutil.rmtree(f'{OUT}/media/w', ignore_errors=True)
     leaked = [os.path.join(dp, f) for dp, _, fs in os.walk(f'{OUT}/media') for f in fs if f.endswith('.bin')]
     if leaked: raise SystemExit('Personal welcome files must not be published: ' + ', '.join(leaked[:5]))
+    # الفحص الشامل يجري في آخر البناء، بعد كتابة كل الملفات (tools/check_private.py)
     w('data.js', open(f'{ROOT}/maps/data.js', encoding='utf-8').read().replace('tag: "تنبيه للمعلم"', 'tag: "تنبيه"'))
     os.makedirs(f'{OUT}/tr', exist_ok=True)
     w('tr/data_tr.js', open(f'{ROOT}/maps/data_tr.js', encoding='utf-8').read().replace('tag: "Öğretmene not"', 'tag: "Not"'))
@@ -2104,6 +2388,7 @@ def build():
     for X in SERIES:
         if X['status'] == 'live': w(X['page'], page_series('ar', X)); w('tr/' + X['page'], page_series('tr', X))
     w('tasks.html', page_tasks('ar')); w('tr/tasks.html', page_tasks('tr'))
+    w('hadith.html', page_hadith('ar')); w('tr/hadith.html', page_hadith('tr'))
     w('_test.html', page_test())
     w('privacy.html', page_privacy('ar')); w('tr/privacy.html', page_privacy('tr'))
     w('cards.html', page_cards('ar')); w('tr/cards.html', page_cards('tr'))
@@ -2137,6 +2422,9 @@ def build():
     urls = ''.join(f'  <url><loc>{SITE}{p[:-10] if p.endswith("index.html") else p}</loc></url>\n' for p in pages)
     w('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     w('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+    # حاجز أمني: لا بيان شخصي ولا سرّ في المخرجات المنشورة ولا في المتتبَّع
+    if check_private.run() != 0:
+        raise SystemExit('البناء أُوقف: راجع ما طبعه الحاجز الأمني أعلاه.')
     print('built', OUT)
 
 if __name__ == '__main__':

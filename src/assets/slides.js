@@ -89,6 +89,7 @@
     if (on) { if (!built) buildGrid(); grid.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === cur)); const b = grid.querySelector('.on'); if (b) b.scrollIntoView({ block: 'center' }); }
   }
   $('#svGridBtn').onclick = () => toggleGrid(grid.hidden);
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(stage);
   addEventListener('resize', () => { fit(); if (built) grid.querySelectorAll('.th').forEach(t => { t.style.transform = `scale(${t.parentElement.clientWidth / 1920})`; }); });
 
   const hint = $('#svHint');

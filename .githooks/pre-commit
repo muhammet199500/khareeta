@@ -1,0 +1,5 @@
+#!/bin/sh
+# حاجز أمني قبل كل commit: يمنع إدراج أي بيان شخصي أو سرّ.
+# يُفعَّل مرّة واحدة في كل نسخة من المستودع:   git config core.hooksPath .githooks
+# ولا يمكن تجاوزه إلا بـ --no-verify، فلا تفعل ذلك.
+exec python3 "$(git rev-parse --show-toplevel)/src/tools/check_private.py" --git

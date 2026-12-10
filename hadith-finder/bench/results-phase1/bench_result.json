@@ -1,0 +1,772 @@
+{
+ "meta": {
+  "node": "v22.23.5",
+  "core": "../src/core.js",
+  "core_sha256": "97e1cac06756ccf20a9c81e639ca33ba81edb9d0d5943d3ae16afb122c689f11",
+  "queries_sha256": "179bc2de16be3e02bf64311910d1365a28b8f0b6b969b0e533a19dd908b4c9e2"
+ },
+ "ar": {
+  "current": {
+   "engine": "current",
+   "lang": "ar",
+   "queries": 200,
+   "build_ms": 577,
+   "heap_MB": 36.3,
+   "p50_ms": 0.65,
+   "p95_ms": 21.37,
+   "max_ms": 24.9,
+   "errors": 0,
+   "cat": {
+    "exact4": {
+     "n": 60,
+     "h1": 56,
+     "h5": 58,
+     "h20": 60,
+     "any": 0,
+     "sz": 38225,
+     "phrase_claims": 0
+    },
+    "exact4_tashkeel": {
+     "n": 20,
+     "h1": 19,
+     "h5": 20,
+     "h20": 20,
+     "any": 0,
+     "sz": 5312,
+     "phrase_claims": 0
+    },
+    "two_words": {
+     "n": 30,
+     "h1": 28,
+     "h5": 30,
+     "h20": 30,
+     "any": 0,
+     "sz": 20104,
+     "phrase_claims": 0
+    },
+    "dropped_word": {
+     "n": 30,
+     "h1": 17,
+     "h5": 19,
+     "h20": 21,
+     "any": 0,
+     "sz": 12352,
+     "phrase_claims": 0
+    },
+    "morph_variant": {
+     "n": 20,
+     "h1": 10,
+     "h5": 11,
+     "h20": 12,
+     "any": 0,
+     "sz": 2131,
+     "phrase_claims": 0
+    },
+    "title3": {
+     "n": 20,
+     "h1": 20,
+     "h5": 20,
+     "h20": 20,
+     "any": 0,
+     "sz": 3563,
+     "phrase_claims": 0
+    },
+    "negative": {
+     "n": 20,
+     "h1": 0,
+     "h5": 0,
+     "h20": 0,
+     "any": 20,
+     "sz": 0,
+     "phrase_claims": 0
+    }
+   }
+  },
+  "minisearch_AND": {
+   "engine": "minisearch_AND",
+   "lang": "ar",
+   "queries": 200,
+   "build_ms": 1266,
+   "heap_MB": 46.1,
+   "p50_ms": 3.88,
+   "p95_ms": 13.26,
+   "max_ms": 19.1,
+   "errors": 0,
+   "cat": {
+    "exact4": {
+     "n": 60,
+     "h1": 46,
+     "h5": 52,
+     "h20": 58,
+     "any": 0,
+     "sz": 40242,
+     "phrase_claims": 0
+    },
+    "exact4_tashkeel": {
+     "n": 20,
+     "h1": 15,
+     "h5": 17,
+     "h20": 19,
+     "any": 0,
+     "sz": 5524,
+     "phrase_claims": 0
+    },
+    "two_words": {
+     "n": 30,
+     "h1": 20,
+     "h5": 26,
+     "h20": 29,
+     "any": 0,
+     "sz": 19999,
+     "phrase_claims": 0
+    },
+    "dropped_word": {
+     "n": 30,
+     "h1": 17,
+     "h5": 18,
+     "h20": 20,
+     "any": 0,
+     "sz": 14408,
+     "phrase_claims": 0
+    },
+    "morph_variant": {
+     "n": 20,
+     "h1": 2,
+     "h5": 3,
+     "h20": 3,
+     "any": 0,
+     "sz": 2791,
+     "phrase_claims": 0
+    },
+    "title3": {
+     "n": 20,
+     "h1": 19,
+     "h5": 20,
+     "h20": 20,
+     "any": 0,
+     "sz": 3566,
+     "phrase_claims": 0
+    },
+    "negative": {
+     "n": 20,
+     "h1": 0,
+     "h5": 0,
+     "h20": 0,
+     "any": 20,
+     "sz": 0,
+     "phrase_claims": 0
+    }
+   }
+  },
+  "minisearch_AND_fuzzy": {
+   "engine": "minisearch_AND_fuzzy",
+   "lang": "ar",
+   "queries": 200,
+   "build_ms": 1334,
+   "heap_MB": 46.1,
+   "p50_ms": 7.02,
+   "p95_ms": 20.61,
+   "max_ms": 58.6,
+   "errors": 0,
+   "cat": {
+    "exact4": {
+     "n": 60,
+     "h1": 41,
+     "h5": 47,
+     "h20": 56,
+     "any": 0,
+     "sz": 48338,
+     "phrase_claims": 0
+    },
+    "exact4_tashkeel": {
+     "n": 20,
+     "h1": 14,
+     "h5": 16,
+     "h20": 18,
+     "any": 0,
+     "sz": 10289,
+     "phrase_claims": 0
+    },
+    "two_words": {
+     "n": 30,
+     "h1": 19,
+     "h5": 24,
+     "h20": 29,
+     "any": 0,
+     "sz": 24922,
+     "phrase_claims": 0
+    },
+    "dropped_word": {
+     "n": 30,
+     "h1": 14,
+     "h5": 17,
+     "h20": 17,
+     "any": 0,
+     "sz": 18162,
+     "phrase_claims": 0
+    },
+    "morph_variant": {
+     "n": 20,
+     "h1": 9,
+     "h5": 9,
+     "h20": 11,
+     "any": 0,
+     "sz": 21270,
+     "phrase_claims": 0
+    },
+    "title3": {
+     "n": 20,
+     "h1": 18,
+     "h5": 19,
+     "h20": 20,
+     "any": 0,
+     "sz": 7888,
+     "phrase_claims": 0
+    },
+    "negative": {
+     "n": 20,
+     "h1": 0,
+     "h5": 0,
+     "h20": 0,
+     "any": 20,
+     "sz": 0,
+     "phrase_claims": 0
+    }
+   }
+  },
+  "minisearch_OR": {
+   "engine": "minisearch_OR",
+   "lang": "ar",
+   "queries": 200,
+   "build_ms": 1264,
+   "heap_MB": 46.1,
+   "p50_ms": 5.7,
+   "p95_ms": 13.23,
+   "max_ms": 21.6,
+   "errors": 0,
+   "cat": {
+    "exact4": {
+     "n": 60,
+     "h1": 44,
+     "h5": 50,
+     "h20": 58,
+     "any": 0,
+     "sz": 157271,
+     "phrase_claims": 0
+    },
+    "exact4_tashkeel": {
+     "n": 20,
+     "h1": 15,
+     "h5": 17,
+     "h20": 19,
+     "any": 0,
+     "sz": 49287,
+     "phrase_claims": 0
+    },
+    "two_words": {
+     "n": 30,
+     "h1": 19,
+     "h5": 25,
+     "h20": 29,
+     "any": 0,
+     "sz": 58910,
+     "phrase_claims": 0
+    },
+    "dropped_word": {
+     "n": 30,
+     "h1": 15,
+     "h5": 17,
+     "h20": 18,
+     "any": 0,
+     "sz": 91898,
+     "phrase_claims": 0
+    },
+    "morph_variant": {
+     "n": 20,
+     "h1": 8,
+     "h5": 9,
+     "h20": 11,
+     "any": 0,
+     "sz": 45474,
+     "phrase_claims": 0
+    },
+    "title3": {
+     "n": 20,
+     "h1": 18,
+     "h5": 20,
+     "h20": 20,
+     "any": 0,
+     "sz": 42439,
+     "phrase_claims": 0
+    },
+    "negative": {
+     "n": 20,
+     "h1": 0,
+     "h5": 0,
+     "h20": 0,
+     "any": 20,
+     "sz": 0,
+     "phrase_claims": 0
+    }
+   }
+  },
+  "flexsearch_forward": {
+   "engine": "flexsearch_forward",
+   "lang": "ar",
+   "queries": 200,
+   "build_ms": 1577,
+   "heap_MB": 96,
+   "p50_ms": 0.59,
+   "p95_ms": 3.02,
+   "max_ms": 5.5,
+   "errors": 0,
+   "cat": {
+    "exact4": {
+     "n": 60,
+     "h1": 40,
+     "h5": 50,
+     "h20": 56,
+     "any": 0,
+     "sz": 40243,
+     "phrase_claims": 0
+    },
+    "exact4_tashkeel": {
+     "n": 20,
+     "h1": 14,
+     "h5": 16,
+     "h20": 19,
+     "any": 0,
+     "sz": 5524,
+     "phrase_claims": 0
+    },
+    "two_words": {
+     "n": 30,
+     "h1": 12,
+     "h5": 21,
+     "h20": 25,
+     "any": 0,
+     "sz": 19999,
+     "phrase_claims": 0
+    },
+    "dropped_word": {
+     "n": 30,
+     "h1": 16,
+     "h5": 17,
+     "h20": 21,
+     "any": 0,
+     "sz": 14408,
+     "phrase_claims": 0
+    },
+    "morph_variant": {
+     "n": 20,
+     "h1": 3,
+     "h5": 3,
+     "h20": 3,
+     "any": 0,
+     "sz": 2791,
+     "phrase_claims": 0
+    },
+    "title3": {
+     "n": 20,
+     "h1": 14,
+     "h5": 19,
+     "h20": 20,
+     "any": 0,
+     "sz": 3566,
+     "phrase_claims": 0
+    },
+    "negative": {
+     "n": 20,
+     "h1": 0,
+     "h5": 0,
+     "h20": 0,
+     "any": 20,
+     "sz": 0,
+     "phrase_claims": 0
+    }
+   }
+  }
+ },
+ "tr": {
+  "current": {
+   "engine": "current",
+   "lang": "tr",
+   "queries": 200,
+   "build_ms": 496,
+   "heap_MB": 33.3,
+   "p50_ms": 0.39,
+   "p95_ms": 9.91,
+   "max_ms": 15.2,
+   "errors": 0,
+   "cat": {
+    "exact4": {
+     "n": 60,
+     "h1": 60,
+     "h5": 60,
+     "h20": 60,
+     "any": 0,
+     "sz": 12940,
+     "phrase_claims": 0
+    },
+    "exact4_CAPS": {
+     "n": 20,
+     "h1": 20,
+     "h5": 20,
+     "h20": 20,
+     "any": 0,
+     "sz": 3327,
+     "phrase_claims": 0
+    },
+    "two_words": {
+     "n": 30,
+     "h1": 27,
+     "h5": 30,
+     "h20": 30,
+     "any": 0,
+     "sz": 14671,
+     "phrase_claims": 0
+    },
+    "dropped_word": {
+     "n": 30,
+     "h1": 22,
+     "h5": 23,
+     "h20": 25,
+     "any": 0,
+     "sz": 5677,
+     "phrase_claims": 0
+    },
+    "morph_variant": {
+     "n": 20,
+     "h1": 15,
+     "h5": 15,
+     "h20": 15,
+     "any": 0,
+     "sz": 3520,
+     "phrase_claims": 0
+    },
+    "title3": {
+     "n": 20,
+     "h1": 20,
+     "h5": 20,
+     "h20": 20,
+     "any": 0,
+     "sz": 3007,
+     "phrase_claims": 0
+    },
+    "negative": {
+     "n": 20,
+     "h1": 0,
+     "h5": 0,
+     "h20": 0,
+     "any": 20,
+     "sz": 0,
+     "phrase_claims": 0
+    }
+   }
+  },
+  "minisearch_AND": {
+   "engine": "minisearch_AND",
+   "lang": "tr",
+   "queries": 200,
+   "build_ms": 1151,
+   "heap_MB": 37,
+   "p50_ms": 2.63,
+   "p95_ms": 10.56,
+   "max_ms": 17.1,
+   "errors": 0,
+   "cat": {
+    "exact4": {
+     "n": 60,
+     "h1": 42,
+     "h5": 51,
+     "h20": 57,
+     "any": 0,
+     "sz": 14349,
+     "phrase_claims": 0
+    },
+    "exact4_CAPS": {
+     "n": 20,
+     "h1": 15,
+     "h5": 15,
+     "h20": 19,
+     "any": 0,
+     "sz": 4186,
+     "phrase_claims": 0
+    },
+    "two_words": {
+     "n": 30,
+     "h1": 15,
+     "h5": 23,
+     "h20": 27,
+     "any": 0,
+     "sz": 16333,
+     "phrase_claims": 0
+    },
+    "dropped_word": {
+     "n": 30,
+     "h1": 19,
+     "h5": 22,
+     "h20": 24,
+     "any": 0,
+     "sz": 6038,
+     "phrase_claims": 0
+    },
+    "morph_variant": {
+     "n": 20,
+     "h1": 11,
+     "h5": 14,
+     "h20": 15,
+     "any": 0,
+     "sz": 5586,
+     "phrase_claims": 0
+    },
+    "title3": {
+     "n": 20,
+     "h1": 20,
+     "h5": 20,
+     "h20": 20,
+     "any": 0,
+     "sz": 4298,
+     "phrase_claims": 0
+    },
+    "negative": {
+     "n": 20,
+     "h1": 0,
+     "h5": 0,
+     "h20": 0,
+     "any": 20,
+     "sz": 0,
+     "phrase_claims": 0
+    }
+   }
+  },
+  "minisearch_AND_fuzzy": {
+   "engine": "minisearch_AND_fuzzy",
+   "lang": "tr",
+   "queries": 200,
+   "build_ms": 1141,
+   "heap_MB": 37,
+   "p50_ms": 3.96,
+   "p95_ms": 12.02,
+   "max_ms": 27,
+   "errors": 0,
+   "cat": {
+    "exact4": {
+     "n": 60,
+     "h1": 36,
+     "h5": 47,
+     "h20": 56,
+     "any": 0,
+     "sz": 15767,
+     "phrase_claims": 0
+    },
+    "exact4_CAPS": {
+     "n": 20,
+     "h1": 15,
+     "h5": 15,
+     "h20": 19,
+     "any": 0,
+     "sz": 4744,
+     "phrase_claims": 0
+    },
+    "two_words": {
+     "n": 30,
+     "h1": 14,
+     "h5": 24,
+     "h20": 27,
+     "any": 0,
+     "sz": 17684,
+     "phrase_claims": 0
+    },
+    "dropped_word": {
+     "n": 30,
+     "h1": 19,
+     "h5": 20,
+     "h20": 23,
+     "any": 0,
+     "sz": 7850,
+     "phrase_claims": 0
+    },
+    "morph_variant": {
+     "n": 20,
+     "h1": 11,
+     "h5": 14,
+     "h20": 14,
+     "any": 0,
+     "sz": 6183,
+     "phrase_claims": 0
+    },
+    "title3": {
+     "n": 20,
+     "h1": 20,
+     "h5": 20,
+     "h20": 20,
+     "any": 0,
+     "sz": 4590,
+     "phrase_claims": 0
+    },
+    "negative": {
+     "n": 20,
+     "h1": 0,
+     "h5": 0,
+     "h20": 0,
+     "any": 20,
+     "sz": 0,
+     "phrase_claims": 0
+    }
+   }
+  },
+  "minisearch_OR": {
+   "engine": "minisearch_OR",
+   "lang": "tr",
+   "queries": 200,
+   "build_ms": 1130,
+   "heap_MB": 37,
+   "p50_ms": 3.29,
+   "p95_ms": 11.19,
+   "max_ms": 22.9,
+   "errors": 0,
+   "cat": {
+    "exact4": {
+     "n": 60,
+     "h1": 37,
+     "h5": 50,
+     "h20": 56,
+     "any": 0,
+     "sz": 100017,
+     "phrase_claims": 0
+    },
+    "exact4_CAPS": {
+     "n": 20,
+     "h1": 14,
+     "h5": 15,
+     "h20": 19,
+     "any": 0,
+     "sz": 32226,
+     "phrase_claims": 0
+    },
+    "two_words": {
+     "n": 30,
+     "h1": 15,
+     "h5": 23,
+     "h20": 27,
+     "any": 0,
+     "sz": 44068,
+     "phrase_claims": 0
+    },
+    "dropped_word": {
+     "n": 30,
+     "h1": 19,
+     "h5": 20,
+     "h20": 22,
+     "any": 0,
+     "sz": 47634,
+     "phrase_claims": 0
+    },
+    "morph_variant": {
+     "n": 20,
+     "h1": 11,
+     "h5": 13,
+     "h20": 14,
+     "any": 0,
+     "sz": 30099,
+     "phrase_claims": 0
+    },
+    "title3": {
+     "n": 20,
+     "h1": 20,
+     "h5": 20,
+     "h20": 20,
+     "any": 0,
+     "sz": 19286,
+     "phrase_claims": 0
+    },
+    "negative": {
+     "n": 20,
+     "h1": 0,
+     "h5": 0,
+     "h20": 0,
+     "any": 20,
+     "sz": 0,
+     "phrase_claims": 0
+    }
+   }
+  },
+  "flexsearch_forward": {
+   "engine": "flexsearch_forward",
+   "lang": "tr",
+   "queries": 200,
+   "build_ms": 1583,
+   "heap_MB": 128.7,
+   "p50_ms": 0.3,
+   "p95_ms": 1.52,
+   "max_ms": 5.7,
+   "errors": 0,
+   "cat": {
+    "exact4": {
+     "n": 60,
+     "h1": 39,
+     "h5": 46,
+     "h20": 56,
+     "any": 0,
+     "sz": 14365,
+     "phrase_claims": 0
+    },
+    "exact4_CAPS": {
+     "n": 20,
+     "h1": 14,
+     "h5": 16,
+     "h20": 18,
+     "any": 0,
+     "sz": 3675,
+     "phrase_claims": 0
+    },
+    "two_words": {
+     "n": 30,
+     "h1": 14,
+     "h5": 23,
+     "h20": 26,
+     "any": 0,
+     "sz": 15257,
+     "phrase_claims": 0
+    },
+    "dropped_word": {
+     "n": 30,
+     "h1": 17,
+     "h5": 24,
+     "h20": 25,
+     "any": 0,
+     "sz": 5863,
+     "phrase_claims": 0
+    },
+    "morph_variant": {
+     "n": 20,
+     "h1": 10,
+     "h5": 13,
+     "h20": 15,
+     "any": 0,
+     "sz": 4799,
+     "phrase_claims": 0
+    },
+    "title3": {
+     "n": 20,
+     "h1": 17,
+     "h5": 19,
+     "h20": 20,
+     "any": 0,
+     "sz": 3498,
+     "phrase_claims": 0
+    },
+    "negative": {
+     "n": 20,
+     "h1": 0,
+     "h5": 0,
+     "h20": 0,
+     "any": 20,
+     "sz": 0,
+     "phrase_claims": 0
+    }
+   }
+  }
+ }
+}

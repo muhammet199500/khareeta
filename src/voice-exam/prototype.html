@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>اختبار صوتي · نموذج أولي</title>
+<style>
+:root{--bg:#0F2E2A;--ink:#F7F3EA;--gold:#D9B26A;--beige:#F1E3C0;--red:#F2B8A8;--ok:#BFE3C8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;display:grid;place-items:center;padding:20px}
+main{width:min(460px,100%);text-align:center}
+h1{font-family:serif;color:var(--gold);font-size:1.4em;margin:0 0 6px}
+.meta{opacity:.75;font-size:.95em;margin-bottom:18px}
+.lang{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.lang button{background:transparent;color:var(--ink);border:1px solid var(--gold);border-radius:999px;padding:6px 16px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--beige);color:var(--bg)}
+.q{font-size:1.25em;line-height:1.9;background:#143F3A;border:1px solid var(--gold);border-radius:18px;padding:18px;min-height:110px}
+.mic{margin:22px auto 10px;width:96px;height:96px;border-radius:50%;border:0;background:var(--gold);color:var(--bg);font:700 1em system-ui;cursor:pointer}
+.mic.on{background:var(--red)}
+.box{width:100%;min-height:70px;margin-top:10px;border-radius:12px;padding:12px;border:1px solid var(--gold);background:var(--beige);color:var(--bg);font:inherit;direction:inherit}
+.row{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;padding:12px;border-radius:12px;border:0;background:var(--gold);color:var(--bg);font:700 1em system-ui;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+.res{margin-top:18px;background:#143F3A;border-radius:16px;padding:16px;line-height:1.9;min-height:60px}
+.v{font-weight:700;margin-bottom:4px}
+.note{font-size:.85em;opacity:.7;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>اختبر علمك صوتيًا</h1>
+  <p class="meta" id="meta">درس الطهارة والمياه · نموذج أولي</p>
+  <div class="lang" role="group" aria-label="اللغة">
+    <button type="button" id="l-ar" aria-pressed="true">العربية</button>
+    <button type="button" id="l-tr" aria-pressed="false">Türkçe</button>
+  </div>
+  <div class="q" id="q" aria-live="polite">...</div>
+  <button class="mic" id="mic" type="button">تكلّم</button>
+  <textarea class="box" id="txt" aria-label="الجواب كتابةً"></textarea>
+  <div class="row">
+    <button class="btn ghost" id="again" type="button">أعد السؤال</button>
+    <button class="btn" id="send" type="button">أرسل الجواب</button>
+  </div>
+  <div class="res" id="res" aria-live="polite"></div>
+  <p class="note" id="note"></p>
+</main>
+<script>
+// عنوان الـ Worker بعد النشر. التجربة المحلية تحتاج أن يكون الدخول بالرمز قد تم في المتصفح.
+const API = 'https://tevhidim-exam.example.workers.dev';
+const LANG = { ar: 'ar-SA', tr: 'tr-TR' };
+let lang = 'ar', qs = [], i = 0, rec = null;
+const $ = (id) => document.getElementById(id);
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const T = { ar: { loading: 'جارٍ التحميل…', err: 'تعذّر الاتصال. تأكد من الدخول بالرمز وأعد المحاولة.', none: 'المتصفح لا يدعم التعرف على الكلام، اكتب جوابك.', think: 'جارٍ التقييم…', next: 'السؤال التالي', done: 'انتهى الاختبار.' },
+  tr: { loading: 'Yükleniyor…', err: 'Bağlanılamadı. Kodla girişi kontrol edip tekrar deneyin.', none: 'Tarayıcı ses tanımayı desteklemiyor, cevabınızı yazın.', think: 'Değerlendiriliyor…', next: 'Sonraki soru', done: 'Sınav bitti.' } };
+const VERDICT = { ar: { correct: 'صحيحة', partial: 'ناقصة', wrong: 'غير صحيحة', undecided: 'لا يُحكم عليها بعد' }, tr: { correct: 'Doğru', partial: 'Eksik', wrong: 'Yanlış', undecided: 'Henüz hüküm verilmedi' } };
+
+async function load() {
+  $('q').textContent = T[lang].loading;
+  try {
+    const r = await fetch(`${API}/api/questions?lang=${lang}`, { credentials: 'include' });
+    if (!r.ok) throw new Error();
+    qs = (await r.json()).questions; i = 0; show();
+  } catch { $('q').textContent = T[lang].err; }
+}
+function show() { $('q').textContent = qs[i] || T[lang].done; $('txt').value = ''; $('res').textContent = ''; }
+
+function listen() {
+  if (!SR) { $('note').textContent = T[lang].none; return; }
+  rec = new SR(); rec.lang = LANG[lang]; rec.interimResults = false;
+  rec.onresult = (e) => { $('txt').value = e.results[0][0].transcript; };
+  rec.onend = () => $('mic').classList.remove('on');
+  $('mic').classList.add('on'); rec.start();
+}
+$('mic').onclick = () => (rec && $('mic').classList.contains('on') ? rec.stop() : listen());
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text); u.lang = LANG[lang]; speechSynthesis.speak(u);
+}
+
+$('send').onclick = async () => {
+  const answer = $('txt').value.trim();
+  if (!answer || !qs[i]) return;
+  $('res').textContent = T[lang].think;
+  try {
+    const r = await fetch(`${API}/api/turn`, { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lang, i, answer }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error();
+    $('res').innerHTML = `<div class="v"></div><div class="f"></div><button class="btn" id="nx" style="margin-top:12px;width:100%"></button>`;
+    $('res').querySelector('.v').textContent = VERDICT[lang][j.verdict];
+    $('res').querySelector('.f').textContent = j.feedback + (j.followup ? '\n' + j.followup : '');
+    const nx = $('nx'); nx.textContent = T[lang].next;
+    nx.onclick = () => { if (j.followup) { $('res').textContent = ''; $('q').textContent = j.followup; $('txt').value = ''; } else { i++; show(); } };
+    speak(j.feedback);
+  } catch { $('res').textContent = T[lang].err; }
+};
+$('again').onclick = () => speak(qs[i] || '');
+
+function setLang(l) {
+  lang = l; $('l-ar').setAttribute('aria-pressed', l === 'ar'); $('l-tr').setAttribute('aria-pressed', l === 'tr');
+  document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  $('meta').textContent = l === 'ar' ? 'درس الطهارة والمياه · نموذج أولي' : 'Temizlik ve sular dersi · deneme sürümü';
+  load();
+}
+$('l-ar').onclick = () => setLang('ar');
+$('l-tr').onclick = () => setLang('tr');
+load();
+</script>
+</body>
+</html>

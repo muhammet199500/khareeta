@@ -1,0 +1,296 @@
+{
+ "ar": {
+  "n": 20,
+  "returned_any": 20,
+  "phrase_claims_total": 0,
+  "rows": [
+   {
+    "query_index": 180,
+    "results": 2,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "text"
+   },
+   {
+    "query_index": 181,
+    "results": 2390,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 182,
+    "results": 67,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 183,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "text"
+   },
+   {
+    "query_index": 184,
+    "results": 2,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "text"
+   },
+   {
+    "query_index": 185,
+    "results": 6,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 186,
+    "results": 2278,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 187,
+    "results": 2,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "text"
+   },
+   {
+    "query_index": 188,
+    "results": 320,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 189,
+    "results": 202,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 190,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 191,
+    "results": 306,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 192,
+    "results": 2967,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 193,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 194,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "text"
+   },
+   {
+    "query_index": 195,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 196,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "text"
+   },
+   {
+    "query_index": 197,
+    "results": 6,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "text"
+   },
+   {
+    "query_index": 198,
+    "results": 188,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 199,
+    "results": 4,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   }
+  ]
+ },
+ "tr": {
+  "n": 20,
+  "returned_any": 20,
+  "phrase_claims_total": 0,
+  "rows": [
+   {
+    "query_index": 180,
+    "results": 2,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 181,
+    "results": 38,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 182,
+    "results": 315,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 183,
+    "results": 3,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 184,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "text"
+   },
+   {
+    "query_index": 185,
+    "results": 1226,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 186,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 187,
+    "results": 3,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 188,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "text"
+   },
+   {
+    "query_index": 189,
+    "results": 14,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 190,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "text"
+   },
+   {
+    "query_index": 191,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 192,
+    "results": 3,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 193,
+    "results": 92,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 194,
+    "results": 2,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 195,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 196,
+    "results": 7,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 197,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 198,
+    "results": 672,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "title"
+   },
+   {
+    "query_index": 199,
+    "results": 1,
+    "phrase_claims_in_all_results": 0,
+    "partial_flag": false,
+    "top_where": "text"
+   }
+  ]
+ }
+}

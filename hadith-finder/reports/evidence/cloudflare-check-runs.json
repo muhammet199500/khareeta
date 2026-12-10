@@ -1,0 +1,406 @@
+{
+ "source": "GitHub REST API /commits/{sha}/check-runs?filter=all (public, unauthenticated) retrieved 2026-12-01; build logs themselves are NOT visible without the Cloudflare dashboard",
+ "runs": [
+  {
+   "branch": "claude/ipad-install",
+   "commit": "77cde13",
+   "worker": "khareeta",
+   "started_utc": "2026-11-26T08:29:00Z",
+   "completed_utc": "2026-11-26T08:29:00Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/2ed9e3c0-89ab-49d3-ac44-996e0c5595c3"
+  },
+  {
+   "branch": "claude/search-on-top",
+   "commit": "71c2b93",
+   "worker": "khareeta",
+   "started_utc": "2026-11-26T11:31:09Z",
+   "completed_utc": "2026-11-26T11:31:09Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/137d26f6-9d3e-4525-b686-e607ebb35a6f"
+  },
+  {
+   "branch": "fiqh-site",
+   "commit": "5365315",
+   "worker": "khareeta",
+   "started_utc": "2026-11-26T16:39:39Z",
+   "completed_utc": "2026-11-26T16:39:39Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/7edb9522-8696-44df-9407-a55aabd65d41"
+  },
+  {
+   "branch": "fiqh-site",
+   "commit": "5365315",
+   "worker": "khareeta",
+   "started_utc": "2026-11-26T17:02:49Z",
+   "completed_utc": "2026-11-26T17:02:49Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/bc8043a9-f528-4f55-b14e-d314cb16181b"
+  },
+  {
+   "branch": "tr-sade-dil",
+   "commit": "8a463ef",
+   "worker": "khareeta",
+   "started_utc": "2026-11-27T00:11:49Z",
+   "completed_utc": "2026-11-27T00:11:49Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/301e4732-e76e-4617-8ee5-1fc5e0f988a0"
+  },
+  {
+   "branch": "claude/tevhidim-com-xp37h6",
+   "commit": "5ce60bb",
+   "worker": "khareeta",
+   "started_utc": "2026-11-27T00:38:23Z",
+   "completed_utc": "2026-11-27T00:38:23Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/16f9c5f1-3b51-4678-9b18-d821713470df"
+  },
+  {
+   "branch": "fix/desktop-app-layout",
+   "commit": "94cd9f3",
+   "worker": "khareeta",
+   "started_utc": "2026-11-27T13:34:11Z",
+   "completed_utc": "2026-11-27T13:34:11Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/c148cf50-9e59-4c8e-be35-9ff65b1c9ddd"
+  },
+  {
+   "branch": "fix/desktop-app-layout",
+   "commit": "94cd9f3",
+   "worker": "khareeta",
+   "started_utc": "2026-11-27T13:35:08Z",
+   "completed_utc": "2026-11-27T13:35:08Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/88525896-0a49-4b26-b839-fe2cf0eec5bf"
+  },
+  {
+   "branch": "feat/desktop-wide-content",
+   "commit": "2aa14cd",
+   "worker": "khareeta",
+   "started_utc": "2026-11-27T13:53:01Z",
+   "completed_utc": "2026-11-27T13:53:01Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/782edda4-909a-40ac-b84e-8e6d6d408968"
+  },
+  {
+   "branch": "feat/desktop-wide-content",
+   "commit": "2aa14cd",
+   "worker": "khareeta",
+   "started_utc": "2026-11-27T13:57:03Z",
+   "completed_utc": "2026-11-27T13:57:03Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/3090185d-9687-4648-99aa-0744a76ceda8"
+  },
+  {
+   "branch": "claude/fiqh6",
+   "commit": "601c07d",
+   "worker": "khareeta",
+   "started_utc": "2026-11-28T07:10:29Z",
+   "completed_utc": "2026-11-28T07:10:29Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/fa983301-23e9-461c-822d-688d6671addc"
+  },
+  {
+   "branch": "claude/fiqh6",
+   "commit": "601c07d",
+   "worker": "khareeta",
+   "started_utc": "2026-11-28T10:38:15Z",
+   "completed_utc": "2026-11-28T10:38:15Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/7cdecd56-073e-4588-8eba-c99000a32cf0"
+  },
+  {
+   "branch": "one-time-codes",
+   "commit": "0ee3668",
+   "worker": "khareeta",
+   "started_utc": "2026-11-29T02:20:17Z",
+   "completed_utc": "2026-11-29T02:20:17Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/2d20329e-1612-4d46-a426-abb9c5da8edc"
+  },
+  {
+   "branch": "one-time-codes",
+   "commit": "0ee3668",
+   "worker": "khareeta",
+   "started_utc": "2026-11-29T02:20:47Z",
+   "completed_utc": "2026-11-29T02:20:47Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/7723e943-8b6b-4e53-ab53-2c3a063b6242"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "9ab1cc5",
+   "worker": "khareeta",
+   "started_utc": "2026-11-29T14:15:55Z",
+   "completed_utc": "2026-11-29T14:15:55Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/b07ea182-6370-4129-bc77-4fae681b1463"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "24ae32e",
+   "worker": "khareeta",
+   "started_utc": "2026-11-29T15:54:46Z",
+   "completed_utc": "2026-11-29T15:54:46Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/2c697738-6201-47ee-95da-1fb069acc658"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "8962d4e",
+   "worker": "khareeta",
+   "started_utc": "2026-11-29T17:24:10Z",
+   "completed_utc": "2026-11-29T17:24:10Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/2f180b59-917f-4a90-ad5f-2bf3dcf82974"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "ddc0cac",
+   "worker": "khareeta",
+   "started_utc": "2026-11-29T17:31:40Z",
+   "completed_utc": "2026-11-29T17:31:40Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/b97f7c7e-ce11-439c-87c2-278c61db700d"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "6e549de",
+   "worker": "khareeta",
+   "started_utc": "2026-11-29T18:39:19Z",
+   "completed_utc": "2026-11-29T18:39:19Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/05bcc262-11f4-4d23-8277-36a713887f9d"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "b223c10",
+   "worker": "khareeta",
+   "started_utc": "2026-11-29T20:12:30Z",
+   "completed_utc": "2026-11-29T20:12:30Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/90ce3fff-d59e-4d8a-962b-d16cb8c572be"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "4548370",
+   "worker": "khareeta",
+   "started_utc": "2026-11-29T20:25:21Z",
+   "completed_utc": "2026-11-29T20:25:21Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/ad437916-bb09-409d-9e33-2e13e01f74cf"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "a208506",
+   "worker": "khareeta",
+   "started_utc": "2026-11-29T21:19:55Z",
+   "completed_utc": "2026-11-29T21:19:55Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/67ec8dc3-7f6a-4f0a-b32c-5157d66873f9"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "1a2e87d",
+   "worker": "khareeta",
+   "started_utc": "2026-11-29T21:59:41Z",
+   "completed_utc": "2026-11-29T21:59:41Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/10556af0-2f6b-45db-a154-e682a96db6c4"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "e58d4b2",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T09:11:16Z",
+   "completed_utc": "2026-11-30T09:11:16Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/07b3d37c-c4c6-489f-8277-059bb84650c2"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "e0a7765",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T14:00:27Z",
+   "completed_utc": "2026-11-30T14:00:27Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/0115733d-4c91-42f6-b55b-282c3899e6de"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "e144c64",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T14:36:29Z",
+   "completed_utc": "2026-11-30T14:36:29Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/35ea973a-5503-4829-9653-e528d8577986"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "2eb92d6",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T16:28:58Z",
+   "completed_utc": "2026-11-30T16:28:58Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/53109d08-fc91-42c2-8457-9804ccbcd319"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "09d8a82",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T16:41:11Z",
+   "completed_utc": "2026-11-30T16:41:11Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/3f108632-6683-4f12-8891-dab9af1adbde"
+  },
+  {
+   "branch": "backup/2026-11-30-قبل-الأحاديث",
+   "commit": "0e9c9fe",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T16:49:11Z",
+   "completed_utc": "2026-11-30T16:49:11Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/5de10a27-64aa-430b-82e6-c39e2301e8b3"
+  },
+  {
+   "branch": "backup/2026-11-30-قبل-الأحاديث",
+   "commit": "0e9c9fe",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T19:11:54Z",
+   "completed_utc": "2026-11-30T19:11:54Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/f652a84b-9ea9-4d2c-b1b6-7762db40f597"
+  },
+  {
+   "branch": "draft/search-worker",
+   "commit": "518ef54",
+   "worker": "tevhidim-search",
+   "started_utc": "2026-11-30T19:57:35Z",
+   "completed_utc": "2026-11-30T19:57:35Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/tevhidim-search/production/builds/055aac29-6a38-4f3a-a475-d2d7a7c75d28"
+  },
+  {
+   "branch": "draft/search-worker",
+   "commit": "518ef54",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T19:58:23Z",
+   "completed_utc": "2026-11-30T19:58:23Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/29a3edaa-3905-4eaa-a20c-e67ee350532c"
+  },
+  {
+   "branch": "backup/2026-11-30-قبل-الأحاديث",
+   "commit": "0e9c9fe",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T20:05:09Z",
+   "completed_utc": "2026-11-30T20:05:09Z",
+   "conclusion": "failure",
+   "message": "Preview creation failed: Invalid preview name: name must start and end with alphanumeric characters and may only contain alphanumeric characters and - _ / . + =",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/6fd051ab-e831-4f1c-973e-dab4cc3abc6b"
+  },
+  {
+   "branch": "backup/2026-11-30-قبل-الأحاديث",
+   "commit": "0e9c9fe",
+   "worker": "tevhidim-search",
+   "started_utc": "2026-11-30T20:05:10Z",
+   "completed_utc": "2026-11-30T20:05:10Z",
+   "conclusion": "failure",
+   "message": "Preview creation failed: Invalid preview name: name must start and end with alphanumeric characters and may only contain alphanumeric characters and - _ / . + =",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/tevhidim-search/production/builds/5ac151eb-c420-4e9d-85ba-4e15d4681677"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "15fe351",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T22:16:48Z",
+   "completed_utc": "2026-11-30T22:16:48Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/e328b4c0-5c9f-43ec-82de-c4ed9737ed2c"
+  },
+  {
+   "branch": "(main history)",
+   "commit": "15fe351",
+   "worker": "tevhidim-search",
+   "started_utc": "2026-11-30T22:17:11Z",
+   "completed_utc": "2026-11-30T22:17:11Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/tevhidim-search/production/builds/0f1521ff-5ede-423d-9672-c28c7a9b558e"
+  },
+  {
+   "branch": "phase1/hadith-finder",
+   "commit": "9075c8c",
+   "worker": "tevhidim-search",
+   "started_utc": "2026-11-30T22:34:38Z",
+   "completed_utc": "2026-11-30T22:34:38Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/tevhidim-search/production/builds/0a537ba8-f0ce-40fe-b299-f7ddf9796daf"
+  },
+  {
+   "branch": "phase1/hadith-finder",
+   "commit": "9075c8c",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T22:38:29Z",
+   "completed_utc": "2026-11-30T22:38:29Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/99d6b53c-533e-4d48-b137-7ac8155c23ed"
+  },
+  {
+   "branch": "main",
+   "commit": "b1f52ea",
+   "worker": "khareeta",
+   "started_utc": "2026-11-30T22:39:28Z",
+   "completed_utc": "2026-11-30T22:39:28Z",
+   "conclusion": "success",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/khareeta/production/builds/d9836b58-ecad-4fec-9e8e-960034b9b17d"
+  },
+  {
+   "branch": "main",
+   "commit": "b1f52ea",
+   "worker": "tevhidim-search",
+   "started_utc": "2026-11-30T22:39:53Z",
+   "completed_utc": "2026-11-30T22:39:53Z",
+   "conclusion": "failure",
+   "message": "",
+   "details_url": "https://dash.cloudflare.com/<ACCOUNT_ID>/workers/services/view/tevhidim-search/production/builds/ececc7a6-2845-4b27-8c12-abc68f8ff832"
+  }
+ ],
+ "note": "الفرع الذي بُني منه كل تشغيل غير مسجَّل في واجهة GitHub؛ نسبة التشغيل إلى فرع main أو غيره استنتاج من الأزمنة (انظر التقرير)، لا قراءة مباشرة."
+}
