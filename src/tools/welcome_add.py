@@ -52,7 +52,7 @@ def main(names_path, vdir, out_dir):
             name = f'{fid}-{lang}.bin'
             if os.path.exists(os.path.join(wdir, name)): sys.exit(f'تعارض في اسم الملف {name}؛ أعد التشغيل')
             files[name] = (src, dk[:32])
-        if not files: sys.exit(f'لا صوت أصلًا للسطر {i}')
+        if not files: print(f'السطر {i} بلا صوت: يظهر ترحيبه مكتوبًا فقط (الأصوات الشخصية لا تُنشر في الموقع منذ 2026-12-02)')
         iv = secrets.token_bytes(12)
         pt = json.dumps({k: r[k] for k in ('ar', 'tr', 'g') if k in r}, ensure_ascii=False).encode()
         sql_rows.append(f"('{r['kid']}','{b64(iv)}','{b64(AESGCM(dk[:32]).encrypt(iv, pt, None))}')")
