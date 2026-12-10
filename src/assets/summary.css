@@ -1,53 +1,55 @@
-/* One-page printable lesson summary (A4 = 794 × 1123 CSS px) */
+/* ملخّص الدرس في ورقة واحدة (A4 = 794 × 1123 px) — هوية «المنصة العلمية المعاصرة»
+   الورقة دائمًا بألوان النهار، والذهبي خارجها: أخضر للفعل، وأحمر قانٍ للتنبيه. */
 .sum-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
 .sum-tools .note { flex: 1 1 220px; margin: 0; }
 .sheet-wrap { overflow: hidden; }
 .sheet {
-  --s-ink: #0F2E2A; --s-gold: #85601C; --s-goldl: #D9B26A; --s-parch: #F7F3EA; --s-card: #FCFAF5; --s-line: #E6DCC8; --s-body: #2E3B38; --s-muted: #6B706B;
+  --s-ink: #14181A; --s-primary: #1E4A37; --s-primary-soft: #E6EEE9; --s-rubric: #A8402A;
+  --s-parch: #F5F4EF; --s-card: #FFFFFF; --s-line: #E2E0D8; --s-line2: #CFCCC2; --s-body: #14181A; --s-muted: #646C71;
+  /* أسماء قديمة موجَّهة إلى الرموز أعلاه */
+  --s-gold: var(--s-primary); --s-goldl: var(--s-primary);
   width: 794px; height: 1123px; overflow: hidden; margin: 0 auto; background: var(--s-parch); color: var(--s-body);
-  font-family: var(--uf); font-size: 11.6px; line-height: 1.7; box-shadow: 0 10px 40px rgba(15,46,42,.18); border-radius: 4px;
+  font-family: var(--uf); font-size: 11.6px; line-height: 1.75; box-shadow: 0 1px 6px rgba(20,24,26,.10); border-radius: 3px; border: 1px solid var(--s-line);
   display: flex; flex-direction: column; position: relative; transform-origin: top center;
 }
-.sheet .sh-head { background: var(--s-ink); color: #F7F3EA; display: flex; align-items: center; gap: 18px; padding: 16px 34px 30px; position: relative; }
-.sheet .sh-head::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 24px; background: url(frieze.svg) center / 48px 24px repeat-x; opacity: .4; }
+.sheet .sh-head { background: var(--s-parch); color: var(--s-ink); display: flex; align-items: center; gap: 18px; padding: 18px 34px 16px; position: relative; border-bottom: 1px solid var(--s-line2); }
 .sheet .sh-head img { width: 84px; height: auto; flex: none; }
-.sheet .sh-eb { color: var(--s-goldl); font-size: 11px; font-weight: 600; margin: 0; }
-.sheet .sh-title { font-family: var(--hf); font-weight: 600; font-size: 30px; line-height: 1.25; margin: 2px 0 2px; color: #F7F3EA; }
-.sheet .sh-sub { color: #B9CBC4; font-size: 11.5px; margin: 0; }
+.sheet .sh-eb { color: var(--s-muted); font-size: 11px; font-weight: 600; margin: 0; }
+.sheet .sh-title { font-family: var(--hf); font-weight: 700; font-size: 34px; line-height: 1.2; margin: 2px 0; color: var(--s-ink); }
+.sheet .sh-sub { color: var(--s-muted); font-size: 11.5px; margin: 0; }
 .sheet .sh-body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 16px 30px 18px; min-height: 0; }
 .sheet .sh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.sheet .card { position: relative; background: var(--s-card); border: 1px solid var(--s-line); border-radius: 10px; padding: 11px 14px 10px; box-shadow: 0 1px 2px rgba(15,46,42,.05); }
-.sheet .card::before { content: ""; position: absolute; top: -1px; inset-inline: 18px; height: 3px; border-radius: 0 0 3px 3px; background: var(--s-gold); }
+.sheet .card { position: relative; background: transparent; border: 0; border-top: 1px solid var(--s-line); border-radius: 0; padding: 9px 0 6px; }
 .sheet .card.wide { grid-column: 1 / -1; }
 .sheet .card h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 5px; font-family: var(--hf); font-weight: 600; font-size: 16px; line-height: 1.3; color: var(--s-ink); }
-.sheet .card h3 .n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--s-ink); color: var(--s-goldl); display: grid; place-items: center; font-family: var(--uf); font-size: 12px; font-weight: 700; }
+.sheet .card h3 .n { flex: none; width: 22px; height: 22px; border-radius: 3px; background: var(--s-primary-soft); color: var(--s-primary); display: grid; place-items: center; font-family: var(--uf); font-size: 12px; font-weight: 700; }
 .sheet .card p { margin: 0 0 4px; }
 .sheet .card b { color: var(--s-ink); }
-.sheet .card i { font-style: normal; color: var(--s-gold); font-size: .92em; white-space: nowrap; }
+.sheet .card i { font-style: normal; color: var(--s-muted); font-size: .92em; white-space: nowrap; }
 .sheet .chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 6px; }
 .sheet .chips .lbl { color: var(--s-muted); font-size: 11px; margin-inline-end: 2px; }
-.sheet .chip2 { border: 1px solid #D8C8A6; background: #F1E8D5; color: var(--s-ink); border-radius: 30px; padding: 1px 11px; font-weight: 600; font-size: 11px; }
-.sheet .chip2.on { background: var(--s-ink); border-color: var(--s-ink); color: #F7F3EA; }
+.sheet .chip2 { border: 1px solid var(--s-line2); background: transparent; color: var(--s-muted); border-radius: 3px; padding: 1px 11px; font-weight: 600; font-size: 11px; }
+.sheet .chip2.on { background: var(--s-primary); border-color: var(--s-primary); color: #FFFFFF; }
 .sheet ul { list-style: none; margin: 0; padding: 0; }
 .sheet li { position: relative; padding-inline-start: 14px; margin: 0 0 3px; }
-.sheet li::before { content: ""; position: absolute; inset-inline-start: 0; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--s-goldl); }
+.sheet li::before { content: ""; position: absolute; inset-inline-start: 0; top: .78em; width: 5px; height: 5px; background: var(--s-primary); }
 .sheet table { width: 100%; border-collapse: collapse; }
 .sheet td { padding: 3px 0; border-bottom: 1px solid var(--s-line); vertical-align: top; }
 .sheet td:first-child { font-family: var(--hf); font-weight: 600; color: var(--s-ink); width: 36%; padding-inline-end: 8px; }
 .sheet tr:last-child td { border-bottom: 0; }
 .sheet .sh-note { color: var(--s-muted); font-size: 10.6px; margin: 4px 0 0; line-height: 1.55; }
-.sheet .ayah { font-size: 1.15em; line-height: 1.6; }
-.sheet .jam { background: var(--s-goldl); border-radius: 12px; padding: 10px 18px 12px; color: var(--s-ink); }
+.sheet .ayah { font-size: 1.3em; line-height: 1.75; color: var(--s-ink); }
+.sheet .jam { background: var(--s-primary-soft); border-radius: 3px; padding: 11px 18px 13px; color: var(--s-ink); }
 .sheet .jam h4 { margin: 0 0 2px; font-family: var(--hf); font-weight: 600; font-size: 15px; }
 .sheet .jam p { margin: 0; font-family: var(--af); font-size: 15.5px; line-height: 1.85; }
-html[lang=tr] .sheet .jam p { font-family: 'EB Garamond', Georgia, serif; font-size: 16px; line-height: 1.55; font-weight: 500; }
-.sheet .sh-foot { margin-top: auto; background: var(--s-ink); border-radius: 12px; padding: 12px 16px; display: flex; gap: 16px; align-items: center; color: #DCE6E2; }
-.sheet .qr { flex: none; width: 96px; height: 96px; background: #fff; border-radius: 8px; padding: 6px; }
+html[lang=tr] .sheet .jam p { font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.6; font-weight: 500; }
+.sheet .sh-foot { margin-top: auto; background: var(--s-primary); border-radius: 3px; padding: 12px 16px; display: flex; gap: 16px; align-items: center; color: #D3E2DA; }
+.sheet .qr { flex: none; width: 96px; height: 96px; background: #fff; border-radius: 3px; padding: 6px; }
 .sheet .qr svg { display: block; width: 100%; height: 100%; }
-.sheet .sh-foot h4 { margin: 0; font-family: var(--hf); font-weight: 600; font-size: 15px; color: var(--s-goldl); }
+.sheet .sh-foot h4 { margin: 0; font-family: var(--hf); font-weight: 700; font-size: 17px; color: #FFFFFF; }
 .sheet .sh-foot p { margin: 2px 0 0; font-size: 11.2px; line-height: 1.55; }
-.sheet .sh-foot .url { direction: ltr; unicode-bidi: isolate; color: #F7F3EA; font-family: 'Source Sans 3', Arial, sans-serif; font-weight: 600; font-size: 11.5px; }
-.sheet .sh-foot .src { color: #93A9A1; font-size: 9.6px; }
+.sheet .sh-foot .url { direction: ltr; unicode-bidi: isolate; color: #FFFFFF; font-family: 'IBM Plex Sans', Arial, sans-serif; font-weight: 600; font-size: 11.5px; }
+.sheet .sh-foot .src { color: #AECBBD; font-size: 9.6px; }
 @media print {
   @page { size: A4; margin: 0; }
   html, body { background: #fff !important; margin: 0 !important; }
@@ -58,4 +60,3 @@ html[lang=tr] .sheet .jam p { font-family: 'EB Garamond', Georgia, serif; font-s
   .sheet { zoom: 1 !important; box-shadow: none; border-radius: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 html[lang=tr] .sheet { font-size: 11.3px; }
-.sheet[lang=ar] :is(.sh-title, h3, h4, td:first-child) { word-spacing: .2em; }

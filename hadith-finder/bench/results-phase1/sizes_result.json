@@ -1,0 +1,18 @@
+{
+ "ar": {
+  "data_raw_MB": 7.14,
+  "data_gzip_MB": 1.68,
+  "data_brotli_MB": 1.21,
+  "prebuilt_postings_raw_MB": 2.22,
+  "prebuilt_postings_gzip_MB": 0.77,
+  "prebuilt_parse_ms": 14312
+ },
+ "tr": {
+  "data_raw_MB": 5.38,
+  "data_gzip_MB": 1.43,
+  "data_brotli_MB": 0.99,
+  "prebuilt_postings_raw_MB": 1.6,
+  "prebuilt_postings_gzip_MB": 0.55,
+  "prebuilt_parse_ms": 9501
+ }
+}

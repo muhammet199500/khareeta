@@ -1,0 +1,14 @@
+بصمة الأرشيف: 551826113340004b6f65a961d24a42b08b982f9dc256ee1b064142976d814d04
+كل بصمات الملفات (19) مطابقة للبيان
+$ git clone -q /tmp/drill/tevhidim-backup-2026-12-01/repo.bundle /tmp/drill/clone
+$ git rev-parse HEAD
+$ git cat-file -e eb902f3eef668172730cf47f72519f153e92b919^{commit}
+HEAD المستنسَخ: eb902f3eef668172730cf47f72519f153e92b919 | HEAD المصدر: eb902f3eef668172730cf47f72519f153e92b919
+$ git checkout -q eb902f3eef668172730cf47f72519f153e92b919
+$ /tmp/drill/venv/bin/python -m pip install -q -r requirements.txt
+$ /tmp/drill/venv/bin/python -m pip freeze
+Markdown==3.11.4
+segno==1.6.6
+$ /tmp/drill/venv/bin/python src/build.py
+$ git status --porcelain docs/
+نجحت الاستعادة: الموقع المبني مطابق لـ docs/ بصفر فروق

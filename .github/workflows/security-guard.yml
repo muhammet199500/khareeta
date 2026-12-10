@@ -1,0 +1,83 @@
+name: الحاجز الأمني
+
+# يمنع وصول أي بيان شخصي أو سرّ إلى المستودع أو إلى الموقع المنشور.
+# يعمل على كل دفع وكل طلب دمج، ويفشل البناء عند أي مخالفة.
+# لا يطبع هذا الفحص أي قيمة حسّاسة: يطبع اسم الملف وسبب المنع فقط.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: فحص المستودع والمخرجات
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: الفحص الموجب — المستودع كما هو يجب أن يمرّ
+        run: python3 src/tools/check_private.py --git
+
+      - name: الفحص السالب — ملف شخصي مزيَّف يجب أن يُمنع
+        run: |
+          set -u
+          mkdir -p src/media/w
+          : > src/media/w/999999-ar.mp3
+          git add -f src/media/w/999999-ar.mp3
+          if python3 src/tools/check_private.py --git > /dev/null 2>&1; then
+            echo "✗ الحاجز لم يمنع ملفًا شخصيًا مزيَّفًا"
+            exit 1
+          fi
+          echo "✓ الحاجز منع الملف الشخصي المزيَّف"
+          git rm -f --cached src/media/w/999999-ar.mp3 > /dev/null
+          rm -rf src/media/w
+
+      - name: الفحص السالب — سرّ مزيَّف في المخرجات يجب أن يُمنع
+        run: |
+          set -u
+          mkdir -p docs
+          printf 'const k = "sb_secret_%s";\n' "AAAABBBBCCCCDDDD" > docs/__guard-test.js
+          if python3 src/tools/check_private.py --out > /dev/null 2>&1; then
+            echo "✗ الحاجز لم يمنع سرًّا مزيَّفًا في المخرجات"
+            rm -f docs/__guard-test.js
+            exit 1
+          fi
+          echo "✓ الحاجز منع السرّ المزيَّف في المخرجات"
+          rm -f docs/__guard-test.js
+
+      - name: التأكد من عودة المستودع نظيفًا بعد الاختبارين
+        run: python3 src/tools/check_private.py --git
+
+      - name: اختبارات نواة الباحث الحديثي (بيانات اصطناعية، لا نص من المصدر)
+        run: |
+          python3 -I -m unittest discover -s hadith-finder/tests -p "test_*.py"
+          node --test "hadith-finder/tests/core.test.mjs"
+
+      - name: البناء الكامل مع الحاجز مفعَّلًا
+        run: |
+          python3 -m pip install --quiet markdown segno
+          python3 src/build.py
+
+      - name: تثبيت متصفح الاختبار
+        run: |
+          python3 -m pip install --quiet 'playwright==1.65.2'
+          python3 -m playwright install --with-deps chromium
+
+      - name: فحص الموقع المولَّد
+        run: |
+          python3 -m http.server 8765 --directory docs &
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:8765/ > /dev/null && break
+            sleep 1
+          done
+          python3 src/tools/test.py http://localhost:8765/

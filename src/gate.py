@@ -8,6 +8,9 @@ claim (or again from the same browser). The site files hold no codes, no hashes 
 - New codes:     python3 src/tools/welcome_keys.py NAMES.txt PRIVATE_DIR, then run the SQL it writes.
 - Reset a code:  update welcome_codes set used_at=null, device=null, device2=null, tries=0 where kid='…' (kid is in PRIVATE_DIR).
 - Revoke a code: delete from welcome_codes where kid='…'.
+- Log everyone out: raise "gen" in gate.json by one, then build. Browsers that stored an older
+  generation are treated as not signed in and must enter a code again (there is no other way:
+  the server is not asked again once a browser has signed in).
 
 Content pages are still public on GitHub, so the gate keeps ordinary visitors out; it is not full protection.
 """
@@ -35,39 +38,41 @@ T = dict(
 )
 
 CSS = """<style>html.gated body>*:not(#gate){display:none!important}html.gated{overflow:hidden}
-#gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;overflow-y:auto;color:#F7F3EA;background:radial-gradient(ellipse at 50% 42%,#173D38 0%,#0F2E2A 55%,#0A221F 100%);animation:gIn .5s ease both}
+#gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;overflow-y:auto;color:#ECEAE4;background:#0F1312;animation:gIn .5s ease both}
 #gate.out{animation:gOut .6s ease both}#gate canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #gate .gin{position:relative;width:min(420px,92vw);text-align:center;display:flex;flex-direction:column;align-items:center}
 #gate svg{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:min(232px,60vw);height:auto;overflow:visible;-webkit-mask-image:linear-gradient(#000 40%,transparent 63%);mask-image:linear-gradient(#000 40%,transparent 63%)}
-#gate svg path{fill:none;stroke:#D9B26A;stroke-width:1.6;stroke-dasharray:1400;stroke-dashoffset:1400;animation:gDraw 1.6s .2s ease forwards}#gate svg path.i{stroke-width:1;opacity:.7;animation-delay:.45s}
-#gate .glogo{position:relative;width:min(140px,36vw);margin-top:50px;opacity:0;filter:drop-shadow(0 0 18px rgba(217,178,106,.35));animation:gLogo 1s 1.1s cubic-bezier(.2,.8,.2,1) forwards;transition:filter .8s}
-#gate.glow .glogo{filter:drop-shadow(0 0 34px rgba(230,196,131,.75))}
+#gate svg path{fill:none;stroke:rgba(236,234,228,.22);stroke-width:1.6;stroke-dasharray:1400;stroke-dashoffset:1400;animation:gDraw 1.6s .2s ease forwards}#gate svg path.i{stroke-width:1;opacity:.7;animation-delay:.45s}
+#gate .glogo{position:relative;width:min(140px,36vw);margin-top:50px;opacity:0;filter:drop-shadow(0 0 18px rgba(201,169,98,.30));animation:gLogo 1s 1.1s cubic-bezier(.2,.8,.2,1) forwards;transition:filter .8s}
+#gate.glow .glogo{filter:drop-shadow(0 0 34px rgba(201,169,98,.60))}
 #gate .gask{position:relative;margin-top:24px;width:100%;opacity:0;animation:gW .7s 1.7s ease forwards}
-#gate h1{margin:0 0 6px;font-family:var(--hf,serif);color:#D9B26A;font-size:1.7rem;font-weight:600}
-#gate .gp{margin:0 0 16px;color:#F7EBD0;opacity:.9;line-height:1.8}
-#gate form{display:flex;gap:8px}#gate input{flex:1;min-width:0;box-sizing:border-box;font:600 1.15rem/1 var(--uf,sans-serif);letter-spacing:.12em;text-align:center;direction:ltr;text-transform:uppercase;padding:13px;border-radius:12px;border:1px solid #D9B26A;background:#F7F3EA;color:#0F2E2A}
-#gate input::placeholder{letter-spacing:.03em;font-weight:400;color:#8a8270}
-#gate button{padding:12px 20px;border:0;border-radius:12px;background:#D9B26A;color:#0F2E2A;font:700 1.05rem var(--uf,sans-serif);cursor:pointer;white-space:nowrap}
-#gate .glang{position:fixed;top:16px;inset-inline-end:16px;z-index:2;background:rgba(15,46,42,.6);border:1px solid rgba(217,178,106,.55);color:#F7EBD0;padding:7px 16px;font:600 .95rem var(--uf,sans-serif);border-radius:999px;opacity:0;animation:gW .7s 1.7s ease forwards}#gate .glang:hover{background:#D9B26A;color:#0F2E2A}
-#gate .gerr{color:#F2B8A8;min-height:1.6em;margin:10px 0 0}
-#gate .gpic{display:block;width:min(150px,38vw);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:22px auto 0;border:3px solid #D9B26A;box-shadow:0 0 28px rgba(230,196,131,.45);opacity:0;animation:gLogo 1s .3s ease forwards}
-#gate .gt{position:relative;margin:26px 0 0;font-family:var(--af,serif);font-size:1.12rem;line-height:1.9;color:#F7EBD0}
+#gate h1{margin:0 0 6px;font-family:var(--hf,serif);color:#ECEAE4;font-size:1.7rem;font-weight:700}
+#gate .gp{margin:0 0 16px;color:#B9C0BC;line-height:1.8}
+#gate form{display:flex;gap:8px}#gate input{flex:1;min-width:0;box-sizing:border-box;font:600 1.15rem/1 var(--uf,sans-serif);letter-spacing:.12em;text-align:center;direction:ltr;text-transform:uppercase;padding:13px;border-radius:3px;border:1px solid #33403B;background:#161C1A;color:#ECEAE4}
+#gate input::placeholder{letter-spacing:.03em;font-weight:400;color:#8F9893}
+#gate button{padding:12px 20px;border:0;border-radius:3px;background:#7FAF94;color:#0F1312;font:700 1.05rem var(--uf,sans-serif);cursor:pointer;white-space:nowrap}
+#gate .glang{position:fixed;top:16px;inset-inline-end:16px;z-index:2;background:transparent;border:1px solid rgba(236,234,228,.25);color:#ECEAE4;padding:7px 16px;font:600 .95rem var(--uf,sans-serif);border-radius:3px;opacity:0;animation:gW .7s 1.7s ease forwards}#gate .glang:hover{background:#7FAF94;color:#0F1312}
+#gate .gerr{color:#E58A6E;min-height:1.6em;margin:10px 0 0}
+#gate .gpic{display:block;width:min(150px,38vw);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:22px auto 0;border:2px solid #7FAF94;opacity:0;animation:gLogo 1s .3s ease forwards}
+#gate .gt{position:relative;margin:26px 0 0;font-family:var(--af,serif);font-size:1.12rem;line-height:1.9;color:#ECEAE4}
 #gate[lang=tr] .gp{font-family:var(--uf,sans-serif)}#gate[lang=tr] h1,#gate[lang=tr] .ghi{font-family:var(--uf,sans-serif);font-weight:700}
 #gate[lang=tr] .gt{font-family:var(--uf,sans-serif);font-size:1.05rem;line-height:1.7}
-#gate .gln{display:block;margin-bottom:.35em}#gate .ghi{color:#D9B26A;font-family:var(--hf,serif);font-size:1.3em}
+#gate .gln{display:block;margin-bottom:.35em}#gate .ghi{color:#7FAF94;font-family:var(--hf,serif);font-size:1.3em}
 #gate .gwd{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(6px);animation:gW .55s ease forwards}
 #gate .ggo{margin-top:24px;min-width:150px;opacity:0;animation:gW .6s ease forwards}
 @keyframes gIn{from{opacity:0}}@keyframes gOut{to{opacity:0;transform:scale(1.03)}}@keyframes gDraw{to{stroke-dashoffset:0}}
 @keyframes gLogo{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes gW{to{opacity:1;filter:none;transform:none}}
 @media (prefers-reduced-motion:reduce){#gate,#gate *{animation-duration:.01s!important;animation-delay:0s!important}}</style>"""
 
-JS = r"""<script>(function(){var A=%(api)s,AK=%(anon)s,WS=%(ws)s,IT=%(it)s,U=%(u)s,TT=%(t)s,PL=%(pl)s,LW='tvh_w',LD='tvh_d',d=document.documentElement,pre='',W=null,DV='',L=PL;
+JS = r"""<script>(function(){var A=%(api)s,AK=%(anon)s,WS=%(ws)s,IT=%(it)s,U=%(u)s,TT=%(t)s,PL=%(pl)s,GN=%(gen)s,LW='tvh_w',LD='tvh_d',d=document.documentElement,pre='',W=null,DV='',L=PL;
 try{var q=new URL(location.href);pre=(q.searchParams.get('c')||'').slice(0,20);if(pre){q.searchParams.delete('c');history.replaceState(null,'',q.pathname+q.search+q.hash)}}catch(e){}
 var enc=new TextEncoder();function hx(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
 function rnd(){return hx(crypto.getRandomValues(new Uint8Array(16)))}
 try{W=JSON.parse(localStorage.getItem(LW)||'null')}catch(e){}
 try{DV=localStorage.getItem(LD)||'';if(!DV){DV=rnd();localStorage.setItem(LD,DV)}}catch(e){DV=rnd()}
-if(W&&W.k&&!pre)return;d.classList.add('gated');
+if(W&&W.k&&(W.g||1)===GN&&!pre)return;
+if(W&&W.k&&(W.g||1)!==GN){W=null;try{localStorage.removeItem(LW)}catch(e){}}
+d.classList.add('gated');
 try{if(PL==='ar'&&/^tr/i.test(navigator.language||''))L='tr'}catch(e){}
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 function der(c){return crypto.subtle.importKey('raw',enc.encode(c),'PBKDF2',false,['deriveBits']).then(function(km){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(WS+':v2'),iterations:IT},km,512)}).then(function(b){return{kid:hx(b.slice(32,48)),raw:b.slice(0,32)}})}
@@ -87,18 +92,18 @@ function say(buf){var X=ac();if(!X||!buf)return;var go=function(){var s=X.create
  if(X.state==='running'){go();return}X.resume().then(function(){if(X.state==='running')go()}).catch(function(){});
  setTimeout(function(){if(X.state!=='running'){var u=function(){document.removeEventListener('pointerdown',u,true);X.resume().then(go)};document.addEventListener('pointerdown',u,true)}},250)}
 function fw(g){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var cv=g.querySelector('canvas'),r=Math.min(2,devicePixelRatio||1),Wd=innerWidth,Ht=innerHeight;cv.width=Wd*r;cv.height=Ht*r;var x=cv.getContext('2d');x.scale(r,r);
- var C=['#E6C483','#F6EBD2','#D9B26A','#8FD1BE','#F2D7A0'],sm=Wd<600,B=[],P=[],M=[],R=Math.random;
+ var C=['#7FAF94','#ECEAE4','#A3C7B4','#DCE8E2','#5D7F6E'],sm=Wd<600,B=[],P=[],M=[],R=Math.random;
  var plan=[[.1,0],[.6,1],[1.1,2],[1.7,0],[2.3,3],[3.0,1],[3.5,2],[4.2,0],[4.9,3],[5.5,1],[6.3,4],[6.35,4],[6.45,4]];
  plan.forEach(function(q,i){var fin=i>=10;B.push({t:q[0],k:q[1],x:Wd*(fin?[.3,.7,.5][i-10]:.15+.7*R()),y:Ht*(fin?[.22,.22,.14][i-10]:.12+.28*R()),c:C[i*3-Math.floor(i*3/5)*5],d:0})});
- function burst(b){var n=sm?62:90,k=b.k;for(var i=0;i<n;i++){var a=k==1?i/n*6.283:R()*6.283,v=k==1?3.8:(k==2?1.2+R()*2.6:1.6+R()*3.8),c=(k==3&&i*2>n)?'#8FD1BE':(R()<.75?b.c:C[Math.floor(R()*5)]);
+ function burst(b){var n=sm?62:90,k=b.k;for(var i=0;i<n;i++){var a=k==1?i/n*6.283:R()*6.283,v=k==1?3.8:(k==2?1.2+R()*2.6:1.6+R()*3.8),c=(k==3&&i*2>n)?'#DCE8E2':(R()<.75?b.c:C[Math.floor(R()*5)]);
   P.push({x:b.x,y:b.y,px:b.x,py:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:c,t:b.s,l:(k==2?2.6:1.5)+R()*.9,g:k==2?.025:.045,dr:k==2?.985:.972,w:k==2?1.6:2.3})}
   for(var j=0;j<(sm?8:14);j++)M.push({x:b.x+(R()-.5)*120,y:b.y+(R()-.5)*80,vy:.15+R()*.35,t:b.s,l:4+R()*3,r:.6+R()*1.2})}
  var t0=performance.now();(function f(now){var s=(now-t0)/1000;if(!g.isConnected)return;x.clearRect(0,0,Wd,Ht);x.globalCompositeOperation='lighter';
  B.forEach(function(b){var k=(s-b.t)/.6;if(k<0)return;if(k<1){var e=1-(1-k)*(1-k),yy=Ht+10-(Ht+10-b.y)*e,xx=b.x+(1-e)*18*Math.sin(b.t*7);x.globalAlpha=.9;x.fillStyle=b.c;x.beginPath();x.arc(xx,yy,1.9,0,7);x.fill();x.globalAlpha=.18;x.fillRect(xx-.9,yy,1.8,46);if(R()<.5){x.globalAlpha=.5;x.fillRect(xx+(R()-.5)*4,yy+10+R()*20,1.2,1.2)}}
-  else if(!b.d){b.d=1;b.s=s;burst(b);x.globalAlpha=.35;var gr=x.createRadialGradient(b.x,b.y,0,b.x,b.y,70);gr.addColorStop(0,'rgba(246,235,210,.9)');gr.addColorStop(1,'rgba(246,235,210,0)');x.fillStyle=gr;x.fillRect(b.x-70,b.y-70,140,140)}});
+  else if(!b.d){b.d=1;b.s=s;burst(b);x.globalAlpha=.35;var gr=x.createRadialGradient(b.x,b.y,0,b.x,b.y,70);gr.addColorStop(0,'rgba(236,234,228,.85)');gr.addColorStop(1,'rgba(236,234,228,0)');x.fillStyle=gr;x.fillRect(b.x-70,b.y-70,140,140)}});
  P.forEach(function(p){var age=s-p.t,al=1-age/p.l;if(al<=0)return;p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=p.dr;p.vy=p.vy*p.dr+p.g;
   if(al<.35&&R()<.5)return;x.globalAlpha=Math.min(1,al*1.3);x.strokeStyle=p.c;x.lineWidth=p.w;x.beginPath();x.moveTo(p.px,p.py);x.lineTo(p.x,p.y);x.stroke();x.fillStyle=p.c;x.fillRect(p.x-1,p.y-1,2,2)});
- M.forEach(function(m){var age=s-m.t,al=Math.min(1,age*2)*(1-age/m.l);if(al<=0)return;m.y-=m.vy;x.globalAlpha=al*.55;x.fillStyle='#E6C483';x.beginPath();x.arc(m.x+Math.sin(age*1.7+m.r*9)*6,m.y,m.r,0,7);x.fill()});
+ M.forEach(function(m){var age=s-m.t,al=Math.min(1,age*2)*(1-age/m.l);if(al<=0)return;m.y-=m.vy;x.globalAlpha=al*.55;x.fillStyle='#A3C7B4';x.beginPath();x.arc(m.x+Math.sin(age*1.7+m.r*9)*6,m.y,m.r,0,7);x.fill()});
  P=P.filter(function(p){return s-p.t<p.l});x.globalCompositeOperation='source-over';
  if(s<14)requestAnimationFrame(f);else x.clearRect(0,0,Wd,Ht)})(t0)}
 document.addEventListener('DOMContentLoaded',function(){var g=document.createElement('div');g.id='gate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
@@ -118,7 +123,7 @@ function hello(n,buf,sx,M,I){var T=TT[L],F=sx==='f',p=g.querySelector('.gt'),W2=
 f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;er.textContent='';var c=(i.value||'').replace(/[\u0660-\u0669]/g,function(x){return x.charCodeAt(0)-1632}).replace(/[\u06f0-\u06f9]/g,function(x){return x.charCodeAt(0)-1776}).replace(/[^0-9]/g,''),T=TT[L];
 if(c.length!==8){er.textContent=T.e;i.select();return}busy=1;bt.disabled=true;var X=ac();if(X&&X.state!=='running')X.resume().catch(function(){});
 der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
- var np=(W&&W.k===D.kid&&W.n)?Promise.resolve(W.n):claim(D).then(function(R){if(R&&R.ok)return dec(D,R).then(function(n){W={k:D.kid,n:n};try{localStorage.setItem(LW,JSON.stringify(W))}catch(e){}return n});throw (R&&R.used)?'u':((R&&R.busy)?0:'e')});
+ var np=(W&&W.k===D.kid&&W.n&&(W.g||1)===GN)?Promise.resolve(W.n):claim(D).then(function(R){if(R&&R.ok)return dec(D,R).then(function(n){W={k:D.kid,n:n,g:GN};try{localStorage.setItem(LW,JSON.stringify(W))}catch(e){}return n});throw (R&&R.used)?'u':((R&&R.busy)?0:'e')});
  var cap=function(q){return Promise.race([q,new Promise(function(r){setTimeout(function(){r(null)},5000)})])};
  return np.then(function(n){return Promise.all([cap(vp),n.p?cap(photo(D).catch(function(){return null})):null]).then(function(r){return{n:n,b:r[0],i:r[1]}})})})
 .then(function(o){hello(o.n[L]||o.n.ar,o.b,o.n.g,o.n.m&&(o.n.m[L]||o.n.m.ar),o.i)},function(x){er.textContent=x==='u'?TT[L].u:(x==='e'?TT[L].e:TT[L].n);i.select()}).then(function(){busy=0;bt.disabled=false})})})})();</script>"""
@@ -129,7 +134,7 @@ def tags(lang, u):
     if not GATE.get('on'):
         return ''
     js = JS % dict(api=json.dumps(GATE['api']), anon=json.dumps(GATE['anon']), ws=json.dumps(GATE['wsalt']),
-                   it=json.dumps(GATE.get('iter', 60000)), u=json.dumps(u), t=json.dumps(T, ensure_ascii=False), pl=json.dumps(lang))
+                   it=json.dumps(GATE.get('iter', 60000)), gen=json.dumps(GATE.get('gen', 1)), u=json.dumps(u), t=json.dumps(T, ensure_ascii=False), pl=json.dumps(lang))
     return START + CSS + js + END
 
 

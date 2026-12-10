@@ -15,7 +15,7 @@ base = 'http://localhost:8765/' + ('' if AR else 'tr/')
 s = open(SRC + 'maps/' + ('data.js' if AR else 'data_tr.js'), encoding='utf-8').read()
 i = s.index(f'window.{var} = ') + len(f'window.{var} = '); obj, _ = json.JSONDecoder().raw_decode(s[i:])
 url = f'https://tevhidim.com/{"" if AR else "tr/"}map.html#l{n}'  # الباركود يفتح الخريطة الأصلية
-qr = segno.make(url, error='m').svg_inline(dark='#0F2E2A', border=2, omitsize=True)
+qr = segno.make(url, error='m').svg_inline(dark='#14181A', border=2, omitsize=True)
 D = '٠١٢٣٤٥٦٧٨٩' if AR else '0123456789'
 num = lambda k: ''.join(D[int(c)] for c in str(k))
 T = dict(
@@ -31,45 +31,45 @@ HJ = json.load(open(SRC + f'hifz/{HZ}.json', encoding='utf-8')); H = HJ[lang]
 PART = HJ.get('part', {}).get(lang, '')
 obj['branches'] = H
 total = sum(len(b['children']) for b in obj['branches'])
-HF = "'Reem Kufi','IBM Plex Sans Arabic',sans-serif" if AR else "'EB Garamond',Georgia,serif"
-UF = "'IBM Plex Sans Arabic',sans-serif" if AR else "'Source Sans 3',Arial,sans-serif"
-AF = "'Amiri','Noto Naskh Arabic',serif" if AR else "'EB Garamond',Georgia,serif"
+HF = "'Markazi Text','Noto Sans Arabic',serif" if AR else "'Source Serif 4',Georgia,serif"
+UF = "'Noto Sans Arabic',sans-serif" if AR else "'IBM Plex Sans',Arial,sans-serif"
+AF = "'Amiri','Noto Sans Arabic',serif" if AR else "'Source Serif 4',Georgia,serif"
 # before the page lays out the map: wider leaf boxes (room to write) and one font for all leaves
 INIT = """(()=>{const H=__H__;let v;Object.defineProperty(window,"__V__",{configurable:true,get(){return v},set(x){x.branches=H;v=x}})})();
 document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent=`
-.node.d1{font-family:${document.documentElement.lang==='ar'?"'IBM Plex Sans Arabic',sans-serif":"'EB Garamond',Georgia,serif"}!important;font-weight:700!important;font-size:44px!important} .node.d2{min-width:230px;font-family:${document.documentElement.lang==='ar'?"'IBM Plex Sans Arabic',sans-serif":"'Source Sans 3',Arial,sans-serif"}!important;font-weight:600!important;font-size:34px!important;line-height:1.35!important;padding:12px 26px!important} ${document.documentElement.lang==='ar'?"":""}`;document.head.appendChild(st)});"""
+.node.d1{font-family:${document.documentElement.lang==='ar'?"'Markazi Text',serif":"'Source Serif 4',Georgia,serif"}!important;font-weight:700!important;font-size:44px!important} .node.d2{min-width:230px;font-family:${document.documentElement.lang==='ar'?"'Noto Sans Arabic',sans-serif":"'IBM Plex Sans',Arial,sans-serif"}!important;font-weight:600!important;font-size:34px!important;line-height:1.35!important;padding:12px 26px!important} ${document.documentElement.lang==='ar'?"":""}`;document.head.appendChild(st)});"""
 COMMON = f'''
 #top,#card,#tools,#bar,#prog,.wm,#orn,.node .more,.node.hascard::after{{display:none!important}}
-body,#stage{{background:#F7F3EA!important}} #stage::before,#stage::after{{display:none!important}}
-#ph{{position:fixed;top:0;inset-inline:0;height:68px;background:#0F2E2A;color:#F7F3EA;display:flex;align-items:center;gap:12px;padding:0 24px;z-index:9;font-family:{UF}}}
-#ph img{{width:50px}} #ph .eb{{color:#E3BF78;font-size:13px;font-weight:700;margin:0}}
+body,#stage{{background:#F5F4EF!important}} #stage::before,#stage::after{{display:none!important}}
+#ph{{position:fixed;top:0;inset-inline:0;height:68px;background:#1E4A37;color:#FFFFFF;display:flex;align-items:center;gap:12px;padding:0 24px;z-index:9;font-family:{UF}}}
+#ph img{{width:50px}} #ph .eb{{color:#9FD0B8;font-size:13px;font-weight:700;margin:0}}
 #ph h1{{margin:0;font-family:{HF};font-size:27px;font-weight:600;line-height:1.2}}
-#ph .pg{{background:#D9B26A;color:#0F2E2A;border-radius:20px;padding:3px 12px;font-weight:700;font-size:14px;margin-inline-start:8px}}
+#ph .pg{{background:#FFFFFF;color:#1E4A37;border-radius:3px;padding:3px 12px;font-weight:700;font-size:14px;margin-inline-start:8px}}
 #ph .lg{{margin-inline-start:auto;display:flex;gap:14px;align-items:center;font-size:13.5px;font-weight:600;color:#FFFFFF}}
 #ph .lg span{{display:flex;align-items:center;gap:6px}}
-#ph .sw{{width:20px;height:12px;border-radius:4px;background:linear-gradient(90deg,#1F6B4F 0 33%,#2B4C7E 33% 66%,#8C2F39 66%);border:1.5px solid #F7F3EA;display:inline-block}}
+#ph .sw{{width:20px;height:12px;border-radius:4px;background:linear-gradient(90deg,#1F6B4F 0 33%,#2B4C7E 33% 66%,#8C2F39 66%);border:1.5px solid #FFFFFF;display:inline-block}}
 #ph .how{{font-size:13.5px;font-weight:600;color:#FFFFFF;max-width:420px;line-height:1.45}}
-.cnt{{position:absolute;z-index:3;background:#D9B26A;color:#0F2E2A;font-family:{UF};font-weight:700;border-radius:50%;display:grid;place-items:center;border:2px solid #F7F3EA}}
+.cnt{{position:absolute;z-index:3;background:#1E4A37;color:#FFFFFF;font-family:{UF};font-weight:700;border-radius:50%;display:grid;place-items:center;border:2px solid #FFFFFF}}
 #pf{{position:fixed;bottom:8px;inset-inline:20px;display:flex;gap:10px;z-index:9;font-family:{UF};height:80px}}
-#pf .box{{background:#D9B26A;border-radius:12px;padding:6px 14px;color:#0F2E2A;flex:1;overflow:hidden}}
+#pf .box{{background:#E6EEE9;border-radius:4px;padding:6px 14px;color:#14181A;flex:1;overflow:hidden}}
 #pf h4{{margin:0;font-family:{HF};font-size:12px;font-weight:600}}
 #pf p{{margin:0;font-family:{AF};font-size:{11.6 if AR else 12}px;line-height:{1.55 if AR else 1.35}}}
-#pf .rev{{background:#fff;border:1px solid #E6DCC8;border-radius:12px;padding:6px 12px;color:#0F2E2A;font-size:10px}}
+#pf .rev{{background:#fff;border:1px solid #E2E0D8;border-radius:4px;padding:6px 12px;color:#14181A;font-size:10px}}
 #pf .rev .ds{{display:grid;grid-template-columns:repeat(5,auto);gap:3px 10px;margin-top:4px}}
 #pf .rev .ds span{{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}}
-#pf .rev .ds i{{width:15px;height:15px;border:1.5px solid #85601C;border-radius:4px;display:block}}
-#pf .qr{{display:flex;align-items:center;gap:8px;background:#0F2E2A;color:#B9CBC4;border-radius:12px;padding:6px 10px;font-size:9.4px}}
+#pf .rev .ds i{{width:15px;height:15px;border:1.5px solid #CFCCC2;border-radius:2px;display:block}}
+#pf .qr{{display:flex;align-items:center;gap:8px;background:#1E4A37;color:#DCE8E2;border-radius:4px;padding:6px 10px;font-size:9.4px}}
 #pf .qr svg{{width:64px;height:64px;background:#fff;padding:2px;border-radius:6px;flex:none;box-sizing:content-box}}
-#pf .u{{direction:ltr;unicode-bidi:isolate;color:#F7F3EA;font-weight:600}}
-#pf .lines{{background:#fff;border:1px solid #E6DCC8;border-radius:12px;padding:5px 14px;flex:1;color:#6B706B;font-size:10.5px}}
-#pf .lines i{{display:block;border-bottom:1px dashed #C9AE7A;height:19px}}
-#pf .score{{background:#0F2E2A;color:#F7F3EA;border-radius:12px;padding:6px 14px;display:flex;flex-direction:column;justify-content:center;font-size:12px;font-weight:700}}
+#pf .u{{direction:ltr;unicode-bidi:isolate;color:#FFFFFF;font-weight:600}}
+#pf .lines{{background:#fff;border:1px solid #E2E0D8;border-radius:4px;padding:5px 14px;flex:1;color:#646C71;font-size:10.5px}}
+#pf .lines i{{display:block;border-bottom:1px dashed #CFCCC2;height:19px}}
+#pf .score{{background:#1E4A37;color:#FFFFFF;border-radius:4px;padding:6px 14px;display:flex;flex-direction:column;justify-content:center;font-size:12px;font-weight:700}}
 '''
 BLANK = '''
-.node.d2{color:transparent!important;background:#fff!important;border:3px dashed #B99A5E!important;box-shadow:none!important}
-.node.d2.hot{border:3.5px dashed #0F2E2A!important;background:#F1E8D5!important}
-.node.d2 .ix{color:#B99A5E;position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);font-size:.8em;font-weight:700;font-family:sans-serif}
-.node.d2.hot .ix{color:#0F2E2A}
+.node.d2{color:transparent!important;background:#fff!important;border:3px dashed #CFCCC2!important;box-shadow:none!important}
+.node.d2.hot{border:3.5px dashed #1E4A37!important;background:#E6EEE9!important}
+.node.d2 .ix{color:#646C71;position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);font-size:.8em;font-weight:700;font-family:sans-serif}
+.node.d2.hot .ix{color:#1E4A37}
 '''
 def header(page):
     pl = (T['p1'] if page == 1 else T['p2']) + (f' ({PART})' if PART else '')
@@ -106,18 +106,18 @@ async def render(pg, page, path):
       let lj=0; const cnt=__CNT__; nodes.forEach(e=>{ if(e.classList.contains('d1')){bi++; lj=0; e.style.setProperty('background',cols[bi],'important'); e.dataset.b=bi;}
         else if(e.classList.contains('d2')){ lj++; e.dataset.b=bi; const c=cols[bi]; e.classList.remove('hot'); if(lj===1||lj===cnt[bi]) e.classList.add('first'); e.style.setProperty('border-color',c,'important');
           if(e.classList.contains('first')){ e.style.setProperty('background', blank?tint(c):c,'important'); e.style.setProperty('color', blank?'transparent':'#fff','important'); const ix=e.querySelector('.ix'); if(ix) ix.style.color=c; }
-          else { e.style.setProperty('color', blank?'transparent':'#1d2826','important'); const ix=e.querySelector('.ix'); if(ix) ix.style.color=c; } } });
+          else { e.style.setProperty('color', blank?'transparent':'#14181A','important'); const ix=e.querySelector('.ix'); if(ix) ix.style.color=c; } } });
       const pts=nodes.map(e=>({x:parseFloat(e.style.left),y:parseFloat(e.style.top),b:e.dataset.b,d:e.classList.contains('d0')?0:e.classList.contains('d1')?1:2,w:e.offsetWidth}));
       document.querySelectorAll('#links path').forEach(p=>{const n=p.getAttribute('d').match(/-?[\\d.]+/g).map(Number); const ex=n[n.length-2], ey=n[n.length-1];
         let best=null,bd=1e9; pts.forEach(q=>{if(q.d===0)return; const dd=Math.min(Math.hypot(q.x-q.w/2-ex,q.y-ey),Math.hypot(q.x+q.w/2-ex,q.y-ey)); if(dd<bd){bd=dd;best=q}});
         if(best&&best.b!==undefined) p.setAttribute('stroke',cols[+best.b]);});
-      document.getElementById('fitb').click();}""".replace('__COLS__', json.dumps([b.get('color','#0F2E2A') for b in obj['branches']])).replace('__CNT__', json.dumps(counts)), [counts, D, page == 2])
+      document.getElementById('fitb').click();}""".replace('__COLS__', json.dumps([b.get('color','#1E4A37') for b in obj['branches']])).replace('__CNT__', json.dumps(counts)), [counts, D, page == 2])
     await pg.wait_for_timeout(1400)
     await pg.screenshot(path=path + '.png')
     await pg.pdf(path=path + '.pdf', width='297mm', height='210mm', print_background=True)
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(); ctx = await b.new_context(viewport={'width': 1123, 'height': 794}, device_scale_factor=2)
+        b = await p.chromium.launch(**({'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {})); ctx = await b.new_context(viewport={'width': 1123, 'height': 794}, device_scale_factor=2)
         await ctx.add_init_script(INIT.replace('__H__', json.dumps(H, ensure_ascii=False)).replace('__V__', var))
         for k in (1, 2):
             pg = await ctx.new_page(); await render(pg, k, OUT + f'_hifz-{HZ}-{lang}-{k}'); await pg.close()
