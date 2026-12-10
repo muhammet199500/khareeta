@@ -485,7 +485,13 @@
   /* «latest lessons» is a closed list: it opens when tapped, and opens by itself while searching */
   const dd = $('#latestDD');
   if (dd) dd.addEventListener('toggle', () => { if (!norm(q.value || '')) dd.dataset.u = dd.open ? '1' : ''; });
+  /* the search words and category are kept in this place of the Back history, so returning here
+     (even after the browser reloaded the page) shows the same results at the same scroll position */
+  const NV = window.__nav;
+  let keepT = 0;
+  function keep() { clearTimeout(keepT); keepT = setTimeout(() => { if (NV) NV.patch({ libq: q.value || '', libc: cat }); }, 250); }
   function apply() {
+    keep();
     const t = norm(q.value || '');
     if (dd) dd.open = t ? true : dd.dataset.u === '1';
     /* while searching, the results come right under the search box: the other cards step aside */
@@ -503,6 +509,14 @@
     cat = b.dataset.cat; $$('.cats button').forEach(x => x.classList.toggle('on', x === b)); apply();
   }));
   q.addEventListener('input', apply);
+  const sv = history.state || {};
+  if (sv.libq || sv.libc) {
+    if (sv.libc) { const b = $$('.cats button').find(x => x.dataset.cat === sv.libc); if (b) b.click(); }
+    q.value = sv.libq || ''; apply();
+    const y = NV && NV.y(), back = () => { if (y != null) window.scrollTo(0, y); };
+    back();
+    if (norm(q.value).length >= 2) loadIndex().then(() => { apply(); back(); });
+  }
 })();
 
 /* ---- weekly tasks: today's task, daily check-in, «I finished», and reminders that repeat until the student presses it ---- */
@@ -1020,7 +1034,7 @@ document.addEventListener('click', e => {
   const t = document.getElementById(decodeURIComponent(u.hash.slice(1)));
   if (!t) return;
   e.preventDefault();
-  try { history.replaceState(history.state, '', u.hash); } catch (err) {}
+  try { if (window.__nav) window.__nav.rep(u.hash); else history.replaceState(history.state, '', u.hash); } catch (err) {}
   t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   if (!/^(A|BUTTON|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(t.tagName) && !t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
   try { t.focus({ preventScroll: true }); } catch (err) {}

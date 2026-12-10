@@ -43,7 +43,7 @@
     $('#svNext').disabled = i === N - 1 && step >= f.length;
     const left = f.length - step, fb = $('#svFrag');
     fb.hidden = !left; if (left) fb.textContent = AR ? ('اضغط «التالي» لإظهار الجواب (' + num(left) + ')') : ('Cevap için «Sonraki»e basın (' + left + ')');
-    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+    try { history.replaceState(history.state, '', '#' + (i + 1)); } catch (e) {}
   }
   function next() { const f = frags(slides[cur]); if (step < f.length) { step++; f[step - 1].classList.add('visible'); show(cur, step); } else if (cur < N - 1) show(cur + 1, 0); }
   function prev() { if (step > 0) show(cur, step - 1); else if (cur > 0) show(cur - 1, 0, true); }
