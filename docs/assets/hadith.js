@@ -777,3 +777,24 @@
   route();
   boot();
 })();
+
+// حجم الخط في الباحث الحديثي: أزرار تصغير وتكبير تُحفظ على الجهاز، وتؤثر في النتائج والتصفح والمفضلة وصفحة القراءة
+(function () {
+  "use strict";
+  var box = document.getElementById('hadZoom'); if (!box) return;
+  var STEPS = [0.8, 0.9, 1, 1.12, 1.25, 1.4], KEY = 'wt.had.z', i = 2, main = document.getElementById('main');
+  try { var v = parseInt(localStorage.getItem(KEY), 10); if (v >= 0 && v < STEPS.length) i = v; } catch (e) {}
+  var bs = box.querySelectorAll('button');
+  function apply() {
+    main.style.setProperty('--hz', String(STEPS[i]));
+    bs[0].disabled = i === 0; bs[1].disabled = i === STEPS.length - 1;
+    box.setAttribute('data-z', String(STEPS[i]));
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-z]'); if (!b || b.disabled) return;
+    i = Math.max(0, Math.min(STEPS.length - 1, i + parseInt(b.getAttribute('data-z'), 10)));
+    try { localStorage.setItem(KEY, String(i)); } catch (e2) {}
+    apply();
+  });
+  apply();
+})();

@@ -1926,6 +1926,7 @@ HAD = {
    lead='اكتب طرفًا من الحديث أو كلمةً منه.',
    ph='اكتب طرفًا من الحديث…', btn='ابحث',
    tabs=('البحث', 'التصفح', 'المفضلة'), tabsl='أقسام الباحث الحديثي',
+   zl='حجم الخط', zout='تصغير الخط', zin='تكبير الخط',
    wideh='البحث الموسَّع في الدرر السنية',
    widep='إن لم تجد الحديث هنا فابحث عنه في الموسوعة الحديثية الأوسع. يفتح البحث في تبويب جديد.',
    wideph='اكتب طرفًا من الحديث…', widebtn='ابحث في الدرر السنية',
@@ -1940,6 +1941,7 @@ HAD = {
    lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz.',
    ph='Hadisin bir bölümünü yaz…', btn='Ara',
    tabs=('Arama', 'Göz at', 'Kaydedilenler'), tabsl='Hadis arama bölümleri',
+   zl='Yazı boyutu', zout='Yazıyı küçült', zin='Yazıyı büyüt',
    wideh='Dorar es-Seniyye\'de genişletilmiş arama',
    widep='Hadisi burada bulamazsan, daha geniş olan Hadis Ansiklopedisi\'nde ara. '
          'Arama yeni bir sekmede açılır.',
@@ -1992,6 +1994,7 @@ def page_hadith(lang):
   <nav class="hadtabs" id="hadTabs" aria-label="{E(H['tabsl'])}">
     <a href="#search" data-v="search" aria-current="page">{E(H['tabs'][0])}</a><a href="#browse" data-v="browse">{E(H['tabs'][1])}</a><a href="#fav" data-v="fav">{E(H['tabs'][2])}</a>
   </nav>
+  <div class="hadzoom" id="hadZoom" role="group" aria-label="{E(H['zl'])}"><button type="button" data-z="-1" aria-label="{E(H['zout'])}" title="{E(H['zout'])}"><span dir="ltr" aria-hidden="true">أ<small>−</small></span></button><button type="button" data-z="1" aria-label="{E(H['zin'])}" title="{E(H['zin'])}"><span dir="ltr" aria-hidden="true">أ<small>+</small></span></button></div>
   <div id="hadVSearch" class="hadview">
   <div class="hadcard" id="hadApp" data-base="{u}">
     <p class="hadlead">{E(H['lead'])}</p>
