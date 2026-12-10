@@ -436,7 +436,11 @@ def app_tags(lang, root):
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="{E(S[lang]['brand'])}">
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('{root}sw.js').catch(() => {{}}));</script>'''
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => {{ navigator.serviceWorker.register('{root}sw.js').catch(() => {{}});
+  /* a few seconds after the page is ready, the rest of the library in this language is saved quietly for offline use
+     (not on data-saver or a 2G connection) */
+  setTimeout(() => {{ const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+    navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({{ type: 'warm', lang: '{lang}' }})).catch(() => {{}}); }}, 6000); }});</script>'''
 
 # applies the student's saved day/night choice before first paint, so the page never flashes the other scheme
 THEME_BOOT = "<script>try{var t=localStorage.getItem('wt.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>"
@@ -463,7 +467,7 @@ def head(lang, title, depth, desc='', extra='', image=None):
 {og_tags(lang, title, desc or S[lang]['lead'], image)}
 <meta name="theme-color" content="#F5F4EF">
 {app_tags(lang, u)}
-<link rel="icon" href="{u}media/logo.webp" type="image/webp">
+<link rel="icon" href="{u}media/logo-160.webp" type="image/webp">
 <link rel="apple-touch-icon" href="{u}media/apple-touch-icon.png">
 {preload(lang, u)}
 <link rel="stylesheet" href="{u}assets/fonts.css">
@@ -480,7 +484,7 @@ def bar(lang, depth, other):
     olabel = 'TR' if lang == 'ar' else 'AR'   # زر مختصر؛ الاسم الكامل في aria-label
     olong = 'Türkçe sürüm' if lang == 'ar' else 'النسخة العربية'
     return f'''<header class="bar"><div class="wrap">
-  <a class="brand" href="{home_of(lang, depth)}"><img src="{root_up(lang, depth)}media/logo.webp" alt="{E(s['brand'])}"><span>{E(s['brand'])}</span></a>
+  <a class="brand" href="{home_of(lang, depth)}"><img src="{root_up(lang, depth)}media/logo-160.webp" alt="{E(s['brand'])}" width="160" height="148"><span>{E(s['brand'])}</span></a>
   <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}">{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series">{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth)}{hadith_link(lang, depth)}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}" aria-label="{olong}" title="{olong}">{olabel}</a></nav>
 </div></header>
 '''
@@ -510,7 +514,7 @@ def series_of(lang, depth):
 
 def footer(lang, depth):
     s, u = S[lang], up(depth)
-    return f'''<footer><div class="wrap"><div class="f1"><img src="{u}media/logo.webp" alt=""><span>{E(s['foot'])}</span></div><span class="flinks"><a href="{home_of(lang, depth)}">{E(LIB[lang]['title'])}</a><a href="{home_of(lang, depth)[:-len('index.html')]}privacy.html">{'سياسة الخصوصية' if lang == 'ar' else 'Gizlilik Politikası'}</a></span></div><div class="wrap app-cta" id="appCta" hidden><button class="btn line" id="installBtn" type="button" hidden>{E(s['install'])}</button><button class="btn line" id="iosBtn" type="button" hidden>{E(s['install'])}</button></div>{ios_dialog(lang)}</footer>
+    return f'''<footer><div class="wrap"><div class="f1"><img src="{u}media/logo-160.webp" alt="" width="160" height="148" loading="lazy"><span>{E(s['foot'])}</span></div><span class="flinks"><a href="{home_of(lang, depth)}">{E(LIB[lang]['title'])}</a><a href="{home_of(lang, depth)[:-len('index.html')]}privacy.html">{'سياسة الخصوصية' if lang == 'ar' else 'Gizlilik Politikası'}</a></span></div><div class="wrap app-cta" id="appCta" hidden><button class="btn line" id="installBtn" type="button" hidden>{E(s['install'])}</button><button class="btn line" id="iosBtn" type="button" hidden>{E(s['install'])}</button></div>{ios_dialog(lang)}</footer>
 '''
 
 IOS_I = dict(
@@ -1140,7 +1144,9 @@ def page_library(lang):
     data = json.dumps(cont, ensure_ascii=False).replace('</', '<\\/')
     T = TOOLS_HX[lang]
     tools = ''.join(f'<li><a href="{h}"><span class="ti" aria-hidden="true">{HAD_I if k == "matn" else I[k]}</span><span><b>{E(t)}</b><small>{E(d)}</small></span></a></li>' for k, t, d, h in T['items'])
-    page = head(lang, f'{s["brand"]} · {lb["title"]}', depth, lb['lead'])
+    # صورة الواجهة هي أكبر عنصر في أول شاشة، لكنها خلفية لا يكتشفها المتصفح إلا بعد ملف الأنماط؛ فتُطلب من البداية
+    page = head(lang, f'{s["brand"]} · {lb["title"]}', depth, lb['lead'],
+                extra=f'<link rel="preload" as="image" href="{"../" * depth}assets/home/hero.jpg" fetchpriority="high">')
     assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
     page = page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxhome">', 1)
     return page + redirect + bar(lang, depth, other) + f'''<main id="main" class="lib">
@@ -1897,7 +1903,7 @@ def write_app_files():
             ],
         }
         w(pre + 'manifest.webmanifest', json.dumps(man, ensure_ascii=False, indent=1))
-    keep_media = {'logo.webp', 'icon-192.png', 'apple-touch-icon.png', 'poster1.jpg', 'poster1-tr.jpg', 'poster-f1.jpg', 'poster-f1-tr.jpg', 'poster-teaser.jpg'}
+    keep_media = {'logo.webp', 'logo-160.webp', 'icon-192.png', 'apple-touch-icon.png', 'poster1.jpg', 'poster1-tr.jpg', 'poster-f1.jpg', 'poster-f1-tr.jpg', 'poster-teaser.jpg'}
     files = []
     for dp, dn, fn in os.walk(OUT):
         for f in fn:
@@ -1908,12 +1914,18 @@ def write_app_files():
             if os.path.basename(rel).startswith('_'): continue   # private pages (e.g. _test.html) are never listed or saved offline
             files.append(rel)
     files.sort()
-    h = hashlib.sha1()
-    for rel in files: h.update(rel.encode()); h.update(open(os.path.join(OUT, rel), 'rb').read())
-    urls = ['./'] + [f[:-len('index.html')] if f.endswith('/index.html') else f for f in files if f != 'index.html']
-    urls += [f for f in files if f.endswith('/index.html')]
+    # كل ملف ببصمة محتواه: النشر الجديد لا يُنزِّل على أجهزة الطلاب إلا ما تغيّر فعلًا
+    rev = {rel: hashlib.sha256(open(os.path.join(OUT, rel), 'rb').read()).hexdigest()[:10] for rel in files}
+    bad = [f for f in rev if re.search(r'[#?%\s]', f)]
+    if bad: raise SystemExit('أسماء ملفات لا تصلح للحفظ دون إنترنت: ' + ', '.join(bad[:5]))
+    h = hashlib.sha1(json.dumps(rev, sort_keys=True).encode())
+    # الهيكل الصغير الذي يُحفظ عند التثبيت؛ وبقية المكتبة تُحفظ عند فتحها، ثم بهدوء في الخلفية بلغة الطالب
+    core = [f for f in ('index.html', 'tr/index.html', 'tasks.json', 'assets/site.css', 'assets/site.js', 'assets/fonts.css',
+                        'media/logo-160.webp', 'media/icon-192.png', 'manifest.webmanifest', 'tr/manifest.webmanifest') if f in rev]
+    data = sorted('hadith/' + f for f in os.listdir(os.path.join(OUT, 'hadith')) if f.endswith('.json') and f != 'manifest.json')
     sw = open(f'{ROOT}/sw_template.js', encoding='utf-8').read()
-    w('sw.js', sw.replace('__VERSION__', h.hexdigest()[:12]).replace('__PRECACHE__', json.dumps(urls, ensure_ascii=False, indent=1)))
+    w('sw.js', sw.replace('__VERSION__', h.hexdigest()[:12]).replace('__REV__', json.dumps(rev, ensure_ascii=False, indent=0))
+                 .replace('__CORE__', json.dumps(core)).replace('__DATA__', json.dumps(data)))
 
 from privacy import PRIVACY, UPDATED as PRIV_UPDATED
 

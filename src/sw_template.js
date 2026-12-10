@@ -1,25 +1,172 @@
 /* وتواصوا بالحق · offline support.
-   Pages, styles and scripts: the saved copy of this version is shown at once, so a page never waits
-   on a slow connection. Every page, style and script of a version is saved when that version is installed
-   (PRECACHE), and the copies of one version are never mixed with another: a new publish changes this file,
-   the new version saves its own complete set and deletes the old one, so the next page after that
-   comes from the new publish. Anything not saved yet is fetched from the network (and saved).
-   A request that asks for fresh data (cache: 'no-cache' / 'no-store' / 'reload') still goes to the network first.
-   Fonts and pictures: saved copy first. Videos are never saved (too large). */
+   Every published file has a short fingerprint of its content (REV, written by the build). A saved copy is kept
+   under its fingerprint, so:
+   - a new publish downloads only the files that actually changed; unchanged files stay saved as they are;
+   - copies of two publishes never get mixed: each page, style and script is served in the exact version of this publish.
+   What is saved when, so the student's own pages are never slowed down:
+   - on install: only the small shell (CORE): styles, scripts, the logo and the two home pages;
+   - every page is saved the moment it is opened (saved copy first afterwards: instant, and works without internet);
+   - a few seconds after a page has loaded, the page asks for the rest of the library in ITS language to be saved
+     quietly in the background, one file at a time, paused while the student moves between pages, and skipped on
+     data-saver or a 2G connection. The other language is saved only when the student opens it.
+   - hadith encyclopedia data (large, versioned file names) is kept across publishes and downloaded only when the
+     encyclopedia is opened.
+   Videos are never saved (too large). */
 const VERSION = '__VERSION__';
-const CACHE = 'wt-' + VERSION;
-const PRECACHE = __PRECACHE__;
+const REV = __REV__;
+const CORE = __CORE__;
+const DATA = __DATA__;
+const FILES = 'wt-files', DATAC = 'wt-data';
+const SCOPE = self.registration.scope, SCOPE_PATH = new URL(SCOPE).pathname;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function rel(url) {
+  let p = url.pathname.startsWith(SCOPE_PATH) ? url.pathname.slice(SCOPE_PATH.length) : null;
+  if (p === null) return null;
+  try { p = decodeURIComponent(p); } catch (e) {}
+  if (p === '' || p.endsWith('/')) p += 'index.html';
+  return p;
+}
+const key = p => SCOPE + p + '?__rev=' + REV[p];
+async function fingerprint(buf) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+  return Array.from(h.slice(0, 5), b => b.toString(16).padStart(2, '0')).join('');
+}
+/* a copy is saved ONLY when its content is exactly this publish's version. A copy that differs (a CDN still
+   serving the previous publish for a few minutes, or anything on the way that changes files) is shown to the
+   student as the server sent it, but never saved: saved copies of two publishes are never mixed.
+   Returns 'ok', 'stale' (the server still sends an earlier publish's copy), 'mismatch' (unknown content) or 'error'. */
+const META = () => SCOPE + '__sw_meta.json';
+const WAIT_PUBLISH = 30 * 60000;
+/* a small note per publish: when it was first seen, and which files did not match (so the background saving
+   does not download them again and again; they are tried again after six hours) */
+async function meta() {
+  try {
+    const r = await (await caches.open(DATAC)).match(META()), m = r ? await r.json() : null;
+    if (m && m.version === VERSION) return m;
+  } catch (e) {}
+  return null;
+}
+async function saveMeta(m) {
+  try { await (await caches.open(DATAC)).put(META(), new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/json' } })); return true; }
+  catch (e) { return false; }
+}
+async function since() {
+  const m = await meta(); if (m) return m.since;
+  // if the note cannot be saved (storage full), the waiting is not imposed at all: no one may be held on an old version
+  return (await saveMeta({ version: VERSION, since: Date.now(), miss: {} })) ? Date.now() : 0;
+}
+async function noteMismatch(p) {
+  const m = (await meta()) || { version: VERSION, since: Date.now(), miss: {} };
+  m.miss = m.miss || {}; m.miss[p] = Date.now(); await saveMeta(m);
+}
+async function keep(c, p, res, fromServer = true) {
+  try {
+    if (!res || !res.ok || res.type !== 'basic' || !REV[p]) return 'error';
+    const buf = await res.clone().arrayBuffer();
+    const fp = await fingerprint(buf);
+    if (fp !== REV[p]) {
+      // the server still sends a copy this phone already has from an earlier publish: the server is not updated yet
+      if (await c.match(SCOPE + p + '?__rev=' + fp)) return 'stale';
+      if (fromServer) await noteMismatch(p);     // an old saved copy that simply changed is not a server problem
+      return 'mismatch';
+    }
+    const h = new Headers(); const ct = res.headers.get('Content-Type'); if (ct) h.set('Content-Type', ct);
+    await c.put(key(p), new Response(buf, { status: 200, headers: h }));
+    return 'ok';
+  } catch (e) { return 'error'; }
+}
+async function ensure(c, p) {
+  if (await c.match(key(p))) return 'ok';
+  try { return await keep(c, p, await fetch(SCOPE + p, { cache: 'no-cache', priority: 'low' })); } catch (e) { return 'error'; }
+}
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(FILES);
+    // copies already saved by an older offline version are reused when their content has not changed
+    for (const name of await caches.keys()) {
+      if (!/^wt-[0-9a-f]{12}$/.test(name)) continue;
+      const old = await caches.open(name);
+      for (const req of await old.keys()) {
+        try {
+          const u = new URL(req.url), p = rel(u); if (!p) continue;
+          const res = await old.match(req);
+          if (p.startsWith('hadith/') && (DATA.includes(p) || p === 'hadith/manifest.json')) { await (await caches.open(DATAC)).put(SCOPE + p, res); continue; }
+          if (REV[p] && !(await c.match(key(p)))) await keep(c, p, res, false);
+        } catch (err) {}
+      }
+    }
+    await since();
+    const got = [];
+    for (let i = 0; i < CORE.length; i += 4) got.push(...await Promise.all(CORE.slice(i, i + 4).map(p => ensure(c, p))));
+    // The server still serving the previous publish (the first minutes after a publish): the install waits — it
+    // fails, the browser retries at the next page opened, and the previous version keeps serving its own complete
+    // set meanwhile. This waiting is limited to WAIT_PUBLISH: after it, this version takes over WITHOUT the copies that
+    // never matched (nothing mismatched is ever saved); those files then come from the server until a matching copy
+    // arrives, so no one is ever kept on an old version. A network or storage error never blocks the install.
+    // A file the server still sends in an earlier publish's version ('stale'): this publish does not take over with it —
+    // the previous version stays complete and consistent, exactly like the server itself, and the new one takes over as
+    // soon as the server has the new file. tevhidim.com is served by GitHub Pages directly (no long-lived cache in
+    // front), where this lasts minutes; as a last safety valve the waiting stops after 12 hours.
+    if (got.includes('stale') && Date.now() - await since() < 12 * 3600000) throw new Error('the server still sends the previous publish');
+    if (got.includes('mismatch') && Date.now() - await since() < WAIT_PUBLISH) throw new Error('the server still has the previous publish');
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('wt-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    for (const name of await caches.keys())
+      if (name.startsWith('wt-') && ![FILES, DATAC, 'wt-settings'].includes(name)) await caches.delete(name);
+    // drop copies that belong to no file of this publish (older versions of changed files, removed files)
+    const c = await caches.open(FILES);
+    for (const req of await c.keys()) {
+      const u = new URL(req.url), p = rel(u);
+      if (!p || !REV[p] || u.searchParams.get('__rev') !== REV[p]) await c.delete(req);
+    }
+    const d = await caches.open(DATAC);
+    for (const req of await d.keys()) {
+      const p = rel(new URL(req.url));
+      if (p && p !== 'hadith/manifest.json' && p !== '__sw_meta.json' && !DATA.includes(p)) await d.delete(req);
+    }
+    // a saved encyclopedia list that names data files no longer kept is dropped (it is fetched again next time)
+    try {
+      const m = await d.match(SCOPE + 'hadith/manifest.json');
+      if (m) { const names = (await m.text()).match(/hadith-[^"\\/]+?\.json/g) || [];
+        if (names.some(n => !DATA.includes('hadith/' + n))) await d.delete(SCOPE + 'hadith/manifest.json'); }
+    } catch (err) {}
+    await self.clients.claim();
+  })());
+});
+
+/* the rest of the library, saved quietly in the background (asked for by a page a few seconds after it loads) */
+let warming = false, quietUntil = 0, busy = 0;      // busy: the student's own requests still loading
+async function warm(lang) {
+  if (warming) return; warming = true;
+  try {
+    const c = await caches.open(FILES);
+    const mine = p => lang === 'tr' ? (p.startsWith('tr/') || !/\.html$/.test(p)) : !p.startsWith('tr/');
+    const rank = p => /\.html$/.test(p) ? 0 : /\.woff2$/.test(p) ? 2 : 1;   // pages first, fonts last
+    const list = Object.keys(REV).filter(mine).sort((a, b) => rank(a) - rank(b));
+    // a newer publish waiting to take over must never be held up by this background work: stop at once
+    const newer = () => !!(self.registration.installing || self.registration.waiting);
+    const miss = ((await meta()) || {}).miss || {};
+    for (const p of list) {
+      if (newer()) return;
+      if (miss[p] && Date.now() - miss[p] < 6 * 3600000) continue;   // did not match recently: not downloaded again now
+      if (await c.match(key(p))) continue;
+      while (Date.now() < quietUntil || busy > 0) { if (newer()) return; await sleep(800); }
+      await ensure(c, p);
+      await sleep(120);
+    }
+  } finally { warming = false; }
+}
+self.addEventListener('message', e => {
+  const m = e.data || {};
+  if (m.type === 'warm') e.waitUntil(warm(m.lang === 'tr' ? 'tr' : 'ar'));
 });
 
 const isMedia = url => /\.(mp4|webm|mov|m4a|mp3)$/i.test(url.pathname);
-const isStatic = url => /\.(woff2|png|jpe?g|webp|svg|ico)$/i.test(url.pathname);
 
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -27,22 +174,44 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin || isMedia(url) || req.headers.has('range')) return;
   if (/\/_[^/]*$/.test(url.pathname)) return;           // private pages (_test.html): always from the network, never saved
+  const nav = req.mode === 'navigate';
+  if (nav) quietUntil = Date.now() + 4000;              // the background saving steps aside while a page opens
+  const p = rel(url);
+  busy++; const done = () => { busy = Math.max(0, busy - 1); };
+  const respond = r => { Promise.resolve(r).then(done, done); e.respondWith(r); };
 
-  if (isStatic(url)) {
-    e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+  // hadith encyclopedia data: versioned file names, kept across publishes, saved copy first
+  if (p && p.startsWith('hadith/')) {
+    quietUntil = Math.max(quietUntil, Date.now() + 20000);   // large download for the student: the background saving waits
+    if (p === 'hadith/manifest.json') {
+      const savedM = () => caches.open(DATAC).then(d => d.match(SCOPE + p));
+      const net = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(DATAC).then(d => d.put(SCOPE + p, copy))); } return res; });
+      e.waitUntil(net.catch(() => {}));
+      respond(new Promise(resolve => {
+        let done = false; const finish = r => { if (!done) { done = true; resolve(r); } };
+        const timer = setTimeout(() => savedM().then(hit => { if (hit) finish(hit); }).catch(() => {}), WAIT);
+        net.then(r => { clearTimeout(timer); finish(r); }, () => { clearTimeout(timer); savedM().then(hit => finish(hit || Response.error()), () => finish(Response.error())); });
+      }));
+      return;
+    }
+    respond(caches.open(DATAC).then(d => d.match(SCOPE + p).then(hit => hit || fetch(req).then(res => {
+      if (res.ok && res.type === 'basic' && DATA.includes(p)) { const copy = res.clone(); e.waitUntil(d.put(SCOPE + p, copy)); }
       return res;
-    })));
+    }))));
     return;
   }
 
-  const nav = req.mode === 'navigate';
-  const fallback = () => caches.match(req, { ignoreSearch: true }).then(hit => hit ||
-      (nav ? caches.match(new URL('index.html', self.registration.scope).href) : null))
-    .catch(() => null)
+  const known = p && REV[p];
+  const saved = () => known ? caches.open(FILES).then(c => c.match(key(p))) : Promise.resolve(null);
+  const fallback = () => saved().catch(() => null)
     .then(hit => hit || (nav ? offlinePage(url) : Response.error()));
-  const fromNetwork = () => fetch(req).then(res => {
-    if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+  // known files are checked with the server (an ETag makes it cheap), never taken from the browser's own HTTP cache,
+  // which could still hold the previous publish for up to ten minutes
+  const netFetch = () => !known ? fetch(req)
+    : nav ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
+    : fetch(new Request(req, { cache: 'no-cache' }));
+  const fromNetwork = () => netFetch().then(res => {
+    if (known) { const copy = res.clone(); e.waitUntil(caches.open(FILES).then(c => keep(c, p, copy))); }   // clone now: the body goes to the page
     // a page reached through a redirect cannot be handed back as is: the browser would show an error
     if (nav && res.redirected) return res.blob().then(b => new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers }));
     return res;
@@ -55,15 +224,21 @@ self.addEventListener('fetch', e => {
     return new Promise(resolve => {
       let done = false;
       const finish = r => { if (!done) { done = true; resolve(r); } };
-      const timer = setTimeout(() => caches.match(req, { ignoreSearch: true }).then(hit => { if (hit) finish(hit); }).catch(() => {}), WAIT);
+      const timer = setTimeout(() => saved().then(hit => { if (hit) finish(hit); }).catch(() => {}), WAIT);
       net.then(r => { clearTimeout(timer); finish(r); }, () => { clearTimeout(timer); fallback().then(finish); });
     });
   };
   const fresh = req.cache === 'no-cache' || req.cache === 'no-store' || req.cache === 'reload';
-  if (fresh) { e.respondWith(viaNetwork()); return; }
-  // The saved copy of this version is shown at once. It is not refreshed in the background:
-  // all copies of one version stay together, and the next publish replaces them all at once.
-  e.respondWith(caches.match(req, { ignoreSearch: true }).catch(() => null).then(hit => hit || viaNetwork()));
+  if (!known && /\.(png|jpe?g|webp|svg|ico|woff2)$/i.test(url.pathname)) {
+    respond(caches.open(FILES).then(c => c.match(url.origin + url.pathname).then(hit => hit || fetch(req).then(res => {
+      if (res.ok && res.type === 'basic') { const copy = res.clone(); e.waitUntil(c.put(url.origin + url.pathname, copy)); }
+      return res;
+    }))));
+    return;
+  }
+  if (fresh || !known) { respond(viaNetwork()); return; }
+  // the saved copy of this publish is shown at once; anything not saved yet comes from the network and is saved
+  respond(saved().catch(() => null).then(hit => hit || viaNetwork()));
 });
 const WAIT = 2500;
 
@@ -79,7 +254,7 @@ function offlinePage(url) {
 @media (prefers-color-scheme:dark){body{background:#0F1312;color:#B9C0BC}h1{color:#ECEAE4}button{background:#7FAF94;color:#0F1312}a{color:#7FAF94}}
 main{padding:32px 24px;max-width:420px}img{width:120px;height:auto;margin-bottom:12px}h1{color:#14181A;font-size:24px;margin:0 0 10px}p{font-size:17px;line-height:1.7;margin:0 0 26px}
 button{font:inherit;font-size:17px;font-weight:600;background:#1E4A37;color:#FFFFFF;border:0;border-radius:3px;padding:12px 30px;cursor:pointer}a{display:block;margin-top:18px;color:#1E4A37;font-size:15px}</style></head>
-<body><main><img src="${self.registration.scope}media/logo.webp" alt=""><h1>${t.h}</h1><p>${t.p}</p><button onclick="location.reload()">${t.b}</button><a href="${root}index.html">${t.home}</a></main></body></html>`;
+<body><main><img src="${self.registration.scope}media/logo-160.webp" alt=""><h1>${t.h}</h1><p>${t.p}</p><button onclick="location.reload()">${t.b}</button><a href="${root}index.html">${t.home}</a></main></body></html>`;
   return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
@@ -109,8 +284,8 @@ self.addEventListener('push', e => {
     }
     let tasks = null;
     const url = new URL('tasks.json', self.registration.scope).href;
-    try { const r = await fetch(url, { cache: 'no-cache' }); if (r.ok) { tasks = await r.clone().json(); caches.open(CACHE).then(c => c.put(url, r)); } } catch (err) {}
-    if (!tasks) { const hit = await caches.match(url, { ignoreSearch: true }); if (hit) tasks = await hit.json(); }
+    try { const r = await fetch(url, { cache: 'no-cache' }); if (r.ok) { tasks = await r.clone().json(); caches.open(FILES).then(c => keep(c, 'tasks.json', r)); } } catch (err) {}
+    if (!tasks) { const hit = REV['tasks.json'] && await (await caches.open(FILES)).match(key('tasks.json')); if (hit) tasks = await hit.json(); }
     const day = tasks && (tasks.weeks || []).flatMap(w => w.days || []).find(d => d.date === today);
     const lang = s.lang || 'ar';
     if (day && (s.done || {})[today]) return;          // already finished on this device
