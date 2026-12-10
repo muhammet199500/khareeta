@@ -1096,7 +1096,7 @@ def hx_nav(lang, depth, active):
 TOOLS_HX = {
   'ar': dict(h='أدوات المنصة', items=[('map', 'الخرائط', 'خريطة ذهنية لكل درس', 'map.html'), ('matn', 'الباحث الحديثي', 'تحقّق من حديث سمعته', 'hadith.html'),
         ('quiz', 'الواجبات', 'واجب يومي وأسبوعي', 'tasks.html'), ('qa', 'الاختبارات', 'اختبر نفسك في كل درس', 'quiz-all.html')]),
-  'tr': dict(h='Platformun araçları', items=[('map', 'Haritalar', 'Her ders için zihin haritası', 'map.html'), ('matn', 'Hadis Araştırıcı', 'Duyduğun bir hadisi doğrula', 'hadith.html'),
+  'tr': dict(h='Platformun araçları', items=[('map', 'Haritalar', 'Her ders için zihin haritası', 'map.html'), ('matn', 'Hadis Arayıcı', 'Duyduğun bir hadisi doğrula', 'hadith.html'),
         ('quiz', 'Ödevler', 'Günlük ve haftalık ödev', 'tasks.html'), ('qa', 'Testler', 'Her derste kendini dene', 'quiz-all.html')]),
 }
 
@@ -1936,11 +1936,11 @@ HAD = {
      'انقل درجة الحديث كما قالها العالم، ولا تختر منها ما يوافق هواك.',
    ],
    credit='المصدر: \u2066HadeethEnc.com\u2069 · إصدار البيانات \u2066v{v}\u2069 (\u2066{d}\u2069)'),
- 'tr': dict(nav='Hadis arama', title='Hadis arama',
+ 'tr': dict(nav='Hadis Arayıcı', title='Hadis Arayıcı',
    sub='Bir hadisi paylaşmadan veya delil getirmeden önce sıhhatini doğrula.',
    lead='Hadisin bir bölümünü veya içinden bir kelimeyi yaz.',
    ph='Hadisin bir bölümünü yaz…', btn='Ara',
-   tabs=('Arama', 'Göz at', 'Kaydedilenler'), tabsl='Hadis arama bölümleri',
+   tabs=('Arama', 'Göz at', 'Kaydedilenler'), tabsl='Hadis Arayıcı bölümleri',
    zl='Yazı boyutu', zout='Yazıyı küçült', zin='Yazıyı büyüt',
    wideh='Dorar es-Seniyye\'de genişletilmiş arama',
    widep='Hadisi burada bulamazsan, daha geniş olan Hadis Ansiklopedisi\'nde ara. '
@@ -2213,9 +2213,9 @@ back();addEventListener('pageshow',function(e){if(e.persisted){d.classList.remov
 # لإعلان ميزة أخرى لاحقًا: غيّر NEWS_KEY والنصوص والرابط.
 # فيديو «جديد الموقع»: نافذة تظهر مرة واحدة بعد شاشة الترحيب، يختار فيها الزائر لغة الفيديو قبل فتحه،
 # ثم تبقى أيقونة صغيرة عائمة يعود منها إليه، حتى NEWS_UNTIL ثم تختفي وحدها. الفيديوهان في docs/media/news/.
-NEWS_KEY = 'wt.news.video1'
+NEWS_KEY = 'wt.news.video2'
 NEWS_PAGE = None
-NEWS_UNTIL = '2026-12-06T23:59:59+03:00'
+NEWS_UNTIL = '2027-01-31T23:59:59+03:00'
 NEWS_TXT = {
     'ar': dict(t='شاهد جديد الموقع', s='اختر لغة الفيديو', later='لاحقًا', close='إغلاق', fab='فيديو جديد الموقع'),
     'tr': dict(t='Sitedeki yenilikleri izle', s='Videonun dilini seç', later='Sonra', close='Kapat', fab='Yenilikler videosu'),
@@ -2252,7 +2252,7 @@ def news_tag(lang, root):
     pick = (f'<div class="nb" role="dialog" aria-modal="true" aria-label="{E(T["t"])}"{rtl}><button type="button" class="x" aria-label="{E(T["close"])}">×</button>'
             f'<div class="pi">{NEWS_PLAY}</div><p class="nt">{E(T["t"])}</p><p class="ns">{E(T["s"])}</p><div class="lg">{btns}</div>'
             f'<button type="button" class="lt">{E(T["later"])}</button></div>')
-    med = root + 'media/news/news1-'
+    med = root + 'media/news/news2-'
     return ('<script id="newsPop">(function(){var K=' + repr(NEWS_KEY) + ',U=Date.parse(' + repr(NEWS_UNTIL) + '),M=' + repr(med) + ',d=document.documentElement;'
             'if(!(Date.now()<U))return;var seen=0;try{seen=localStorage.getItem(K)}catch(e){}'
             'function css(){if(document.getElementById("newsCss"))return;var st=document.createElement("style");st.id="newsCss";st.textContent=' + repr(NEWS_CSS) + ';document.head.appendChild(st)}'
@@ -2296,7 +2296,7 @@ def feat_tag(lang, root):
            f'<div class="pi fe">{FEAT_ICON}</div><p class="nt">{E(T["t"])}</p><p class="ns fs">{E(T["s"])}</p>'
            f'<a class="go" href="{root}{T["href"]}">{E(T["go"])}</a><button type="button" class="lt">{E(T["later"])}</button></div>')
     return ('<script id="newsPop">(function(){var K=' + repr(FEAT_KEY) + ',U=Date.parse(' + repr(FEAT_UNTIL) + '),d=document.documentElement;'
-            'if(!(Date.now()<U))return;try{if(localStorage.getItem(K))return}catch(e){}'
+            'if(!(Date.now()<U))return;try{if(localStorage.getItem(K)||!localStorage.getItem(' + repr(NEWS_KEY) + '))return}catch(e){}'
             'function show(){if(!document.getElementById("newsCss")){var st=document.createElement("style");st.id="newsCss";st.textContent=' + repr(FEAT_CSS) + ';document.head.appendChild(st)}'
             'try{localStorage.setItem(K,"1")}catch(e){}var n=document.createElement("div");n.id="news";n.innerHTML=' + repr(box) + ';document.body.appendChild(n);'
             'requestAnimationFrame(function(){n.classList.add("on")});'
@@ -2352,7 +2352,7 @@ def w(path, text):
         if '</body>' in text and 'site.css' in text and 'id="newsPop"' not in text and path != '404.html':
             lang = 'tr' if path.startswith('tr/') else 'ar'
             seen = bool(NEWS_PAGE) and path in (NEWS_PAGE, 'tr/' + NEWS_PAGE)
-            text = text.replace('</body>', (NEWS_SEEN if seen else feat_tag(lang, '../' * path.count('/'))) + '\n</body>', 1)
+            text = text.replace('</body>', (NEWS_SEEN if seen else news_tag(lang, '../' * path.count('/')) + '\n' + feat_tag(lang, '../' * path.count('/')).replace('id="newsPop"', 'id="featPop"', 1)) + '\n</body>', 1)
     if path.endswith('.html') and '</head>' in text and 'cloudflareinsights' not in text:
         text = text.replace('</head>', ANALYTICS + '\n</head>', 1)
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
