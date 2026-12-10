@@ -20,7 +20,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ve Tevâsav bi’l-Hak">
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../../sw.js').catch(() => {}));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register('../../sw.js').catch(() => {});
+  /* a few seconds after the page is ready, the rest of the library in this language is saved quietly for offline use
+     (not on data-saver or a 2G connection) */
+  setTimeout(() => { const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+    navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ type: 'warm', lang: 'tr' })).catch(() => {}); }, 6000); });</script>
 <link rel="icon" href="../../media/logo.webp" type="image/webp">
 <link rel="preload" href="../../assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>

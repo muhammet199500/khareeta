@@ -800,7 +800,9 @@
   async function load() {
     await mergeFromSW();
     shade(n => ls.get(DKEY, {})[TODAY] || !n.data || n.data.date !== TODAY);
-    let data; try { data = await (await fetch(TASKS, { cache: 'no-cache' })).json(); } catch (e) { data = { weeks: [] }; }
+    /* the saved copy of this publish is used at once (the offline copy keeps it in step with each publish), so the
+       task card appears with the page instead of pushing the page down after a network round trip */
+    let data; try { data = await (await fetch(TASKS)).json(); } catch (e) { data = { weeks: [] }; }
     const weeks = (data.weeks || []).filter(w => (w.days || []).length);
     const all = weeks.flatMap(w => w.days.map(d => Object.assign({ week: w }, d)));
     const today = all.find(d => d.date === TODAY);
