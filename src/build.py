@@ -2217,8 +2217,8 @@ NEWS_KEY = 'wt.news.video2'
 NEWS_PAGE = None
 NEWS_UNTIL = '2027-01-31T23:59:59+03:00'
 NEWS_TXT = {
-    'ar': dict(t='شاهد جديد الموقع', s='اختر لغة الفيديو', later='لاحقًا', close='إغلاق', fab='فيديو جديد الموقع'),
-    'tr': dict(t='Sitedeki yenilikleri izle', s='Videonun dilini seç', later='Sonra', close='Kapat', fab='Yenilikler videosu'),
+    'ar': dict(t='شاهد جديد الموقع', s='اختر لغة الفيديو', later='لاحقًا', close='إغلاق', fab='فيديو جديد الموقع', hide='إخفاء الزر'),
+    'tr': dict(t='Sitedeki yenilikleri izle', s='Videonun dilini seç', later='Sonra', close='Kapat', fab='Yenilikler videosu', hide='Düğmeyi gizle'),
 }
 NEWS_LINE = 'أبو عائشة لديكم، لا خوف عليكم 😊'   # تبقى بالعربية في النسختين
 NEWS_CSS = ('#news{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;'
@@ -2238,11 +2238,16 @@ NEWS_CSS = ('#news{position:fixed;inset:0;z-index:9000;display:flex;align-items:
             '#news .nv{padding:10px}#news video{display:block;width:100%;max-height:calc(96vh - 90px);aspect-ratio:9/16;object-fit:contain;background:#0F1312;border-radius:4px}'
             '#news .x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,24,26,.06);color:var(--ink,#14181A);font:700 22px/1 sans-serif;cursor:pointer;z-index:2}'
             '#news .nb.nv{overflow:visible}#news .nv .x{top:18px;inset-inline-end:18px;background:rgba(20,24,26,.70);color:#ECEAE4;border:1px solid rgba(236,234,228,.40);box-shadow:0 4px 12px rgba(0,0,0,.3)}'
-            '#newsFab{position:fixed;z-index:8000;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:16px;width:58px;height:58px;border-radius:50%;border:0;'
-            'background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(20,24,26,.25);animation:nfab 2.4s ease-in-out infinite}'
-            '#newsFab svg{width:24px;height:24px;margin-inline-start:3px}'
+            '#newsFab{position:fixed;z-index:8000;left:0;top:0;width:56px;height:56px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}'
+            '#newsFab.snap{transition:left .22s ease,top .22s ease}#newsFab.drag .pl{transform:scale(1.08);cursor:grabbing}'
+            '#newsFab .pl{width:100%;height:100%;border-radius:50%;border:0;padding:0;background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);display:grid;place-items:center;cursor:pointer;'
+            'box-shadow:0 8px 22px rgba(20,24,26,.25);animation:nfab 2.4s ease-in-out infinite;transition:transform .15s}'
+            '#newsFab .pl svg{width:24px;height:24px;margin-inline-start:3px}'
+            '#newsFab .fx{position:absolute;top:-7px;inset-inline-end:-7px;width:26px;height:26px;border-radius:50%;padding:0;border:2px solid var(--card,#FFFFFF);'
+            'background:#3B4245;color:#FFFFFF;font:700 15px/1 sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}'
+            '#newsFab .fx::before{content:"";position:absolute;inset:-9px}'
             '@keyframes nfab{0%,100%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 0 rgba(30,74,55,.40)}50%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 10px rgba(30,74,55,0)}}'
-            '@media (prefers-reduced-motion:reduce){#newsFab{animation:none}}@media print{#newsFab{display:none}}')
+            '@media (prefers-reduced-motion:reduce){#newsFab .pl{animation:none}#newsFab.snap{transition:none}}@media print{#newsFab{display:none}}')
 NEWS_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
 
 def news_tag(lang, root):
@@ -2256,8 +2261,26 @@ def news_tag(lang, root):
     return ('<script id="newsPop">(function(){var K=' + repr(NEWS_KEY) + ',U=Date.parse(' + repr(NEWS_UNTIL) + '),M=' + repr(med) + ',d=document.documentElement;'
             'if(!(Date.now()<U))return;var seen=0;try{seen=localStorage.getItem(K)}catch(e){}'
             'function css(){if(document.getElementById("newsCss"))return;var st=document.createElement("style");st.id="newsCss";st.textContent=' + repr(NEWS_CSS) + ';document.head.appendChild(st)}'
-            'function fab(){css();if(document.getElementById("newsFab"))return;var f=document.createElement("button");f.type="button";f.id="newsFab";'
-            'f.setAttribute("aria-label",' + repr(T['fab']) + ');f.title=' + repr(T['fab']) + ';f.innerHTML=' + repr(NEWS_PLAY) + ';f.onclick=function(){f.remove();show()};document.body.appendChild(f)}'
+            'function fab(){css();if(document.getElementById("newsFab"))return;try{if(localStorage.getItem(K+".x"))return}catch(e){}'
+            'var f=document.createElement("div");f.id="newsFab";var pl=document.createElement("button");pl.type="button";pl.className="pl";'
+            'pl.setAttribute("aria-label",' + repr(T['fab']) + ');pl.title=' + repr(T['fab']) + ';pl.innerHTML=' + repr(NEWS_PLAY) + ';'
+            'var fx=document.createElement("button");fx.type="button";fx.className="fx";fx.setAttribute("aria-label",' + repr(T['hide']) + ');fx.title=' + repr(T['hide']) + ';fx.textContent="×";'
+            'f.appendChild(pl);f.appendChild(fx);document.body.appendChild(f);var P=K+".pos",W=56,M=10,moved=0,sx,sy,ox,oy,on=0;'
+            'function put(x,y){x=Math.max(M,Math.min(innerWidth-W-M,x));y=Math.max(M,Math.min(innerHeight-W-M,y));f.style.left=x+"px";f.style.top=y+"px"}'
+            'function navTop(){var n=document.querySelector(".hxnav");var r=n&&n.getBoundingClientRect();return r&&r.height?r.top:innerHeight}'
+            'function home(){var p=null;try{p=JSON.parse(localStorage.getItem(P))}catch(e){}'
+            'if(p&&p.length===2){put(p[0]?innerWidth-W-M:M,p[1]*innerHeight-W/2);return}'
+            'var rtl=getComputedStyle(d).direction==="rtl";put(rtl?innerWidth-W-M:M,navTop()-W-16)}'
+            'home();addEventListener("resize",home);'
+            'f.addEventListener("pointerdown",function(e){if(e.target.closest(".fx")||e.button>0)return;on=1;moved=0;sx=e.clientX;sy=e.clientY;ox=f.offsetLeft;oy=f.offsetTop;f.classList.remove("snap")});'
+            'f.addEventListener("pointermove",function(e){if(!on)return;var dx=e.clientX-sx,dy=e.clientY-sy;'
+            'if(!moved&&Math.abs(dx)+Math.abs(dy)<8)return;if(!moved){moved=1;f.classList.add("drag");try{f.setPointerCapture(e.pointerId)}catch(x){}}e.preventDefault();put(ox+dx,oy+dy)});'
+            'function up(){if(!on)return;on=0;f.classList.remove("drag");if(!moved)return;'
+            'var right=f.offsetLeft+W/2>innerWidth/2,y=f.offsetTop;f.classList.add("snap");put(right?innerWidth-W-M:M,Math.min(y,navTop()-W-12));'
+            'try{localStorage.setItem(P,JSON.stringify([right?1:0,(f.offsetTop+W/2)/innerHeight]))}catch(x){}}'
+            'f.addEventListener("pointerup",up);f.addEventListener("pointercancel",up);'
+            'pl.onclick=function(){if(moved){moved=0;return}removeEventListener("resize",home);f.remove();show()};'
+            'fx.onclick=function(e){e.stopPropagation();try{localStorage.setItem(K+".x","1")}catch(x){}removeEventListener("resize",home);f.remove()}}'
             'function show(){css();try{localStorage.setItem(K,"1")}catch(e){}var n=document.createElement("div");n.id="news";n.innerHTML=' + repr(pick) + ';document.body.appendChild(n);'
             'requestAnimationFrame(function(){n.classList.add("on")});'
             'function off(){var v=n.querySelector("video");if(v)v.pause();n.classList.remove("on");document.removeEventListener("keydown",esc);setTimeout(function(){n.remove();fab()},280)}'
@@ -2323,7 +2346,16 @@ LOADER = ('<style>html.lgo{background:#F5F4EF url(/media/logo.webp) 50% 44%/120p
           'html.lgo::after{content:"";position:fixed;top:0;left:0;height:3px;width:35%;background:#1E4A37;animation:lgoB 1.1s ease-in-out infinite}'
           '@media (prefers-color-scheme:dark){html.lgo::after{background:#7FAF94}}'
           '@keyframes lgoB{from{transform:translateX(-100%)}to{transform:translateX(300%)}}</style>')
-FADE = '<style>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>'
+# بعد الضغط على رابط لصفحة أخرى: خط ذهبي متحرك أعلى الشاشة فورًا، فيرى القارئ أن ضغطته وصلت حتى تظهر الصفحة.
+# (أُلغي المزج بين الصفحتين: كان يُبقي الصفحة القديمة ثابتة حتى تجهز الجديدة ثم يمزج، فيبدو تأخيرًا بعد الضغط)
+FADE = ('<style>html.ngo::before{content:"";position:fixed;z-index:2147483646;top:0;left:0;height:3px;width:40%;background:#C9A44F;'
+        'box-shadow:0 0 8px rgba(201,164,79,.7);pointer-events:none;animation:ngoB 1s ease-in-out infinite}'
+        '@keyframes ngoB{from{transform:translateX(-100%)}to{transform:translateX(260%)}}</style>'
+        '<script>(function(){var d=document.documentElement;function go(){d.classList.add("ngo");setTimeout(function(){d.classList.remove("ngo")},8000)}window.__ngo=go;'
+        'document.addEventListener("click",function(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;'
+        'var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;var u;try{u=new URL(a.href,location.href)}catch(x){return}'
+        'if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search)||/\\.(pdf|mp4|mp3|jpe?g|png|webp|zip)$/i.test(u.pathname))return;'
+        'setTimeout(function(){if(!e.defaultPrevented)go()},0)});addEventListener("pageshow",function(){d.classList.remove("ngo")})})()</script>')
 SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/*/","/"]},"eagerness":"moderate"}]}</script>'
 _LANG_A = re.compile(r'<a class="lang"[^>]*>')
 def early_tags(text):

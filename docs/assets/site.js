@@ -820,6 +820,16 @@
         $('#todayBand').hidden = false;
       }
     }
+    /* home: tapping anywhere on the card opens the task page (its own links and the «done» button keep their job) */
+    const tcard = $('#todayBand:not([hidden]) .today');
+    if (tcard) {
+      tcard.classList.add('tap');
+      tcard.addEventListener('click', e => {
+        if (e.target.closest('a, button') || String(getSelection && getSelection())) return;
+        if (window.__ngo) window.__ngo();
+        location.href = $('#todayBand .tgo').href;
+      });
+    }
     /* home: the week's progress under the card: one dot per day (done / today / missed / to come) */
     const pw = weeks.find(w => w.days.some(d => d.date === TODAY)) || weeks.find(w => w.days.some(d => d.date >= TODAY));
     const band = $('#todayBand');
