@@ -1962,8 +1962,8 @@ def hadith_version(lang):
     شروط المصدر توجب ذكر المصدر ورقم الإصدار، فالبناء يتوقف إن لم يجد بيان البيانات
     بدل أن ينشر الصفحة بلا نسبة كاملة. تولَّد البيانات بـ hadith-finder/tools/build_data.py.
     """
-    # البيانات مكانها docs/hadith في المستودع؛ وحين يُبنى إلى مجلد آخر تُقرأ من مكانها هناك.
-    tried = [f'{OUT}/hadith/manifest.json', os.path.join(ROOT, '..', 'docs', 'hadith', 'manifest.json')]
+    # مكان البيانات في المستودع: hadith-finder/data (خارج docs فلا تُنشر وحدها)، ويَنسخها البناء إلى مجلد المخرجات.
+    tried = [os.path.join(ROOT, '..', 'hadith-finder', 'data', 'manifest.json')]
     for f in tried:
         try:
             m = json.load(open(f, encoding='utf-8'))['files'][lang]
@@ -2362,12 +2362,14 @@ def build():
     # Clean the output, but keep docs/media: videos uploaded there directly are not in src/.
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(OUT):
-        # media: الفيديوهات تُرفع إلى docs/media مباشرة. hadith: بيانات الموسوعة الحديثية
-        # تُولَّد بـ hadith-finder/tools/build_data.py من ملفَّي المصدر (ليسا في المستودع)، فلا يحذفها البناء.
-        if name in ('media', 'hadith'): continue
+        # media: الفيديوهات تُرفع إلى docs/media مباشرة، فلا يحذفها البناء.
+        # بيانات الموسوعة الحديثية مصدرها hadith-finder/data (تُولَّد بـ hadith-finder/tools/build_data.py)،
+        # وتُنسخ إلى المخرجات أدناه من جديد في كل بناء.
+        if name == 'media': continue
         p = os.path.join(OUT, name)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     shutil.copytree(f'{ROOT}/assets', f'{OUT}/assets')
+    shutil.copytree(os.path.join(ROOT, '..', 'hadith-finder', 'data'), f'{OUT}/hadith')   # بيانات الباحث الحديثي
     shutil.copy(f'{DECKS}/ar1/deck.css', f'{OUT}/assets/deck-ar.css')
     shutil.copy(f'{DECKS}/tr1/deck.css', f'{OUT}/assets/deck-tr.css')
     # Personal welcome files (media/w) are never published: skip them, remove any left in docs/media,

@@ -1,4 +1,4 @@
-"""يحوّل تصنيفات HadeethEnc الأصلية إلى ملف التصفح في docs/hadith، ويسجّله في manifest.json.
+"""يحوّل تصنيفات HadeethEnc الأصلية إلى ملف التصفح في hadith-finder/data، ويسجّله في manifest.json.
 
 المدخل: ملف JSON جُلب من واجهة المصدر الرسمية (https://hadeethenc.com/api/v1):
   {"source", "fetched_at", "ar": {"cats": [...], "lists": {cat_id: [hadith_id, ...]}, "errs": []}, "tr": {...}}
@@ -9,7 +9,7 @@
 ويُحذف التصنيف الذي لا يبقى فيه حديث. ويتوقف إن كان في المدخل خطأ جلب أو بنية غير متوقعة.
 
 الاستعمال:
-  python3 hadith-finder/tools/build_cats.py --src hadeethenc-categories.json --data docs/hadith
+  python3 hadith-finder/tools/build_cats.py --src hadeethenc-categories.json --data hadith-finder/data
 """
 import argparse
 import hashlib
