@@ -2090,3 +2090,8 @@ body.hx .haddorar-top a { color: var(--hx-acc); font-weight: 700; text-decoratio
 .hadzoom button:not(:disabled):hover { border-color: var(--hx-acc, #1F5A45); }
 body.hxhad #main { --hz: 1; }
 body.hxhad #hadOut, body.hxhad #hadVBrowse, body.hxhad #hadVFav, body.hxhad #hadVRead { zoom: var(--hz); }
+
+/* home task card: the whole card opens the task */
+.today.tap { cursor: pointer; transition: box-shadow .15s; }
+.today.tap:hover { box-shadow: 0 6px 18px rgba(20,24,26,.10); }
+.today.tap:active { transform: scale(.995); }
