@@ -34,7 +34,7 @@ async function fingerprint(buf) {
 /* a copy is saved ONLY when its content is exactly this publish's version. A copy that differs (a CDN still
    serving the previous publish for a few minutes, or anything on the way that changes files) is shown to the
    student as the server sent it, but never saved: saved copies of two publishes are never mixed.
-   Returns 'ok', 'mismatch' or 'error'. */
+   Returns 'ok', 'stale' (the server still sends an earlier publish's copy), 'mismatch' (unknown content) or 'error'. */
 const META = () => SCOPE + '__sw_meta.json';
 const WAIT_PUBLISH = 30 * 60000;
 /* a small note per publish: when it was first seen, and which files did not match (so the background saving
@@ -59,11 +59,17 @@ async function noteMismatch(p) {
   const m = (await meta()) || { version: VERSION, since: Date.now(), miss: {} };
   m.miss = m.miss || {}; m.miss[p] = Date.now(); await saveMeta(m);
 }
-async function keep(c, p, res) {
+async function keep(c, p, res, fromServer = true) {
   try {
     if (!res || !res.ok || res.type !== 'basic' || !REV[p]) return 'error';
     const buf = await res.clone().arrayBuffer();
-    if (await fingerprint(buf) !== REV[p]) { await noteMismatch(p); return 'mismatch'; }
+    const fp = await fingerprint(buf);
+    if (fp !== REV[p]) {
+      // the server still sends a copy this phone already has from an earlier publish: the server is not updated yet
+      if (await c.match(SCOPE + p + '?__rev=' + fp)) return 'stale';
+      if (fromServer) await noteMismatch(p);     // an old saved copy that simply changed is not a server problem
+      return 'mismatch';
+    }
     const h = new Headers(); const ct = res.headers.get('Content-Type'); if (ct) h.set('Content-Type', ct);
     await c.put(key(p), new Response(buf, { status: 200, headers: h }));
     return 'ok';
@@ -86,7 +92,7 @@ self.addEventListener('install', e => {
           const u = new URL(req.url), p = rel(u); if (!p) continue;
           const res = await old.match(req);
           if (p.startsWith('hadith/') && (DATA.includes(p) || p === 'hadith/manifest.json')) { await (await caches.open(DATAC)).put(SCOPE + p, res); continue; }
-          if (REV[p] && !(await c.match(key(p)))) await keep(c, p, res);
+          if (REV[p] && !(await c.match(key(p)))) await keep(c, p, res, false);
         } catch (err) {}
       }
     }
@@ -98,6 +104,11 @@ self.addEventListener('install', e => {
     // set meanwhile. This waiting is limited to WAIT_PUBLISH: after it, this version takes over WITHOUT the copies that
     // never matched (nothing mismatched is ever saved); those files then come from the server until a matching copy
     // arrives, so no one is ever kept on an old version. A network or storage error never blocks the install.
+    // A file the server still sends in an earlier publish's version ('stale'): this publish does not take over with it —
+    // the previous version stays complete and consistent, exactly like the server itself, and the new one takes over as
+    // soon as the server has the new file. tevhidim.com is served by GitHub Pages directly (no long-lived cache in
+    // front), where this lasts minutes; as a last safety valve the waiting stops after 12 hours.
+    if (got.includes('stale') && Date.now() - await since() < 12 * 3600000) throw new Error('the server still sends the previous publish');
     if (got.includes('mismatch') && Date.now() - await since() < WAIT_PUBLISH) throw new Error('the server still has the previous publish');
     await self.skipWaiting();
   })());
