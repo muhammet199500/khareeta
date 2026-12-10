@@ -360,6 +360,8 @@
 
   function run() {
     var text = q.value.replace(/\s+/g, ' ').trim(), my = ++runSeq;
+    // عبارة البحث تُحفظ في موضع البحث من سجل الرجوع، فتعود بنتائجها إذا رجع القارئ إليه بعد إعادة تحميل الصفحة
+    if (window.__nav && /^(#search)?$/.test(location.hash)) window.__nav.patch({ hq: text });
     if (dq && C.isArabicQuery(text)) dq.value = text;
     if (!meta) return;
     if (text.length < 2) {
@@ -379,7 +381,11 @@
       };
       shown = 0;
       var cur = last;
-      return ensureDocs(0, Math.min(PAGE, r.hits.length)).then(function () { if (my === runSeq && cur === last) render(); });
+      return ensureDocs(0, Math.min(PAGE, r.hits.length)).then(function () {
+        if (my !== runSeq || cur !== last) return;
+        render();
+        if (wantY != null) { window.scrollTo(0, wantY); wantY = null; }
+      });
     }).catch(function () { if (my === runSeq) loadFailed(); });
   }
 
@@ -702,7 +708,7 @@
         var a = el('a', 'btn ghost ' + cls);
         if (i >= 0 && j >= 0 && j < ids.length) {
           a.href = '#h/' + ids[j] + '/' + ctx;
-          a.onclick = function (ev) { ev.preventDefault(); location.replace(a.href); };
+          a.setAttribute('data-rep', '');   // يستبدل موضع القراءة (انظر معالج الضغط في التوجيه)
         } else { a.setAttribute('aria-disabled', 'true'); a.tabIndex = -1; }
         if (cls === 'prev') { a.insertAdjacentHTML('afterbegin', icon); a.appendChild(el('span', '', label)); }
         else { a.appendChild(el('span', '', label)); a.insertAdjacentHTML('beforeend', icon); }
@@ -716,7 +722,10 @@
   }
 
   // ------------------------------------------------ التوجيه بعنوان الصفحة (#search، #browse، #fav، #h/المعرّف/السياق)
-  var curView = 'search', ready = false, failed = false, curKey = '#search', scrollAt = {};
+  var curView = 'search', ready = false, failed = false, curKey = '#search', scrollAt = {}, wantY = null;
+  // الباحث يحفظ مواضع التمرير لكل قسم بنفسه، فلا يعيد المتصفح التمرير عند الرجوع قبل أن تُرسم القائمة
+  try { history.scrollRestoration = 'manual'; } catch (x) {}
+  function savedY() { return window.__nav ? window.__nav.y() : null; }
   function setTab(tv) {
     Array.prototype.forEach.call(tabs.querySelectorAll('a'), function (a) {
       if (a.getAttribute('data-v') === tv) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -734,7 +743,7 @@
   // العودة إلى قائمة سبق عرضها: لا يُعاد رسمها، ويُرجَع إلى آخر حديث قُرئ منها أو إلى موضعها
   function restore(box, key) {
     var lr = store(LK), row = lr && typeof lr.id === 'string' && box.querySelector('a[href^="#h/' + lr.id + '/"]');
-    if (row) row.scrollIntoView({ block: 'center' }); else window.scrollTo(0, scrollAt[key] || 0);
+    if (row) row.scrollIntoView({ block: 'center' }); else window.scrollTo(0, scrollAt[key] || savedY() || 0);
   }
   function waitMsg(box) { box.textContent = ''; box.appendChild(el('p', 'hint', failed ? T.failT : T.loading)); }
   function route() {
@@ -752,7 +761,8 @@
       if (!ready) { waitMsg(V.browse); V.browse.removeAttribute('data-key'); return; }
       if (V.browse.getAttribute('data-key') === h) { restore(V.browse, h); return; }
       loadCats().then(function () {
-        renderBrowse(m[1] === 'all' ? 'all' : m[2] || null, !!m[3]); V.browse.setAttribute('data-key', h); window.scrollTo(0, 0);
+        renderBrowse(m[1] === 'all' ? 'all' : m[2] || null, !!m[3]); V.browse.setAttribute('data-key', h);
+        if (savedY() != null) restore(V.browse, h); else window.scrollTo(0, 0);
       });
       return;
     }
@@ -764,19 +774,47 @@
     }
     show('search', '#search');
     if (ready) renderTop();
-    window.scrollTo(0, scrollAt['#search'] || 0);
+    var hs = history.state && history.state.hq;
+    if (ready && hs && q.value !== hs && !(last && last.q === hs)) { q.value = hs; wantY = savedY(); run(); return; }
+    window.scrollTo(0, scrollAt['#search'] || savedY() || 0);
   }
-  // التنقّل بين أقسام الباحث (البحث، التصفح، المفضلة، قراءة حديث) لا يضيف إلى سجل الرجوع:
-  // زر الرجوع في الجهاز يخرج من الباحث مباشرة، وأزرار «رجوع» داخل الصفحة تتنقّل بين أقسامه
+  // سجل الرجوع في الباحث هرمي كالتطبيقات: النزول (باب ← باب فرعي ← قائمة ← حديث) يضيف موضعًا، فزرّ الرجوع
+  // في الجهاز يصعد خطوة خطوة حتى التصنيفات ثم يخرج من الباحث. التبديل بين الأقسام الثلاثة (البحث، التصفح، المفضلة)
+  // والسابق والتالي يستبدل ولا يضيف. وزرّ «رجوع» داخل الصفحة يرجع في السجل نفسه إن كان الموضع قبله، فيتّسق مع زر الجهاز.
+  var N = window.__nav;
+  function catOf(id) { return CAT ? CAT.cats.filter(function (x) { return x.id === id; })[0] : null; }
+  function parentOf(h) {
+    var m;
+    if ((m = /^#h\/\d{1,7}(?:\/(all|fav|q|c\d{1,6}))?$/.exec(h))) return ctxBack(m[1] || 'all');
+    if ((m = /^#browse\/c(\d{1,6})\/all$/.exec(h))) return '#browse/c' + m[1];
+    if ((m = /^#browse\/c(\d{1,6})$/.exec(h))) { var c = catOf(m[1]); return c && c.parent ? '#browse/c' + c.parent : '#browse'; }
+    if (h === '#browse/all') return '#browse';
+    return null;
+  }
+  function isUp(t, h) { for (var g = 0, p = parentOf(h); p && g < 20; g++, p = parentOf(p)) if (p === t) return true; return false; }
+  function go(h, how) {
+    var curH = location.hash || '#search';
+    if (h === curH) return;
+    if (N && how !== 'rep') {
+      var j = N.find(location.pathname + location.search + h, true);
+      if (j < 0 && h === '#search') j = N.find(location.pathname + location.search, true);
+      if (j >= 0 && N.same(j)) { N.go(j); return; }
+    }
+    var lateral = how === 'rep' || /^#(search|browse|fav)$/.test(h) || isUp(h, curH);
+    try {
+      if (N) { if (lateral) N.rep(h); else N.push(h); }
+      else history.replaceState(history.state, '', h);
+    } catch (x) { location.hash = h; return; }
+    route();
+  }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
     var h = a.getAttribute('href');
+    if (/^(\.\/)?hadith\.html$/.test(h)) h = '#search';    // «الباحث الحديثي» في الشريط وأنت فيه: الرجوع إلى البحث
     if (!/^#(h\/|browse|fav$|search$)/.test(h)) return;
     e.preventDefault();
-    if (h === location.hash) return;
-    try { history.replaceState(history.state, '', h); } catch (x) { location.hash = h; return; }
-    route();
+    go(h, a.hasAttribute('data-rep') ? 'rep' : '');
   }, true);
   window.addEventListener('hashchange', route);
   function afterBoot() { return ensureIndex().then(function () { ready = true; failed = false; renderTop(); route(); }); }

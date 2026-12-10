@@ -1140,7 +1140,7 @@ def page_library(lang):
                 cont[L['n']] = dict(t=f'{s["lesson"]} {DIG(lang, L["num"])}: {L[lang]}', w=where)
                 rows.append(f'''<li class="lrow live" data-q="{E(L['ar'] + ' ' + L['tr'] + ' ' + x['ar'] + ' ' + x['tr'] + ' ' + sec['ar'] + ' ' + sec['tr'])}"><div><p class="where">{E(where)} · {E(s['lesson'])} {DIG(lang, L['num'])}</p><h3><a href="{L['slug']}/index.html">{E(L[lang])}</a></h3><p class="lprog" data-lesson="{L['n']}" hidden></p></div><a class="pill" href="{L['slug']}/index.html">{E(lb['openL'])}</a></li>''')
     rows.reverse(); rows = rows[:5]
-    redirect = f'''<script>{{ const h = location.hash, m = /^#l(\\d+)$/.exec(h); if (m) location.replace('map.html' + h); else if (h === '#lessons') location.replace('{MAIN_PAGE}#lessons'); }}</script>'''
+    redirect = f'''<script>{{ const h = location.hash, m = /^#l(\\d+)$/.exec(h); if (m) {{ window.__nav && __nav.R('map.html'); location.replace('map.html' + h); }} else if (h === '#lessons') {{ window.__nav && __nav.R('{MAIN_PAGE}'); location.replace('{MAIN_PAGE}#lessons'); }} }}</script>'''
     data = json.dumps(cont, ensure_ascii=False).replace('</', '<\\/')
     T = TOOLS_HX[lang]
     tools = ''.join(f'<li><a href="{h}"><span class="ti" aria-hidden="true">{HAD_I if k == "matn" else I[k]}</span><span><b>{E(t)}</b><small>{E(d)}</small></span></a></li>' for k, t, d, h in T['items'])
@@ -2218,7 +2218,7 @@ ANALYTICS = '<script defer src="https://static.cloudflareinsights.com/beacon.min
 # لا يمسّ الصفحات المفتوحة برابط مباشر؛ يعمل عند الرجوع والتقدّم فقط.
 LANG_SWAP = """<script id="langSwap">(function(){var K='wt.lang',d=document.documentElement;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang[hreflang]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{sessionStorage.setItem(K,a.getAttribute('hreflang'))}catch(x){}location.replace(a.href)});
-function back(e){if(window.__langGo)return;var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(e&&e.persisted)&&!(n&&n.type==='back_forward'))return;var w;try{w=sessionStorage.getItem(K)}catch(x){return}if(!w||w===d.lang)return;var a=document.querySelector('a.lang[hreflang="'+w+'"]');if(a&&a.href){d.classList.add('lgo');setTimeout(function(){d.classList.remove('lgo')},5000);location.replace(a.href)}}
+function back(e){if(window.__langGo)return;var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(e&&e.persisted)&&!(n&&n.type==='back_forward'))return;var w;try{w=sessionStorage.getItem(K)}catch(x){return}if(!w||w===d.lang)return;var a=document.querySelector('a.lang[hreflang="'+w+'"]');if(a&&a.href){d.classList.add('lgo');setTimeout(function(){d.classList.remove('lgo')},5000);window.__nav&&__nav.R(a.href);location.replace(a.href)}}
 back();addEventListener('pageshow',function(e){if(e.persisted){d.classList.remove('lgo');back(e)}})})();</script>"""
 
 # تنبيه الميزة الجديدة: نافذة صغيرة تظهر لكل جهاز مرة واحدة بعد شاشة الترحيب، وزرّها يفتح الدرس الأول المسموع.
@@ -2351,7 +2351,7 @@ def feat_tag(lang, root):
 # - on Chrome: fetch a page as the finger touches its link, so it opens almost at once (others ignore it)
 EARLY_LANG = ("<script>try{(function(){var n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='back_forward')return;"
               "var w=sessionStorage.getItem('wt.lang'),d=document.documentElement;if(!w||w===d.lang)return;"
-              "var l=document.querySelector('link[rel=alternate][hreflang=\"'+w+'\"]');if(l){window.__langGo=1;d.classList.add('lgo');setTimeout(function(){d.classList.remove('lgo')},5000);location.replace(l.href+location.hash)}})()}catch(e){}</script>")
+              "var l=document.querySelector('link[rel=alternate][hreflang=\"'+w+'\"]');if(l){window.__langGo=1;d.classList.add('lgo');setTimeout(function(){d.classList.remove('lgo')},5000);window.__nav&&__nav.R(l.href);location.replace(l.href+location.hash)}})()}catch(e){}</script>")
 # while a page hands over to its other-language twin: the site's own loading screen (logo and a moving gold line), never a blank page
 LOADER = ('<style>html.lgo{background:#F5F4EF url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}html.lgo body{visibility:hidden}'
           '@media (prefers-color-scheme:dark){html.lgo{background:#0F1312 url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}}'
@@ -2368,10 +2368,22 @@ FADE = ('<style>html.ngo::before{content:"";position:fixed;z-index:2147483646;to
         'var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;var u;try{u=new URL(a.href,location.href)}catch(x){return}'
         'if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search)||/\\.(pdf|mp4|mp3|jpe?g|png|webp|zip)$/i.test(u.pathname))return;'
         'setTimeout(function(){if(!e.defaultPrevented)go()},0)});addEventListener("pageshow",function(){d.classList.remove("ngo")})})()</script>')
+# سجلّ التنقّل (src/nav_head.js): يُضمَّن في رأس كل صفحة قبل غيره، فلا تتراكم الأقسام الرئيسية في سجل الرجوع،
+# وتعود روابط «رجوع» والمسار إلى الصفحة السابقة نفسها بدل إضافة نسخة جديدة منها
+def _nav_js():
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nav_head.js'), encoding='utf-8').read()
+    out = []
+    for line in src.split('\n'):
+        t = re.sub(r'\s{2,}// .*$', '', line).strip()
+        if t and not t.startswith('//'): out.append(t)
+    js = '\n'.join(out)
+    assert '</' not in js
+    return '<script>' + js + '</script>'
+NAV = _nav_js()
 SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/*/","/"]},"eagerness":"moderate"}]}</script>'
 _LANG_A = re.compile(r'<a class="lang"[^>]*>')
 def early_tags(text):
-    out = '<meta name="google" content="notranslate">'
+    out = '<meta name="google" content="notranslate">' + NAV
     m = _LANG_A.search(text)
     if m:
         h, hl = re.search(r'\bhref="([^"]+)"', m.group(0)), re.search(r'\bhreflang="([^"]+)"', m.group(0))
