@@ -766,6 +766,18 @@
     if (ready) renderTop();
     window.scrollTo(0, scrollAt['#search'] || 0);
   }
+  // التنقّل بين أقسام الباحث (البحث، التصفح، المفضلة، قراءة حديث) لا يضيف إلى سجل الرجوع:
+  // زر الرجوع في الجهاز يخرج من الباحث مباشرة، وأزرار «رجوع» داخل الصفحة تتنقّل بين أقسامه
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var h = a.getAttribute('href');
+    if (!/^#(h\/|browse|fav$|search$)/.test(h)) return;
+    e.preventDefault();
+    if (h === location.hash) return;
+    try { history.replaceState(history.state, '', h); } catch (x) { location.hash = h; return; }
+    route();
+  }, true);
   window.addEventListener('hashchange', route);
   function afterBoot() { return ensureIndex().then(function () { ready = true; failed = false; renderTop(); route(); }); }
   function bootFailed() { failed = true; if (curView !== 'search') route(); }
