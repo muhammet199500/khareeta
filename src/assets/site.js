@@ -826,6 +826,7 @@
       tcard.classList.add('tap');
       tcard.addEventListener('click', e => {
         if (e.target.closest('a, button') || String(getSelection && getSelection())) return;
+        if (window.__ngo) window.__ngo();
         location.href = $('#todayBand .tgo').href;
       });
     }
