@@ -477,10 +477,11 @@ def bar(lang, depth, other):
     """other: href to the same page in the other language (relative to this page)."""
     s, u = S[lang], up(depth)
     olang = 'tr' if lang == 'ar' else 'ar'
-    olabel = 'Türkçe' if lang == 'ar' else 'العربية'
+    olabel = 'TR' if lang == 'ar' else 'AR'   # زر مختصر؛ الاسم الكامل في aria-label
+    olong = 'Türkçe sürüm' if lang == 'ar' else 'النسخة العربية'
     return f'''<header class="bar"><div class="wrap">
   <a class="brand" href="{home_of(lang, depth)}"><img src="{root_up(lang, depth)}media/logo.webp" alt="{E(s['brand'])}"><span>{E(s['brand'])}</span></a>
-  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}">{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series">{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth)}{hadith_link(lang, depth)}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}">{olabel}</a></nav>
+  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}">{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series">{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth)}{hadith_link(lang, depth)}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}" aria-label="{olong}" title="{olong}">{olabel}</a></nav>
 </div></header>
 '''
 
