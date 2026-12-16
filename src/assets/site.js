@@ -1249,3 +1249,50 @@ document.addEventListener('click', e => {
   const box = b.closest('.qlang, .qa-tools');
   box.after(t); b.classList.add('qtip-on');
 })();
+
+/* ---- حركة هادئة من Blender (ظل الغصن، ضوء الإنجاز، لمعة الشعار، رسم خط المراحل) ----
+   كلها طبقات فوق الصور الحالية؛ تتوقف مع «تقليل الحركة» وتوفير البيانات. المقاطع في assets/motion/ */
+(()=>{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches,S=navigator.connection&&navigator.connection.saveData;
+const css=document.querySelector('link[href$="site.css"]');if(!css)return;const B=css.href.replace(/site\.css.*$/,'motion/');
+function vid(n,loop,pre){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=loop;v.preload=pre||'auto';
+ v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.setAttribute('tabindex','-1');
+ v.disablePictureInPicture=true;v.disableRemotePlayback=true;
+ const a=document.createElement('source');a.src=B+n+'.webm';a.type='video/webm; codecs="vp9"';
+ const m=document.createElement('source');m.src=B+n+'.mp4';m.type='video/mp4';v.append(a,m);
+ m.addEventListener('error',()=>v.remove());return v}
+function play(v){const p=v.play();if(p&&p.catch)p.catch(()=>v.remove())}  // e.g. iOS low-power mode: no video, no play icon
+// 4. «النقطة والسطر»: the stage line draws itself up to where the student is, only if it is on screen when the page opens
+const j=document.querySelector('.hxj');
+if(j&&!R){const r=j.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const done=j.querySelectorAll('li[data-state=done]').length;
+ j.style.setProperty('--mo-d',(.2+done*.35)+'s');j.classList.add('mo-in')}}
+if(R||S)return;
+const gated=()=>document.documentElement.classList.contains('gated');
+// 1. moving branch shadow over today's hero photo: starts after the page has loaded and the entry screen is gone
+const h=document.querySelector('.hxhero');
+if(h){let v=null,seen=false;
+ const sync=()=>{if(!v||!v.isConnected)return;seen&&!document.hidden&&!gated()?play(v):v.pause()};
+ const start=()=>{if(v||gated())return;v=vid('hero-shadow',true,'none');v.className='mo-shadow';h.prepend(v);v.preload='auto';sync()};
+ new IntersectionObserver(es=>{seen=es[0].isIntersecting;sync()}).observe(h);
+ document.addEventListener('visibilitychange',sync);
+ const go=()=>{start();if(!v)new MutationObserver((_,o)=>{if(!gated()){o.disconnect();start()}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']})};
+ document.readyState==='complete'?go():addEventListener('load',go)}
+// 2. completion light: once, on the cover, when the student marks the lesson done
+function sweep(c){if(!c||c.querySelector('.mo-sweep'))return;const v=vid('done-light',false);v.className='mo-sweep';c.appendChild(v);
+ v.addEventListener('ended',()=>v.remove());play(v)}
+function when(el,fn){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(fn,300)}},{threshold:.7}).observe(el)}
+const key=(location.pathname.match(/\/([lf]\d+)\/(index\.html)?$/)||[])[1];
+document.addEventListener('click',e=>{const b=e.target.closest('.donebtn[data-done$=":lesson"]');if(!b||!key)return;
+ setTimeout(()=>{if(b.getAttribute('aria-pressed')!=='true')return;const c=document.querySelector('.lcov');if(!c)return;
+  const r=c.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)return sweep(c);
+  try{localStorage.setItem('wt.mo.done',key)}catch(_){}
+  when(c,()=>{sweep(c);try{localStorage.removeItem('wt.mo.done')}catch(_){}})},80)});
+let p=null;try{p=localStorage.getItem('wt.mo.done')}catch(_){}
+if(p&&/^[lf]\d+$/.test(p)){const c=document.querySelector('a.lth[href="'+p+'/index.html"] .lcov, a.lth[href$="/'+p+'/index.html"] .lcov');
+ if(c)when(c,()=>{sweep(c);try{localStorage.removeItem('wt.mo.done')}catch(_){}})}
+// 3. entry screen: a narrow gold light passes once over the original logo after it appears
+let tries=0;const g=()=>{const gl=document.querySelector('#gate .glogo');if(!gl){if(++tries<40)setTimeout(g,100);return}
+ if(document.querySelector('.mo-glint'))return;const v=vid('logo-glint',false);v.className='mo-glint';
+ setTimeout(()=>{v.style.top=gl.offsetTop+'px';gl.after(v);play(v)},2300);v.addEventListener('ended',()=>v.remove())};
+if(document.documentElement.classList.contains('gated'))g();
+})()

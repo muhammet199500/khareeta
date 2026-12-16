@@ -1910,6 +1910,7 @@ def write_app_files():
             rel = os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, '/')
             if rel.startswith('media/') and rel[6:] not in keep_media: continue
             if rel.startswith('hadith/'): continue   # بيانات الموسوعة الحديثية: كبيرة، تُحمَّل عند الحاجة لا مسبقًا
+            if rel.startswith('assets/motion/'): continue   # مقاطع الحركة الزخرفية: تُجلب عند الحاجة، ولا تُحفظ للعمل بلا إنترنت
             if rel in ('sw.js', '404.html', '.nojekyll') or rel.startswith('.'): continue
             if os.path.basename(rel).startswith('_'): continue   # private pages (e.g. _test.html) are never listed or saved offline
             files.append(rel)
