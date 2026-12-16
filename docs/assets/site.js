@@ -598,7 +598,7 @@
 
   /* a day may carry two homeworks: amal (practical, from al-Kaba'ir) and ilm (knowledge, from the taghut lesson) */
   function dayParts(d) {
-    return [['amalT', d.amal], ['ilmT', d.ilm], ['tatbiqT', d.tatbiq]].filter(x => x[1]).map(x => [x[0], L(x[1])]);
+    return [['ilmT', d.ilm], ['amalT', d.amal], ['tatbiqT', d.tatbiq]].filter(x => x[1]).map(x => [x[0], L(x[1])]);
   }
   function dayFlat(d) {
     const ps = dayParts(d);

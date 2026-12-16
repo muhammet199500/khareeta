@@ -17,8 +17,14 @@
       "ar": "المحور الأول: تعريف العلمانية",
       "tr": "1. Bölüm: Laikliğin tanımı"
      },
-     "ar": "احرص على الترديد مع المؤذن وقول الدعاء بعد الأذان، واحرص على الصلاة في وقتها، خاصة صلاة الفجر والعصر. اقرأ أو اسمع عن كلمة «علماني» وتعريفها: من أين جاءت، وما الخلاف حول أنها من «العلم» أو من «العالم»، والعلمانية مذهبًا هي الفكرة التي تدعو إلى أن تقوم شؤون الناس العامة على غير الدين.",
-     "tr": "Ezanda müezzinle birlikte tekrar etmeye ve ezandan sonra duayı okumaya özen göster. Namazı vaktinde kılmaya özen göster; özellikle sabah ve ikindi namazına. Laik dersinden: “laik” kelimesinin kökenini ve tanımını oku veya dinle; nereden geldiğini, “ilim” ile “âlem” arasındaki tartışmayı ve laikliğin, halkın genel işlerinin dinden başka bir esasa dayanmasını savunan fikir olduğunu öğren."
+     "amal": {
+      "ar": "احرص على الترديد مع المؤذن وقول الدعاء بعد الأذان، واحرص على الصلاة في وقتها، خاصة صلاة الفجر والعصر.",
+      "tr": "Ezanda müezzinle birlikte tekrar etmeye ve ezandan sonra duayı okumaya özen göster. Namazı vaktinde kılmaya özen göster; özellikle sabah ve ikindi namazına."
+     },
+     "ilm": {
+      "ar": "اقرأ أو اسمع عن كلمة «علماني» وتعريفها: من أين جاءت، وما الخلاف حول أنها من «العلم» أو من «العالم»، والعلمانية مذهبًا هي الفكرة التي تدعو إلى أن تقوم شؤون الناس العامة على غير الدين.",
+      "tr": "Laik dersinden: “laik” kelimesinin kökenini ve tanımını oku veya dinle; nereden geldiğini, “ilim” ile “âlem” arasındaki tartışmayı ve laikliğin, halkın genel işlerinin dinden başka bir esasa dayanmasını savunan fikir olduğunu öğren."
+     }
     },
     {
      "date": "2026-12-17",
@@ -26,8 +32,14 @@
       "ar": "المحور الثاني: أوروبا قبل العلمانية",
       "tr": "2. Bölüm: Laiklikten önce Avrupa"
      },
-     "ar": "احرص على الترديد مع المؤذن وقول الدعاء بعد الأذان، واحرص على الصلاة في وقتها، خاصة صلاة الفجر والعصر. اقرأ أو اسمع عن صكوك الغفران وقضية غاليليو، وتعلّم ما حدث فيهما، ولماذا ثار الناس على الكنيسة.",
-     "tr": "Ezanda müezzinle birlikte tekrar etmeye ve ezandan sonra duayı okumaya özen göster. Namazı vaktinde kılmaya özen göster; özellikle sabah ve ikindi namazına. Laik dersinden: Aflar satışını ve Galileo davasını oku veya dinle; bu olayların ne olduğunu ve halkın neden Kilise'ye karşı çıktığını öğren."
+     "amal": {
+      "ar": "احرص على الترديد مع المؤذن وقول الدعاء بعد الأذان، واحرص على الصلاة في وقتها، خاصة صلاة الفجر والعصر.",
+      "tr": "Ezanda müezzinle birlikte tekrar etmeye ve ezandan sonra duayı okumaya özen göster. Namazı vaktinde kılmaya özen göster; özellikle sabah ve ikindi namazına."
+     },
+     "ilm": {
+      "ar": "اقرأ أو اسمع عن صكوك الغفران وقضية غاليليو، وتعلّم ما حدث فيهما، ولماذا ثار الناس على الكنيسة.",
+      "tr": "Laik dersinden: Aflar satışını ve Galileo davasını oku veya dinle; bu olayların ne olduğunu ve halkın neden Kilise'ye karşı çıktığını öğren."
+     }
     },
     {
      "date": "2026-12-18",
@@ -35,8 +47,14 @@
       "ar": "المحور الثالث: خط الزمن",
       "tr": "3. Bölüm: Zaman çizelgesi"
      },
-     "ar": "احرص على الترديد مع المؤذن وقول الدعاء بعد الأذان، واحرص على الصلاة في وقتها، خاصة صلاة الفجر والعصر. اقرأ أو اسمع عن مراحل النشأة من النهضة إلى ظهور الكلمة سنة ١٨٥١م، وتعلّم ترتيبها الزمني.",
-     "tr": "Ezanda müezzinle birlikte tekrar etmeye ve ezandan sonra duayı okumaya özen göster. Namazı vaktinde kılmaya özen göster; özellikle sabah ve ikindi namazına. Laik dersinden: Rönesans'tan bu kelimenin 1851'de ortaya çıkışına kadar olan aşamaları oku veya dinle; sıralarını öğren."
+     "amal": {
+      "ar": "احرص على الترديد مع المؤذن وقول الدعاء بعد الأذان، واحرص على الصلاة في وقتها، خاصة صلاة الفجر والعصر.",
+      "tr": "Ezanda müezzinle birlikte tekrar etmeye ve ezandan sonra duayı okumaya özen göster. Namazı vaktinde kılmaya özen göster; özellikle sabah ve ikindi namazına."
+     },
+     "ilm": {
+      "ar": "اقرأ أو اسمع عن مراحل النشأة من النهضة إلى ظهور الكلمة سنة ١٨٥١م، وتعلّم ترتيبها الزمني.",
+      "tr": "Laik dersinden: Rönesans'tan bu kelimenin 1851'de ortaya çıkışına kadar olan aşamaları oku veya dinle; sıralarını öğren."
+     }
     },
     {
      "date": "2026-12-19",
@@ -44,8 +62,14 @@
       "ar": "المحور الثالث (تابع): المرجعية",
       "tr": "3. Bölüm (devam): Otoritenin aktarımı"
      },
-     "ar": "احرص على الترديد مع المؤذن وقول الدعاء بعد الأذان، واحرص على الصلاة في وقتها، خاصة صلاة الفجر والعصر. اقرأ أو اسمع عن كل مرحلة، وتعلّم من أين انتُزعت المرجعية وإلى أين نُقلت.",
-     "tr": "Ezanda müezzinle birlikte tekrar etmeye ve ezandan sonra duayı okumaya özen göster. Namazı vaktinde kılmaya özen göster; özellikle sabah ve ikindi namazına. Laik dersinden: Her aşamada otoritenin nereden alınıp nereye aktarıldığını oku veya dinle; bunu öğren."
+     "amal": {
+      "ar": "احرص على الترديد مع المؤذن وقول الدعاء بعد الأذان، واحرص على الصلاة في وقتها، خاصة صلاة الفجر والعصر.",
+      "tr": "Ezanda müezzinle birlikte tekrar etmeye ve ezandan sonra duayı okumaya özen göster. Namazı vaktinde kılmaya özen göster; özellikle sabah ve ikindi namazına."
+     },
+     "ilm": {
+      "ar": "اقرأ أو اسمع عن كل مرحلة، وتعلّم من أين انتُزعت المرجعية وإلى أين نُقلت.",
+      "tr": "Laik dersinden: Her aşamada otoritenin nereden alınıp nereye aktarıldığını oku veya dinle; bunu öğren."
+     }
     },
     {
      "date": "2026-12-20",
@@ -53,8 +77,14 @@
       "ar": "المحور الرابع: لماذا لا تصلح التجربة لتاريخنا",
       "tr": "4. Bölüm: Bu deneyim tarihimize neden uymaz"
      },
-     "ar": "احرص على الترديد مع المؤذن وقول الدعاء بعد الأذان، واحرص على الصلاة في وقتها، خاصة صلاة الفجر والعصر. اقرأ أو اسمع عن الأسباب الخمسة لنشأة الفكرة في أوروبا، وتعلّم كيف يرد الإسلام على كل سبب، وافهم لماذا لا تصلح هذه التجربة لتاريخنا.",
-     "tr": "Ezanda müezzinle birlikte tekrar etmeye ve ezandan sonra duayı okumaya özen göster. Namazı vaktinde kılmaya özen göster; özellikle sabah ve ikindi namazına. Laik dersinden: Fikrin Avrupa'da doğmasının beş sebebini oku veya dinle; İslam'ın her sebebe nasıl cevap verdiğini öğren ve bu deneyimin neden tarihimize uymadığını anla."
+     "amal": {
+      "ar": "احرص على الترديد مع المؤذن وقول الدعاء بعد الأذان، واحرص على الصلاة في وقتها، خاصة صلاة الفجر والعصر.",
+      "tr": "Ezanda müezzinle birlikte tekrar etmeye ve ezandan sonra duayı okumaya özen göster. Namazı vaktinde kılmaya özen göster; özellikle sabah ve ikindi namazına."
+     },
+     "ilm": {
+      "ar": "اقرأ أو اسمع عن الأسباب الخمسة لنشأة الفكرة في أوروبا، وتعلّم كيف يرد الإسلام على كل سبب، وافهم لماذا لا تصلح هذه التجربة لتاريخنا.",
+      "tr": "Laik dersinden: Fikrin Avrupa'da doğmasının beş sebebini oku veya dinle; İslam'ın her sebebe nasıl cevap verdiğini öğren ve bu deneyimin neden tarihimize uymadığını anla."
+     }
     }
    ]
   }
