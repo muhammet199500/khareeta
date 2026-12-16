@@ -12,7 +12,7 @@
    - hadith encyclopedia data (large, versioned file names) is kept across publishes and downloaded only when the
      encyclopedia is opened.
    Videos are never saved (too large). */
-const VERSION = '283bebd2a26e';
+const VERSION = '936a81e2785d';
 const REV = {
 "assets/arch.svg": "b4ecf97255",
 "assets/deck-ar.css": "b4d10d4cb9",
@@ -75,8 +75,8 @@ const REV = {
 "assets/lessons/c-107.jpg": "1b58edc70d",
 "assets/lessons/c-2.jpg": "9c2af98bb5",
 "assets/lessons/c-3.jpg": "3ca0545d6d",
-"assets/site.css": "e7b5567a43",
-"assets/site.js": "1370703d0a",
+"assets/site.css": "f052572e27",
+"assets/site.js": "d26dc68109",
 "assets/slides.css": "bdec2bb192",
 "assets/slides.js": "3a98888300",
 "assets/summary.css": "527c4a2f1c",
@@ -133,7 +133,7 @@ const REV = {
 "f7/text.html": "183c8d4133",
 "fiqh-muyassar.html": "3d5afcb0d0",
 "hadith.html": "696931de99",
-"index.html": "fb27e799aa",
+"index.html": "6ab0d4aecf",
 "l1/index.html": "c21d1a7dee",
 "l1/qa.html": "404ff14446",
 "l1/quiz.html": "fb07119392",
@@ -167,8 +167,8 @@ const REV = {
 "privacy.html": "0132d68867",
 "quiz-all.html": "a9ef068be4",
 "search.json": "b9c3d6397d",
-"tasks.html": "765b840821",
-"tasks.json": "709d0b9126",
+"tasks.html": "babc1fd037",
+"tasks.json": "c764c5fce2",
 "tr/cards.html": "f3b4b91150",
 "tr/data_tr.js": "20fcf0c31f",
 "tr/f1/index.html": "64a7bc864d",
@@ -222,7 +222,7 @@ const REV = {
 "tr/f7/text.html": "3c5a22e4d2",
 "tr/fiqh-muyassar.html": "52c6b23a81",
 "tr/hadith.html": "eabe2b703c",
-"tr/index.html": "d44490422e",
+"tr/index.html": "47bad95a33",
 "tr/l1/index.html": "05f1b71fe7",
 "tr/l1/qa.html": "7929a616ad",
 "tr/l1/quiz.html": "44ed051152",
@@ -247,7 +247,7 @@ const REV = {
 "tr/privacy.html": "1fb54e2bdd",
 "tr/quiz-all.html": "88f93ef819",
 "tr/search.json": "e1c2db9ac7",
-"tr/tasks.html": "90364b89b9"
+"tr/tasks.html": "f3bce0c4e0"
 };
 const CORE = ["index.html", "tr/index.html", "tasks.json", "assets/site.css", "assets/site.js", "assets/fonts.css", "media/logo-160.webp", "media/icon-192.png", "manifest.webmanifest", "tr/manifest.webmanifest"];
 const DATA = ["hadith/hadith-ar-more.v1.8.0.json", "hadith/hadith-ar.v1.8.0.json", "hadith/hadith-cats.v20261209.1833.json", "hadith/hadith-tr-more.v1.71.0.json", "hadith/hadith-tr.v1.71.0.json"];
