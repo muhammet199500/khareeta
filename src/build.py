@@ -1910,6 +1910,7 @@ def write_app_files():
             rel = os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, '/')
             if rel.startswith('media/') and rel[6:] not in keep_media: continue
             if rel.startswith('hadith/'): continue   # بيانات الموسوعة الحديثية: كبيرة، تُحمَّل عند الحاجة لا مسبقًا
+            if rel.startswith('azkar/'): continue    # «حصني» صفحة مستقلة خفيفة: لا يحفظ الموقع صوتها ولا ملفاتها مسبقًا عند زوّاره
             if rel in ('sw.js', '404.html', '.nojekyll') or rel.startswith('.'): continue
             if os.path.basename(rel).startswith('_'): continue   # private pages (e.g. _test.html) are never listed or saved offline
             files.append(rel)
@@ -2425,6 +2426,7 @@ def build():
         p = os.path.join(OUT, name)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     shutil.copytree(f'{ROOT}/assets', f'{OUT}/assets')
+    shutil.copytree(f'{ROOT}/azkar', f'{OUT}/azkar')   # «حصني»: صفحة أذكار الصباح والمساء المستقلة (تُبنى في مشروع حصني وتُنسخ كما هي)
     shutil.copytree(os.path.join(ROOT, '..', 'hadith-finder', 'data'), f'{OUT}/hadith')   # بيانات الباحث الحديثي
     shutil.copy(f'{DECKS}/ar1/deck.css', f'{OUT}/assets/deck-ar.css')
     shutil.copy(f'{DECKS}/tr1/deck.css', f'{OUT}/assets/deck-tr.css')
