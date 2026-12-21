@@ -58,3 +58,5 @@ body { font-family: var(--sv-bf); }
 @media (max-width: 420px) { .sv-bot { gap: 6px; padding-inline: 8px; } .sv-bot button { padding: 0 14px; } .sv-bot .nx { padding: 0 20px; } .sv-bot .sv-done { padding: 0 12px; font-size: 13px; } .sv-bot .cnt { min-width: 44px; } }
 .sv-bot .cnt { white-space: nowrap; }
 @media (max-width: 420px) { .sv-bot { flex-wrap: wrap; } .sv-bot .sv-done:not([hidden]) { flex: 1 1 100%; order: 5; } }
+/* أيقونات «كل الشرائح» و«ملء الشاشة» بالرسم بدل الرموز النصية التي تختلف من جهاز لجهاز */
+.sv-top button svg { width: 17px; height: 17px; flex: none; }

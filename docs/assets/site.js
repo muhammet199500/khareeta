@@ -946,7 +946,7 @@
       notes.forEach(n => {
         n.innerHTML = ''; n.hidden = !missed.length;
         missed.forEach(i => {
-          const row = el('p'); row.append(el('span', null, '⚠ ' + T('missed').replace('{d}', wd.format(dt(days[i].date)))));
+          const row = el('p'); row.append(el('span', null, T('missed').replace('{d}', wd.format(dt(days[i].date)))));
           const go = el('button', 'linkbtn', T('missedBtn')); go.type = 'button';
           go.addEventListener('click', () => { show(i, true); tabs[i].parentNode.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
           row.append(go); n.append(row);

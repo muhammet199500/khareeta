@@ -945,7 +945,7 @@ TS = {
     sub='واجب صغير كل يوم. اضغط «أنهيتُ» حين تنتهي منه، ويصلك تذكير كل ساعتين نهارًا حتى تضغطه.',
     backHome='الرجوع إلى الصفحة الرئيسية', today='واجب اليوم', week='واجب الأسبوع', openWeek='افتح الواجب', all='كل واجبات الأسبوع', none='لا واجب اليوم.',
     empty='لم تُنشر واجبات هذا الأسبوع بعد.', open='افتح', doneOff='أنهيتُ الواجب', doneOn='✓ أنهيتَ الواجب',
-    rT='التذكير بالواجب', rOn='🔔 فعّل التذكير', askQ='هل تريد أن نذكّرك بواجب الغد؟', askNo='لا، شكرًا', rOff='أوقف التذكير', rIsOn='✓ التذكير مفعّل على هذا الجهاز.',
+    rT='التذكير بالواجب', rOn='فعّل التذكير', askQ='هل تريد أن نذكّرك بواجب الغد؟', askNo='لا، شكرًا', rOff='أوقف التذكير', rIsOn='✓ التذكير مفعّل على هذا الجهاز.',
     rHelp='يصلك إشعار كل ساعتين من ١٠ صباحًا إلى ١٠ ليلًا، ويتوقف في اليوم الذي تضغط فيه «أنهيتُ».',
     rIos='على iPhone: ثبّت الموقع أولًا (زر المشاركة ← «إضافة إلى الشاشة الرئيسية»)، ثم افتحه من الشاشة الرئيسية واضغط «فعّل التذكير».',
     rNo='متصفحك لا يدعم الإشعارات. جرّب Chrome على Android، أو ثبّت الموقع على iPhone.',
@@ -967,7 +967,7 @@ TS = {
     sub='Her gün küçük bir ödev. Bitirdiğinizde «Bitirdim»e dokunun; dokunana kadar gündüz iki saatte bir hatırlatma gelir.',
     backHome='Ana sayfaya dön', today='Bugünün ödevi', week='Haftanın ödevi', openWeek='Ödevi aç', all='Haftanın bütün ödevleri', none='Bugün ödev yok.',
     empty='Bu haftanın ödevleri henüz yayımlanmadı.', open='Aç', doneOff='Ödevi bitirdim', doneOn='✓ Ödevi bitirdiniz',
-    rT='Ödev hatırlatması', rOn='🔔 Hatırlatmayı aç', askQ='Yarının ödevini sana hatırlatalım mı?', askNo='Hayır, teşekkürler', rOff='Hatırlatmayı kapat', rIsOn='✓ Bu cihazda hatırlatma açık.',
+    rT='Ödev hatırlatması', rOn='Hatırlatmayı aç', askQ='Yarının ödevini sana hatırlatalım mı?', askNo='Hayır, teşekkürler', rOff='Hatırlatmayı kapat', rIsOn='✓ Bu cihazda hatırlatma açık.',
     rHelp='Sabah 10’dan gece 10’a kadar iki saatte bir bildirim gelir; «Bitirdim»e dokunduğunuz gün durur.',
     rIos='iPhone’da: Önce siteyi yükleyin (Paylaş ← «Ana Ekrana Ekle»), sonra ana ekrandan açıp «Hatırlatmayı aç»a dokunun.',
     rNo='Tarayıcınız bildirimleri desteklemiyor. Android’de Chrome’u deneyin ya da iPhone’da siteyi yükleyin.',
@@ -1726,7 +1726,7 @@ def page_slides(lang, L):
   <div class="sv-top">
     <div class="g"><a href="index.html" aria-label="{E(s['backLesson'])}"><span aria-hidden="true">{'→' if lang == 'ar' else '←'}</span> <span class="lbl">{E(s['lesson'])} {DIG(lang, L['num'])}</span></a><img src="{P['media']}logo.webp" alt=""></div>
     <div class="t">{E(L[lang])}</div>
-    <div class="g"><button id="svGridBtn" aria-pressed="false" aria-label="{E(s['grid'])}"><span aria-hidden="true">▦</span> <span class="lbl">{E(s['grid'])}</span></button><button id="svFs" aria-label="{E(s['fs'])}"><span aria-hidden="true">⛶</span> <span class="lbl">{E(s['fs'])}</span></button><a lang="{'tr' if lang == 'ar' else 'ar'}" href="{P['other']('slides.html')}">{'TR' if lang == 'ar' else 'AR'}</a></div>
+    <div class="g"><button id="svGridBtn" aria-pressed="false" aria-label="{E(s['grid'])}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg> <span class="lbl">{E(s['grid'])}</span></button><button id="svFs" aria-label="{E(s['fs'])}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg> <span class="lbl">{E(s['fs'])}</span></button><a lang="{'tr' if lang == 'ar' else 'ar'}" href="{P['other']('slides.html')}">{'TR' if lang == 'ar' else 'AR'}</a></div>
   </div>
   <div class="sv-stage" id="svStage">
     <div class="sv-canvas" id="svCanvas">
