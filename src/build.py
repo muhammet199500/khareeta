@@ -1104,10 +1104,11 @@ def hx_cover(slug, lang, u):
     k = COVKEY.get(slug)
     if not k: return ''
     g = COVERS[lang][k]
-    t = ''.join(f'<span class="t" style="top:{l["top"]};width:{g["w"]};--fs:{g["tSize"]}">{E(l["t"])}</span>' for l in g['lines'])
+    # العنوان وسطره داخل الإطار الذهبي للرقّ، بحجم واحد لكل السلاسل؛ السطر الطويل ينقسم سطرين متوازنين ولا يخرج من الإطار
+    t = ''.join(f'<span>{E(l["t"])}</span>' for l in g['lines'])
     return (f'<span class="hxcov" aria-hidden="true" style="--img:url(home/cov-{k}.jpg)">'
-            f'<span class="c" style="top:{g["catTop"]};--fs:{g["catSize"]}">{E(g["cat"])}</span>{t}'
-            f'<span class="s" style="top:{g["subTop"]};--fs:{g["subSize"]}">{E(g["sub"])}</span></span>')
+            f'<span class="c" style="top:22.8%;--fs:{g["catSize"]}">{E(g["cat"])}</span>'
+            f'<span class="fr"><span class="t">{t}</span><span class="s">{E(g["sub"])}</span></span></span>')
 
 def hx_nav(lang, depth, active):
     """شريط التنقل السفلي في الهاتف (الهوية الجديدة): الرئيسية، السلاسل، الواجبات، الباحث الحديثي"""

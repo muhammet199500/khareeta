@@ -12,7 +12,7 @@
    - hadith encyclopedia data (large, versioned file names) is kept across publishes and downloaded only when the
      encyclopedia is opened.
    Videos are never saved (too large). */
-const VERSION = 'c5bac89565ce';
+const VERSION = '776997dfb9bc';
 const REV = {
 "assets/arch.svg": "b4ecf97255",
 "assets/deck-ar.css": "b4d10d4cb9",
@@ -75,7 +75,7 @@ const REV = {
 "assets/lessons/c-107.jpg": "1b58edc70d",
 "assets/lessons/c-2.jpg": "9c2af98bb5",
 "assets/lessons/c-3.jpg": "3ca0545d6d",
-"assets/site.css": "60d7049f3a",
+"assets/site.css": "4b2a0e972a",
 "assets/site.js": "f00848243c",
 "assets/slides.css": "bdec2bb192",
 "assets/slides.js": "3a98888300",
@@ -131,9 +131,9 @@ const REV = {
 "f7/slides.html": "25f032bd6c",
 "f7/summary.html": "7b640f2dcd",
 "f7/text.html": "183c8d4133",
-"fiqh-muyassar.html": "3d5afcb0d0",
+"fiqh-muyassar.html": "cc81bc860b",
 "hadith.html": "696931de99",
-"index.html": "8c6b158a79",
+"index.html": "228f277f4e",
 "l1/index.html": "c21d1a7dee",
 "l1/qa.html": "404ff14446",
 "l1/quiz.html": "fb07119392",
@@ -152,7 +152,7 @@ const REV = {
 "l3/slides.html": "7ff4f85a0b",
 "l3/summary.html": "a5e419d1e5",
 "l3/text.html": "970cbc7f3f",
-"la-ilaha.html": "898684f2b6",
+"la-ilaha.html": "cffba4f004",
 "manifest.webmanifest": "25b3c56e15",
 "map.html": "a2ddea9f40",
 "media/apple-touch-icon.png": "e6a4f4482a",
@@ -220,9 +220,9 @@ const REV = {
 "tr/f7/slides.html": "5aad172338",
 "tr/f7/summary.html": "678c2d7284",
 "tr/f7/text.html": "3c5a22e4d2",
-"tr/fiqh-muyassar.html": "52c6b23a81",
+"tr/fiqh-muyassar.html": "a50d8886a8",
 "tr/hadith.html": "eabe2b703c",
-"tr/index.html": "0d989d248e",
+"tr/index.html": "235055369c",
 "tr/l1/index.html": "05f1b71fe7",
 "tr/l1/qa.html": "7929a616ad",
 "tr/l1/quiz.html": "44ed051152",
@@ -241,7 +241,7 @@ const REV = {
 "tr/l3/slides.html": "c8fa2e1fbc",
 "tr/l3/summary.html": "85eb7d8354",
 "tr/l3/text.html": "8d5aba48a5",
-"tr/la-ilaha.html": "28c7737f07",
+"tr/la-ilaha.html": "522e96118b",
 "tr/manifest.webmanifest": "3d5832dcb8",
 "tr/map.html": "4f3c2a54da",
 "tr/privacy.html": "1fb54e2bdd",

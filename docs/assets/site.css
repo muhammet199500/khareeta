@@ -2123,3 +2123,10 @@ dialog.wknote { max-width: min(440px, 92vw); background: var(--surface); padding
 dialog.wknote .wkntitle { margin: 0 0 10px; font-weight: 700; font-size: 20px; color: var(--rubric); }
 dialog.wknote .wkntext { margin: 0 0 18px; line-height: 1.9; font-size: 17px; }
 dialog.wknote .btn { min-width: 140px; background: var(--primary); color: var(--on-primary); border: 0; }
+/* series covers: the title and the line under it sit inside the parchment's gold frame (x 26-74 %, y 23-77 %),
+   one title size for every series; a long line wraps into balanced lines instead of leaving the frame */
+body.hx .hxcov > .fr { position: absolute; left: 50%; top: 27.5%; bottom: 25%; width: 43%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1cqw; text-align: center; white-space: normal; line-height: 1.3; }
+body.hx .hxcov .fr .t { color: #fff; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,0.35); font-size: max(5.2cqw, 11px); line-height: 1.34; text-wrap: balance; }
+body.hx .hxcov .fr .t > span { display: block; white-space: nowrap; }
+body.hx .hxcov .fr .s { color: #E7D7B4; font-weight: 500; font-size: max(2.8cqw, 9.5px); line-height: 1.3; text-wrap: balance; }
+html[lang=tr] body.hx .hxcov .fr .t { font-size: max(4.3cqw, 10.5px); line-height: 1.18; }
