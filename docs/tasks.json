@@ -1,5 +1,5 @@
 {
- "_how": "واجبات الأسبوع. لكل أسبوع: العنوان والمقدمة والهدف وطريقة التنفيذ والمحاسبة الختامية. لكل يوم: date بصيغة YYYY-MM-DD، وعنوان اليوم segment، والواجب العملي amal (من كتاب الكبائر)، والواجب العلمي ilm والعملي tatbiq (من درس الإنسانية)، ورابط اختياري href. ويجوز بدل amal/ilm نصٌّ واحد في ar/tr كما في الأسابيع القديمة. track: جدول متابعة يومي، counter: عدّاد (مُلغى حاليًا).",
+ "_how": "واجبات الأسبوع. لكل أسبوع: العنوان والمقدمة والهدف وطريقة التنفيذ والمحاسبة الختامية. لكل يوم: date بصيغة YYYY-MM-DD، وعنوان اليوم segment، والواجب العملي amal (من كتاب الكبائر)، والواجب العلمي ilm والعملي tatbiq (من درس الإنسانية)، ورابط اختياري href. ويجوز بدل amal/ilm نصٌّ واحد في ar/tr كما في الأسابيع القديمة. track: جدول متابعة يومي، counter: عدّاد (مُلغى حاليًا). ويجوز للأسبوع labels لتسمية الواجبات بأسمائها (ilmT وamalT وtatbiqT وtSeg وtKept)، ومعها tHifz لإضافة سطر ثالث في جدول المتابعة.",
  "weeks": [
   {
    "title": {
@@ -87,6 +87,234 @@
      }
     }
    ]
+  },
+  {
+   "title": {
+    "ar": "واجب الأسبوع: عملٌ وعلمٌ وحفظ",
+    "tr": "Haftanın ödevi: Amel, ilim ve ezber"
+   },
+   "sub": {
+    "ar": "الواجب العملي من كتاب الكبائر: الكذب واليمين الغموس • الواجب العلمي من درس العلمانية: المحوران الرابع والخامس • واجب الحفظ من الفقه الميسر: شروط الصلاة",
+    "tr": "Amelî ödev: Kebâir kitabından — Yalan ve yemîn-i gamûs • İlmî ödev: Laiklik dersinden — Dördüncü ve beşinci bölüm • Ezber ödevi: el-Fıkhu’l-Müyesser’den — Namazın şartları"
+   },
+   "labels": {
+    "ilmT": {
+     "ar": "واجب درس العلمانية · علم",
+     "tr": "Laiklik dersi ödevi · ilim"
+    },
+    "amalT": {
+     "ar": "واجب كتاب الكبائر · عمل",
+     "tr": "Kebâir kitabı ödevi · amel"
+    },
+    "tatbiqT": {
+     "ar": "واجب الفقه الميسر · حفظ",
+     "tr": "el-Fıkhu’l-Müyesser ödevi · ezber"
+    },
+    "tSeg": {
+     "ar": "أتممتُ واجب كتاب الكبائر",
+     "tr": "Kebâir kitabı ödevini bitirdim"
+    },
+    "tKept": {
+     "ar": "أتممتُ واجب درس العلمانية",
+     "tr": "Laiklik dersi ödevini bitirdim"
+    },
+    "tHifz": {
+     "ar": "أتممتُ واجب الحفظ",
+     "tr": "Ezber ödevini bitirdim"
+    }
+   },
+   "intro": {
+    "ar": [
+     "أخي الحبيب، واجب هذا الأسبوع ثلاثة أقسام: عملٌ وعلمٌ وحفظ.",
+     "فالعمل من كتاب الكبائر: تحفظ لسانك من الكذب بصوره كلها، في الجدّ والمزاح، وفي نقل الأخبار، وفي الوعد، وفي اليمين. والعلم من درس العلمانية: تفهم مسائل المحورين الرابع والخامس بالترتيب، يومًا بيوم. والحفظ من الفقه الميسر: تحفظ شروط الصلاة التسعة، فلا تصحّ الصلاة إلا بها."
+    ],
+    "tr": [
+     "Sevgili kardeşim, bu haftanın ödevi üç kısımdır: amel, ilim ve ezber.",
+     "Amel, Kebâir kitabından: dilini yalanın bütün şekillerinden korursun; ciddide ve şakada, haber aktarırken, söz verirken ve yemin ederken. İlim, Laiklik dersinden: dördüncü ve beşinci bölümün meselelerini sırasıyla, gün gün anlarsın. Ezber, el-Fıkhu’l-Müyesser’den: namazın dokuz şartını ezberlersin; namaz ancak onlarla sahih olur."
+    ]
+   },
+   "remember": {
+    "ar": "تذكّر: قال النبي ﷺ: «عَلَيْكُمْ بِالصِّدْقِ، فَإِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ» (مسلم ٢٦٠٧، والبخاري ٦٠٩٤).",
+    "tr": "Unutma: Peygamber ﷺ şöyle buyurdu: «Doğruluktan ayrılmayın; çünkü doğruluk iyiliğe, iyilik de cennete götürür.» (Müslim 2607, Buhârî 6094)"
+   },
+   "goal": {
+    "ar": [
+     "العمل: أن تحفظ لسانك من الكذب بصوره كلها: في الجدّ والمزاح، وفي نقل الأخبار والكلام بالظنّ، وفي الوعد، وفي اليمين.",
+     "العلم: أن تفهم مسائل المحورين الرابع والخامس من درس العلمانية بالترتيب، يومًا بيوم: لماذا لا تصلح هذه التجربة لتاريخ المسلمين، وكيف دخلت العلمانية بلادهم، ولماذا انتشرت.",
+     "الحفظ: أن تحفظ شروط الصلاة التسعة كما في «الفقه الميسر»، وتسمّعها من غير نظر."
+    ],
+    "tr": [
+     "Amel: Dilini yalanın bütün şekillerinden korumak: ciddide ve şakada, haber aktarırken ve zanla konuşurken, söz verirken ve yemin ederken.",
+     "İlim: Laiklik dersinin dördüncü ve beşinci bölümünin meselelerini sırasıyla, gün gün anlamak: Bu tecrübe neden Müslümanların tarihine uymaz, laiklik onların diyarlarına nasıl girdi ve neden yayıldı.",
+     "Ezber: «el-Fıkhu’l-Müyesser»deki namazın dokuz şartını ezberlemek ve bakmadan okuyabilmek."
+    ]
+   },
+   "steps": {
+    "ar": [
+     "اقرأ واجب كتاب الكبائر في أول يومك، ونفّذه حتى ينتهي اليوم.",
+     "افهم مسائل اليوم من الدرس أو من تسجيله، بالترتيب، ثم اكتب ما فهمته إن شئت، أو أرسله صوتًا.",
+     "احفظ شروط اليوم، وسمّع معها ما حفظته قبله.",
+     "وما طُلب منك أن تكتبه، لك أن ترسله صوتًا في واتساب إن كانت الكتابة تشقّ عليك.",
+     "لا يُطلب منك أن تكتب كذبة كذبتها، ولا يمينًا حلفتها، ولا أن تذكرها لأحد. فذلك بينك وبين الله.",
+     "سجّل في جدول المتابعة ما أتممتَه من الواجبات الثلاثة، بنعم أو لا. وإذا أخفقت في أحدها فاكتب سببه باختصار، ثم استأنف غدًا."
+    ],
+    "tr": [
+     "Kebâir kitabı ödevini günün başında oku ve gün bitene kadar uygula.",
+     "Günün meselelerini dersten ya da ses kaydından sırasıyla anla; sonra anladığını dilersen yaz ya da sesli gönder.",
+     "Günün şartlarını ezberle ve onlarla birlikte önceki günlerde ezberlediklerini de tekrar et.",
+     "Yazman istenen şeyi, yazmak sana zor geliyorsa WhatsApp üzerinden sesli olarak gönderebilirsin.",
+     "Söylediğin bir yalanı ya da ettiğin bir yemini yazman veya kimseye anlatman istenmez. Bu, seninle Allah arasındadır.",
+     "Üç ödevden bitirdiklerini takip tablosuna evet ya da hayır olarak kaydet. Birinde aksarsan sebebini kısaca yaz, sonra yarın devam et."
+    ]
+   },
+   "track": true,
+   "days": [
+    {
+     "date": "2026-12-21",
+     "segment": {
+      "ar": "يوم الصدق",
+      "tr": "Doğruluk günü"
+     },
+     "amal": {
+      "ar": "احفظ لسانك اليوم من كل كذبة، في البيت والعمل والهاتف. فإن سبق لسانك إلى كذبة فصحّحها في الحال. وفي آخر اليوم حاسب نفسك: هل كذبتُ اليوم؟ قال النبي ﷺ: «وَإِيَّاكُمْ وَالْكَذِبَ، فَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ» (مسلم ٢٦٠٧).",
+      "tr": "Bugün evde, işte ve telefonda dilini her yalandan koru. Dilin bir yalana kayarsa hemen düzelt. Gün sonunda kendini hesaba çek: Bugün yalan söyledim mi? Peygamber ﷺ şöyle buyurdu: «Yalandan sakının; çünkü yalan günaha, günah da cehenneme götürür.» (Müslim 2607)"
+     },
+     "ilm": {
+      "ar": "افهم من الدرس أول مسائل المحور الرابع: ما الأسباب الخمسة لنشأة العلمانية في أوروبا؟ ثم السببان الأول والثاني: لماذا لا تحريف عندنا؟ ولماذا لا كهنوت عندنا؟",
+      "tr": "Dersten dördüncü bölümün ilk meselelerini anla: Avrupa’da laikliğin doğuşunun beş sebebi nedir? Sonra birinci ve ikinci sebep: Bizde neden tahrif yoktur? Bizde neden ruhban sınıfı yoktur?"
+     },
+     "tatbiq": {
+      "ar": "شروط الصلاة تسعة، وهي ما تتوقف عليه صحة الصلاة. احفظ اليوم الثلاثة الأولى: ١. الإسلام. ٢. العقل. ٣. البلوغ.",
+      "tr": "Namazın şartları dokuzdur; namazın sahih olması onlara bağlıdır. Bugün ilk üçünü ezberle: 1. İslam. 2. Akıl. 3. Bulûğ."
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "segment": {
+      "ar": "الصدق في المزاح",
+      "tr": "Şakada doğruluk"
+     },
+     "amal": {
+      "ar": "دقّق اليوم في مزاحك: لا تقل كلمة كاذبة لتُضحك بها أحدًا، ولا تختلق قصة، ولا تزد في حكاية. قال النبي ﷺ: «وَيْلٌ لِلَّذِي يُحَدِّثُ بِالْحَدِيثِ لِيُضْحِكَ بِهِ الْقَوْمَ فَيَكْذِبُ، وَيْلٌ لَهُ وَيْلٌ لَهُ» (الترمذي ٢٣١٥).",
+      "tr": "Bugün şakalarına dikkat et: Birini güldürmek için yalan bir söz söyleme, hikâye uydurma, anlattığına ekleme yapma. Peygamber ﷺ şöyle buyurdu: «Bir topluluğu güldürmek için konuşup yalan söyleyene yazıklar olsun! Yazıklar olsun ona, yazıklar olsun ona!» (Tirmizî 2315)"
+     },
+     "ilm": {
+      "ar": "افهم بقية مسائل المحور الرابع: المرجعية عندنا نصّ لا مؤسسة، ولا حرب على العلم النافع، ولا انقسام في الكتاب نفسه. ثم جواب الاعتراض: وأين ظلم الحكام والحروب في تاريخكم؟",
+      "tr": "Dördüncü bölümün kalan meselelerini anla: Bizde merci bir kurum değil nastır; faydalı ilme savaş yoktur; Kitab’ın kendisinde bölünme yoktur. Sonra şu itirazın cevabı: Peki sizin tarihinizdeki yöneticilerin zulmü ve savaşlar ne olacak?"
+     },
+     "tatbiq": {
+      "ar": "سمّع ما حفظته أمس، ثم احفظ: ٤. الطهارة من الحدثين (الأكبر والأصغر) مع القدرة. ٥. دخول الوقت للصلاة المؤقتة.",
+      "tr": "Dün ezberlediklerini tekrar et, sonra şunları ezberle: 4. Gücü yettiği hâlde iki hadesten (büyük ve küçük) taharet. 5. Vakitli namazlarda vaktin girmesi."
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "segment": {
+      "ar": "لا تنقل كل ما تسمع",
+      "tr": "Her duyduğunu aktarma"
+     },
+     "amal": {
+      "ar": "لا ترسل اليوم خبرًا ولا رسالة حتى تتأكد من صحتها، ولا تتكلم عن أحد بظنّ لا دليل عليه. وإن نقلت كذبًا من قبل فبيّن كذبه لمن أرسلته إليه. قال النبي ﷺ: «كَفَى بِالْمَرْءِ كَذِبًا أَنْ يُحَدِّثَ بِكُلِّ مَا سَمِعَ» (مسلم في مقدمة صحيحه ٥)، وقال: «إِيَّاكُمْ وَالظَّنَّ، فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ» (البخاري ٥١٤٣، ومسلم ٢٥٦٣).",
+      "tr": "Bugün doğruluğundan emin olmadıkça hiçbir haber ya da mesaj gönderme; kimse hakkında delilsiz bir zanla konuşma. Daha önce bir yalan aktardıysan, gönderdiğin kişilere onun yalan olduğunu açıkla. Peygamber ﷺ şöyle buyurdu: «Kişiye yalan olarak, her duyduğunu anlatması yeter.» (Müslim, Sahîh’in mukaddimesi 5) Yine şöyle buyurdu: «Zandan sakının; çünkü zan, sözün en yalanıdır.» (Buhârî 5143, Müslim 2563)"
+     },
+     "ilm": {
+      "ar": "افهم أول مسائل المحور الخامس: ما معنى أن العلمانية دخلت بلادنا «بسلسلة معكوسة»؟ وما حلقاتها؟ ثم العوامل الداخلية التي جعلت الأبواب مفتوحة، وقانون ابن خلدون.",
+      "tr": "Beşinci bölümün ilk meselelerini anla: Laikliğin diyarımıza «ters bir zincirle» girmesi ne demektir ve halkaları nelerdir? Sonra kapıları açık bırakan iç etkenler ve İbn Haldun’un kanunu."
+     },
+     "tatbiq": {
+      "ar": "سمّع الخمسة، ثم احفظ: ٦. ستر العورة مع القدرة بشيء لا يصف البشرة. ٧. اجتناب النجاسة في البدن والثوب والبقعة مع القدرة.",
+      "tr": "İlk beşini tekrar et, sonra şunları ezberle: 6. Gücü yettiği hâlde avret yerini, teni göstermeyecek bir şeyle örtmek. 7. Gücü yettiği hâlde bedende, elbisede ve namaz kılınan yerde necasetten kaçınmak."
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "segment": {
+      "ar": "الصدق في الوعد",
+      "tr": "Sözde doğruluk"
+     },
+     "amal": {
+      "ar": "لا تعد اليوم أحدًا بشيء إلا وأنت عازم على الوفاء به، ولا تَعِد أولادك بما لا تنوي فعله. وإن كان عليك وعد قديم فأوفِ به. قال ابن مسعود رضي الله عنه: «لَا يَصْلُحُ الْكَذِبُ فِي جِدٍّ وَلَا هَزْلٍ، وَلَا أَنْ يَعِدَ أَحَدُكُمْ وَلَدَهُ شَيْئًا ثُمَّ لَا يُنْجِزُ لَهُ» (البخاري في «الأدب المفرد» ٣٨٧).",
+      "tr": "Bugün, yerine getirmeye kararlı olmadığın hiçbir şeyi kimseye vaat etme; çocuklarına da yapmaya niyetin olmayan bir şeyin sözünü verme. Üzerinde eski bir söz varsa onu yerine getir. İbn Mes’ûd (ra) şöyle dedi: «Yalan ne ciddide ne şakada uygun olur; biriniz çocuğuna bir şey vaat edip sonra onu yerine getirmemesi de uygun olmaz.» (Buhârî, el-Edebü’l-Müfred 387)"
+     },
+     "ilm": {
+      "ar": "افهم البابين الأول والثاني من أبواب دخول العلمانية: الوسائل القانونية، والوسائل التعليمية. كيف دخلت من كل باب؟ ولماذا كان كل باب منهما خطيرًا؟",
+      "tr": "Laikliğin girdiği kapılardan birinci ve ikincisini anla: hukukî vasıtalar ve eğitim vasıtaları. Her kapıdan nasıl girdi? Her biri neden tehlikeliydi?"
+     },
+     "tatbiq": {
+      "ar": "سمّع السبعة، ثم احفظ: ٨. استقبال القبلة مع القدرة. ٩. النية، ومحلّها القلب، ولا يُشرع التلفظ بها.",
+      "tr": "İlk yedisini tekrar et, sonra şunları ezberle: 8. Gücü yettiği hâlde kıbleye yönelmek. 9. Niyet; yeri kalptir, dil ile söylenmesi meşru değildir."
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "segment": {
+      "ar": "أشدّ الكذب: اليمين الكاذبة",
+      "tr": "Yalanın en ağırı: Yalan yemin"
+     },
+     "amal": {
+      "ar": "لا تحلف اليوم إلا بالله، ولا تحلف إلا صادقًا ولحاجة. وتذكّر قول النبي ﷺ: «مَنْ حَلَفَ عَلَى يَمِينِ صَبْرٍ يَقْتَطِعُ بِهَا مَالَ امْرِئٍ مُسْلِمٍ، لَقِيَ اللهَ وَهُوَ عَلَيْهِ غَضْبَانُ» (البخاري ٦٦٧٦، ومسلم ١٣٨). فإن كنت حلفت يومًا كاذبًا لتأخذ مالًا أو تدفع حقًّا، فتب إلى الله اليوم، وردّ الحق إلى صاحبه. وهذا بينك وبين الله، فلا تكتبه ولا تذكره لأحد.",
+      "tr": "Bugün yalnızca Allah adına, yalnızca doğru olarak ve ihtiyaç olduğunda yemin et. Peygamber ﷺ’in şu sözünü hatırla: «Kim bir Müslümanın malını koparıp almak için bağlayıcı bir yemin ederse, Allah ona öfkeli olduğu hâlde O’na kavuşur.» (Buhârî 6676, Müslim 138) Eğer bir gün mal almak ya da bir hakkı savuşturmak için yalan yere yemin ettiysen, bugün Allah’a tövbe et ve hakkı sahibine geri ver. Bu, seninle Allah arasındadır; onu yazma ve kimseye anlatma."
+     },
+     "ilm": {
+      "ar": "افهم البابين الثالث والرابع: الوسائل الثقافية، والوسائل السياسية. ثم الأسباب الخمسة لانتشار العلمانية. ثم اكتب خلاصة المحورين إن شئت، أو أرسلها صوتًا.",
+      "tr": "Üçüncü ve dördüncü kapıyı anla: kültürel vasıtalar ve siyasî vasıtalar. Sonra laikliğin yayılmasının beş sebebi. Ardından iki bölümün özetini dilersen yaz ya da sesli gönder."
+     },
+     "tatbiq": {
+      "ar": "سمّع شروط الصلاة التسعة كلها من غير نظر، ثم سمّعها لأحد أهلك أو إخوانك.",
+      "tr": "Namazın dokuz şartının tamamını bakmadan oku, sonra onları ailenden ya da kardeşlerinden birine dinlet."
+     }
+    }
+   ],
+   "final": {
+    "date": "2026-12-25",
+    "title": {
+     "ar": "المحاسبة الختامية",
+     "tr": "Son muhasebe"
+    },
+    "q1": {
+     "ar": "هل أتممت هذا الأسبوع الواجبات الثلاثة: العمل والعلم والحفظ؟",
+     "tr": "Bu hafta üç ödevi de bitirdin mi: amel, ilim ve ezber?"
+    },
+    "q1opts": {
+     "ar": [
+      "نعم، كلها",
+      "بعضها",
+      "لا"
+     ],
+     "tr": [
+      "Evet, hepsini",
+      "Bir kısmını",
+      "Hayır"
+     ]
+    },
+    "q2": {
+     "ar": "ما الموضع الذي يسبق فيه لساني إلى الكذب أكثر من غيره: المزاح، أو نقل الأخبار، أو الوعد، أو غيرها؟ (لنفسك، ولا يلزمك ذكر تفاصيله)",
+     "tr": "Dilim en çok nerede yalana kayıyor: şakada mı, haber aktarırken mi, söz verirken mi, yoksa başka bir yerde mi? (Kendin için; ayrıntısını yazman gerekmez.)"
+    },
+    "q3": {
+     "ar": "أيّ أبواب دخول العلمانية الأربعة تراه أقوى أثرًا في جيلك اليوم؟ ولماذا؟",
+     "tr": "Laikliğin girdiği dört kapıdan hangisinin bugün senin neslinde daha etkili olduğunu düşünüyorsun? Neden?"
+    },
+    "pledge": {
+     "ar": "أستعين بالله على الصدق في قولي، ولا أحلف إلا بالله صادقًا، وأجعل شرع الله حاكمًا في حياتي كلها.",
+     "tr": "Sözümde doğru olmak için Allah’tan yardım isterim; yalnızca Allah adına ve doğru olarak yemin ederim; Allah’ın şeriatini bütün hayatımda hâkim kılarım."
+    },
+    "private": [
+     "q2"
+    ]
+   },
+   "notice": {
+    "title": {
+     "ar": "تنبيه مهم",
+     "tr": "Önemli uyarı"
+    },
+    "ar": "يجب أن ترسل ملف واجب هذا الأسبوع إلى المعلّم على واتساب قبل أن ينتهي الأسبوع. تجد زر «أرسِل واجبي» في آخر صفحة الواجبات.",
+    "tr": "Bu haftanın ödev dosyasını, hafta bitmeden WhatsApp üzerinden hocana göndermen gerekir. «Ödevimi gönder» düğmesini ödevler sayfasının sonunda bulursun.",
+    "ok": {
+     "ar": "فهمت",
+     "tr": "Anladım"
+    }
+   }
   }
  ]
 }

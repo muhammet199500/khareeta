@@ -597,28 +597,33 @@
   }
 
   /* a day may carry two homeworks: amal (practical, from al-Kaba'ir) and ilm (knowledge, from the taghut lesson) */
-  function dayParts(d) {
-    return [['ilmT', d.ilm], ['amalT', d.amal], ['tatbiqT', d.tatbiq]].filter(x => x[1]).map(x => [x[0], L(x[1])]);
+  /* a week may name its own labels (week.labels[key] = {ar, tr}); otherwise the site's default labels are used */
+  const WL = (w, k) => (w && w.labels && w.labels[k]) ? L(w.labels[k]) : T(k);
+  function dayParts(d, w) {
+    return [['ilmT', d.ilm], ['amalT', d.amal], ['tatbiqT', d.tatbiq]].filter(x => x[1]).map(x => [WL(w, x[0]), L(x[1])]);
   }
   function dayFlat(d) {
-    const ps = dayParts(d);
-    return ps.length ? ps.map(x => T(x[0]) + ' ' + x[1]).join('\n') : L(d);
+    const ps = dayParts(d, d.week);
+    return ps.length ? ps.map(x => x[0] + ' ' + x[1]).join('\n') : L(d);
   }
 
   function renderDay(week, d, first, last) {
     const li = el('li', 'tday' + (d.date === TODAY ? ' now' : d.date > TODAY ? ' later' : ''));
     const top = el('p', 'tdate', dayName(d.date)); if (d.date === TODAY) top.append(el('span', 'ttag', T('todayTag'))); li.append(top);
     if (d.segment) li.append(el('p', 'tseg', L(d.segment)));
-    if (d.amal || d.ilm || d.tatbiq) dayParts(d).forEach(([lab, v]) => {
-      const q = el('p', 'tpart'); q.append(el('b', 'tplab', T(lab))); q.append(document.createTextNode(v)); li.append(q);
+    if (d.amal || d.ilm || d.tatbiq) dayParts(d, week).forEach(([lab, v]) => {
+      const q = el('p', 'tpart'); q.append(el('b', 'tplab', lab)); q.append(document.createTextNode(v)); li.append(q);
     });
     else li.append(el('p', 'ttext', L(d)));
     if (d.href) li.append(link(d.href, T('open')));
     if (week.track) {
       const k = d.date, f = el('div', 'track'); f.append(el('p', 'trackT', T('trackT')));
       const why = note(k, 'why', T('why'), T('whyPh'));
-      const showWhy = () => { const v = log.get(k); why.hidden = !(v.seg === 0 || v.kept === 0 || (v.why || '').trim()); };
-      f.append(yesNo(k, 'seg', T('tSeg'), showWhy), yesNo(k, 'kept', T('tKept'), showWhy), why);
+      const hz = !!(week.labels && week.labels.tHifz);
+      const showWhy = () => { const v = log.get(k); why.hidden = !(v.seg === 0 || v.kept === 0 || (hz && v.hifz === 0) || (v.why || '').trim()); };
+      f.append(yesNo(k, 'seg', WL(week, 'tSeg'), showWhy), yesNo(k, 'kept', WL(week, 'tKept'), showWhy));
+      if (hz) f.append(yesNo(k, 'hifz', WL(week, 'tHifz'), showWhy));
+      f.append(why);
       if (week.counter) {
         const row = el('div', 'yn cnt'), g = el('div', 'cntg'), n = el('output', 'cntn');
         const minus = el('button', 'ynb', '−'), plus = el('button', 'ynb', '+'); minus.type = plus.type = 'button';
@@ -767,7 +772,7 @@
             ctx.fillStyle = col; ctx.font = `700 26px ${UF}`; ctx.fillText(mark, R ? W - M - lw - 20 : M + lw + 20, y); }
           y += 40;
         };
-        if (week.track) { yn(T('tSeg'), g.seg); yn(T('tKept'), g.kept); if ((g.why || '').trim()) wrap(T('why') + ': ' + g.why.trim(), { f: BF }, 24, 38, '#4A5257'); }
+        if (week.track) { yn(WL(week, 'tSeg'), g.seg); yn(WL(week, 'tKept'), g.kept); if (week.labels && week.labels.tHifz) yn(WL(week, 'tHifz'), g.hifz); if ((g.why || '').trim()) wrap(T('why') + ': ' + g.why.trim(), { f: BF }, 24, 38, '#4A5257'); }
         wrap(done ? '✓ ' + T('imgDone') : '○ ' + T('imgNot'), { f: UF, w: 700 }, 24, 38, done ? '#1E4A37' : '#646C71');
         gap(16); rule(); gap(24);
       });
@@ -879,6 +884,18 @@
     days.forEach((d, i) => list.append(renderDay(week, d, days[0], i === days.length - 1)));
     renderFinal(week);
     dayTabs(days, week);
+    /* a week may carry a notice shown as a popup each time the tasks page is opened (week.notice = {ar, tr}) */
+    if (week.notice) {
+      const dlg = el('dialog', 'wknote'); dlg.setAttribute('aria-label', L(week.notice.title || week.title));
+      if (week.notice.title) dlg.append(el('p', 'wkntitle', L(week.notice.title)));
+      dlg.append(el('p', 'wkntext', L(week.notice)));
+      const ok = el('button', 'btn', L(week.notice.ok || { ar: 'فهمت', tr: 'Anladım' })); ok.type = 'button';
+      ok.addEventListener('click', () => dlg.close()); dlg.append(ok); document.body.append(dlg);
+      const show = () => { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } };
+      const root = document.documentElement;   /* not above the entry screen: wait until the student has entered */
+      if (!root.classList.contains('gated')) show();
+      else { const mo = new MutationObserver(() => { if (!root.classList.contains('gated')) { mo.disconnect(); show(); } }); mo.observe(root, { attributes: true, attributeFilter: ['class'] }); }
+    }
 
   }
 

@@ -2117,3 +2117,9 @@ html[dir=ltr] .hxj li::before{transform-origin:left center}
 @keyframes moLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes moDot{0%{transform:scale(.4);opacity:.3}100%{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.mo-shadow,.mo-sweep,.mo-glint{display:none}.hxj.mo-in li::before,.hxj.mo-in li i{animation:none!important}}
+
+/* weekly notice popup on the tasks page */
+dialog.wknote { max-width: min(440px, 92vw); background: var(--surface); padding: 24px 22px 20px; text-align: center; font-family: var(--uf); color: var(--ink); }
+dialog.wknote .wkntitle { margin: 0 0 10px; font-weight: 700; font-size: 20px; color: var(--rubric); }
+dialog.wknote .wkntext { margin: 0 0 18px; line-height: 1.9; font-size: 17px; }
+dialog.wknote .btn { min-width: 140px; background: var(--primary); color: var(--on-primary); border: 0; }
