@@ -477,30 +477,32 @@ def head(lang, title, depth, desc='', extra='', image=None):
 <a class="skip" href="#main">{S[lang]['skip']}</a>
 '''
 
-def bar(lang, depth, other):
-    """other: href to the same page in the other language (relative to this page)."""
+def bar(lang, depth, other, active=-1):
+    """other: href to the same page in the other language (relative to this page).
+    active: the current section, numbered as in hx_nav (0 home, 1 series, 2 tasks, 3 hadith; -1 none)."""
+    cur = lambda i: ' aria-current="page"' if i == active else ''
     s, u = S[lang], up(depth)
     olang = 'tr' if lang == 'ar' else 'ar'
     olabel = 'TR' if lang == 'ar' else 'AR'   # زر مختصر؛ الاسم الكامل في aria-label
     olong = 'Türkçe sürüm' if lang == 'ar' else 'النسخة العربية'
     return f'''<header class="bar"><div class="wrap">
   <a class="brand" href="{home_of(lang, depth)}"><img src="{root_up(lang, depth)}media/logo-160.webp" alt="{E(s['brand'])}" width="160" height="148"><span>{E(s['brand'])}</span></a>
-  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}">{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series">{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth)}{hadith_link(lang, depth)}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}" aria-label="{olong}" title="{olong}">{olabel}</a></nav>
+  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}"{cur(0)}>{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series"{cur(1)}>{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth, cur(2))}{hadith_link(lang, depth, cur(3))}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}" aria-label="{olong}" title="{olong}">{olabel}</a></nav>
 </div></header>
 '''
 
 TASK_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>'
 
-def tasks_link(lang, depth):
+def tasks_link(lang, depth, cur=''):
     if not HAS_TASKS: return ''
     lb = E(TS[lang]['nav'])
-    return f'<a class="tasks-nav" href="{home_of(lang, depth)[:-len("index.html")]}tasks.html" aria-label="{lb}" title="{lb}">{TASK_I}<span class="nvt">{lb}</span></a>'
+    return f'<a class="tasks-nav" href="{home_of(lang, depth)[:-len("index.html")]}tasks.html" aria-label="{lb}" title="{lb}"{cur}>{TASK_I}<span class="nvt">{lb}</span></a>'
 
 HAD_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>'
 
-def hadith_link(lang, depth):
+def hadith_link(lang, depth, cur=''):
     lb = E(HAD[lang]['nav'])
-    return f'<a class="tasks-nav had-nav" href="{home_of(lang, depth)[:-len("index.html")]}hadith.html" aria-label="{lb}" title="{lb}">{HAD_I}<span class="nvt">{lb}</span></a>'
+    return f'<a class="tasks-nav had-nav" href="{home_of(lang, depth)[:-len("index.html")]}hadith.html" aria-label="{lb}" title="{lb}"{cur}>{HAD_I}<span class="nvt">{lb}</span></a>'
 
 def root_up(lang, depth):
     return up(depth)
@@ -903,7 +905,7 @@ def page_series(lang, X=None):
     assert head_.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
     head_ = head_.replace('<body tabindex="-1">', f'<body tabindex="-1" class="hx hxser" style="--ser:{acc};--serD:{accD};--serB:{btn};--serT:{tint}">', 1)
     chev = CHEV
-    return head_ + bar(lang, depth, other) + f'''<main id="main">
+    return head_ + bar(lang, depth, other, 1) + f'''<main id="main">
 <nav class="crumbs hxcr" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><a href="index.html#series">{E(cat)}</a><span class="sep">›</span><span>{E(X[lang])}</span></nav>
 <section class="hxsh1"><div class="wrap">
   <div class="hxscv"><a class="hxback" href="index.html#series" aria-label="{E(y['back'])}">{chev}</a>{cov}</div>
@@ -1046,7 +1048,7 @@ def page_tasks(lang):
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(t["title"])}</span>'
     head_ = head(lang, f'{t["title"]} · {s["brand"]}', depth, t['sub'])
     head_ = head_.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxtsk">', 1)
-    return head_ + bar(lang, depth, other) + f'''<main id="main" class="tasks-page" {tasks_attrs(lang)}>
+    return head_ + bar(lang, depth, other, 2) + f'''<main id="main" class="tasks-page" {tasks_attrs(lang)}>
 <nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
 <section class="hxth"><div class="wrap">
   <h1>{E(t['title'])}</h1><p>{E(t['sub'])}</p>
@@ -1195,7 +1197,7 @@ def page_library(lang):
                 extra=f'<link rel="preload" as="image" href="{"../" * depth}assets/home/hero.jpg" fetchpriority="high">')
     assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
     page = page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxhome">', 1)
-    return page + redirect + bar(lang, depth, other) + f'''<main id="main" class="lib">
+    return page + redirect + bar(lang, depth, other, 0) + f'''<main id="main" class="lib">
 <section class="hero hxhero" style="--hero:url(home/hero.jpg)"><div class="wrap"><div class="in">
   <div><p class="eb">{E(s['eb'])}</p><h1>{E(lb['hero'])}</h1><p class="lead">{E(lb['lead'])}</p>
   <label class="srch">{SEARCH_I}<input id="libQ" type="search" placeholder="{E(lb['search'])}" aria-label="{E(lb['search'])}" autocomplete="off"></label></div>
@@ -1373,7 +1375,7 @@ def page_hub(lang, L):
     page = head(lang, f'{L[lang]} · {SEC[lang]} · {X[lang]}', depth, desc, image=share_img(lang, L))
     assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
     page = page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxless">', 1)
-    return page + bar(lang, depth, P['other']('index.html')) + f'''<main id="main" data-lesson="{n}">
+    return page + bar(lang, depth, P['other']('index.html'), 1) + f'''<main id="main" data-lesson="{n}">
 <nav class="crumbs hxcr" aria-label="breadcrumb">{cr}</nav>
 <section class="hxlh"><div class="wrap">
   <div class="hxcvw">{back}{cov}</div>
@@ -1542,7 +1544,7 @@ def page_text(lang, L):
     gl = (f'<p class="hint">{E(s["glHint"])}</p>' if gdata else '')
     gjs = (f'<script type="application/json" id="glData">' + json.dumps(gdata, ensure_ascii=False).replace('</', '<\\/') + '</script>' + SHARH_JS) if gdata else ''
     tocl = ''.join(f'<li><a href="#{i}">{E(t)}</a></li>' for i, t in toc)
-    return hx_body(head(lang, f'{L[lang]} · {s["tText"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=('\n' + GL_CSS) if gdata else '', image=share_img(lang, L)), ' hxtxt hxread') + bar(lang, depth, P['other']('text.html')) + rd_back(lang) + f'<main id="main" data-lesson="{n}" data-page="text">\n' + hx_ihead(lang, L, L[lang], s['textSub'], s['tText'][0]) + f'''
+    return hx_body(head(lang, f'{L[lang]} · {s["tText"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=('\n' + GL_CSS) if gdata else '', image=share_img(lang, L)), ' hxtxt hxread') + bar(lang, depth, P['other']('text.html'), 1) + rd_back(lang) + f'<main id="main" data-lesson="{n}" data-page="text">\n' + hx_ihead(lang, L, L[lang], s['textSub'], s['tText'][0]) + f'''
 <section class="hxtb"><div class="wrap"><div class="doc">
   <article class="prose">{listen_box(lang, L, P)}{fs_ctl(lang)}{gl}{body}
     <div class="endcta"><p>{E(s['textEnd'])}</p><div class="eacts">{done_btn(lang, n, 'text')}<a class="btn" href="qa.html">{E(s['tQA'][0])}</a><a class="btn ghost" href="quiz.html">{E(s['tQuiz'][0])}</a></div></div>
@@ -1622,7 +1624,7 @@ def page_sharh(lang, L):
         gdata[k] = dict(w=g['w'], m=g['ar'], src=g['src']) if lang == 'ar' else dict(w=g['w'], m=g['tr'], ar=g['ar'], src=GLOSS_TR_SRC.get(g['src'], g['src']))
     gl = ''.join(f'<dt lang="ar">{E(d["w"])}</dt><dd>{E(d["m"])}' + (f'<br><span class="ar" lang="ar" dir="rtl">{E(d["ar"])}</span>' if lang == 'tr' else '') + f' <small>({E(s["sharhGlSrc"])}: {E(d["src"])})</small></dd>' for d in gdata.values())
     data = json.dumps(gdata, ensure_ascii=False).replace('</', '<\\/')
-    top = hx_body(head(lang, f'{L[lang]} · {s["tSharh"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra='\n' + SHARH_CSS, image=share_img(lang, L)), ' hxtxt hxshr') + bar(lang, depth, P['other']('sharh.html'))
+    top = hx_body(head(lang, f'{L[lang]} · {s["tSharh"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra='\n' + SHARH_CSS, image=share_img(lang, L)), ' hxtxt hxshr') + bar(lang, depth, P['other']('sharh.html'), 1)
     top += f'<main id="main" data-lesson="{n}" data-page="sharh">\n' + hx_ihead(lang, L, L[lang], s['sharhSub'], s['tSharh'][0])
     body = f'''
 <section class="hxtb"><div class="wrap">
@@ -1652,7 +1654,7 @@ def page_qa(lang, L):
         g2 = [dict(q=q, a=a, tf=tf) for q, a, tf in DQ[L['n']]]
         total += len(g2)
         groups += f'<section class="qgroup"><h2>{E(s["qaG2"])}</h2><ol class="qlist">{qa_cards(lang, g2, len(g1) + 1)}</ol></section>'
-    return hx_body(head(lang, f'{s["qaT"]} · {L[lang]}', depth, image=share_img(lang, L))) + bar(lang, depth, P['other']('qa.html')) + f'''<main id="main" data-lesson="{L["n"]}" data-page="qa">
+    return hx_body(head(lang, f'{s["qaT"]} · {L[lang]}', depth, image=share_img(lang, L))) + bar(lang, depth, P['other']('qa.html'), 1) + f'''<main id="main" data-lesson="{L["n"]}" data-page="qa">
 ''' + hx_ihead(lang, L, s['qaT'], f'{L[lang]} · ' + s['qaS'], s['qaT']) + f'''<section class="hxtb"><div class="wrap">
   <p class="hint">{E(s['qaHint'])}</p>
   <div class="qa-tools">{fs_ctl(lang)}<span class="count">{E(s['qaCount'].format(n=DIG(lang, total)))}</span><button class="btn line" id="qaAll" type="button">{E(s['qaAll'])}</button></div>
@@ -1665,7 +1667,7 @@ def page_qa(lang, L):
 def page_quiz(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
     data = '../data.js' if lang == 'ar' else '../data_tr.js'
-    return hx_body(head(lang, f'{s["quizT"]} · {L[lang]}', depth, image=share_img(lang, L))) + bar(lang, depth, P['other']('quiz.html')) + f'<main id="main" data-lesson="{L["n"]}" data-page="quiz">\n' + hx_ihead(lang, L, s['quizT'], f'{L[lang]} · ' + s['quizS'], s['quizT']) + f'''<section class="hxtb"><div class="wrap">
+    return hx_body(head(lang, f'{s["quizT"]} · {L[lang]}', depth, image=share_img(lang, L))) + bar(lang, depth, P['other']('quiz.html'), 1) + f'<main id="main" data-lesson="{L["n"]}" data-page="quiz">\n' + hx_ihead(lang, L, s['quizT'], f'{L[lang]} · ' + s['quizS'], s['quizT']) + f'''<section class="hxtb"><div class="wrap">
   <div class="quiz" id="quiz" data-lesson="{L['n']}"{quiz_lang(lang)[0]} aria-live="polite">
     {quiz_lang(lang)[1]}<div id="qcard">
       <p class="qprog"><span id="qprog"></span><span id="qscoreNow"></span></p>
@@ -1787,15 +1789,15 @@ def hifz_btn(lang, L, P, s):
 def page_summary(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2; n = L['n']
     base = f'summary-{L["slug"]}-{lang}'
-    return hx_body(head(lang, f'{s["tSum"][0]} · {L[lang]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=f'\n<link rel="stylesheet" href="{P["assets"]}summary.css">', image=share_img(lang, L)), ' hxsum') + bar(lang, depth, P['other']('summary.html')) + '<main id="main">\n' + hx_ihead(lang, L, s['tSum'][0], L[lang], s['tSum'][0]) + f'''<section class="hxtb sum-band"><div class="wrap">
+    return hx_body(head(lang, f'{s["tSum"][0]} · {L[lang]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=f'\n<link rel="stylesheet" href="{P["assets"]}summary.css">', image=share_img(lang, L)), ' hxsum') + bar(lang, depth, P['other']('summary.html'), 1) + '<main id="main">\n' + hx_ihead(lang, L, s['tSum'][0], L[lang], s['tSum'][0]) + f'''<section class="hxtb sum-band"><div class="wrap">
   <div class="sum-tools"><button class="btn" type="button" onclick="print()">{E(s['sumPrint'])}</button><a class="btn line" href="{P['media']}{base}.pdf" download>{E(s['sumPdf'])}</a><a class="btn line" href="{P['media']}{base}.jpg" download>{E(s['sumImg'])}</a>{hifz_btn(lang, L, P, s)}<p class="note">{E(s['sumHelp'])}{(' ' + E(s['sumHifzHelp'])) if hifz_btn(lang, L, P, s) else ''}</p></div>
   <div class="sheet-wrap" id="sheetWrap">{sheet(lang, L, P['media'])}</div>
 </div></section>
 </main>
 ''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n' + """<script>
 (() => { const w = document.getElementById('sheetWrap'), sh = document.getElementById('sheet');
-  const fit = () => { const z = Math.min(1, w.clientWidth / 794); sh.style.zoom = z; };
-  fit(); addEventListener('resize', fit); })();
+  const fit = () => { const cs = getComputedStyle(w), z = Math.min(1, (w.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / 794); if (z > 0) sh.style.zoom = z; };   /* 0 = still hidden behind the entry page */
+  fit(); addEventListener('resize', fit); if (window.ResizeObserver) new ResizeObserver(fit).observe(w); })();
 </script>
 </body>
 </html>
@@ -2058,7 +2060,7 @@ def page_hadith(lang):
     page = head(lang, f'{H["title"]} · {s["brand"]}', depth, H['sub'])
     assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
     navl = 'التنقل في الموقع' if lang == 'ar' else 'Site içinde gezinme'
-    return page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxhad">', 1) + bar(lang, depth, other) + f"""<main id="main">
+    return page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxhad">', 1) + bar(lang, depth, other, 3) + f"""<main id="main">
 <section class="band"><div class="wrap">
   <div class="hxhead"><h1>{E(H['title'])}</h1><p>{E(H['sub'])}</p></div>
   <nav class="hadtabs" id="hadTabs" aria-label="{E(H['tabsl'])}">

@@ -1057,13 +1057,12 @@ html[lang=tr] body.hx { --hx-h: 'EB Garamond', Georgia, serif; }
   --hx-matn: #EFE7D4; --hx-paper: #1E1C16; --hx-day: #123C30; --hx-shadow: 0 10px 24px rgba(0,0,0,0.4); } }
 
 /* الشريط العلوي: أخضر عميق بخط ذهبي، كرئيسية الهوية الجديدة */
-body.hxhad .bar { background: #0F2E2A; color: #F7F3EA; border-bottom: 0; box-shadow: inset 0 -3px 0 #D9B26A; }
-body.hxhad .bar .wrap { min-height: 72px; }
-body.hxhad .brand { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 19px; color: #D9B26A; }
+body.hxhad .bar { background: var(--hx-pill); color: #F4F1E8; border-bottom: 0; }
+body.hxhad .bar .wrap { min-height: 64px; }
+body.hxhad .brand { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 19px; color: #E3CB9C; }
 body.hxhad .bar nav a { color: rgba(244,241,232,0.86); font-family: var(--hx-ui); border-radius: 20px; }
 body.hxhad .bar nav a:hover { background: rgba(244,241,232,0.10); color: #F7F3EA; }
 body.hxhad .bar nav a.tasks-nav { background: transparent; color: rgba(244,241,232,0.86); font-weight: 500; }
-body.hxhad .bar nav a.had-nav { background: #F4F1E8; color: #2B2925; font-weight: 600; }
 body.hxhad .bar nav .tbtn { color: #F7F3EA; }
 body.hxhad .bar nav .tbtn:hover { background: rgba(244,241,232,0.10); color: #fff; }
 body.hxhad .bar nav a.lang { border: 1.5px solid #D9B26A; color: #F7F3EA; border-radius: 20px; }
@@ -1252,9 +1251,7 @@ body.hxhome .bar .wrap { min-height: 64px; }
 body.hxhome .brand { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 19px; color: #E3CB9C; }
 body.hxhome .bar nav a { color: rgba(244,241,232,0.86); font-family: var(--hx-ui); border-radius: 20px; }
 body.hxhome .bar nav a:hover { background: rgba(244,241,232,0.10); color: #fff; }
-body.hxhome .bar nav a.hide-s:first-child { background: #F4F1E8; color: #2B2925; font-weight: 600; }
 body.hxhome .bar nav a.tasks-nav { background: transparent; color: rgba(244,241,232,0.86); font-weight: 500; }
-body.hxhome .bar nav a.tasks-nav:not(.had-nav) { background: rgba(244,241,232,0.10); }
 body.hxhome .bar nav .tbtn { color: #F4F1E8; }
 body.hxhome .bar nav .tbtn:hover { background: rgba(244,241,232,0.10); color: #fff; }
 body.hxhome .bar nav a.lang { border: 1.5px solid #D9B26A; color: #F4F1E8; border-radius: 20px; }
@@ -1408,6 +1405,7 @@ body.hx .hadadab h2::before { content: ""; width: 4px; height: 22px; border-radi
 body.hx .hadadab ol { list-style: none; counter-reset: ad; margin: 0; padding: 0; }
 body.hx .hadadab ol li { counter-increment: ad; position: relative; margin: 0; padding: 14px 0 14px 0; padding-inline-start: 44px; font-size: 15.5px; line-height: 1.9; color: var(--hx-ink); border-top: 1px solid var(--hx-line); }
 body.hx .hadadab ol li:first-child { border-top: 0; }
+html[lang=ar] body.hx .hadadab ol li::before { content: counter(ad, arabic-indic); }
 body.hx .hadadab ol li::before { content: counter(ad); position: absolute; inset-inline-start: 0; top: 15px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--hx-card2); color: var(--hx-acc); font-family: var(--hx-ui); font-weight: 600; font-size: 14px; }
 @media (max-width: 560px) { body.hx .hadadab { padding: 18px 16px 4px; } }
 
@@ -1425,7 +1423,6 @@ body.hxless .bar nav a { color: rgba(244,241,232,0.86); font-family: var(--hx-ui
 body.hxless .bar nav a:hover { background: rgba(244,241,232,0.10); color: #fff; }
 body.hxless .bar nav a.hide-s:first-child { background: transparent; color: rgba(244,241,232,0.86); font-weight: 500; }
 body.hxless .bar nav a.tasks-nav { background: transparent; color: rgba(244,241,232,0.86); font-weight: 500; }
-body.hxless .bar nav a.tasks-nav:not(.had-nav) { background: rgba(244,241,232,0.10); }
 body.hxless .bar nav .tbtn { color: #F4F1E8; }
 body.hxless .bar nav a.lang { border: 1.5px solid #D9B26A; color: #F4F1E8; border-radius: 20px; }
 body.hxless .bar nav a.lang:hover { background: #D9B26A; color: #0F2E2A; }
@@ -1595,7 +1592,6 @@ body.hxser .bar nav a { color: rgba(244,241,232,0.86); font-family: var(--hx-ui)
 body.hxser .bar nav a:hover { background: rgba(244,241,232,0.10); color: #fff; }
 body.hxser .bar nav a.hide-s:first-child { background: transparent; color: rgba(244,241,232,0.86); font-weight: 500; }
 body.hxser .bar nav a.tasks-nav { background: transparent; color: rgba(244,241,232,0.86); font-weight: 500; }
-body.hxser .bar nav a.tasks-nav:not(.had-nav) { background: rgba(244,241,232,0.10); }
 body.hxser .bar nav .tbtn { color: #F4F1E8; }
 body.hxser .bar nav a.lang { border: 1.5px solid #D9B26A; color: #F4F1E8; border-radius: 20px; }
 body.hxser .bar nav a.lang:hover { background: #D9B26A; color: #0F2E2A; }
@@ -1736,7 +1732,7 @@ body.hxtsk .brand { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; f
 body.hxtsk .bar nav a { color: rgba(244,241,232,0.86); font-family: var(--hx-ui); border-radius: 20px; }
 body.hxtsk .bar nav a:hover { background: rgba(244,241,232,0.10); color: #fff; }
 body.hxtsk .bar nav a.hide-s:first-child { background: transparent; color: rgba(244,241,232,0.86); font-weight: 500; }
-body.hxtsk .bar nav a.tasks-nav { background: rgba(244,241,232,0.10); color: #fff; font-weight: 600; }
+body.hxtsk .bar nav a.tasks-nav { background: transparent; color: rgba(244,241,232,0.86); font-weight: 500; }
 body.hxtsk .bar nav .tbtn { color: #F4F1E8; }
 body.hxtsk .bar nav a.lang { border: 1.5px solid #D9B26A; color: #F4F1E8; border-radius: 20px; }
 body.hxtsk .bar nav a.lang:hover { background: #D9B26A; color: #0F2E2A; }
@@ -2172,3 +2168,25 @@ body.hxhome .scard .meta, body.hxhome .scard .spill { margin: 0; line-height: 1.
 body.hxhome .scard.live .meta { color: var(--hx-acc); }
 /* الواجهة على الشاشات المتوسطة: عرض النص يقف قبل الشعار */
 @media (min-width: 761px) { body.hxhome .hero.hxhero .in { max-width: min(560px, calc(96vw - 452px)); } }
+
+/* القائمة العلوية: القسم المفتوح وحده مميّز، بشكل واحد في كل الصفحات */
+body.hx .bar nav a[href][aria-current=page], body.hx .bar nav a[href][aria-current=page]:hover { background: #F4F1E8; color: #2B2925; font-weight: 600; }
+
+/* صفحة الواجبات: تبويبات الأيام وزر نص الدرس */
+body.hxtsk .daytabs button.today { grid-template-columns: none; gap: 2px; padding: 6px 10px; }
+body.hxtsk .daytabs button.send span svg { display: block; width: 17px; height: 17px; color: var(--tk); }
+body.hxtsk .daytabs button.send.on span svg { color: var(--tkbi); }
+body.hxtsk details.tread { margin: 0; border-radius: 16px; overflow: hidden; }
+body.hxtsk details.tread > summary { min-height: 48px; border-radius: 0; font-family: var(--hx-ui); justify-content: space-between; gap: 12px; }
+body.hxtsk details.tread > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline-end: 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+body.hxtsk details.tread[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+@media (min-width: 761px) {
+  body.hxtsk .daytabs { padding-inline: 2px; }
+  body.hxtsk .daytabs button { padding-inline: 9px; }
+}
+
+/* تنبيه «Türkçe» في الأسئلة والأجوبة: مثل شكله في الاختبار */
+body.hxqz .qtip { border-radius: 18px; border: 1px solid var(--tkl); background: var(--tkt); color: var(--hx-ink); font-family: var(--hx-ui); margin-bottom: 22px; }
+
+/* خانة الدرر السنية فارغة: تتبع اتجاه الصفحة فلا تنقلب نقاط آخر العبارة */
+html[dir=rtl] #dorarQ:placeholder-shown { direction: rtl; }

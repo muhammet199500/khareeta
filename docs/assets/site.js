@@ -926,7 +926,7 @@
         if (days[i].date === TODAY) b.classList.add('today');
         b.dataset.date = days[i].date;
       } else if (p === fin) { b.append(el('b', null, L(week.final.title)), el('span', null, '✦')); b.classList.add('fin'); }
-      else { b.append(el('b', null, T('sendTab')), el('span', null, '📤')); b.classList.add('send'); }
+      else { const ic = el('span'); ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v5h14v-5"/></svg>'; b.append(el('b', null, T('sendTab')), ic); b.classList.add('send'); }
       b.addEventListener('click', () => show(i, true)); bar.append(b); return b;
     });
     /* «not recorded yet» notes: on today's page and on the send page */
