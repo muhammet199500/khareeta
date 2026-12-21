@@ -12,7 +12,7 @@
    - hadith encyclopedia data (large, versioned file names) is kept across publishes and downloaded only when the
      encyclopedia is opened.
    Videos are never saved (too large). */
-const VERSION = 'c424d6dccd21';
+const VERSION = '866b3a6332b0';
 const REV = {
 "assets/arch.svg": "b4ecf97255",
 "assets/deck-ar.css": "b4d10d4cb9",
@@ -75,7 +75,7 @@ const REV = {
 "assets/lessons/c-107.jpg": "1b58edc70d",
 "assets/lessons/c-2.jpg": "9c2af98bb5",
 "assets/lessons/c-3.jpg": "3ca0545d6d",
-"assets/site.css": "f03b1c86f9",
+"assets/site.css": "5c57eb317c",
 "assets/site.js": "953d5a31f3",
 "assets/slides.css": "bdec2bb192",
 "assets/slides.js": "3a98888300",
@@ -134,7 +134,7 @@ const REV = {
 "f7/text.html": "066d91a6cb",
 "fiqh-muyassar.html": "14f900b1f2",
 "hadith.html": "4d5f3046d0",
-"index.html": "496890c4de",
+"index.html": "89bb5ecc52",
 "l1/index.html": "e592ce2769",
 "l1/qa.html": "20b8671863",
 "l1/quiz.html": "87dfcfc2f4",
@@ -224,7 +224,7 @@ const REV = {
 "tr/f7/text.html": "4cc213c7c9",
 "tr/fiqh-muyassar.html": "6dbf2b399b",
 "tr/hadith.html": "b1d467c7a8",
-"tr/index.html": "d9d479d328",
+"tr/index.html": "86b78d1736",
 "tr/l1/index.html": "171a832809",
 "tr/l1/qa.html": "3326443235",
 "tr/l1/quiz.html": "e7778d2a9c",

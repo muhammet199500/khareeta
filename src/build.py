@@ -1158,7 +1158,8 @@ def page_library(lang):
     cats = f'<li><button type="button" class="on" data-cat="">{E(lb["all"])}<span>{DIG(lang, len(SERIES))}</span></button></li>'
     cats += ''.join(f'<li><button type="button" data-cat="{c}">{E(catname[c])}<span>{DIG(lang, counts[c])}</span></button></li>' for c, _, _ in CATS if counts[c])
     cards, soon = [], []
-    for x in SERIES:
+    # ready series first, then the ones in preparation, then «soon»; the order inside each group stays as in SERIES
+    for x in sorted(SERIES, key=lambda x: ('live', 'prep', 'soon').index(x['status'])):
         by = x['byAr'] if lang == 'ar' else x['byTr']
         q = ' '.join([x['ar'], x['tr'], by, catname[x['cat']]] + [sec['ar'] + ' ' + sec['tr'] for sec in x.get('sections', [])])
         if x['status'] == 'live':

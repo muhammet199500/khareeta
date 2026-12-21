@@ -2158,3 +2158,17 @@ html[lang=ar] body.hxread .prose li { margin-bottom: .25em; }
   html[dir=ltr] .rd-back svg { transform: scaleX(-1); }
   body.hxread .prose h2, body.hxread .prose h3 { scroll-margin-top: 20px; }
 }
+
+/* بطاقات السلاسل في الرئيسية: كلها بارتفاع واحد وترتيب واحد (العنوان ثم الحالة)، والعنوان الطويل ينزل سطراً ولا يُقص */
+body.hxhome .sgrid { align-items: stretch; }
+body.hxhome .sgrid > .scard.live, body.hxhome .scard.mini { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding-bottom: 14px; }
+body.hxhome .sgrid > .scard[hidden] { display: none; }
+body.hxhome .scard .hxcov { flex: none; }
+body.hxhome .sgrid > .scard.live .cover, body.hxhome .scard.mini .cover { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 0; }
+body.hxhome .scard h3 { margin: 0; white-space: normal; overflow: visible; text-wrap: balance; }
+body.hxhome .scard.mini .top { order: 2; margin: 0; }
+body.hxhome .sgrid > .scard.live .bd { display: flex; flex-direction: column; gap: 4px; padding: 4px 14px 0; }
+body.hxhome .scard .meta, body.hxhome .scard .spill { margin: 0; line-height: 1.6; }
+body.hxhome .scard.live .meta { color: var(--hx-acc); }
+/* الواجهة على الشاشات المتوسطة: عرض النص يقف قبل الشعار */
+@media (min-width: 761px) { body.hxhome .hero.hxhero .in { max-width: min(560px, calc(96vw - 452px)); } }
