@@ -891,14 +891,16 @@
     days.forEach((d, i) => list.append(renderDay(week, d, days[0], i === days.length - 1)));
     renderFinal(week);
     dayTabs(days, week);
-    /* a week may carry a notice shown as a popup each time the tasks page is opened (week.notice = {ar, tr}) */
-    if (week.notice) {
+    /* a week may carry a notice shown as a popup once a day on the tasks page (week.notice = {ar, tr}) */
+    const nk = 'tvh_wknote', nv = days[0].date + '|' + TODAY;
+    let seen = false; try { seen = localStorage.getItem(nk) === nv; } catch (e) {}
+    if (week.notice && !seen) {
       const dlg = el('dialog', 'wknote'); dlg.setAttribute('aria-label', L(week.notice.title || week.title));
       if (week.notice.title) dlg.append(el('p', 'wkntitle', L(week.notice.title)));
       dlg.append(el('p', 'wkntext', L(week.notice)));
       const ok = el('button', 'btn', L(week.notice.ok || { ar: 'فهمت', tr: 'Anladım' })); ok.type = 'button';
       ok.addEventListener('click', () => dlg.close()); dlg.append(ok); document.body.append(dlg);
-      const show = () => { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } };
+      const show = () => { try { localStorage.setItem(nk, nv); } catch (e) {} try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } };
       const root = document.documentElement;   /* not above the entry screen: wait until the student has entered */
       if (!root.classList.contains('gated')) show();
       else { const mo = new MutationObserver(() => { if (!root.classList.contains('gated')) { mo.disconnect(); show(); } }); mo.observe(root, { attributes: true, attributeFilter: ['class'] }); }
