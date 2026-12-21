@@ -1523,6 +1523,17 @@ def gloss_mark(body, lang, doc=''):
             else: g = GLOSS[k]; data[k] = dict(w=g['w'], m=g['ar'], src=g['src'])
     return html, data
 
+RD_BACK = {'ar': 'رجوع إلى صفحة الدرس', 'tr': 'Ders sayfasına dön'}
+
+def rd_back(lang):
+    """صفحة نص الدرس في الجوال: قراءة صافية بلا شريط ولا أزرار عائمة، وسهم رجوع وحده.
+    يرجع خطوة للخلف إن جاء القارئ من الموقع نفسه، وإلا يفتح صفحة الدرس."""
+    t = E(RD_BACK[lang])
+    return (f'<a class="rd-back" href="index.html" aria-label="{t}" title="{t}" '
+            f'onclick="if(document.referrer.indexOf(location.origin)===0&&history.length>1){{history.back();return false}}">'
+            '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>\n')
+
 def page_text(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); n = L['n']; depth = 1 if lang == 'ar' else 2
     body, toc = lesson_doc(lang, L)
@@ -1530,7 +1541,7 @@ def page_text(lang, L):
     gl = (f'<p class="hint">{E(s["glHint"])}</p>' if gdata else '')
     gjs = (f'<script type="application/json" id="glData">' + json.dumps(gdata, ensure_ascii=False).replace('</', '<\\/') + '</script>' + SHARH_JS) if gdata else ''
     tocl = ''.join(f'<li><a href="#{i}">{E(t)}</a></li>' for i, t in toc)
-    return hx_body(head(lang, f'{L[lang]} · {s["tText"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=('\n' + GL_CSS) if gdata else '', image=share_img(lang, L)), ' hxtxt') + bar(lang, depth, P['other']('text.html')) + f'<main id="main" data-lesson="{n}" data-page="text">\n' + hx_ihead(lang, L, L[lang], s['textSub'], s['tText'][0]) + f'''
+    return hx_body(head(lang, f'{L[lang]} · {s["tText"][0]}', depth, L['descAr'] if lang == 'ar' else L['descTr'], extra=('\n' + GL_CSS) if gdata else '', image=share_img(lang, L)), ' hxtxt hxread') + bar(lang, depth, P['other']('text.html')) + rd_back(lang) + f'<main id="main" data-lesson="{n}" data-page="text">\n' + hx_ihead(lang, L, L[lang], s['textSub'], s['tText'][0]) + f'''
 <section class="hxtb"><div class="wrap"><div class="doc">
   <article class="prose">{listen_box(lang, L, P)}{fs_ctl(lang)}{gl}{body}
     <div class="endcta"><p>{E(s['textEnd'])}</p><div class="eacts">{done_btn(lang, n, 'text')}<a class="btn" href="qa.html">{E(s['tQA'][0])}</a><a class="btn ghost" href="quiz.html">{E(s['tQuiz'][0])}</a></div></div>

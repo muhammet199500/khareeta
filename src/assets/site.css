@@ -2139,3 +2139,22 @@ details.tread[open] > summary { border-bottom: 1px solid var(--line); }
 .treadx h6 { margin: 12px 0 4px; font-size: 17px; }
 .treadx p { margin: 0 0 10px; }
 .treadx ul { margin: 0 0 10px; padding-inline-start: 20px; }
+
+/* صفحة نص الدرس: قراءة صافية. لا زر عائم ولا شريط سفلي، وفي الجوال يختفي الشريط العلوي أيضاً ويبقى سهم الرجوع وحده.
+   والنص بخط نسخ (Noto Naskh Arabic، محمّل أصلاً للعناوين) لأنه أريح للقراءة الطويلة من خط الواجهة */
+body.hxread #newsFab, body.hxread .hxnav { display: none !important; }
+.rd-back { display: none; }
+html[lang=ar] body.hxread .prose { font-family: var(--hx-h); font-size: calc(20px * var(--fs, 1)); line-height: 2.05; }
+html[lang=ar] body.hxread .prose li { margin-bottom: .25em; }
+@media (max-width: 760px) {
+  body.hxread .bar { display: none; }
+  body.hx.hxread { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+  body.hx.hxread nav.hxcr, body.hx.hxread .hxth .hxbk { display: none !important; }
+  body.hxread .hxth { padding-top: 64px; }
+  .rd-back { display: grid; place-items: center; position: fixed; z-index: 60; top: calc(10px + env(safe-area-inset-top)); inset-inline-start: 12px;
+    width: 44px; height: 44px; border-radius: 50%; color: var(--hx-ink); text-decoration: none;
+    background: color-mix(in srgb, var(--hx-card) 88%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 1px solid var(--hx-line); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  html[dir=ltr] .rd-back svg { transform: scaleX(-1); }
+  body.hxread .prose h2, body.hxread .prose h3 { scroll-margin-top: 20px; }
+}
