@@ -1209,7 +1209,7 @@ def page_library(lang):
 </div></section>
 
 
-<section class="band tight" id="latest"><div class="wrap"><details class="ldd" id="latestDD">
+<section class="band tight" id="latest"><div class="wrap"><details class="ldd" id="latestDD" open data-u="1">
   <summary><h2>{E(lb['latestT'])}</h2><span class="cnt">{DIG(lang, len(rows))}</span><span class="chev" aria-hidden="true"></span></summary>
   <ol class="list">{''.join(rows)}</ol>
 </details></div></section>
@@ -1381,7 +1381,7 @@ def page_hub(lang, L):
     {hx_verse(L.get('verse'), L.get('verseTr') if lang == 'tr' else '')}
     <p class="meta">{E(ofn)}</p>
     <div class="hxj" {labs} {hint} data-all="{E(x['done'])}"><div class="top"><h2>{E(x['path'])}</h2><p class="hint" aria-live="polite"></p></div><ol aria-label="{E(x['pathAria'])}">{nodes}</ol></div>
-    <div class="acts"><a class="hxgo" href="{P['text']}" data-g0="{E(x['go0'])}" data-g1="{E(x['go1'])}" data-g2="{E(x['go2'])}"><span>{E(x['go0'])}: {E(s['tText'][0])}</span>{CHEV}</a><a class="hxwr" href="{P['text']}">{E(x['written'])}</a></div>
+    <div class="acts"><a class="hxgo" href="{P['text']}" data-g0="{E(x['go0'])}" data-g1="{E(x['go1'])}" data-g2="{E(x['go2'])}"><span>{E(x['go0'])}: {E(s['tText'][0])}</span>{CHEV}</a></div>
   </div>
 </div></section>
 

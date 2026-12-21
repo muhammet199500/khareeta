@@ -482,7 +482,7 @@
   if (moreB) moreB.addEventListener('click', () => { hshown += SHOW * 2; paintHits(); });
   let cat = '';
   const q = $('#libQ');
-  /* «latest lessons» is a closed list: it opens when tapped, and opens by itself while searching */
+  /* «latest lessons» starts open; if the reader folds it, it stays folded (and opens by itself while searching) */
   const dd = $('#latestDD');
   if (dd) dd.addEventListener('toggle', () => { if (!norm(q.value || '')) dd.dataset.u = dd.open ? '1' : ''; });
   /* the search words and category are kept in this place of the Back history, so returning here

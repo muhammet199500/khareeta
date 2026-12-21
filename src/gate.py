@@ -23,14 +23,14 @@ FREE = ('privacy.html', '404.html')   # stay public: the store listing links to 
 START, END = '<!--gate-->', '<!--/gate-->'
 
 T = dict(
-    ar=dict(title='أهلًا بك', prompt='اكتب رقم الدخول الخاص بك.', b='دخول', e='الرقم غير صحيح. تأكد منه وأعد المحاولة.',
+    ar=dict(title='أهلًا بك', prompt='اكتب رقم الدخول الخاص بك.', b='دخول', ph='ثمانية أرقام', e='الرقم غير صحيح. تأكد منه وأعد المحاولة.',
             u='هذا الرقم استُعمل من قبل على جهاز آخر، وهو لمرة واحدة. اطلب رقمًا جديدًا من صاحب المشروع.',
             n='تعذّر الاتصال الآن. تأكد من الإنترنت وأعد المحاولة.',
             hi='بارك الله فيك يا {n}،', body='أنت من أوائل من كُتب لهم أن يدخلوا هذا المشروع، فاحرص أن تكون ممّن يبنونه.',
             ask='مشروعٌ نرجو من الله أن يجعله صرحًا يخدم المسلمين، ويترك لنا أثرًا في الأرض تنتفع به الأجيال.', go='ابدأ',
             # للمؤنث (g = 'f' في بيانات صاحبة الرقم)
             hiF='بارك الله فيكِ يا {n}،', bodyF='أنتِ من أوائل من كُتب لهم أن يدخلوا هذا المشروع، فاحرصي أن تكوني ممّن يبنونه.', goF='ابدئي'),
-    tr=dict(title='Hoş geldin', prompt='Sana özel giriş numaranı yaz.', b='Giriş', e='Numara geçersiz. Kontrol edip tekrar dene.',
+    tr=dict(title='Hoş geldin', prompt='Sana özel giriş numaranı yaz.', ph='8 haneli numara', b='Giriş', e='Numara geçersiz. Kontrol edip tekrar dene.',
             u='Bu numara daha önce başka bir cihazda kullanıldı; tek kullanımlıktır. Proje sahibinden yeni bir numara iste.',
             n='Şu an bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.',
             hi='Allah seni mübarek kılsın, {n}.', body='Bu projeye ilk girme nasibine erenlerdensin; onu inşa edenlerden olmaya gayret et.',
@@ -107,9 +107,9 @@ function fw(g){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  P=P.filter(function(p){return s-p.t<p.l});x.globalCompositeOperation='source-over';
  if(s<14)requestAnimationFrame(f);else x.clearRect(0,0,Wd,Ht)})(t0)}
 document.addEventListener('DOMContentLoaded',function(){var g=document.createElement('div');g.id='gate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
-g.innerHTML='<canvas aria-hidden="true"></canvas><button type="button" class="glang"></button><div class="gin"><svg viewBox="0 0 360 520" aria-hidden="true"><path d="M10 520V215C10 120 85 52 180 10C275 52 350 120 350 215V520"/><path class="i" d="M30 520V222C30 136 96 74 180 34C264 74 330 136 330 222V520"/></svg><img class="glogo" alt="" src="'+U+'media/logo.webp"><div class="gask"><h1></h1><p class="gp"></p><form autocomplete="off"><input name="c" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="12345678"><button type="submit"></button></form><p class="gerr" aria-live="polite"></p></div><div class="ghello" hidden><p class="gt"></p><button class="ggo" type="button"></button></div></div>';
+g.innerHTML='<canvas aria-hidden="true"></canvas><button type="button" class="glang"></button><div class="gin"><svg viewBox="0 0 360 520" aria-hidden="true"><path d="M10 520V215C10 120 85 52 180 10C275 52 350 120 350 215V520"/><path class="i" d="M30 520V222C30 136 96 74 180 34C264 74 330 136 330 222V520"/></svg><img class="glogo" alt="" src="'+U+'media/logo.webp"><div class="gask"><h1></h1><p class="gp"></p><form autocomplete="off"><input name="c" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder=""><button type="submit"></button></form><p class="gerr" aria-live="polite"></p></div><div class="ghello" hidden><p class="gt"></p><button class="ggo" type="button"></button></div></div>';
 document.body.appendChild(g);var f=g.querySelector('form'),i=f.elements.c,er=g.querySelector('.gerr'),bt=f.querySelector('button'),go=g.querySelector('.ggo'),busy=0,lb=g.querySelector('.glang');
-function setL(l){L=l;var T=TT[l];g.lang=l;g.dir=l==='ar'?'rtl':'ltr';g.querySelector('h1').textContent=T.title;g.querySelector('.gp').textContent=T.prompt;bt.textContent=T.b;go.textContent=T.go;er.textContent='';
+function setL(l){L=l;var T=TT[l];g.lang=l;g.dir=l==='ar'?'rtl':'ltr';g.querySelector('h1').textContent=T.title;g.querySelector('.gp').textContent=T.prompt;i.placeholder=T.ph;bt.textContent=T.b;go.textContent=T.go;er.textContent='';
  var o=l==='ar'?'tr':'ar';lb.textContent=o==='tr'?'Türkçe':'العربية';lb.lang=o}
 lb.addEventListener('click',function(){setL(L==='ar'?'tr':'ar')});setL(L);
 i.value=pre;setTimeout(function(){(pre?bt:i).focus({preventScroll:true})},1800);
