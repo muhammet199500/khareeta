@@ -2281,7 +2281,7 @@ back();addEventListener('pageshow',function(e){if(e.persisted){d.classList.remov
 # تنبيه الميزة الجديدة: نافذة صغيرة تظهر لكل جهاز مرة واحدة بعد شاشة الترحيب، وزرّها يفتح الدرس الأول المسموع.
 # لإعلان ميزة أخرى لاحقًا: غيّر NEWS_KEY والنصوص والرابط.
 # فيديو «جديد الموقع»: نافذة تظهر مرة واحدة بعد شاشة الترحيب، يختار فيها الزائر لغة الفيديو قبل فتحه،
-# ثم تبقى أيقونة صغيرة عائمة يعود منها إليه، حتى NEWS_UNTIL ثم تختفي وحدها. الفيديوهان في docs/media/news/.
+# ولا أيقونة عائمة بعدها (طلب صاحب الموقع حذفها)؛ تتوقف النافذة وحدها بعد NEWS_UNTIL. الفيديوهان في docs/media/news/.
 NEWS_KEY = 'wt.news.video2'
 NEWS_PAGE = None
 NEWS_UNTIL = '2027-01-31T23:59:59+03:00'
@@ -2352,13 +2352,13 @@ def news_tag(lang, root):
             'fx.onclick=function(e){e.stopPropagation();try{localStorage.setItem(K+".x","1")}catch(x){}removeEventListener("resize",home);f.remove()}}'
             'function show(){css();try{localStorage.setItem(K,"1")}catch(e){}var n=document.createElement("div");n.id="news";n.innerHTML=' + repr(pick) + ';document.body.appendChild(n);'
             'requestAnimationFrame(function(){n.classList.add("on")});'
-            'function off(){var v=n.querySelector("video");if(v)v.pause();n.classList.remove("on");document.removeEventListener("keydown",esc);setTimeout(function(){n.remove();fab()},280)}'
+            'function off(){var v=n.querySelector("video");if(v)v.pause();n.classList.remove("on");document.removeEventListener("keydown",esc);setTimeout(function(){n.remove()},280)}'
             'function esc(e){if(e.key==="Escape")off()}document.addEventListener("keydown",esc);'
             'n.onclick=function(e){if(e.target===n)off()};n.querySelector(".x").onclick=off;n.querySelector(".lt").onclick=off;'
             'n.querySelectorAll(".lg button").forEach(function(b){b.onclick=function(){var l=b.getAttribute("data-l"),bx=n.querySelector(".nb");bx.classList.add("nv");bx.setAttribute("dir",l==="ar"?"rtl":"ltr");'
             'bx.innerHTML="<button type=\\"button\\" class=\\"x\\" aria-label=\\""+' + repr(T['close']) + '+"\\">×</button><video controls playsinline autoplay preload=\\"metadata\\" poster=\\""+M+l+".jpg\\" src=\\""+M+l+".mp4\\"></video>";'
             'bx.querySelector(".x").onclick=off;var v=bx.querySelector("video");var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){})}})}'
-            'function start(){if(seen)fab();else setTimeout(show,700)}'
+            'function start(){if(!seen)setTimeout(show,700)}'
             'function wait(){if(d.classList.contains("gated")){new MutationObserver(function(m,o){if(!d.classList.contains("gated")){o.disconnect();setTimeout(start,900)}})'
             '.observe(d,{attributes:true,attributeFilter:["class"]})}else start()}'
             'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wait);else wait()})();</script>')
