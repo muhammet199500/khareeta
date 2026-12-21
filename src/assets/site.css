@@ -2131,7 +2131,8 @@ html[lang=tr] body.hx .hxcov .fr .t { font-size: max(4.3cqw, 10.5px); line-heigh
 details.tread { margin: 2px 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 details.tread > summary { cursor: pointer; padding: 10px 14px; font-family: var(--uf); font-weight: 600; font-size: 15px; color: var(--primary); min-height: 44px; display: flex; align-items: center; }
 details.tread[open] > summary { border-bottom: 1px solid var(--line); }
-.treadx { padding: 6px 16px 14px; font-size: 17px; line-height: 2; text-align: right; }
+.treadx { padding: 6px 16px 14px; font-size: 17px; line-height: 2; text-align: start; }
+.treadx:lang(tr) { line-height: 1.75; }
 .treadx h4 { margin: 14px 0 6px; font-size: 19px; color: var(--rubric); }
 .treadx h5 { margin: 14px 0 4px; font-size: 18px; color: var(--primary); }
 .treadx h6 { margin: 12px 0 4px; font-size: 17px; }
