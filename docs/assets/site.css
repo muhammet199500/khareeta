@@ -399,10 +399,6 @@ html[lang=tr] :is(.prose, .qa-a, .qq) :is(.ar, .ayah) { display: inline-block; m
 .go:hover { text-decoration: underline; }
 .scard.soon h3 { color: var(--muted); }
 .noresult { color: var(--muted); font-family: var(--uf); }
-.covcredit { margin: 22px 0 0; font-family: var(--uf); font-size: 12px; line-height: 1.7; color: var(--muted); text-align: center; opacity: .85; }
-.covcredit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.covcredit .lic, .covcredit bdi { white-space: nowrap; }
-body.hx .covcredit { font-family: var(--hx-ui); color: var(--hx-mu); }
 .lrow[hidden], #latest[hidden] { display: none; }
 @media (max-width: 640px) and (not ((pointer: fine) and (min-width: 761px))) { .srch { margin-inline: auto; } .cont { grid-template-columns: auto minmax(0, 1fr); } .cont .btn { grid-column: 1 / -1; } .scard.soon .cover, .scard.prep .cover { min-height: 116px; } }
 

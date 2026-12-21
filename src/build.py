@@ -514,7 +514,7 @@ def series_of(lang, depth):
 
 def footer(lang, depth):
     s, u = S[lang], up(depth)
-    return f'''<footer><div class="wrap"><div class="f1"><img src="{u}media/logo-160.webp" alt="" width="160" height="148" loading="lazy"><span>{E(s['foot'])}</span></div><span class="flinks"><a href="{home_of(lang, depth)}">{E(LIB[lang]['title'])}</a><a href="{home_of(lang, depth)[:-len('index.html')]}privacy.html">{'سياسة الخصوصية' if lang == 'ar' else 'Gizlilik Politikası'}</a></span></div><div class="wrap app-cta" id="appCta" hidden><button class="btn line" id="installBtn" type="button" hidden>{E(s['install'])}</button><button class="btn line" id="iosBtn" type="button" hidden>{E(s['install'])}</button></div>{ios_dialog(lang)}</footer>
+    return f'''<footer><div class="wrap"><div class="f1"><img src="{u}media/logo-160.webp" alt="" width="160" height="148" loading="lazy"><span>{E(s['foot'])}</span></div><span class="flinks"><a href="{home_of(lang, depth)}">{E(LIB[lang]['title'])}</a><a href="{home_of(lang, depth)[:-len('index.html')]}privacy.html">{'سياسة الخصوصية' if lang == 'ar' else 'Gizlilik Politikası'}</a><a href="{home_of(lang, depth)[:-len('index.html')]}credits.html">{E(CREDITS[lang]['foot'])}</a></span></div><div class="wrap app-cta" id="appCta" hidden><button class="btn line" id="installBtn" type="button" hidden>{E(s['install'])}</button><button class="btn line" id="iosBtn" type="button" hidden>{E(s['install'])}</button></div>{ios_dialog(lang)}</footer>
 '''
 
 IOS_I = dict(
@@ -1080,24 +1080,48 @@ COVERS = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/home_cove
 COVKEY = {'la-ilaha': 'haqiqa', 'tawhid': 'kitab', 'fiqh-muyassar': 'fiqh', 'usul-thalatha': 'usul', 'kabair': 'kabair', 'riyad': 'riyad', 'wajeez': 'wajiz'}
 
 # صور الأفنية خلف القوس في الأغلفة من ويكيميديا كومنز، ورخصها (CC BY / CC BY-SA) توجب ذكر المصوّر
-COV_PHOTOS = [('Radosław Botev', 'Sultan_Hasan_Mosque-Madrasa_central_courtyard_2019_(3).jpg'),
-              ('R Prazeres', 'Ben_Youssef_Madrasa_DSCF5986.jpg'),
-              ('Ariel Gera', 'Attarine_-_courtyard_arch.jpg'),
-              ('Bjørn Christian Tørrissen', 'Bou_Inania_Madrasa_2011.jpg'),
-              ('Dosseman', 'Edirne_Selimiye_Mosque_Courtyard_Ablutions_fountain_in_2006_2410.jpg'),
-              ('Dosseman', 'Edirne_Selimiye_Mosque_Courtyard_View_to_SE_055.jpg'),
-              ('Lundeux', 'Medersa-Ben-Youssef-01.jpg')]
+COV_PHOTOS = [('Radosław Botev', 'Sultan_Hasan_Mosque-Madrasa_central_courtyard_2019_(3).jpg', 'cairo'),
+              ('R Prazeres', 'Ben_Youssef_Madrasa_DSCF5986.jpg', 'yusuf'),
+              ('Ariel Gera', 'Attarine_-_courtyard_arch.jpg', 'attarin'),
+              ('Bjørn Christian Tørrissen', 'Bou_Inania_Madrasa_2011.jpg', 'inania'),
+              ('Dosseman', 'Edirne_Selimiye_Mosque_Courtyard_Ablutions_fountain_in_2006_2410.jpg', 'selimiye'),
+              ('Dosseman', 'Edirne_Selimiye_Mosque_Courtyard_View_to_SE_055.jpg', 'selimiye'),
+              ('Lundeux', 'Medersa-Ben-Youssef-01.jpg', 'yusuf')]
+COV_PLACES = {
+  'ar': {'cairo': 'مدرسة السلطان حسن، القاهرة', 'yusuf': 'مدرسة ابن يوسف، مراكش', 'attarin': 'مدرسة العطارين، فاس',
+         'inania': 'المدرسة البوعنانية، فاس', 'selimiye': 'جامع السليمية، أدرنة'},
+  'tr': {'cairo': 'Sultan Hasan Medresesi, Kahire', 'yusuf': 'İbn Yusuf Medresesi, Marakeş', 'attarin': 'Attârîn Medresesi, Fas',
+         'inania': 'Bû İnâniyye Medresesi, Fas', 'selimiye': 'Selimiye Camii, Edirne'}}
 
-def cov_credit(lang):
-    """سطر ذكر المصوّرين تحت شبكة السلاسل في الرئيسية"""
-    seen, names = set(), []
-    for who, f in COV_PHOTOS:
-        if who in seen: continue
-        seen.add(who)
-        names.append(f'<a href="https://commons.wikimedia.org/wiki/File:{E(f)}" rel="noopener" target="_blank"><bdi>{E(who)}</bdi></a>')
-    if lang == 'ar':
-        return f'صور الأفنية في الأغلفة من ويكيميديا كومنز، تصوير: {"، ".join(names)} (رخص المشاع الإبداعي <bdi class="lic" dir="ltr">CC BY / CC BY-SA</bdi>).'
-    return f"Kapaklardaki avlu fotoğrafları Wikimedia Commons'tan. Fotoğraflar: {', '.join(names)} (Creative Commons <span class=\"lic\">CC BY / CC BY-SA</span> lisansları)."
+CREDITS = {
+  'ar': dict(title='حقوق الصور', sub='مصادر الصور المستعملة في المنصة',
+             h='صور الأفنية في أغلفة السلاسل',
+             p='الأفنية التي تُرى من خلف القوس في أغلفة السلاسل صور فوتوغرافية من ويكيميديا كومنز، منشورة برخص المشاع الإبداعي (CC BY / CC BY-SA)، وهذه أسماء مصوّريها:',
+             by='تصوير', see='الصورة ورخصتها', foot='حقوق الصور'),
+  'tr': dict(title='Görsel Hakları', sub='Platformda kullanılan görsellerin kaynakları',
+             h='Seri kapaklarındaki avlu fotoğrafları',
+             p="Seri kapaklarında kemerin ardından görünen avlular, Wikimedia Commons'tan alınmış ve Creative Commons (CC BY / CC BY-SA) lisanslarıyla yayımlanmış fotoğraflardır. Fotoğrafçıları:",
+             by='Fotoğraf', see='Fotoğraf ve lisansı', foot='Görsel hakları')}
+
+def page_credits(lang):
+    """صفحة حقوق الصور: أسماء مصوّري صور الأفنية في الأغلفة، كما تشترط رخصها (رابطها في آخر كل صفحة)"""
+    s, C = S[lang], CREDITS[lang]; depth = 0 if lang == 'ar' else 1; u = up(depth)
+    other = 'tr/credits.html' if lang == 'ar' else '../credits.html'
+    items = ''.join(f'<li>{E(COV_PLACES[lang][pl])} · {E(C["by"])}: <bdi>{E(who)}</bdi> · '
+                    f'<a href="https://commons.wikimedia.org/wiki/File:{E(f)}" rel="noopener" target="_blank">{E(C["see"])}</a></li>'
+                    for who, f, pl in COV_PHOTOS)
+    crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(C["title"])}</span>'
+    return hx_body(head(lang, f'{C["title"]} · {s["brand"]}', depth, C['sub']), ' hxtxt hxpg') + bar(lang, depth, other) + f'''<main id="main">
+<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<section class="hxth"><div class="wrap">
+  <h1>{E(C['title'])}</h1><p>{E(C['sub'])}</p>
+</div></section>
+<section class="hxtb"><div class="wrap"><article class="prose policy">
+  <h2>{E(C['h'])}</h2><p>{E(C['p'])}</p>
+  <ul>{items}</ul>
+</article></div></section>
+</main>
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 def hx_cover(slug, lang, u):
     """غلاف السلسلة بالتصميم الجديد: الصورة، وفوقها نصّها في مواضعه المعتمدة (الصورة بلا كتابة)"""
@@ -1201,7 +1225,6 @@ def page_library(lang):
   <ul class="cats" aria-label="{E(lb['seriesT'])}">{cats}</ul>
   <ul class="sgrid">{''.join(cards)}</ul>
   <p class="noresult" id="noResult" hidden>{E(lb['noResult'])}</p>
-  <p class="covcredit">{cov_credit(lang)}</p>
 </div></section>
 
 <section class="band tight" id="toolsBand"><div class="wrap">
@@ -2470,6 +2493,7 @@ def build():
     w('hadith.html', page_hadith('ar')); w('tr/hadith.html', page_hadith('tr'))
     w('_test.html', page_test())
     w('privacy.html', page_privacy('ar')); w('tr/privacy.html', page_privacy('tr'))
+    w('credits.html', page_credits('ar')); w('tr/credits.html', page_credits('tr'))
     w('cards.html', page_cards('ar')); w('tr/cards.html', page_cards('tr'))
     w('quiz-all.html', page_quiz_all('ar')); w('tr/quiz-all.html', page_quiz_all('tr'))
     shutil.copy(f'{ROOT}/tasks.json', f'{OUT}/tasks.json')
