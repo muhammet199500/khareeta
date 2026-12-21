@@ -2142,6 +2142,8 @@ body.hxread #newsFab, body.hxread .hxnav { display: none !important; }
 .rd-back { display: none; }
 html[lang=ar] body.hxread .prose { font-family: var(--hx-h); font-size: calc(20px * var(--fs, 1)); line-height: 2.05; }
 html[lang=ar] body.hxread .prose li { margin-bottom: .25em; }
+/* والنص التركي بخط كتب (EB Garamond، محمّل أصلاً لعناوين التركية)، أكبر قليلاً لأن حروفه الصغيرة أقصر */
+html[lang=tr] body.hxread .prose { font-family: 'EB Garamond', 'Noto Naskh Arabic', Georgia, serif; font-size: calc(20.5px * var(--fs, 1)); line-height: 1.7; }
 @media (max-width: 760px) {
   body.hxread .bar { display: none; }
   body.hx.hxread { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }

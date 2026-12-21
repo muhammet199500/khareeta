@@ -1701,8 +1701,9 @@ def page_slides(lang, L):
         t = re.sub(r'<aside>.*?</aside>', '', t, flags=re.S)
         t = t.replace('>تنبيه للمعلم<', '>تنبيه<').replace('>Öğretmene not<', '>Not<')
         secs.append(t)
-    hf = "'Markazi Text', Tahoma, serif" if lang == 'ar' else "'Source Serif 4', Georgia, serif"
-    bf = "'Noto Sans Arabic', Tahoma, sans-serif" if lang == 'ar' else "'IBM Plex Sans', Arial, sans-serif"
+    # خطوط الشرائح هي خطوط الموقع نفسها: Readex Pro للنص، وNoto Naskh Arabic / EB Garamond للعناوين
+    hf = "'Noto Naskh Arabic', 'Amiri', serif" if lang == 'ar' else "'EB Garamond', Georgia, serif"
+    bf = "'Readex Pro', Tahoma, sans-serif" if lang == 'ar' else "'Readex Pro', Arial, sans-serif"
     d = 'rtl' if lang == 'ar' else 'ltr'
     return f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{d}">
