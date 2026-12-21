@@ -2285,6 +2285,9 @@ back();addEventListener('pageshow',function(e){if(e.persisted){d.classList.remov
 # لإعلان ميزة أخرى لاحقًا: غيّر NEWS_KEY والنصوص والرابط.
 # فيديو «جديد الموقع»: نافذة تظهر مرة واحدة بعد شاشة الترحيب، يختار فيها الزائر لغة الفيديو قبل فتحه،
 # ولا أيقونة عائمة بعدها (طلب صاحب الموقع حذفها)؛ تتوقف النافذة وحدها بعد NEWS_UNTIL. الفيديوهان في docs/media/news/.
+# النافذتان (فيديو «شاهد جديد الموقع» وإعلان «غيّر لغة الأسئلة») محذوفتان بطلب صاحب الموقع (22-12-2026):
+# كانتا تطلعان فوق «تنبيه مهم» في صفحة الواجبات. لإرجاعهما: NEWS_ON = True.
+NEWS_ON = False
 NEWS_KEY = 'wt.news.video2'
 NEWS_PAGE = None
 NEWS_UNTIL = '2027-01-31T23:59:59+03:00'
@@ -2465,7 +2468,7 @@ def w(path, text):
         text = gate.strip_if_free(path, text)
         if '</body>' in text and 'id="langSwap"' not in text:
             text = text.replace('</body>', LANG_SWAP + '\n</body>', 1)
-        if '</body>' in text and 'site.css' in text and 'id="newsPop"' not in text and path != '404.html':
+        if NEWS_ON and '</body>' in text and 'site.css' in text and 'id="newsPop"' not in text and path != '404.html':
             lang = 'tr' if path.startswith('tr/') else 'ar'
             seen = bool(NEWS_PAGE) and path in (NEWS_PAGE, 'tr/' + NEWS_PAGE)
             text = text.replace('</body>', (NEWS_SEEN if seen else news_tag(lang, '../' * path.count('/')) + '\n' + feat_tag(lang, '../' * path.count('/')).replace('id="newsPop"', 'id="featPop"', 1)) + '\n</body>', 1)
