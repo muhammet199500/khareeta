@@ -12,7 +12,7 @@
    - hadith encyclopedia data (large, versioned file names) is kept across publishes and downloaded only when the
      encyclopedia is opened.
    Videos are never saved (too large). */
-const VERSION = '936a81e2785d';
+const VERSION = '436758e4bdd1';
 const REV = {
 "assets/arch.svg": "b4ecf97255",
 "assets/deck-ar.css": "b4d10d4cb9",
@@ -56,13 +56,13 @@ const REV = {
 "assets/hadith-engine.js": "4304923ba5",
 "assets/hadith-worker.js": "eb31d371d1",
 "assets/hadith.js": "ca8f23fdf7",
-"assets/home/cov-fiqh.jpg": "bef9118dcc",
-"assets/home/cov-haqiqa.jpg": "ad59a1eeb4",
-"assets/home/cov-kabair.jpg": "418829f938",
-"assets/home/cov-kitab.jpg": "1c9d0f829d",
-"assets/home/cov-riyad.jpg": "28296940a0",
-"assets/home/cov-usul.jpg": "fdf1df38a4",
-"assets/home/cov-wajiz.jpg": "d1eb6e0f6d",
+"assets/home/cov-fiqh.jpg": "fecc2a702b",
+"assets/home/cov-haqiqa.jpg": "2a88923025",
+"assets/home/cov-kabair.jpg": "4e0cfa693f",
+"assets/home/cov-kitab.jpg": "2eaec8fff8",
+"assets/home/cov-riyad.jpg": "4688655010",
+"assets/home/cov-usul.jpg": "1ff759c1ad",
+"assets/home/cov-wajiz.jpg": "ea7e3cfd4f",
 "assets/home/hero.jpg": "8ca6c69bd5",
 "assets/home/task.jpg": "8e03472d15",
 "assets/lessons/c-1.jpg": "2bcc9dbd64",
@@ -75,7 +75,7 @@ const REV = {
 "assets/lessons/c-107.jpg": "1b58edc70d",
 "assets/lessons/c-2.jpg": "9c2af98bb5",
 "assets/lessons/c-3.jpg": "3ca0545d6d",
-"assets/site.css": "f052572e27",
+"assets/site.css": "53e60637c6",
 "assets/site.js": "d26dc68109",
 "assets/slides.css": "bdec2bb192",
 "assets/slides.js": "3a98888300",
@@ -133,7 +133,7 @@ const REV = {
 "f7/text.html": "183c8d4133",
 "fiqh-muyassar.html": "3d5afcb0d0",
 "hadith.html": "696931de99",
-"index.html": "6ab0d4aecf",
+"index.html": "8c6b158a79",
 "l1/index.html": "c21d1a7dee",
 "l1/qa.html": "404ff14446",
 "l1/quiz.html": "fb07119392",
@@ -222,7 +222,7 @@ const REV = {
 "tr/f7/text.html": "3c5a22e4d2",
 "tr/fiqh-muyassar.html": "52c6b23a81",
 "tr/hadith.html": "eabe2b703c",
-"tr/index.html": "47bad95a33",
+"tr/index.html": "0d989d248e",
 "tr/l1/index.html": "05f1b71fe7",
 "tr/l1/qa.html": "7929a616ad",
 "tr/l1/quiz.html": "44ed051152",

@@ -1079,6 +1079,26 @@ SEARCH_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 COVERS = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/home_covers.json', encoding='utf-8'))
 COVKEY = {'la-ilaha': 'haqiqa', 'tawhid': 'kitab', 'fiqh-muyassar': 'fiqh', 'usul-thalatha': 'usul', 'kabair': 'kabair', 'riyad': 'riyad', 'wajeez': 'wajiz'}
 
+# صور الأفنية خلف القوس في الأغلفة من ويكيميديا كومنز، ورخصها (CC BY / CC BY-SA) توجب ذكر المصوّر
+COV_PHOTOS = [('Radosław Botev', 'Sultan_Hasan_Mosque-Madrasa_central_courtyard_2019_(3).jpg'),
+              ('R Prazeres', 'Ben_Youssef_Madrasa_DSCF5986.jpg'),
+              ('Ariel Gera', 'Attarine_-_courtyard_arch.jpg'),
+              ('Bjørn Christian Tørrissen', 'Bou_Inania_Madrasa_2011.jpg'),
+              ('Dosseman', 'Edirne_Selimiye_Mosque_Courtyard_Ablutions_fountain_in_2006_2410.jpg'),
+              ('Dosseman', 'Edirne_Selimiye_Mosque_Courtyard_View_to_SE_055.jpg'),
+              ('Lundeux', 'Medersa-Ben-Youssef-01.jpg')]
+
+def cov_credit(lang):
+    """سطر ذكر المصوّرين تحت شبكة السلاسل في الرئيسية"""
+    seen, names = set(), []
+    for who, f in COV_PHOTOS:
+        if who in seen: continue
+        seen.add(who)
+        names.append(f'<a href="https://commons.wikimedia.org/wiki/File:{E(f)}" rel="noopener" target="_blank"><bdi>{E(who)}</bdi></a>')
+    if lang == 'ar':
+        return f'صور الأفنية في الأغلفة من ويكيميديا كومنز، تصوير: {"، ".join(names)} (رخص المشاع الإبداعي <bdi class="lic" dir="ltr">CC BY / CC BY-SA</bdi>).'
+    return f"Kapaklardaki avlu fotoğrafları Wikimedia Commons'tan. Fotoğraflar: {', '.join(names)} (Creative Commons <span class=\"lic\">CC BY / CC BY-SA</span> lisansları)."
+
 def hx_cover(slug, lang, u):
     """غلاف السلسلة بالتصميم الجديد: الصورة، وفوقها نصّها في مواضعه المعتمدة (الصورة بلا كتابة)"""
     k = COVKEY.get(slug)
@@ -1180,6 +1200,7 @@ def page_library(lang):
   <ul class="cats" aria-label="{E(lb['seriesT'])}">{cats}</ul>
   <ul class="sgrid">{''.join(cards)}</ul>
   <p class="noresult" id="noResult" hidden>{E(lb['noResult'])}</p>
+  <p class="covcredit">{cov_credit(lang)}</p>
 </div></section>
 
 <section class="band tight" id="toolsBand"><div class="wrap">
