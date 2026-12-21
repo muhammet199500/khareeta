@@ -1,5 +1,5 @@
 /* ===== الهوية الجديدة للخريطة التفاعلية: ألوان الموقع وخطوطه وحوافّه المدوّرة (فوق أنماط الخريطة الأصلية) ===== */
-:root { --hxu: 'Readex Pro', 'Noto Sans Arabic', system-ui, sans-serif; --hxh: 'Noto Naskh Arabic', 'Amiri', serif; --qxf: var(--hxu);
+:root { --hxu: 'Readex Pro', 'Segoe UI', Tahoma, system-ui, sans-serif; --hxh: 'Noto Naskh Arabic', 'Amiri', serif; --qxf: var(--hxu);
   --parch: #F4F1E8; --card: #FBFAF5; --line: #E2DCCC; --cline: #DDD5C2; --parch2: #F0EBDC; --muted: #5E6863; --ink: #1F2A26; --body: #1F2A26;
   --gold: #1F5A45; --band: #1F5A45; --d3bg: #F0EBDC; --d3ink: #1F2A26; --d3line: #DDD5C2; --panel: rgba(251,250,245,.95);
   --stageA: #F4F1E8; --stageB: 244,241,232; --stageC: 236,231,216; --stageD: #EEE9DB;

@@ -733,9 +733,9 @@
   async function sheetImage(week, name) {
     await document.fonts.ready;
     const W = 1080, M = 64, inner = W - 2 * M, R = AR;
-    const HF = AR ? '"Markazi Text", "Noto Sans Arabic", serif' : '"Source Serif 4", Georgia, serif';
-    const BF = AR ? '"Amiri", "Noto Sans Arabic", serif' : '"IBM Plex Sans", Arial, sans-serif';
-    const UF = AR ? '"Noto Sans Arabic", Tahoma, sans-serif' : '"IBM Plex Sans", Arial, sans-serif';
+    const HF = AR ? '"Noto Naskh Arabic", "Amiri", serif' : '"EB Garamond", Georgia, serif';
+    const BF = AR ? '"Amiri", "Noto Naskh Arabic", serif' : '"Readex Pro", Arial, sans-serif';
+    const UF = AR ? '"Readex Pro", Tahoma, sans-serif' : '"Readex Pro", Arial, sans-serif';
     const logo = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = ROOT + 'media/logo.webp'; });
     const days = week.days.slice().sort((a, b) => a.date < b.date ? -1 : 1), dn = ls.get(DKEY, {});
     const fin = week.final, fk = fin ? log.get('final:' + fin.date) : {};

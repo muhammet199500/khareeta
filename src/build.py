@@ -409,8 +409,8 @@ I = {
 }
 
 # ------------------------------------------------------------------ helpers
-PRELOAD = {'ar': ['noto-sans-arabic-arabic-wght-normal.woff2', 'markazi-text-arabic-wght-normal.woff2'],
-           'tr': ['ibm-plex-sans-arabic-latin-400-normal.woff2', 'source-serif-4-latin-wght-normal.woff2']}
+PRELOAD = {'ar': ['readex-pro-arabic-wght-normal.woff2', 'noto-naskh-arabic-arabic-wght-normal.woff2'],
+           'tr': ['readex-pro-latin-wght-normal.woff2', 'readex-pro-latin-ext-wght-normal.woff2']}
 def preload(lang, u):
     return '\n'.join(f'<link rel="preload" href="{u}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in PRELOAD[lang])
 
@@ -995,7 +995,7 @@ def page_test():
     not saved offline, noindex); the secret word lives in Cloudflare as TEST_SECRET. Arabic only on purpose."""
     return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>تجربة الإشعار</title>
-<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5F4EF;color:#4A5257;font-family:'Noto Sans Arabic',Tahoma,sans-serif}}
+<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5F4EF;color:#4A5257;font-family:'Readex Pro',Tahoma,sans-serif}}
 main{{width:100%;max-width:420px;padding:28px 22px;box-sizing:border-box}}h1{{color:#14181A;font-size:24px;margin:0 0 6px}}p{{line-height:1.8;margin:0 0 14px}}
 input{{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border-radius:3px;border:1px solid #CFCCC2;background:#FFFFFF;color:#14181A;margin-bottom:14px}}
 button{{font:inherit;font-size:17px;font-weight:600;background:#1E4A37;color:#FFFFFF;border:0;border-radius:3px;padding:12px 28px;cursor:pointer;width:100%}}button:disabled{{opacity:.5}}
@@ -1852,7 +1852,7 @@ def page_map(lang):
     t = re.sub(r'(<div id="top"><div class="tl">.*?<a class="lang"[^>]*>[^<]*</a>)', lambda m: m.group(1) + f'<a id="hifzT" class="hifz" hidden download>{hzT}</a>', t, count=1, flags=re.S)
     assert 'id="hifzI"' in t and 'id="hifzT"' in t
     t = t.replace('</head>', '<style>.ov .acts a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:inherit;font-weight:700;font-size:17px;text-decoration:none}#top a.hifz{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:3px;background:var(--surface);color:var(--primary);border:1px solid var(--primary);font-family:system-ui,sans-serif;font-size:15px;font-weight:700;text-decoration:none;pointer-events:auto;white-space:nowrap}.ov .acts a.hifz[hidden],#top a.hifz[hidden],#moreMenu a[hidden]{display:none}@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))){#top a.hifz{display:none}}</style>\n</head>', 1)
-    t = t.replace('a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:inherit', 'a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:' + ("'Markazi Text',serif" if lang == 'ar' else "'Source Serif 4',Georgia,serif"), 1)
+    t = t.replace('a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:inherit', 'a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:' + ("'Noto Naskh Arabic',serif" if lang == 'ar' else "'EB Garamond',Georgia,serif"), 1)
     t = t.replace('</body>', '<script>(()=>{const H=' + json.dumps(hz) + ';const A=window.LESSONS||[window.LESSON];const m=/^#l(\\d+)/.exec(location.hash);const n=m?+m[1]:(A[0]&&A[0].n)||1;const f=H[n];if(!f)return;["hifzI","hifzT","hifzM"].forEach(i=>{const a=document.getElementById(i);if(a){a.href=f;a.hidden=false;}});})();</script>\n</body>', 1)
     s_ = S[lang]
     mb = f'<button class="mapdone" type="button" data-off="{E(s_["doneOff"])}" data-on="{E(s_["doneOn"])}" data-x="{E(s_["doneWhat"]["map"])}" title="{E(s_["doneUndo"])}"></button>'
@@ -2299,10 +2299,10 @@ NEWS_CSS = ('#news{position:fixed;inset:0;z-index:9000;display:flex;align-items:
             '#news .pi svg{width:34px;height:34px;margin-inline-start:4px}'
             '#news .nt{margin:0 0 4px;font-size:22px;font-weight:700;line-height:1.5}#news .ns{margin:0 0 16px;color:var(--muted,#646C71);font-size:16px}'
             '#news .ab{margin:16px 0 0;padding:12px;border-radius:3px;background:var(--parch2,#EFEDE6);border:1px solid var(--primary,#1E4A37);'
-            'font-family:\'Noto Sans Arabic\',sans-serif;direction:rtl;color:var(--primary,#1E4A37);font-weight:600;font-size:17px;line-height:1.6}'
+            'font-family:\'Readex Pro\',sans-serif;direction:rtl;color:var(--primary,#1E4A37);font-weight:600;font-size:17px;line-height:1.6}'
             '#news .lg{display:flex;gap:10px}#news .lg button{flex:1;min-height:56px;border-radius:3px;font:700 18px var(--uf,sans-serif);cursor:pointer;'
             'border:1px solid var(--line2,#CFCCC2);background:transparent;color:var(--ink,#14181A)}#news .lg button.me{background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);border-color:var(--primary,#1E4A37)}'
-            '#news .lg button[lang=ar]{font-family:\'Noto Sans Arabic\',sans-serif}#news .lg button[lang=tr]{font-family:\'IBM Plex Sans\',sans-serif}'
+            '#news .lg button[lang=ar]{font-family:\'Readex Pro\',sans-serif}#news .lg button[lang=tr]{font-family:\'Readex Pro\',sans-serif}'
             '#news .lt{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted,#646C71);font:600 15px var(--uf,sans-serif);text-decoration:underline;cursor:pointer;min-height:40px}'
             '#news .nv{padding:10px}#news video{display:block;width:100%;max-height:calc(96vh - 90px);aspect-ratio:9/16;object-fit:contain;background:#0F1312;border-radius:4px}'
             '#news .x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,24,26,.06);color:var(--ink,#14181A);font:700 22px/1 sans-serif;cursor:pointer;z-index:2}'
@@ -2378,7 +2378,7 @@ FEAT_TXT = {
                go='Hemen dene', later='Sonra', close='Kapat', href='tr/l1/quiz.html'),
 }
 FEAT_ICON = ('<svg viewBox="0 0 48 48" aria-hidden="true"><text x="13" y="27" text-anchor="middle" font-size="19" font-family="Amiri,serif" fill="currentColor">ع</text>'
-             '<text x="35" y="33" text-anchor="middle" font-size="16" font-weight="700" font-family="\'IBM Plex Sans\',sans-serif" fill="currentColor">Tr</text>'
+             '<text x="35" y="33" text-anchor="middle" font-size="16" font-weight="700" font-family="\'Readex Pro\',sans-serif" fill="currentColor">Tr</text>'
              '<path d="M20 15h10l-3-3M28 37H18l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 FEAT_CSS = NEWS_CSS + '#news .pi.fe svg{width:46px;height:46px;margin:0}#news .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:3px;background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);font:700 18px var(--uf,sans-serif);text-decoration:none}#news .ns.fs{line-height:1.7;margin-bottom:18px}'
 

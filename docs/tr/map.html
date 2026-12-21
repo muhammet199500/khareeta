@@ -143,8 +143,8 @@ if (up || lateral) { e.preventDefault(); ngo(); N.R(u.href); location.replace(u.
      (not on data-saver or a 2G connection) */
   setTimeout(() => { const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
     navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ type: 'warm', lang: 'tr' })).catch(() => {}); }, 6000); });</script>
-<link rel="preload" href="../assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/readex-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/readex-pro-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
 <script>try{var t=localStorage.getItem('wt.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
@@ -154,13 +154,13 @@ if (up || lateral) { e.preventDefault(); ngo(); N.R(u.href); location.replace(u.
    Kimlik: «Çağdaş İlim Platformu» — eylem için yeşil, konum için koyu kırmızı, altın yalnız logoda
    Başlıklar Source Serif 4, metin IBM Plex Sans, âyetler Amiri
    LAYOUT: full-bleed map, thin top bar, card on the left (bottom sheet on phones), controls along the bottom */
-:root { --qxf: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; color-scheme: light; --ink: #14181A; --parch: #F5F4EF; --card: #FFFFFF; --gold: #1E4A37; --goldl: #1E4A37; --body: #14181A; --line: #E2E0D8; --muted: #646C71;
+:root { --qxf: 'Readex Pro', 'Segoe UI', Arial, sans-serif; color-scheme: light; --ink: #14181A; --parch: #F5F4EF; --card: #FFFFFF; --gold: #1E4A37; --goldl: #1E4A37; --body: #14181A; --line: #E2E0D8; --muted: #646C71;
   --band: #1E4A37; --onband: #FFFFFF; --ongold: #FFFFFF; --parch2: #EFEDE6; --cline: #CFCCC2;
   --rubric: #A8402A; --rubric-soft: #F6E7E2;
   --panel: rgba(255,255,255,.95); --d3bg: #EFEDE6; --d3ink: #14181A; --d3line: #CFCCC2;
   --stageA: #F5F4EF; --stageB: 245,244,239; --stageC: 239,237,230; --stageD: #EFEDE6; }
 * { box-sizing: border-box; min-width: 0; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: var(--parch); color: var(--ink); font: 17px/1.6 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--parch); color: var(--ink); font: 17px/1.6 'Readex Pro', 'Segoe UI', Arial, sans-serif; }
 button { font: inherit; cursor: pointer; }
 button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 
@@ -184,12 +184,12 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 .node .more { display: inline-block; margin-inline-start: 10px; font-size: .7em; color: var(--goldl); vertical-align: middle; }
 .node.d2 .more, .node.d3 .more { color: var(--gold); }
 .node.open .more { opacity: .35; }
-.d0 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 56px; color: var(--onband); background: var(--band);
+.d0 { font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: 56px; color: var(--onband); background: var(--band);
   border: 5px solid var(--goldl); border-radius: 10px; padding: 30px 54px; line-height: 1.35; box-shadow: 0 18px 50px rgba(20,24,26,.28); }
-.d1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 42px; color: var(--onband); background: var(--band);
+.d1 { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; font-size: 42px; color: var(--onband); background: var(--band);
   border-radius: 10px; padding: 20px 38px; max-width: 440px; box-shadow: 0 10px 28px rgba(20,24,26,.22); }
 .d1 .n { color: var(--goldl); }
-.d2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 34px; background: var(--card);
+.d2 { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; font-size: 34px; background: var(--card);
   border: 3px solid var(--gold); border-radius: 10px; padding: 14px 28px; max-width: 500px; box-shadow: 0 6px 16px rgba(20,24,26,.10); }
 .d3 { font-weight: 600; font-size: 27px; color: var(--d3ink); background: var(--d3bg); border: 2px solid var(--d3line); border-radius: 10px; padding: 10px 24px; max-width: 480px; }
 .node.v { font-family: 'Amiri', serif; font-weight: 400; font-size: 32px; }
@@ -200,11 +200,11 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 /* top bar */
 #top { position: fixed; top: 0; left: 0; right: 0; height: calc(60px + env(safe-area-inset-top)); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;
   gap: 12px; padding: env(safe-area-inset-top) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); pointer-events: none; }
-#brand { font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; color: var(--muted); }
+#brand { font-family: 'EB Garamond', Georgia, serif; font-size: 18px; color: var(--muted); }
 #brand { display: flex; align-items: center; gap: 10px; }
 #brand img { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(20,24,26,.25)); }
 .ov .logo { width: clamp(96px, 11vw, 150px); height: auto; align-self: flex-start; filter: drop-shadow(0 6px 18px rgba(0,0,0,.35)); }
-#crumb { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 17px; color: var(--ink); background: var(--panel);
+#crumb { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; font-size: 17px; color: var(--ink); background: var(--panel);
   border: 2px solid var(--gold); border-radius: 3px; padding: 4px 18px; white-space: nowrap; }
 #crumb:empty { display: none; }
 
@@ -217,13 +217,13 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 #card .x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent;
   color: var(--muted); font-size: 26px; line-height: 1; }
 #card .x:hover { background: var(--parch2); }
-.ctag { font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; color: var(--gold); margin: 0 48px 6px 0; }
-.ctitle { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.35; margin: 0 0 8px; }
+.ctag { font-family: 'EB Garamond', Georgia, serif; font-size: 16px; color: var(--gold); margin: 0 48px 6px 0; }
+.ctitle { font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.35; margin: 0 0 8px; }
 .cbig { direction: rtl; font-family: 'Amiri', serif; font-weight: 700; font-size: 84px; line-height: 1.6; color: var(--gold); margin: 0; }
 .car { font-family: 'Amiri', serif; font-size: clamp(22px, 2vw, 28px); line-height: 1.9; margin: 4px 0; direction: rtl; text-align: right; }
-.cmeal { font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.55; color: var(--ink); margin: 6px 0; padding-left: 14px; border-left: 3px solid var(--goldl); }
-.cquote { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(21px, 1.9vw, 27px); line-height: 1.5; color: var(--ink); margin: 4px 0; }
-.cref { font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; color: var(--gold); margin: 0; }
+.cmeal { font-family: 'EB Garamond', Georgia, serif; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.55; color: var(--ink); margin: 6px 0; padding-left: 14px; border-left: 3px solid var(--goldl); }
+.cquote { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; font-size: clamp(21px, 1.9vw, 27px); line-height: 1.5; color: var(--ink); margin: 4px 0; }
+.cref { font-family: 'EB Garamond', Georgia, serif; font-size: 15px; color: var(--gold); margin: 0; }
 .cbody { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.8; color: var(--body); margin: 0; }
 .sep { height: 2px; background: var(--line); margin: 14px 0; }
 
@@ -233,11 +233,11 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 #bar { --goldl: #FFFFFF; --ongold: #1E4A37; }
 :root[data-theme=dark] #bar { background: rgba(27,43,36,.97); --goldl: #7FAF94; --ongold: #0F1312; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) #bar { background: rgba(27,43,36,.97); --goldl: #7FAF94; --ongold: #0F1312; } }
-#bar button { min-height: 44px; border: 0; border-radius: 3px; background: transparent; color: var(--onband); padding: 0 16px; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; white-space: nowrap; }
+#bar button { min-height: 44px; border: 0; border-radius: 3px; background: transparent; color: var(--onband); padding: 0 16px; font-family: 'EB Garamond', Georgia, serif; font-size: 16px; white-space: nowrap; }
 #bar button:hover { background: rgba(255,255,255,.1); }
 #bar #next { background: var(--goldl); color: var(--ongold); font-weight: 700; padding: 0 22px; }
 #bar #next:hover { opacity: .88; }
-#count { color: var(--onband); font-size: 14px; font-family: 'Source Serif 4', Georgia, serif; padding: 0 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#count { color: var(--onband); font-size: 14px; font-family: 'EB Garamond', Georgia, serif; padding: 0 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #tools { position: fixed; bottom: 16px; left: 16px; display: flex; flex-direction: column; gap: 6px; }
 #tools button { width: 44px; height: 44px; border: 2px solid var(--line); border-radius: 3px; background: var(--panel); color: var(--ink); font-size: 20px; line-height: 1; }
 #tools button:hover { border-color: var(--gold); }
@@ -254,18 +254,18 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 .ov .box { margin: auto 0; max-width: 1100px; width: 100%; display: flex; flex-direction: column; gap: 18px; }
 #intro, #close { background: var(--band); color: var(--onband); }
 #jamia { background: var(--goldl); color: var(--ongold); }
-.ov .eb { font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; color: var(--goldl); margin: 0; }
+.ov .eb { font-family: 'EB Garamond', Georgia, serif; font-size: 18px; color: var(--goldl); margin: 0; }
 #jamia .eb { color: var(--ongold); font-weight: 600; }
-.ov h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(38px, 6vw, 84px); line-height: 1.1; margin: 0; }
+.ov h1 { font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: clamp(38px, 6vw, 84px); line-height: 1.1; margin: 0; }
 .ov .gl { width: 140px; height: 4px; background: var(--goldl); }
 .ov .lead { font-size: clamp(17px, 1.6vw, 22px); color: var(--onband); margin: 0; max-width: 760px; }
-.ov .big { font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(22px, 2.6vw, 38px); line-height: 1.5; margin: 0; }
+.ov .big { font-family: 'EB Garamond', Georgia, serif; font-size: clamp(22px, 2.6vw, 38px); line-height: 1.5; margin: 0; }
 .ov .help { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
 .ov .help li { background: rgba(255,255,255,.06); border-radius: 3px; padding: 10px 14px; font-size: 15px; color: var(--onband); }
-.ov .help b { color: var(--onband); font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; }
+.ov .help b { color: var(--onband); font-family: 'EB Garamond', Georgia, serif; font-weight: 600; }
 .ov .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 .ov .acts button { min-height: 48px; border-radius: 3px; padding: 0 28px; border: 2px solid var(--goldl); background: var(--goldl); color: var(--ongold);
-  font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 18px; }
+  font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: 18px; }
 .ov .acts button.ghost { background: transparent; color: var(--onband); }
 #jamia .acts button { background: var(--band); color: var(--onband); border-color: var(--band); }
 #jamia .acts button.ghost { background: transparent; color: var(--ongold); }
@@ -276,7 +276,7 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 .qx span:first-child { color: var(--goldl); font-size: 18px; }
 [hidden] { display: none !important; }
 .qprog { font-size: 15px; color: var(--goldl); margin: 0; }
-.qtext { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.45; margin: 6px 0 16px; }
+.qtext { font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.45; margin: 6px 0 16px; }
 .qopts { display: grid; gap: 10px; }
 .qopt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; min-height: 56px; padding: 12px 16px; border-radius: 3px;
   border: 2px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: var(--onband); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; }
@@ -289,7 +289,7 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 .qfb p { margin: 0 0 6px; color: var(--onband); font-size: clamp(15px, 1.3vw, 18px); }
 .qfb .ok { color: #8FE0B5; font-weight: 700; }
 .qfb .no { color: #F2A893; font-weight: 700; }
-.qscore { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(26px, 3vw, 42px); margin: 0; }
+.qscore { font-family: 'EB Garamond', Georgia, serif; font-weight: 700; font-size: clamp(26px, 3vw, 42px); margin: 0; }
 
 @media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) {
   #brand span { display: none; }
@@ -351,9 +351,9 @@ html[lang=ar] body { word-spacing: .14em; }
   #brand img { width: 40px; height: 40px; }
 }
 </style>
-<style>.ov .acts a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:17px;text-decoration:none}#top a.hifz{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:3px;background:var(--surface);color:var(--primary);border:1px solid var(--primary);font-family:system-ui,sans-serif;font-size:15px;font-weight:700;text-decoration:none;pointer-events:auto;white-space:nowrap}.ov .acts a.hifz[hidden],#top a.hifz[hidden],#moreMenu a[hidden]{display:none}@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))){#top a.hifz{display:none}}</style>
+<style>.ov .acts a.hifz{display:inline-flex;align-items:center;min-height:48px;border-radius:3px;padding:0 24px;border:1px solid var(--goldl);color:var(--onband);font-family:'EB Garamond',Georgia,serif;font-weight:700;font-size:17px;text-decoration:none}#top a.hifz{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:3px;background:var(--surface);color:var(--primary);border:1px solid var(--primary);font-family:system-ui,sans-serif;font-size:15px;font-weight:700;text-decoration:none;pointer-events:auto;white-space:nowrap}.ov .acts a.hifz[hidden],#top a.hifz[hidden],#moreMenu a[hidden]{display:none}@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))){#top a.hifz{display:none}}</style>
 <style>/* ===== الهوية الجديدة للخريطة التفاعلية: ألوان الموقع وخطوطه وحوافّه المدوّرة (فوق أنماط الخريطة الأصلية) ===== */
-:root { --hxu: 'Readex Pro', 'Noto Sans Arabic', system-ui, sans-serif; --hxh: 'Noto Naskh Arabic', 'Amiri', serif; --qxf: var(--hxu);
+:root { --hxu: 'Readex Pro', 'Segoe UI', Tahoma, system-ui, sans-serif; --hxh: 'Noto Naskh Arabic', 'Amiri', serif; --qxf: var(--hxu);
   --parch: #F4F1E8; --card: #FBFAF5; --line: #E2DCCC; --cline: #DDD5C2; --parch2: #F0EBDC; --muted: #5E6863; --ink: #1F2A26; --body: #1F2A26;
   --gold: #1F5A45; --band: #1F5A45; --d3bg: #F0EBDC; --d3ink: #1F2A26; --d3line: #DDD5C2; --panel: rgba(251,250,245,.95);
   --stageA: #F4F1E8; --stageB: 244,241,232; --stageC: 236,231,216; --stageD: #EEE9DB;
