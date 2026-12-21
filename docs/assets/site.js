@@ -613,6 +613,12 @@
     if (d.segment) li.append(el('p', 'tseg', L(d.segment)));
     if (d.amal || d.ilm || d.tatbiq) dayParts(d, week).forEach(([lab, v]) => {
       const q = el('p', 'tpart'); q.append(el('b', 'tplab', lab)); q.append(document.createTextNode(v)); li.append(q);
+      /* the day's lesson text, folded under the knowledge task (d.read.ar = trusted HTML written in tasks.json) */
+      if (d.read && d.ilm && L(d.ilm) === v) {
+        const r = el('details', 'tread'), sm = el('summary', '', WL(week, 'readT'));
+        const box = el('div', 'treadx'); box.lang = 'ar'; box.dir = 'rtl'; box.innerHTML = d.read.ar;
+        r.append(sm, box); li.append(r);
+      }
     });
     else li.append(el('p', 'ttext', L(d)));
     if (d.href) li.append(link(d.href, T('open')));

@@ -2130,3 +2130,14 @@ body.hx .hxcov .fr .t { color: #fff; font-weight: 600; text-shadow: 0 1px 3px rg
 body.hx .hxcov .fr .t > span { display: block; white-space: nowrap; }
 body.hx .hxcov .fr .s { color: #E7D7B4; font-weight: 500; font-size: max(2.8cqw, 9.5px); line-height: 1.3; text-wrap: balance; }
 html[lang=tr] body.hx .hxcov .fr .t { font-size: max(4.3cqw, 10.5px); line-height: 1.18; }
+
+/* lesson text folded under a day's knowledge task */
+details.tread { margin: 2px 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+details.tread > summary { cursor: pointer; padding: 10px 14px; font-family: var(--uf); font-weight: 600; font-size: 15px; color: var(--primary); min-height: 44px; display: flex; align-items: center; }
+details.tread[open] > summary { border-bottom: 1px solid var(--line); }
+.treadx { padding: 6px 16px 14px; font-size: 17px; line-height: 2; text-align: right; }
+.treadx h4 { margin: 14px 0 6px; font-size: 19px; color: var(--rubric); }
+.treadx h5 { margin: 14px 0 4px; font-size: 18px; color: var(--primary); }
+.treadx h6 { margin: 12px 0 4px; font-size: 17px; }
+.treadx p { margin: 0 0 10px; }
+.treadx ul { margin: 0 0 10px; padding-inline-start: 20px; }
