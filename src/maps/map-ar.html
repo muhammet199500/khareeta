@@ -14,8 +14,8 @@
    الهوية: «المنصة العلمية المعاصرة» — أخضر للفعل، وأحمر قانٍ للموضع، والذهبي للشعار وحده
    العناوين Noto Naskh Arabic، والمتن Readex Pro، والآيات Amiri
    LAYOUT: full-bleed map, thin top bar, card on the left (bottom sheet on phones), controls along the bottom */
-:root { --qxf: 'Readex Pro', Tahoma, sans-serif; color-scheme: light; --ink: #14181A; --parch: #F5F4EF; --card: #FFFFFF; --gold: #0F2E2A; --goldl: #0F2E2A; --body: #14181A; --line: #E2E0D8; --muted: #646C71;
-  --band: #0F2E2A; --onband: #FFFFFF; --ongold: #FFFFFF; --parch2: #EFEDE6; --cline: #CFCCC2;
+:root { --qxf: 'Readex Pro', Tahoma, sans-serif; color-scheme: light; --ink: #14181A; --parch: #F5F4EF; --card: #FFFFFF; --gold: #174538; --goldl: #174538; --body: #14181A; --line: #E2E0D8; --muted: #646C71;
+  --band: #174538; --onband: #FFFFFF; --ongold: #FFFFFF; --parch2: #EFEDE6; --cline: #CFCCC2;
   --rubric: #A8402A; --rubric-soft: #F6E7E2;
   --panel: rgba(255,255,255,.95); --d3bg: #EFEDE6; --d3ink: #14181A; --d3line: #CFCCC2;
   --stageA: #F5F4EF; --stageB: 245,244,239; --stageC: 239,237,230; --stageD: #EFEDE6; }
@@ -40,7 +40,7 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
   transition: opacity .25s, transform .25s, box-shadow .3s; user-select: none; }
 .node.on { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; transition-delay: .3s, .3s, 0s; }
 .node.on.dim { opacity: .25; }
-.node.foc { box-shadow: 0 0 0 6px rgba(15,46,42,.9), 0 14px 40px rgba(20,24,26,.25); }
+.node.foc { box-shadow: 0 0 0 6px rgba(23,69,56,.9), 0 14px 40px rgba(20,24,26,.25); }
 .node .more { display: inline-block; margin-inline-start: 10px; font-size: .7em; color: var(--goldl); vertical-align: middle; }
 .node.d2 .more, .node.d3 .more { color: var(--gold); }
 .node.open .more { opacity: .35; }
@@ -87,8 +87,8 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 
 /* controls */
 #bar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
-  background: rgba(15,46,42,.97); border-radius: 3px; padding: 6px; box-shadow: 0 8px 24px rgba(20,24,26,.28); max-width: calc(100vw - 20px); }
-#bar { --goldl: #FFFFFF; --ongold: #0F2E2A; }
+  background: rgba(23,69,56,.97); border-radius: 3px; padding: 6px; box-shadow: 0 8px 24px rgba(20,24,26,.28); max-width: calc(100vw - 20px); }
+#bar { --goldl: #FFFFFF; --ongold: #174538; }
 :root[data-theme=dark] #bar { background: rgba(27,43,36,.97); --goldl: #7FAF94; --ongold: #0F1312; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) #bar { background: rgba(27,43,36,.97); --goldl: #7FAF94; --ongold: #0F1312; } }
 #bar button { min-height: 44px; border: 0; border-radius: 3px; background: transparent; color: var(--onband); padding: 0 16px; font-family: 'Noto Naskh Arabic', Tahoma, serif; font-size: 16px; white-space: nowrap; }
@@ -104,7 +104,7 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 /* overlays */
 .ov { position: fixed; inset: 0; display: none; align-items: flex-start; justify-content: center; padding: 6vh 7vw; z-index: 5; overflow-y: auto; }
 /* على اللوح الأخضر لا يُقرأ الأخضر: الفعلُ أبيض نهارًا، وأخضرُ الليل ليلًا */
-.ov { --goldl: #FFFFFF; --ongold: #0F2E2A; }
+.ov { --goldl: #FFFFFF; --ongold: #174538; }
 :root[data-theme=dark] .ov { --goldl: #7FAF94; --ongold: #0F1312; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .ov { --goldl: #7FAF94; --ongold: #0F1312; } }
 .ov.show { display: flex; animation: fade .4s ease both; }
@@ -130,7 +130,7 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 
 #quiz { background: var(--band); color: var(--onband); }
 .qx { align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 3px; border: 1px solid rgba(255,255,255,.45); background: transparent; color: var(--onband); font-family: var(--qxf); font-size: 16px; display: inline-flex; align-items: center; gap: 8px; }
-.qx:hover { background: rgba(15,46,42,.15); }
+.qx:hover { background: rgba(23,69,56,.15); }
 .qx span:first-child { color: var(--goldl); font-size: 18px; }
 [hidden] { display: none !important; }
 .qprog { font-size: 15px; color: var(--goldl); margin: 0; }
@@ -140,7 +140,7 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
   border: 2px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: var(--onband); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; }
 .qopt:hover:not(:disabled) { border-color: var(--goldl); }
 .qopt:disabled { cursor: default; }
-.ql { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(15,46,42,.18); color: var(--goldl); font-weight: 700; }
+.ql { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(23,69,56,.18); color: var(--goldl); font-weight: 700; }
 .qopt.right { border-color: #5FBF8F; background: rgba(95,191,143,.16); }
 .qopt.bad { border-color: #E08A72; background: rgba(224,138,114,.14); }
 .qfb { margin-top: 14px; min-height: 1px; }
@@ -160,7 +160,7 @@ button:focus-visible { outline: 3px solid var(--goldl); outline-offset: 2px; }
 }
 /* lesson switcher */
 .lsw { display: flex; gap: 4px; background: rgba(20,24,26,.94); border-radius: 3px; padding: 4px; pointer-events: auto; }
-.lsw, .lang { --goldl: #FFFFFF; --ongold: #0F2E2A; }
+.lsw, .lang { --goldl: #FFFFFF; --ongold: #174538; }
 :root[data-theme=dark] :is(.lsw, .lang) { --goldl: #7FAF94; --ongold: #0F1312; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) :is(.lsw, .lang) { --goldl: #7FAF94; --ongold: #0F1312; } }
 .lsw button { min-height: 36px; border: 0; border-radius: 3px; background: transparent; color: var(--onband); padding: 0 14px; font-family: 'Noto Naskh Arabic', Tahoma, serif; font-size: 15px; white-space: nowrap; }

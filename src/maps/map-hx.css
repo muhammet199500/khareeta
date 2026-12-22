@@ -1,15 +1,15 @@
 /* ===== الهوية الجديدة للخريطة التفاعلية: ألوان الموقع وخطوطه وحوافّه المدوّرة (فوق أنماط الخريطة الأصلية) ===== */
 :root { --hxu: 'Readex Pro', 'Segoe UI', Tahoma, system-ui, sans-serif; --hxh: 'Noto Naskh Arabic', 'Amiri', serif; --qxf: var(--hxu);
   --parch: #F4F1E8; --card: #FBFAF5; --line: #E2DCCC; --cline: #DDD5C2; --parch2: #F0EBDC; --muted: #5E6863; --ink: #1F2A26; --body: #1F2A26;
-  --gold: #0F2E2A; --band: #0F2E2A; --d2bg: #CFE3D5; --d2line: #0F2E2A; --d3bg: #FBFAF5; --d3ink: #1F2A26; --d3line: #8FB8A0; --panel: rgba(251,250,245,.95);
+  --gold: #174538; --band: #174538; --d2bg: #CFE3D5; --d2line: #174538; --d3bg: #FBFAF5; --d3ink: #1F2A26; --d3line: #8FB8A0; --panel: rgba(251,250,245,.95);
   --stageA: #F4F1E8; --stageB: 244,241,232; --stageC: 236,231,216; --stageD: #EEE9DB;
-  --lk1: #0F2E2A; --lk2: #3F8F6A; --lk3: #86B29B; --pill: #2B2925; --pillOn: #F4F1E8; --pillInk: #2B2925; --rr: 22px; --jb: #0F2E2A; --jbi: #FFFFFF; }
+  --lk1: #174538; --lk2: #3F8F6A; --lk3: #86B29B; --pill: #2B2925; --pillOn: #F4F1E8; --pillInk: #2B2925; --rr: 22px; --jb: #174538; --jbi: #FFFFFF; }
 html[lang=tr] { --hxh: 'EB Garamond', Georgia, serif; }
 :root[data-theme=dark] { --parch: #121310; --card: #1B1B16; --line: #2E2C25; --cline: #3A372E; --parch2: #211F19; --muted: #A9A496; --ink: #EDE8DC; --body: #EDE8DC;
-  --gold: #A9D3BC; --goldl: #A9D3BC; --band: #1F4A40; --d2bg: #17302A; --d2line: #5F9079; --d3bg: #1B1B16; --d3ink: #EDE8DC; --d3line: #3C6354; --panel: rgba(27,27,22,.95);
+  --gold: #A9D3BC; --goldl: #A9D3BC; --band: #215A48; --d2bg: #18332A; --d2line: #5F9079; --d3bg: #1B1B16; --d3ink: #EDE8DC; --d3line: #3F6A58; --panel: rgba(27,27,22,.95);
   --stageA: #1B1B16; --stageB: 18,19,16; --stageC: 14,15,12; --stageD: #121310; --lk1: #A9D3BC; --lk2: #6E9F89; --lk3: #476A5B; --pill: #2A2922; --pillOn: #E4D7BD; --pillInk: #16130C; --jb: #A9D3BC; --jbi: #0F1312; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --parch: #121310; --card: #1B1B16; --line: #2E2C25; --cline: #3A372E; --parch2: #211F19; --muted: #A9A496; --ink: #EDE8DC; --body: #EDE8DC;
-  --gold: #A9D3BC; --goldl: #A9D3BC; --band: #1F4A40; --d2bg: #17302A; --d2line: #5F9079; --d3bg: #1B1B16; --d3ink: #EDE8DC; --d3line: #3C6354; --panel: rgba(27,27,22,.95);
+  --gold: #A9D3BC; --goldl: #A9D3BC; --band: #215A48; --d2bg: #18332A; --d2line: #5F9079; --d3bg: #1B1B16; --d3ink: #EDE8DC; --d3line: #3F6A58; --panel: rgba(27,27,22,.95);
   --stageA: #1B1B16; --stageB: 18,19,16; --stageC: 14,15,12; --stageD: #121310; --lk1: #A9D3BC; --lk2: #6E9F89; --lk3: #476A5B; --pill: #2A2922; --pillOn: #E4D7BD; --pillInk: #16130C; --jb: #A9D3BC; --jbi: #0F1312; } }
 html, body { font-family: var(--hxu); }
 
@@ -21,7 +21,7 @@ html, body { font-family: var(--hxu); }
 .d2:not(.hot) { background: var(--d2bg); border-color: var(--d2line); }
 .d2 { border-width: 2px; border-radius: 20px; font-weight: 600; }
 .d3 { border-radius: 18px; font-size: 26px; }
-.node.foc { box-shadow: 0 0 0 6px rgba(15,46,42,.85), 0 14px 40px rgba(20,24,26,.22); }
+.node.foc { box-shadow: 0 0 0 6px rgba(23,69,56,.85), 0 14px 40px rgba(20,24,26,.22); }
 :root[data-theme=dark] .node.foc { box-shadow: 0 0 0 6px rgba(169,211,188,.8), 0 14px 40px rgba(0,0,0,.5); }
 
 /* الشريط العلوي */
@@ -94,7 +94,7 @@ html[lang=ar] .ov .big { font-family: 'Amiri', serif; }
 #jamia .acts button.ghost { background: transparent; color: var(--ink); border-color: var(--cline); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) #jamia { background: var(--card); color: var(--ink); } }
 .ov .acts button.mapdone { color: #CFE3D5; border-color: rgba(227,239,232,.8); background: transparent; }
-.ov .acts button.mapdone.on { background: #CFE3D5; color: #0F2E2A; border-color: #CFE3D5; }
+.ov .acts button.mapdone.on { background: #CFE3D5; color: #174538; border-color: #CFE3D5; }
 /* زرّ الوضع الفاتح/الداكن */
 .mthm { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--pill); color: var(--pillOn); display: inline-grid; place-items: center; padding: 0; flex: none; pointer-events: auto; cursor: pointer; }
 .mthm svg { width: 20px; height: 20px; }
