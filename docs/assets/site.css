@@ -295,7 +295,6 @@ dialog .dnote { padding: 10px 16px 14px; color: var(--muted); font-size: 14px; m
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media (max-width: 600px) and (not ((pointer: fine) and (min-width: 761px))) { .pager { grid-template-columns: minmax(0, 1fr); } .pager .nx { grid-column: auto; } }
-html[lang=ar] ol { list-style-type: arabic-indic; }
 .quiz .review .ans { color: var(--goldl); }
 html[lang=tr] .prose blockquote .ayah { display: block; text-align: right; margin-bottom: 4px; }
 html[lang=tr] :is(.prose, .qa-a, .qq) :is(.ar, .ayah) { display: inline-block; max-width: 100%; }
@@ -1414,7 +1413,6 @@ body.hx .hadadab h2::before { content: ""; width: 4px; height: 22px; border-radi
 body.hx .hadadab ol { list-style: none; counter-reset: ad; margin: 0; padding: 0; }
 body.hx .hadadab ol li { counter-increment: ad; position: relative; margin: 0; padding: 14px 0 14px 0; padding-inline-start: 44px; font-size: 15.5px; line-height: 1.9; color: var(--hx-ink); border-top: 1px solid var(--hx-line); }
 body.hx .hadadab ol li:first-child { border-top: 0; }
-html[lang=ar] body.hx .hadadab ol li::before { content: counter(ad, arabic-indic); }
 body.hx .hadadab ol li::before { content: counter(ad); position: absolute; inset-inline-start: 0; top: 15px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--hx-card2); color: var(--hx-acc); font-family: var(--hx-ui); font-weight: 600; font-size: 14px; }
 @media (max-width: 560px) { body.hx .hadadab { padding: 18px 16px 4px; } }
 
