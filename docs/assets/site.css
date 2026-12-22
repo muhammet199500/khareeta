@@ -1417,6 +1417,19 @@ body.hx .hadadab ol li { counter-increment: ad; position: relative; margin: 0; p
 body.hx .hadadab ol li:first-child { border-top: 0; }
 body.hx .hadadab ol li::before { content: counter(ad); position: absolute; inset-inline-start: 0; top: 15px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--hx-card2); color: var(--hx-acc); font-family: var(--hx-ui); font-weight: 600; font-size: 14px; }
 @media (max-width: 560px) { body.hx .hadadab { padding: 18px 16px 4px; } }
+/* الكمبيوتر: البحث وما تحته في عمود واحد بعرض واحد، وآداب النشر في الجانب */
+@media (min-width: 1000px) {
+  body.hxhad .band > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: repeat(9, auto) 1fr auto; column-gap: 40px; }
+  body.hxhad .band > .wrap > * { grid-column: 1; min-width: 0; }
+  body.hxhad .band > .wrap > .hxhead { grid-column: 1 / -1; grid-row: 1; }
+  body.hxhad .hadtabs { grid-row: 2; width: calc(100% - 116px); box-sizing: border-box; justify-self: start; }
+  body.hxhad .hadzoom { grid-row: 2; justify-self: end; align-self: end; margin: 0 0 6px; }
+  body.hxhad .band > .wrap > .hadadab { grid-column: 2; grid-row: 2 / 11; align-self: start; position: sticky; top: 24px; margin-top: 18px; }
+  body.hxhad .band > .wrap > .hadcredit { grid-column: 1 / -1; grid-row: 11; }
+  body.hxhad :is(.hadform, .hadtop, .hadwide, .hadlistv, .hadcard-r.hadread) { max-width: none; }
+  body.hxhad :is(#hadVBrowse, #hadVFav, #hadVRead) { margin-top: 18px; }
+  body.hxhad .hadwide .hadform { margin-top: 14px; }
+}
 
 /* ================================================================
    صفحة الدرس بالهوية الجديدة (body.hxless): غلاف، طريق من أربع محطات، أدوات مجمّعة بالمحطات
