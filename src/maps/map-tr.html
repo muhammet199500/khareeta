@@ -603,8 +603,12 @@ body:focus{outline:none}
 
   $('jamiaText').textContent = L.jamia;
   $('closeText').textContent = L.closing;
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  /* الصفحة مخفية خلف شاشة الدخول: لا مقاس للفروع بعد، فتُرتَّب الخريطة حين تنفتح */
+  const opened = new Promise(ok => { const d = document.documentElement; if (!d.classList.contains('gated')) return ok(); new MutationObserver((m, o) => { if (!d.classList.contains('gated')) { o.disconnect(); ok(); } }).observe(d, { attributes: true, attributeFilter: ['class'] }); });
+  opened.then(() => {
     layout(); goTo(0); $('intro').classList.add('show');
+    /* وصلت الخطوط: يُعاد القياس في مكانه، فلا يرجع من بدأ إلى الشاشة الأولى */
+    if (document.fonts) document.fonts.ready.then(() => { layout(); setShown(shown); if (camSpec) moveTo(camSpec, 0); });
   });
 }
 </script>
