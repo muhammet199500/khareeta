@@ -952,7 +952,16 @@ body:focus { outline: none; }
 /* no blue flash when tapping on a phone; keyboard focus rings stay */
 * { -webkit-tap-highlight-color: transparent; }
 /* tasks page: holds the place of the week card while it loads, so the page does not jump */
-.wksk { min-height: 360px; border-radius: 6px; background: var(--tint); }
+.wksk { min-height: 300px; background: var(--primary-soft); border-radius: 6px; position: relative; overflow: hidden; }
+body.hxtsk .wksk { min-height: 366px; background: var(--tkt); border: 1px solid var(--tkl); border-radius: 24px; }
+/* مكان بطاقة واجب الأسبوع قبل وصولها: نفس لون البطاقة وشكلها، وفيها خطوط باهتة مكان العنوان والفقرات */
+.wksk::before { content: ""; position: absolute; inset: 24px 22px; color: var(--ink); opacity: .08; animation: wkskP 1.4s ease-in-out infinite alternate;
+  background: linear-gradient(currentColor 0 0) right 0 top 0 / 42% 20px no-repeat, linear-gradient(currentColor 0 0) right 0 top 38px / 70% 11px no-repeat,
+    linear-gradient(currentColor 0 0) right 0 top 82px / 100% 10px no-repeat, linear-gradient(currentColor 0 0) right 0 top 106px / 94% 10px no-repeat,
+    linear-gradient(currentColor 0 0) right 0 top 130px / 97% 10px no-repeat, linear-gradient(currentColor 0 0) right 0 top 154px / 60% 10px no-repeat,
+    linear-gradient(currentColor 0 0) right 0 top 196px / 88% 10px no-repeat, linear-gradient(currentColor 0 0) right 0 top 220px / 45% 10px no-repeat; }
+[dir="ltr"] .wksk::before { transform: scaleX(-1); }
+@keyframes wkskP { to { opacity: .045; } }
 .wksk:not(:only-child) { margin-bottom: 14px; }
 
 /* press feedback (see the last block of site.js): a small dip and a faint ring */

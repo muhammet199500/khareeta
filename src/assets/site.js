@@ -3,7 +3,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const AR = document.documentElement.lang === 'ar';
-  const num = n => AR ? String(n) : String(n);
+  const num = n => String(n);
   const T = AR ? {
     show: 'أظهر الجواب', hide: 'أخفِ الجواب', all: 'أظهر كل الأجوبة', none: 'أخفِ كل الأجوبة',
     soon: 'فيديو هذا الدرس يُضاف قريبًا',
@@ -294,7 +294,7 @@
     const item = r => LS()[r[0]].quiz[r[1]];
     const U = () => LS()[li0].ui;
     const isAr = () => lang === 'ar';
-    const dg = n => isAr() ? String(n) : String(n);
+    const dg = n => String(n);
     let qi = 0, score = 0, wrong = [], done = false, chosen = -1;
     const card = $('#qcard'), res = $('#qres');
     function render() {
@@ -384,7 +384,7 @@
 (function () {
   const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
   const AR = document.documentElement.lang === 'ar', LKEY = 'wt.last.' + (AR ? 'ar' : 'tr');
-  const num = n => AR ? String(n) : String(n);
+  const num = n => String(n);
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   /* on a lesson page (l1/…, tr/l1/…) note where the student is */
   /* fiqh lessons (f1/ …) are numbered 101, 102 … in the stored progress */
@@ -531,7 +531,7 @@
   const pad = n => String(n).padStart(2, '0');
   const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const TODAY = iso(new Date());
-  const num = n => AR ? String(n) : String(n);
+  const num = n => String(n);
   const L = o => o == null ? '' : typeof o === 'string' ? o : (o[LANG] || o.ar || '');
   const ls = { get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -1090,10 +1090,10 @@ document.addEventListener('click', e => {
   const el = document.getElementById('cardData'); if (!el) return;
   const $ = s => document.querySelector(s);
   const AR = document.documentElement.lang === 'ar';
-  const num = n => AR ? String(n) : String(n);
+  const num = n => String(n);
   let D = JSON.parse(el.textContent), T = D.t, cl = AR ? 'ar' : 'tr';
   const KEY = 'wt.cards.v1';
-  const dg = n => cl === 'ar' ? String(n) : String(n);
+  const dg = n => String(n);
   const DAYS = [0, 1, 3, 7, 16, 35];                   /* how long each box waits, in days */
   const pad = n => String(n).padStart(2, '0');
   const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -1223,7 +1223,7 @@ document.addEventListener('click', e => {
 (function () {
   const band = document.getElementById('cardBand'); if (!band) return;
   const AR = document.documentElement.lang === 'ar';
-  const num = n => AR ? String(n) : String(n);
+  const num = n => String(n);
   const pad = n => String(n).padStart(2, '0');
   const d = new Date(), TODAY = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   let rec = {}; try { rec = JSON.parse(localStorage.getItem('wt.cards.v1')) || {}; } catch (e) {}
