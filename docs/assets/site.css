@@ -1357,7 +1357,9 @@ body.hxhome .hxtools small { display: block; margin-top: 2px; font-size: 12.5px;
 /* الجوال: الشريط العلوي فوق الصورة، والصورة فوق النص */
 @media (max-width: 760px) {
   body.hxhome .bar { position: absolute; inset-inline: 0; top: 0; background: transparent; box-shadow: none; }
-  body.hxhome .bar nav a.lang { min-width: 44px; justify-content: center; padding-inline: 12px; }
+  /* فوق صورة الغلاف: دائرة غامقة شفّافة خلف زرّي اللغة والوضع، كما في صفحة الدرس */
+  body.hxhome .bar nav a.lang, body.hxhome .bar nav .tbtn { width: 44px; height: 44px; min-width: 44px; padding: 0; justify-content: center; border: 0; border-radius: 50%; background: rgba(35,30,22,0.5); color: #fff; backdrop-filter: blur(6px); }
+  body.hxhome .bar nav a.lang { font-size: 13px; font-weight: 600; }
   body.hxhome .hero.hxhero { background: var(--hx-green) var(--hero) no-repeat; background-size: auto 430px; background-position: 66% 0; }
   body.hxhome .hero.hxhero::before { background: linear-gradient(to bottom, rgba(15,46,42,0) 0%, rgba(15,46,42,0) 300px, var(--hx-green) 420px); }
   body.hxhome .hero.hxhero .in { padding: 340px 0 44px; max-width: none; text-align: center; }

@@ -132,7 +132,7 @@ if (up || lateral) { e.preventDefault(); ngo(); N.R(u.href); location.replace(u.
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../media/logo.webp" type="image/webp">
-<meta name="theme-color" content="#F5F4EF">
+<meta name="theme-color" content="#F4F1E8"><script>(function(){var r=document.documentElement,q=matchMedia("(prefers-color-scheme: dark)"),m=document.querySelector("meta[name=theme-color]");function f(){m.content=r.classList.contains("gated")?"#0F1312":(r.dataset.theme||(q.matches?"dark":"light"))==="dark"?"#121310":"#F4F1E8"}f();new MutationObserver(f).observe(r,{attributes:true,attributeFilter:["data-theme","class"]});if(q.addEventListener)q.addEventListener("change",f)})()</script>
 <link rel="manifest" href="../tr/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -529,13 +529,13 @@ function fw(g){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  if(s<14)requestAnimationFrame(f);else x.clearRect(0,0,Wd,Ht)})(t0)}
 document.addEventListener('DOMContentLoaded',function(){var g=document.createElement('div');g.id='gate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
 g.innerHTML='<canvas aria-hidden="true"></canvas><button type="button" class="glang"></button><div class="gin"><svg viewBox="0 0 360 520" aria-hidden="true"><path d="M10 520V215C10 120 85 52 180 10C275 52 350 120 350 215V520"/><path class="i" d="M30 520V222C30 136 96 74 180 34C264 74 330 136 330 222V520"/></svg><img class="glogo" alt="" src="'+U+'media/logo.webp"><div class="gask"><h1></h1><p class="gp"></p><form autocomplete="off"><input name="c" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder=""><button type="submit"></button></form><p class="gerr" aria-live="polite"></p></div><div class="ghello" hidden><p class="gt"></p><button class="ggo" type="button"></button></div></div>';
-document.body.appendChild(g);var tc=document.querySelector('meta[name=theme-color]'),t0c=tc&&tc.content;if(tc)tc.content='#0F1312';var f=g.querySelector('form'),i=f.elements.c,er=g.querySelector('.gerr'),bt=f.querySelector('button'),go=g.querySelector('.ggo'),busy=0,lb=g.querySelector('.glang');
+document.body.appendChild(g);var f=g.querySelector('form'),i=f.elements.c,er=g.querySelector('.gerr'),bt=f.querySelector('button'),go=g.querySelector('.ggo'),busy=0,lb=g.querySelector('.glang');
 function setL(l){L=l;var T=TT[l];g.lang=l;g.dir=l==='ar'?'rtl':'ltr';g.querySelector('h1').textContent=T.title;g.querySelector('.gp').textContent=T.prompt;i.placeholder=T.ph;bt.textContent=T.b;go.textContent=T.go;er.textContent='';
  var o=l==='ar'?'tr':'ar';lb.textContent=o==='tr'?'Türkçe':'العربية';lb.lang=o}
 lb.addEventListener('click',function(){setL(L==='ar'?'tr':'ar')});setL(L);
 i.value=pre;setTimeout(function(){(pre?bt:i).focus({preventScroll:true})},1800);
 function open(){if(L!==PL){try{var root=new URL(U,location.href).pathname,p=location.pathname,rel=p.slice(root.length);location.href=L==='tr'?root+'tr/'+rel:root+rel.replace(/^tr\//,'');return}catch(e){}}
- d.classList.remove('gated');if(tc)tc.content=t0c;g.classList.add('out');setTimeout(function(){g.remove()},600)}
+ d.classList.remove('gated');g.classList.add('out');setTimeout(function(){g.remove()},600)}
 go.addEventListener('click',open);
 function hello(n,buf,sx,M,I){var T=TT[L],F=sx==='f',p=g.querySelector('.gt'),W2=[],k=0;if(I){var im=document.createElement('img');im.className='gpic';im.alt='';im.src=I;p.parentNode.insertBefore(im,p)}if(L==='ar')n=n.replace(/^أبو /,'أبا ');go.textContent=(F&&T.goF)||T.go;
  (M&&M.length?M:[((F&&T.hiF)||T.hi).replace('{n}',n),(F&&T.bodyF)||T.body,T.ask]).forEach(function(s,li){var l=document.createElement('span');l.className='gln'+(li?'':' ghi');s.split(' ').forEach(function(w){var sp=document.createElement('span');sp.className='gwd';sp.textContent=w;W2.push(sp);l.appendChild(sp);l.appendChild(document.createTextNode(' '))});p.appendChild(l)});

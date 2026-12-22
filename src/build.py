@@ -455,6 +455,16 @@ def theme_btn(lang):
     s = S[lang]
     return f'<button class="tbtn" id="themeBtn" type="button" aria-label="{E(s["themeDark"])}" title="{E(s["themeDark"])}" data-dark="{E(s["themeDark"])}" data-light="{E(s["themeLight"])}">{THEME_I}</button>'
 
+def bar_color(light, dark):
+    """لون شريط المتصفح في الجوال: يتبع الوضع الفاتح والداكن، ويغمق مع شاشة الدخول."""
+    return ('<meta name="theme-color" content="' + light + '"><script>(function(){var r=document.documentElement,q=matchMedia("(prefers-color-scheme: dark)"),'
+            'm=document.querySelector("meta[name=theme-color]");function f(){m.content=r.classList.contains("gated")?"#0F1312":'
+            '(r.dataset.theme||(q.matches?"dark":"light"))==="dark"?"' + dark + '":"' + light + '"}f();'
+            'new MutationObserver(f).observe(r,{attributes:true,attributeFilter:["data-theme","class"]});'
+            'if(q.addEventListener)q.addEventListener("change",f)})()</script>')
+
+BAR_COLOR = bar_color('#F4F1E8', '#121310')
+
 def head(lang, title, depth, desc='', extra='', image=None):
     d = 'rtl' if lang == 'ar' else 'ltr'
     u = up(depth)
@@ -468,7 +478,7 @@ def head(lang, title, depth, desc='', extra='', image=None):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc or S[lang]['lead'])}">
 {og_tags(lang, title, desc or S[lang]['lead'], image)}
-<meta name="theme-color" content="#F5F4EF">
+{BAR_COLOR}
 {app_tags(lang, u)}
 <link rel="icon" href="{u}media/logo-160.webp" type="image/webp">
 <link rel="apple-touch-icon" href="{u}media/apple-touch-icon.png">
@@ -1714,7 +1724,7 @@ def page_slides(lang, L):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(s['slidesT'])} · {E(L[lang])}</title>
 {og_tags(lang, s['slidesT'] + ' · ' + L[lang], L['descAr'] if lang == 'ar' else L['descTr'], share_img(lang, L))}
-<meta name="theme-color" content="#F5F4EF">
+{bar_color('#22201C', '#22201C')}
 {app_tags(lang, P['assets'][:-7])}
 <link rel="icon" href="{P['media']}logo.webp" type="image/webp">
 {preload(lang, P['assets'][:-7])}
@@ -1867,11 +1877,11 @@ def page_map(lang):
     if lang == 'ar':
         t = t.replace('data-base="tr/" href="tr/"', 'data-base="tr/map.html" href="tr/map.html"')
         home, more, quizL, allL, resetL, homeL, pinch = MAIN_PAGE, 'المزيد', 'اختبر فهمك', 'الخريطة كاملة', 'من البداية', 'صفحة السلسلة', 'كبّر بإصبعين لقراءة الفروع'
-        t = t.replace('<title>خريطة دروس صفة الكفر بالطاغوت</title>', '<title>الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله</title>\n' + og_tags('ar', 'الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله', S['ar']['lead']) + '\n<link rel="icon" href="media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#F5F4EF">\n' + app_tags('ar', ''))
+        t = t.replace('<title>خريطة دروس صفة الكفر بالطاغوت</title>', '<title>الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله</title>\n' + og_tags('ar', 'الخريطة التفاعلية · صفة الكفر بالطاغوت · حقيقة لا إله إلا الله', S['ar']['lead']) + '\n<link rel="icon" href="media/logo.webp" type="image/webp">\n' + BAR_COLOR + '\n' + app_tags('ar', ''))
     else:
         t = t.replace('data-base="../" href="../"', 'data-base="../map.html" href="../map.html"')
         home, more, quizL, allL, resetL, homeL, pinch = MAIN_PAGE, 'Diğer', 'Kendini dene', 'Haritanın tamamı', 'Baştan', 'Seri sayfası', 'Dalları okumak için iki parmakla yakınlaştırın'
-        t = t.replace('<title>Tâğutu İnkârın Keyfiyeti · Ders Haritası</title>', '<title>Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati</title>\n' + og_tags('tr', 'Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati', S['tr']['lead']) + '\n<link rel="icon" href="../media/logo.webp" type="image/webp">\n<meta name="theme-color" content="#F5F4EF">\n' + app_tags('tr', '../'))
+        t = t.replace('<title>Tâğutu İnkârın Keyfiyeti · Ders Haritası</title>', '<title>Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati</title>\n' + og_tags('tr', 'Ders Haritası · Tâğutu İnkârın Keyfiyeti · Lâ ilâhe illallah’ın Hakikati', S['tr']['lead']) + '\n<link rel="icon" href="../media/logo.webp" type="image/webp">\n' + BAR_COLOR + '\n' + app_tags('tr', '../'))
     # brand → link home
     t = re.sub(r'<div id="brand">(.*?)</div></div>', lambda m: f'<a id="brand" href="{home}" title="{homeL}">{m.group(1)}</a></div>', t, count=1, flags=re.S)
     css = f'''
