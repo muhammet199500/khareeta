@@ -3,7 +3,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const AR = document.documentElement.lang === 'ar';
-  const num = n => AR ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+  const num = n => AR ? String(n) : String(n);
   const T = AR ? {
     show: 'أظهر الجواب', hide: 'أخفِ الجواب', all: 'أظهر كل الأجوبة', none: 'أخفِ كل الأجوبة',
     soon: 'فيديو هذا الدرس يُضاف قريبًا',
@@ -294,7 +294,7 @@
     const item = r => LS()[r[0]].quiz[r[1]];
     const U = () => LS()[li0].ui;
     const isAr = () => lang === 'ar';
-    const dg = n => isAr() ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+    const dg = n => isAr() ? String(n) : String(n);
     let qi = 0, score = 0, wrong = [], done = false, chosen = -1;
     const card = $('#qcard'), res = $('#qres');
     function render() {
@@ -384,7 +384,7 @@
 (function () {
   const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
   const AR = document.documentElement.lang === 'ar', LKEY = 'wt.last.' + (AR ? 'ar' : 'tr');
-  const num = n => AR ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+  const num = n => AR ? String(n) : String(n);
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   /* on a lesson page (l1/…, tr/l1/…) note where the student is */
   /* fiqh lessons (f1/ …) are numbered 101, 102 … in the stored progress */
@@ -531,7 +531,7 @@
   const pad = n => String(n).padStart(2, '0');
   const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const TODAY = iso(new Date());
-  const num = n => AR ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+  const num = n => AR ? String(n) : String(n);
   const L = o => o == null ? '' : typeof o === 'string' ? o : (o[LANG] || o.ar || '');
   const ls = { get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -558,7 +558,7 @@
     if (on && date === TODAY) shade(() => true);
   }
   const log = { get: k => (ls.get(LKEY, {})[k] || {}), set(k, patch) { const all = ls.get(LKEY, {}); all[k] = Object.assign(all[k] || {}, patch); ls.set(LKEY, all); } };
-  const fmt = new Intl.DateTimeFormat(AR ? 'ar-u-nu-arab' : 'tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const fmt = new Intl.DateTimeFormat(AR ? 'ar-u-nu-latn' : 'tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
   const dayName = s => { const [y, m, d] = s.split('-').map(Number); return fmt.format(new Date(y, m - 1, d)); };
   function doneBtn(btn, date) {
     const paint = () => { const on = !!ls.get(DKEY, {})[date]; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.textContent = on ? T('doneOn') : T('doneOff'); };
@@ -915,8 +915,8 @@
     const items = [...document.querySelectorAll('#taskList > .tday')], fin = document.querySelector('#wkFinal .final');
     const send = el('section', 'sendpanel'); send.append(sendBox(week)); document.querySelector('#wkFinal').append(send);
     const panels = items.concat(fin ? [fin] : [], [send]);
-    const wd = new Intl.DateTimeFormat(AR ? 'ar' : 'tr-TR', { weekday: 'long' });
-    const dm = new Intl.DateTimeFormat(AR ? 'ar-u-nu-arab' : 'tr-TR', { day: 'numeric', month: 'long' });
+    const wd = new Intl.DateTimeFormat(AR ? 'ar-u-nu-latn' : 'tr-TR', { weekday: 'long' });
+    const dm = new Intl.DateTimeFormat(AR ? 'ar-u-nu-latn' : 'tr-TR', { day: 'numeric', month: 'long' });
     const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
     const bar = el('div', 'daytabs'); bar.setAttribute('role', 'tablist');
     const tabs = panels.map((p, i) => {
@@ -1090,10 +1090,10 @@ document.addEventListener('click', e => {
   const el = document.getElementById('cardData'); if (!el) return;
   const $ = s => document.querySelector(s);
   const AR = document.documentElement.lang === 'ar';
-  const num = n => AR ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+  const num = n => AR ? String(n) : String(n);
   let D = JSON.parse(el.textContent), T = D.t, cl = AR ? 'ar' : 'tr';
   const KEY = 'wt.cards.v1';
-  const dg = n => cl === 'ar' ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+  const dg = n => cl === 'ar' ? String(n) : String(n);
   const DAYS = [0, 1, 3, 7, 16, 35];                   /* how long each box waits, in days */
   const pad = n => String(n).padStart(2, '0');
   const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -1223,7 +1223,7 @@ document.addEventListener('click', e => {
 (function () {
   const band = document.getElementById('cardBand'); if (!band) return;
   const AR = document.documentElement.lang === 'ar';
-  const num = n => AR ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+  const num = n => AR ? String(n) : String(n);
   const pad = n => String(n).padStart(2, '0');
   const d = new Date(), TODAY = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   let rec = {}; try { rec = JSON.parse(localStorage.getItem('wt.cards.v1')) || {}; } catch (e) {}

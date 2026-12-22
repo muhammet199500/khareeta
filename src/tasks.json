@@ -7,7 +7,7 @@
     "tr": "Haftanın ödevi: Vaktinde namaz ve laiklik bilgisi"
    },
    "sub": {
-    "ar": "الواجب العملي من درس الأذان والإقامة • الواجب العلمي من دروس العلمانية (المحاور ١ إلى ٤)",
+    "ar": "الواجب العملي من درس الأذان والإقامة • الواجب العلمي من دروس العلمانية (المحاور 1 إلى 4)",
     "tr": "Amelî ödev: Ezan ve İkâme dersinden • İlmî ödev: Laiklik derslerinden (1–4. bölümler)"
    },
    "days": [
@@ -52,7 +52,7 @@
       "tr": "Ezanda müezzinle birlikte tekrar etmeye ve ezandan sonra duayı okumaya özen göster. Namazı vaktinde kılmaya özen göster; özellikle sabah ve ikindi namazına."
      },
      "ilm": {
-      "ar": "اقرأ أو اسمع عن مراحل النشأة من النهضة إلى ظهور الكلمة سنة ١٨٥١م، وتعلّم ترتيبها الزمني.",
+      "ar": "اقرأ أو اسمع عن مراحل النشأة من النهضة إلى ظهور الكلمة سنة 1851م، وتعلّم ترتيبها الزمني.",
       "tr": "Laik dersinden: Rönesans'tan bu kelimenin 1851'de ortaya çıkışına kadar olan aşamaları oku veya dinle; sıralarını öğren."
      }
     },
@@ -138,7 +138,7 @@
     ]
    },
    "remember": {
-    "ar": "تذكّر: قال النبي ﷺ: «عَلَيْكُمْ بِالصِّدْقِ، فَإِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ» (مسلم ٢٦٠٧، والبخاري ٦٠٩٤).",
+    "ar": "تذكّر: قال النبي ﷺ: «عَلَيْكُمْ بِالصِّدْقِ، فَإِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ» (مسلم 2607، والبخاري 6094).",
     "tr": "Unutma: Peygamber ﷺ şöyle buyurdu: «Doğruluktan ayrılmayın; çünkü doğruluk iyiliğe, iyilik de cennete götürür.» (Müslim 2607, Buhârî 6094)"
    },
    "goal": {
@@ -180,7 +180,7 @@
       "tr": "Doğruluk günü"
      },
      "amal": {
-      "ar": "احفظ لسانك اليوم من كل كذبة، في البيت والعمل والهاتف. فإن سبق لسانك إلى كذبة فصحّحها في الحال. وفي آخر اليوم حاسب نفسك: هل كذبتُ اليوم؟ قال النبي ﷺ: «وَإِيَّاكُمْ وَالْكَذِبَ، فَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ» (مسلم ٢٦٠٧).",
+      "ar": "احفظ لسانك اليوم من كل كذبة، في البيت والعمل والهاتف. فإن سبق لسانك إلى كذبة فصحّحها في الحال. وفي آخر اليوم حاسب نفسك: هل كذبتُ اليوم؟ قال النبي ﷺ: «وَإِيَّاكُمْ وَالْكَذِبَ، فَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ» (مسلم 2607).",
       "tr": "Bugün evde, işte ve telefonda dilini her yalandan koru. Dilin bir yalana kayarsa hemen düzelt. Gün sonunda kendini hesaba çek: Bugün yalan söyledim mi? Peygamber ﷺ şöyle buyurdu: «Yalandan sakının; çünkü yalan günaha, günah da cehenneme götürür.» (Müslim 2607)"
      },
      "ilm": {
@@ -188,7 +188,7 @@
       "tr": "Dersten dördüncü bölümün ilk meselelerini anla: Avrupa’da laikliğin doğuşunun beş sebebi nedir? Sonra birinci ve ikinci sebep: Bizde neden tahrif yoktur? Bizde neden ruhban sınıfı yoktur?"
      },
      "tatbiq": {
-      "ar": "شروط الصلاة تسعة، وهي ما تتوقف عليه صحة الصلاة. احفظ اليوم الثلاثة الأولى: ١. الإسلام. ٢. العقل. ٣. البلوغ.",
+      "ar": "شروط الصلاة تسعة، وهي ما تتوقف عليه صحة الصلاة. احفظ اليوم الثلاثة الأولى: 1. الإسلام. 2. العقل. 3. البلوغ.",
       "tr": "Namazın şartları dokuzdur; namazın sahih olması onlara bağlıdır. Bugün ilk üçünü ezberle: 1. İslam. 2. Akıl. 3. Bulûğ."
      },
      "read": {
@@ -203,7 +203,7 @@
       "tr": "Şakada doğruluk"
      },
      "amal": {
-      "ar": "دقّق اليوم في مزاحك: لا تقل كلمة كاذبة لتُضحك بها أحدًا، ولا تختلق قصة، ولا تزد في حكاية. قال النبي ﷺ: «وَيْلٌ لِلَّذِي يُحَدِّثُ بِالْحَدِيثِ لِيُضْحِكَ بِهِ الْقَوْمَ فَيَكْذِبُ، وَيْلٌ لَهُ وَيْلٌ لَهُ» (الترمذي ٢٣١٥).",
+      "ar": "دقّق اليوم في مزاحك: لا تقل كلمة كاذبة لتُضحك بها أحدًا، ولا تختلق قصة، ولا تزد في حكاية. قال النبي ﷺ: «وَيْلٌ لِلَّذِي يُحَدِّثُ بِالْحَدِيثِ لِيُضْحِكَ بِهِ الْقَوْمَ فَيَكْذِبُ، وَيْلٌ لَهُ وَيْلٌ لَهُ» (الترمذي 2315).",
       "tr": "Bugün şakalarına dikkat et: Birini güldürmek için yalan bir söz söyleme, hikâye uydurma, anlattığına ekleme yapma. Peygamber ﷺ şöyle buyurdu: «Bir topluluğu güldürmek için konuşup yalan söyleyene yazıklar olsun! Yazıklar olsun ona, yazıklar olsun ona!» (Tirmizî 2315)"
      },
      "ilm": {
@@ -211,7 +211,7 @@
       "tr": "Dördüncü bölümün kalan meselelerini anla: Bizde merci bir kurum değil nastır; faydalı ilme savaş yoktur; Kitab’ın kendisinde bölünme yoktur. Sonra şu itirazın cevabı: Peki sizin tarihinizdeki yöneticilerin zulmü ve savaşlar ne olacak?"
      },
      "tatbiq": {
-      "ar": "سمّع ما حفظته أمس، ثم احفظ: ٤. الطهارة من الحدثين (الأكبر والأصغر) مع القدرة. ٥. دخول الوقت للصلاة المؤقتة.",
+      "ar": "سمّع ما حفظته أمس، ثم احفظ: 4. الطهارة من الحدثين (الأكبر والأصغر) مع القدرة. 5. دخول الوقت للصلاة المؤقتة.",
       "tr": "Dün ezberlediklerini tekrar et, sonra şunları ezberle: 4. Gücü yettiği hâlde iki hadesten (büyük ve küçük) taharet. 5. Vakitli namazlarda vaktin girmesi."
      },
      "read": {
@@ -226,7 +226,7 @@
       "tr": "Her duyduğunu aktarma"
      },
      "amal": {
-      "ar": "لا ترسل اليوم خبرًا ولا رسالة حتى تتأكد من صحتها، ولا تتكلم عن أحد بظنّ لا دليل عليه. وإن نقلت كذبًا من قبل فبيّن كذبه لمن أرسلته إليه. قال النبي ﷺ: «كَفَى بِالْمَرْءِ كَذِبًا أَنْ يُحَدِّثَ بِكُلِّ مَا سَمِعَ» (مسلم في مقدمة صحيحه ٥)، وقال: «إِيَّاكُمْ وَالظَّنَّ، فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ» (البخاري ٥١٤٣، ومسلم ٢٥٦٣).",
+      "ar": "لا ترسل اليوم خبرًا ولا رسالة حتى تتأكد من صحتها، ولا تتكلم عن أحد بظنّ لا دليل عليه. وإن نقلت كذبًا من قبل فبيّن كذبه لمن أرسلته إليه. قال النبي ﷺ: «كَفَى بِالْمَرْءِ كَذِبًا أَنْ يُحَدِّثَ بِكُلِّ مَا سَمِعَ» (مسلم في مقدمة صحيحه 5)، وقال: «إِيَّاكُمْ وَالظَّنَّ، فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ» (البخاري 5143، ومسلم 2563).",
       "tr": "Bugün doğruluğundan emin olmadıkça hiçbir haber ya da mesaj gönderme; kimse hakkında delilsiz bir zanla konuşma. Daha önce bir yalan aktardıysan, gönderdiğin kişilere onun yalan olduğunu açıkla. Peygamber ﷺ şöyle buyurdu: «Kişiye yalan olarak, her duyduğunu anlatması yeter.» (Müslim, Sahîh’in mukaddimesi 5) Yine şöyle buyurdu: «Zandan sakının; çünkü zan, sözün en yalanıdır.» (Buhârî 5143, Müslim 2563)"
      },
      "ilm": {
@@ -234,7 +234,7 @@
       "tr": "Beşinci bölümün ilk meselelerini anla: Laikliğin diyarımıza «ters bir zincirle» girmesi ne demektir ve halkaları nelerdir? Sonra kapıları açık bırakan iç etkenler ve İbn Haldun’un kanunu."
      },
      "tatbiq": {
-      "ar": "سمّع الخمسة، ثم احفظ: ٦. ستر العورة مع القدرة بشيء لا يصف البشرة. ٧. اجتناب النجاسة في البدن والثوب والبقعة مع القدرة.",
+      "ar": "سمّع الخمسة، ثم احفظ: 6. ستر العورة مع القدرة بشيء لا يصف البشرة. 7. اجتناب النجاسة في البدن والثوب والبقعة مع القدرة.",
       "tr": "İlk beşini tekrar et, sonra şunları ezberle: 6. Gücü yettiği hâlde avret yerini, teni göstermeyecek bir şeyle örtmek. 7. Gücü yettiği hâlde bedende, elbisede ve namaz kılınan yerde necasetten kaçınmak."
      },
      "read": {
@@ -249,7 +249,7 @@
       "tr": "Sözde doğruluk"
      },
      "amal": {
-      "ar": "لا تعد اليوم أحدًا بشيء إلا وأنت عازم على الوفاء به، ولا تَعِد أولادك بما لا تنوي فعله. وإن كان عليك وعد قديم فأوفِ به. قال ابن مسعود رضي الله عنه: «لَا يَصْلُحُ الْكَذِبُ فِي جِدٍّ وَلَا هَزْلٍ، وَلَا أَنْ يَعِدَ أَحَدُكُمْ وَلَدَهُ شَيْئًا ثُمَّ لَا يُنْجِزُ لَهُ» (البخاري في «الأدب المفرد» ٣٨٧).",
+      "ar": "لا تعد اليوم أحدًا بشيء إلا وأنت عازم على الوفاء به، ولا تَعِد أولادك بما لا تنوي فعله. وإن كان عليك وعد قديم فأوفِ به. قال ابن مسعود رضي الله عنه: «لَا يَصْلُحُ الْكَذِبُ فِي جِدٍّ وَلَا هَزْلٍ، وَلَا أَنْ يَعِدَ أَحَدُكُمْ وَلَدَهُ شَيْئًا ثُمَّ لَا يُنْجِزُ لَهُ» (البخاري في «الأدب المفرد» 387).",
       "tr": "Bugün, yerine getirmeye kararlı olmadığın hiçbir şeyi kimseye vaat etme; çocuklarına da yapmaya niyetin olmayan bir şeyin sözünü verme. Üzerinde eski bir söz varsa onu yerine getir. İbn Mes’ûd (ra) şöyle dedi: «Yalan ne ciddide ne şakada uygun olur; biriniz çocuğuna bir şey vaat edip sonra onu yerine getirmemesi de uygun olmaz.» (Buhârî, el-Edebü’l-Müfred 387)"
      },
      "ilm": {
@@ -257,7 +257,7 @@
       "tr": "Laikliğin girdiği kapılardan birinci ve ikincisini anla: hukukî vasıtalar ve eğitim vasıtaları. Her kapıdan nasıl girdi? Her biri neden tehlikeliydi?"
      },
      "tatbiq": {
-      "ar": "سمّع السبعة، ثم احفظ: ٨. استقبال القبلة مع القدرة. ٩. النية، ومحلّها القلب، ولا يُشرع التلفظ بها.",
+      "ar": "سمّع السبعة، ثم احفظ: 8. استقبال القبلة مع القدرة. 9. النية، ومحلّها القلب، ولا يُشرع التلفظ بها.",
       "tr": "İlk yedisini tekrar et, sonra şunları ezberle: 8. Gücü yettiği hâlde kıbleye yönelmek. 9. Niyet; yeri kalptir, dil ile söylenmesi meşru değildir."
      },
      "read": {
@@ -272,7 +272,7 @@
       "tr": "Yalanın en ağırı: Yalan yemin"
      },
      "amal": {
-      "ar": "لا تحلف اليوم إلا بالله، ولا تحلف إلا صادقًا ولحاجة. وتذكّر قول النبي ﷺ: «مَنْ حَلَفَ عَلَى يَمِينِ صَبْرٍ يَقْتَطِعُ بِهَا مَالَ امْرِئٍ مُسْلِمٍ، لَقِيَ اللهَ وَهُوَ عَلَيْهِ غَضْبَانُ» (البخاري ٦٦٧٦، ومسلم ١٣٨). فإن كنت حلفت يومًا كاذبًا لتأخذ مالًا أو تدفع حقًّا، فتب إلى الله اليوم، وردّ الحق إلى صاحبه. وهذا بينك وبين الله، فلا تكتبه ولا تذكره لأحد.",
+      "ar": "لا تحلف اليوم إلا بالله، ولا تحلف إلا صادقًا ولحاجة. وتذكّر قول النبي ﷺ: «مَنْ حَلَفَ عَلَى يَمِينِ صَبْرٍ يَقْتَطِعُ بِهَا مَالَ امْرِئٍ مُسْلِمٍ، لَقِيَ اللهَ وَهُوَ عَلَيْهِ غَضْبَانُ» (البخاري 6676، ومسلم 138). فإن كنت حلفت يومًا كاذبًا لتأخذ مالًا أو تدفع حقًّا، فتب إلى الله اليوم، وردّ الحق إلى صاحبه. وهذا بينك وبين الله، فلا تكتبه ولا تذكره لأحد.",
       "tr": "Bugün yalnızca Allah adına, yalnızca doğru olarak ve ihtiyaç olduğunda yemin et. Peygamber ﷺ’in şu sözünü hatırla: «Kim bir Müslümanın malını koparıp almak için bağlayıcı bir yemin ederse, Allah ona öfkeli olduğu hâlde O’na kavuşur.» (Buhârî 6676, Müslim 138) Eğer bir gün mal almak ya da bir hakkı savuşturmak için yalan yere yemin ettiysen, bugün Allah’a tövbe et ve hakkı sahibine geri ver. Bu, seninle Allah arasındadır; onu yazma ve kimseye anlatma."
      },
      "ilm": {

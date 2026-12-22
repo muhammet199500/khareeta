@@ -287,7 +287,7 @@ t=LG==='ar'?t.replace(/ﷺ/g,' صلى الله عليه وسلم '):t.replace(/�
 return t.replace(/\s+/g,' ').trim()}
 function units(){U=[].filter.call(art.querySelectorAll(SEL),function(e){return !e.closest(SKIP)&&!e.querySelector(SEL)&&/[^\s\u0001]/.test(txt(e))})}
 function cut(s){var o=[];while(s.length>260){var j=Math.max(s.lastIndexOf('،',240),s.lastIndexOf(',',240));if(j<80)j=s.lastIndexOf(' ',240);if(j<80)j=240;o.push(s.slice(0,j+1));s=s.slice(j+1).trim()}if(s)o.push(s);return o}
-function chunks(t){var o=[];t.split('\u0001').forEach(function(p,k){if(k)o.push(null);(p.match(/[^.!?؟؛]+[.!?؟؛]*|[.!?؟؛]+/g)||[]).forEach(function(x){x=x.trim();if(/[A-Za-zÀ-ɏء-ي0-9٠-٩]/.test(x))o=o.concat(cut(x))})});return o}
+function chunks(t){var o=[];t.split('\u0001').forEach(function(p,k){if(k)o.push(null);(p.match(/[^.!?؟؛]+[.!?؟؛]*|[.!?؟؛]+/g)||[]).forEach(function(x){x=x.trim();if(/[A-Za-zÀ-ɏء-ي0-90-9]/.test(x))o=o.concat(cut(x))})});return o}
 function pick(){var v=S.getVoices(),m=v.filter(function(x){return (x.lang||'').toLowerCase().indexOf(LG)===0});
 voice=m.filter(function(x){return x.localService})[0]||m[0]||null;return v.length>0&&m.length===0}
 function mark(i){if(cur)cur.classList.remove('spk-on');cur=U[i]||null;if(cur){cur.classList.add('spk-on');cur.scrollIntoView({block:'center',behavior:'smooth'})}}

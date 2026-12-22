@@ -2,7 +2,7 @@
 (function () {
   const $ = s => document.querySelector(s);
   const AR = document.documentElement.lang === 'ar';
-  const num = n => AR ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+  const num = n => AR ? String(n) : String(n);
   const canvas = $('#svCanvas'), stage = $('#svStage');
   const slides = Array.from(canvas.children).filter(e => e.tagName === 'SECTION');
   const N = slides.length;

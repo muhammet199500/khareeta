@@ -1,7 +1,7 @@
 """Privacy policy text (Arabic and Turkish). Kept in its own file so the teacher can review it.
 CONTACT is the public contact address shown in the policy and in the store listing."""
 CONTACT = 'iletisim@tevhidim.com'
-UPDATED = {'ar': '٢٥ نوفمبر ٢٠٢٦', 'tr': '25 Kasım 2026'}
+UPDATED = {'ar': '25 نوفمبر 2026', 'tr': '25 Kasım 2026'}
 
 PRIVACY = {
 'ar': dict(title='سياسة الخصوصية', sub='ما الذي يحفظه موقع «وتواصوا بالحق» وتطبيقه، وما الذي لا يحفظه.', updated='آخر تحديث', body=[

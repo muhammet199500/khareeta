@@ -7,14 +7,14 @@
     python3 src/tools/check_private.py --git      # المتتبَّع في git وحده
     python3 src/tools/check_private.py --out      # مخرجات docs/ وحدها
 
-يرجع ١ عند أي مخالفة، ويطبع سببها بالعربية. ويُستدعى تلقائيًا من src/build.py، فيُوقف البناء.
+يرجع 1 عند أي مخالفة، ويطبع سببها بالعربية. ويُستدعى تلقائيًا من src/build.py، فيُوقف البناء.
 """
 import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'docs')
 
-# ١) مسارات وأسماء لا يجوز أن تُتتبَّع في git ولا أن تظهر في المخرجات
+# 1) مسارات وأسماء لا يجوز أن تُتتبَّع في git ولا أن تظهر في المخرجات
 BANNED_PATH = [
     (re.compile(r'(^|/)media/w(/|$)'),            'مجلد ملفات الترحيب الشخصية'),
     (re.compile(r'(^|/)w-held(/|$)'),             'مجلد الترحيب المحتجَز (خارج المستودع دائمًا)'),
@@ -29,7 +29,7 @@ BANNED_PATH = [
     (re.compile(r'\.(keystore|jks|p12|pem|key)$'),'مفتاح توقيع أو مفتاح خاص'),
 ]
 
-# ٢) أسرار لا يجوز أن تظهر في نصّ أي ملف منشور
+# 2) أسرار لا يجوز أن تظهر في نصّ أي ملف منشور
 BANNED_TEXT = [
     (re.compile(rb'sb_secret_[A-Za-z0-9_-]{8,}'),       'مفتاح Supabase السرّي'),
     (re.compile(rb'service_role'),                      'دور service_role'),

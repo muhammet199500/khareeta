@@ -34,11 +34,11 @@ AR = {
 <p class="ref">الشيخ محمد بن عبد الوهاب رحمه الله، رسالة «معنى الطاغوت ورؤوس أنواعه»</p>
 </div>
 <div class="steps">
-<div class="step"><p class="k">١ · الدرس الأول</p><p class="t">الاعتقاد</p></div>
-<div class="step"><p class="k">٢ · الدرس الثاني</p><p class="t">الترك</p></div>
-<div class="step on"><p class="k">٣ · موضوع درسنا</p><p class="t">البغض</p></div>
-<div class="step"><p class="k">٤</p><p class="t">التكفير</p></div>
-<div class="step"><p class="k">٥</p><p class="t">المعاداة</p></div>
+<div class="step"><p class="k">1 · الدرس الأول</p><p class="t">الاعتقاد</p></div>
+<div class="step"><p class="k">2 · الدرس الثاني</p><p class="t">الترك</p></div>
+<div class="step on"><p class="k">3 · موضوع درسنا</p><p class="t">البغض</p></div>
+<div class="step"><p class="k">4</p><p class="t">التكفير</p></div>
+<div class="step"><p class="k">5</p><p class="t">المعاداة</p></div>
 </div>
 <p class="note">لا يكفي أن يعلم القلب ويصدّق، بل لا بد أن يحب ما يحبه الله ويبغض ما يبغضه الله.</p>
 {FA}
@@ -50,10 +50,10 @@ AR = {
 <h2>محاور الدرس</h2>
 </div>
 <div class="row">
-<div class="card" style="--i:0"><p class="num">١</p><h3>معنى البغض</h3><p class="txt">في اللغة والاصطلاح</p></div>
-<div class="card" style="--i:1"><p class="num">٢</p><h3>ما يتعلق به</h3><p class="txt">عبادة غير الله، والطاغوت، وأهلها، وصور البغض</p></div>
-<div class="card" style="--i:2"><p class="num">٣</p><h3>أدلته</h3><p class="txt">من الكتاب والسنة، مع وجه الدلالة</p></div>
-<div class="card" style="--i:3"><p class="num">٤</p><h3>ارتباطه بالتوحيد</h3><p class="txt">وأمثلة، وتنبيهات من النصوص، وثمرات</p></div>
+<div class="card" style="--i:0"><p class="num">1</p><h3>معنى البغض</h3><p class="txt">في اللغة والاصطلاح</p></div>
+<div class="card" style="--i:1"><p class="num">2</p><h3>ما يتعلق به</h3><p class="txt">عبادة غير الله، والطاغوت، وأهلها، وصور البغض</p></div>
+<div class="card" style="--i:2"><p class="num">3</p><h3>أدلته</h3><p class="txt">من الكتاب والسنة، مع وجه الدلالة</p></div>
+<div class="card" style="--i:3"><p class="num">4</p><h3>ارتباطه بالتوحيد</h3><p class="txt">وأمثلة، وتنبيهات من النصوص، وثمرات</p></div>
 </div>
 <div class="vbox">
 <p class="tag">الغاية من الدرس</p>
@@ -114,9 +114,9 @@ AR = {
 <h2>البغض يتعلق بثلاثة أمور</h2>
 </div>
 <div class="row">
-<div class="card" style="--i:0"><p class="num">١</p><h3>عبادة غير الله</h3><p class="txt">الشرك وكل عبادة تُصرف لغير الله: الدعاء، والذبح، والنذر، والسجود، والاستغاثة بالأموات.</p></div>
-<div class="card" style="--i:1"><p class="num">٢</p><h3>الطاغوت</h3><p class="txt">كل ما عُبد من دون الله وهو راضٍ، وكل من دعا إلى عبادة نفسه أو جاوز حدّه بما هو من حق الله.</p></div>
-<div class="card ink" style="--i:2"><p class="num">٣</p><h3>أهلها</h3><p class="txt">أهل عبادة غير الله، من أجل شركهم وكفرهم، ولو كانوا أقرب قريب.</p></div>
+<div class="card" style="--i:0"><p class="num">1</p><h3>عبادة غير الله</h3><p class="txt">الشرك وكل عبادة تُصرف لغير الله: الدعاء، والذبح، والنذر، والسجود، والاستغاثة بالأموات.</p></div>
+<div class="card" style="--i:1"><p class="num">2</p><h3>الطاغوت</h3><p class="txt">كل ما عُبد من دون الله وهو راضٍ، وكل من دعا إلى عبادة نفسه أو جاوز حدّه بما هو من حق الله.</p></div>
+<div class="card ink" style="--i:2"><p class="num">3</p><h3>أهلها</h3><p class="txt">أهل عبادة غير الله، من أجل شركهم وكفرهم، ولو كانوا أقرب قريب.</p></div>
 </div>
 <div class="vbox">
 <p class="tag">قدوتنا</p>
@@ -127,18 +127,18 @@ AR = {
 </section>''',
 'tawaghit': f'''<section id="tawaghit" class="c">
 <div class="head">
-<p class="eb">ثانيًا · ٢. بغض الطاغوت</p>
+<p class="eb">ثانيًا · 2. بغض الطاغوت</p>
 <h2>رؤوس الطواغيت خمسة</h2>
 </div>
 <div class="tiles">
 <div class="row">
-<div class="tile"><p class="tag">١</p><p class="txt">إبليس لعنه الله</p></div>
-<div class="tile"><p class="tag">٢</p><p class="txt">من عُبد وهو راضٍ</p></div>
-<div class="tile"><p class="tag">٣</p><p class="txt">من دعا الناس إلى عبادة نفسه</p></div>
+<div class="tile"><p class="tag">1</p><p class="txt">إبليس لعنه الله</p></div>
+<div class="tile"><p class="tag">2</p><p class="txt">من عُبد وهو راضٍ</p></div>
+<div class="tile"><p class="tag">3</p><p class="txt">من دعا الناس إلى عبادة نفسه</p></div>
 </div>
 <div class="row">
-<div class="tile"><p class="tag">٤</p><p class="txt">من ادعى شيئًا من علم الغيب</p></div>
-<div class="tile"><p class="tag">٥</p><p class="txt">من حكم بغير ما أنزل الله</p></div>
+<div class="tile"><p class="tag">4</p><p class="txt">من ادعى شيئًا من علم الغيب</p></div>
+<div class="tile"><p class="tag">5</p><p class="txt">من حكم بغير ما أنزل الله</p></div>
 </div>
 </div>
 <p class="ref">الشيخ محمد بن عبد الوهاب رحمه الله، «ثلاثة الأصول»</p>
@@ -148,7 +148,7 @@ AR = {
 </section>''',
 'ahl': f'''<section id="ahl" class="c alt">
 <div class="head">
-<p class="eb">ثانيًا · ٣. بغض أهلها</p>
+<p class="eb">ثانيًا · 3. بغض أهلها</p>
 <h2>لا يوادّهم ولو كانوا أقرب قريب</h2>
 </div>
 <div class="row">
@@ -176,9 +176,9 @@ AR = {
 <h2>في القلب واللسان والجوارح</h2>
 </div>
 <div class="row">
-<div class="card" style="--i:0"><p class="tag">١ · القلب · أصل البغض</p><h3>يكرهها ولا يرضاها</h3><p class="txt">ينفر منها، ويحزن ويغار لله إذا رآها ويحب زوالها، ولا يحب الطاغوت ولا أهل عبادته ولا يوادّهم.</p></div>
-<div class="card" style="--i:1"><p class="tag">٢ · اللسان</p><h3>لا يمدح الشرك ولا أهله</h3><p class="txt">يبيّن بطلانه، ويتبرأ منه ومن أهله: ﴿إِنَّا بُرَآءُ مِنْكُمْ وَمِمَّا تَعْبُدُونَ مِنْ دُونِ اللَّهِ﴾.</p></div>
-<div class="card ink" style="--i:2"><p class="tag">٣ · الجوارح</p><h3>لا يحضر مواضع الشرك</h3><p class="txt">ولا مواسمه مستمتعًا أو متفرجًا، ويُنكر الشرك بحسب استطاعته: بيده أو بلسانه أو بقلبه.</p></div>
+<div class="card" style="--i:0"><p class="tag">1 · القلب · أصل البغض</p><h3>يكرهها ولا يرضاها</h3><p class="txt">ينفر منها، ويحزن ويغار لله إذا رآها ويحب زوالها، ولا يحب الطاغوت ولا أهل عبادته ولا يوادّهم.</p></div>
+<div class="card" style="--i:1"><p class="tag">2 · اللسان</p><h3>لا يمدح الشرك ولا أهله</h3><p class="txt">يبيّن بطلانه، ويتبرأ منه ومن أهله: ﴿إِنَّا بُرَآءُ مِنْكُمْ وَمِمَّا تَعْبُدُونَ مِنْ دُونِ اللَّهِ﴾.</p></div>
+<div class="card ink" style="--i:2"><p class="tag">3 · الجوارح</p><h3>لا يحضر مواضع الشرك</h3><p class="txt">ولا مواسمه مستمتعًا أو متفرجًا، ويُنكر الشرك بحسب استطاعته: بيده أو بلسانه أو بقلبه.</p></div>
 </div>
 {FA}
 <aside>القلب أصل البغض ومحلّه، ويظهر أثره في اللسان والجوارح.</aside>
@@ -230,7 +230,7 @@ AR = {
 'adilla1': f'''<section id="adilla1" class="c">
 <div class="head">
 <p class="eb">خامسًا · الأدلة الشرعية</p>
-<h2>من القرآن الكريم (١)</h2>
+<h2>من القرآن الكريم (1)</h2>
 </div>
 <div class="row">
 <div class="card ink" style="--i:0">
@@ -248,7 +248,7 @@ AR = {
 'adilla2': f'''<section id="adilla2" class="c alt">
 <div class="head">
 <p class="eb">خامسًا · الأدلة الشرعية</p>
-<h2>من القرآن الكريم (٢)</h2>
+<h2>من القرآن الكريم (2)</h2>
 </div>
 <div class="row">
 <div class="card ink" style="--i:0">
@@ -266,7 +266,7 @@ AR = {
 'adilla3': f'''<section id="adilla3" class="c">
 <div class="head">
 <p class="eb">خامسًا · الأدلة الشرعية</p>
-<h2>من القرآن الكريم (٣)</h2>
+<h2>من القرآن الكريم (3)</h2>
 </div>
 <div class="row">
 <div class="card" style="--i:0">
@@ -409,14 +409,14 @@ AR = {
 <div class="row">
 <div class="col">
 <div class="notlist">
-<p class="nl"><b>١. من عُبد وهو غير راضٍ لا يُبغض</b>: كعيسى عليه السلام والملائكة والصالحين؛ فالمبغوض عبادتهم من دون الله، لا هم [المائدة: 117].</p>
-<p class="nl"><b>٢. البغض في الله لا يُسقط البرّ بالوالدين</b>: ﴿فَلَا تُطِعْهُمَا وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا﴾ [لقمان: 15].</p>
+<p class="nl"><b>1. من عُبد وهو غير راضٍ لا يُبغض</b>: كعيسى عليه السلام والملائكة والصالحين؛ فالمبغوض عبادتهم من دون الله، لا هم [المائدة: 117].</p>
+<p class="nl"><b>2. البغض في الله لا يُسقط البرّ بالوالدين</b>: ﴿فَلَا تُطِعْهُمَا وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا﴾ [لقمان: 15].</p>
 </div>
 </div>
 <div class="col">
 <div class="notlist">
-<p class="nl"><b>٣. البغض لا يُسقط العدل</b>: ﴿وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَى أَلَّا تَعْدِلُوا اعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَى﴾ [المائدة: 8].</p>
-<p class="nl"><b>٤. التكفير والمعاداة نقطتان مستقلتان</b>: يأتي بيانهما في الدرسين القادمين.</p>
+<p class="nl"><b>3. البغض لا يُسقط العدل</b>: ﴿وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَى أَلَّا تَعْدِلُوا اعْدِلُوا هُوَ أَقْرَبُ لِلتَّقْوَى﴾ [المائدة: 8].</p>
+<p class="nl"><b>4. التكفير والمعاداة نقطتان مستقلتان</b>: يأتي بيانهما في الدرسين القادمين.</p>
 </div>
 </div>
 </div>
@@ -429,13 +429,13 @@ AR = {
 <h2>ثمرات البغض في الله</h2>
 </div>
 <div class="row">
-<div class="card" style="--i:0"><p class="tag">١</p><h3>حلاوة الإيمان</h3><p class="txt">كما في حديث أنس رضي الله عنه.</p></div>
-<div class="card" style="--i:1"><p class="tag">٢</p><h3>استكمال الإيمان</h3><p class="txt">«مَنْ أَحَبَّ لِلَّهِ، وَأَبْغَضَ لِلَّهِ... فَقَدِ اسْتَكْمَلَ الْإِيمَانَ».</p></div>
-<div class="card" style="--i:2"><p class="tag">٣</p><h3>الرشد</h3><p class="txt">﴿أُولَئِكَ هُمُ الرَّاشِدُونَ﴾ كما في آية الحجرات.</p></div>
+<div class="card" style="--i:0"><p class="tag">1</p><h3>حلاوة الإيمان</h3><p class="txt">كما في حديث أنس رضي الله عنه.</p></div>
+<div class="card" style="--i:1"><p class="tag">2</p><h3>استكمال الإيمان</h3><p class="txt">«مَنْ أَحَبَّ لِلَّهِ، وَأَبْغَضَ لِلَّهِ... فَقَدِ اسْتَكْمَلَ الْإِيمَانَ».</p></div>
+<div class="card" style="--i:2"><p class="tag">3</p><h3>الرشد</h3><p class="txt">﴿أُولَئِكَ هُمُ الرَّاشِدُونَ﴾ كما في آية الحجرات.</p></div>
 </div>
 <div class="row">
-<div class="card" style="--i:3"><p class="tag">٤</p><h3>الاقتداء بإبراهيم</h3><p class="txt">والذين معه، الأسوة الحسنة التي أمر الله بالتأسي بها.</p></div>
-<div class="card ink" style="--i:4"><p class="tag">٥</p><h3>كتابة الإيمان والتأييد</h3><p class="txt">﴿أُولَئِكَ كَتَبَ فِي قُلُوبِهِمُ الْإِيمَانَ وَأَيَّدَهُمْ بِرُوحٍ مِنْهُ﴾.</p></div>
+<div class="card" style="--i:3"><p class="tag">4</p><h3>الاقتداء بإبراهيم</h3><p class="txt">والذين معه، الأسوة الحسنة التي أمر الله بالتأسي بها.</p></div>
+<div class="card ink" style="--i:4"><p class="tag">5</p><h3>كتابة الإيمان والتأييد</h3><p class="txt">﴿أُولَئِكَ كَتَبَ فِي قُلُوبِهِمُ الْإِيمَانَ وَأَيَّدَهُمْ بِرُوحٍ مِنْهُ﴾.</p></div>
 </div>
 {FA}
 <aside>اختم هذا المبحث بتذكير الطلاب بالدعاء: اللهم حبّب إلينا الإيمان وزيّنه في قلوبنا، وكرّه إلينا الكفر والفسوق والعصيان، واجعلنا من الراشدين.</aside>
@@ -443,33 +443,33 @@ AR = {
 'review1': f'''<section id="review1" class="c alt">
 <div class="head">
 <p class="eb">ترسيخ المعنى</p>
-<h2>أسئلة المراجعة (١)</h2>
+<h2>أسئلة المراجعة (1)</h2>
 </div>
-<div class="qa"><p class="qn">١</p><div class="qbody"><p class="q">ما معنى البغض لغة؟ وما معنى البغضاء؟</p><p class="a fragment">البغض ضد الحب، والبغضاء شدة البغض.</p></div></div>
-<div class="qa"><p class="qn">٢</p><div class="qbody"><p class="q">ما الأمور الثلاثة التي يتعلق بها البغض في هذه النقطة؟</p><p class="a fragment">عبادة غير الله، والطاغوت الذي يُعبد من دون الله وهو راضٍ، وأهل عبادته.</p></div></div>
-<div class="qa"><p class="qn">٣</p><div class="qbody"><p class="q">اذكر رؤوس الطواغيت الخمسة.</p><p class="a fragment">إبليس، ومن عُبد وهو راضٍ، ومن دعا الناس إلى عبادة نفسه، ومن ادعى شيئًا من علم الغيب، ومن حكم بغير ما أنزل الله.</p></div></div>
+<div class="qa"><p class="qn">1</p><div class="qbody"><p class="q">ما معنى البغض لغة؟ وما معنى البغضاء؟</p><p class="a fragment">البغض ضد الحب، والبغضاء شدة البغض.</p></div></div>
+<div class="qa"><p class="qn">2</p><div class="qbody"><p class="q">ما الأمور الثلاثة التي يتعلق بها البغض في هذه النقطة؟</p><p class="a fragment">عبادة غير الله، والطاغوت الذي يُعبد من دون الله وهو راضٍ، وأهل عبادته.</p></div></div>
+<div class="qa"><p class="qn">3</p><div class="qbody"><p class="q">اذكر رؤوس الطواغيت الخمسة.</p><p class="a fragment">إبليس، ومن عُبد وهو راضٍ، ومن دعا الناس إلى عبادة نفسه، ومن ادعى شيئًا من علم الغيب، ومن حكم بغير ما أنزل الله.</p></div></div>
 {FA}
 <aside>اطرح السؤال أولًا واترك الطلاب يجيبون، ثم اضغط لإظهار الجواب.</aside>
 </section>''',
 'review2': f'''<section id="review2" class="c">
 <div class="head">
 <p class="eb">ترسيخ المعنى</p>
-<h2>أسئلة المراجعة (٢)</h2>
+<h2>أسئلة المراجعة (2)</h2>
 </div>
-<div class="qa"><p class="qn">٤</p><div class="qbody"><p class="q">ما وجه الدلالة من آية المجادلة على هذه النقطة؟</p><p class="a fragment">نفى الله الإيمان عمّن يوادّ من حادّ الله ورسوله ولو كان أقرب الناس إليه؛ فالمؤمن لا يحب أهل الشرك، بل يبغضهم في الله.</p></div></div>
-<div class="qa"><p class="qn">٥</p><div class="qbody"><p class="q">هل يُبغض عيسى عليه السلام لأن النصارى عبدوه؟ ولماذا؟</p><p class="a fragment">لا؛ لأنه عُبد وهو غير راضٍ، فليس طاغوتًا، بل يُحب ويُتولّى، والمبغوض عبادته من دون الله [المائدة: 117].</p></div></div>
-<div class="qa"><p class="qn">٦</p><div class="qbody"><p class="q">رجل يحب قريبه المشرك ويوادّه على ما هو عليه. ما الخلل في حاله؟</p><p class="a fragment">لم يبغض أهل الشرك في الله، والله نفى الإيمان عمّن يوادّ من حادّ الله ورسوله ولو كانوا آباءهم أو أبناءهم أو إخوانهم أو عشيرتهم.</p></div></div>
+<div class="qa"><p class="qn">4</p><div class="qbody"><p class="q">ما وجه الدلالة من آية المجادلة على هذه النقطة؟</p><p class="a fragment">نفى الله الإيمان عمّن يوادّ من حادّ الله ورسوله ولو كان أقرب الناس إليه؛ فالمؤمن لا يحب أهل الشرك، بل يبغضهم في الله.</p></div></div>
+<div class="qa"><p class="qn">5</p><div class="qbody"><p class="q">هل يُبغض عيسى عليه السلام لأن النصارى عبدوه؟ ولماذا؟</p><p class="a fragment">لا؛ لأنه عُبد وهو غير راضٍ، فليس طاغوتًا، بل يُحب ويُتولّى، والمبغوض عبادته من دون الله [المائدة: 117].</p></div></div>
+<div class="qa"><p class="qn">6</p><div class="qbody"><p class="q">رجل يحب قريبه المشرك ويوادّه على ما هو عليه. ما الخلل في حاله؟</p><p class="a fragment">لم يبغض أهل الشرك في الله، والله نفى الإيمان عمّن يوادّ من حادّ الله ورسوله ولو كانوا آباءهم أو أبناءهم أو إخوانهم أو عشيرتهم.</p></div></div>
 {FA}
 <aside>اسأل أيضًا: لماذا لا يكفي الاعتقاد والترك دون البغض؟ والجواب: لأن القلب لا بد أن يحب ما يحبه الله ويبغض ما يبغضه الله ومن يبغضه الله.</aside>
 </section>''',
 'review3': f'''<section id="review3" class="c alt">
 <div class="head">
 <p class="eb">ترسيخ المعنى · صح أو خطأ</p>
-<h2>أسئلة المراجعة (٣)</h2>
+<h2>أسئلة المراجعة (3)</h2>
 </div>
-<div class="qa"><p class="qn">٧</p><div class="qbody"><p class="q">يكفي المسلمَ أن يعلم بطلان عبادة غير الله، ولو لم يبغضها ولم يبغض أهلها.</p><p class="a fragment">خطأ؛ فلا بد أن يبغضها ويبغض أهلها في الله، والمسلم لا يكون محايدًا بين التوحيد والشرك.</p></div></div>
-<div class="qa"><p class="qn">٨</p><div class="qbody"><p class="q">كل من عُبد من دون الله يُبغض، ولو كان غير راضٍ بعبادته.</p><p class="a fragment">خطأ؛ من عُبد وهو غير راضٍ كعيسى عليه السلام والملائكة والصالحين لا يُبغض، والمبغوض عبادتهم من دون الله.</p></div></div>
-<div class="qa"><p class="qn">٩</p><div class="qbody"><p class="q">البغض في الله من استكمال الإيمان.</p><p class="a fragment">صح؛ «مَنْ أَحَبَّ لِلَّهِ، وَأَبْغَضَ لِلَّهِ... فَقَدِ اسْتَكْمَلَ الْإِيمَانَ».</p></div></div>
+<div class="qa"><p class="qn">7</p><div class="qbody"><p class="q">يكفي المسلمَ أن يعلم بطلان عبادة غير الله، ولو لم يبغضها ولم يبغض أهلها.</p><p class="a fragment">خطأ؛ فلا بد أن يبغضها ويبغض أهلها في الله، والمسلم لا يكون محايدًا بين التوحيد والشرك.</p></div></div>
+<div class="qa"><p class="qn">8</p><div class="qbody"><p class="q">كل من عُبد من دون الله يُبغض، ولو كان غير راضٍ بعبادته.</p><p class="a fragment">خطأ؛ من عُبد وهو غير راضٍ كعيسى عليه السلام والملائكة والصالحين لا يُبغض، والمبغوض عبادتهم من دون الله.</p></div></div>
+<div class="qa"><p class="qn">9</p><div class="qbody"><p class="q">البغض في الله من استكمال الإيمان.</p><p class="a fragment">صح؛ «مَنْ أَحَبَّ لِلَّهِ، وَأَبْغَضَ لِلَّهِ... فَقَدِ اسْتَكْمَلَ الْإِيمَانَ».</p></div></div>
 {FA}
 <aside>اطلب من الطالب أن يعلّل جوابه في كل عبارة، لا أن يكتفي بقول: صح أو خطأ.</aside>
 </section>''',

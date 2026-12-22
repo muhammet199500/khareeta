@@ -639,8 +639,8 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
   const LS = ALLL.filter(x => x.series === L0.series);
   const LI = LS.indexOf(L0);
   const OX = 4000, OY = 2500, L = LS[LI];
-  const AR = ['١','٢','٣','٤','٥','٦','٧','٨','٩'];
-  const toAr = n => String(n).replace(/\d/g, d => AR[d - 1] || '٠');
+  const AR = ['1','2','3','4','5','6','7','8','9'];
+  const toAr = n => String(n).replace(/\d/g, d => AR[d - 1] || '0');
   const $ = id => document.getElementById(id);
   const stage = $('stage'), world = $('world'), svg = $('links');
 

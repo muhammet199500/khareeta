@@ -1,5 +1,5 @@
 """نموذج تجريبي (غير منشور): ورقة حفظ من خريطة الموقع نفسها، صفحتان A4 بالعرض:
-الصفحة ١ الخريطة بالأمور المهمة فقط، والصفحة ٢ الخريطة نفسها بمربعات فارغة («اختبر حفظك»).
+الصفحة 1 الخريطة بالأمور المهمة فقط، والصفحة 2 الخريطة نفسها بمربعات فارغة («اختبر حفظك»).
 المسائل تُكتب يدويًا في src/hifz/<slug>.json (ar و tr)، ولا تُؤخذ من بيانات الخريطة.
 الاستعمال: ابنِ الموقع وشغّل الخادم، ثم:
   python3 src/tools/gen_hifz.py ar FIQH5 105 f5 f5a [مجلد الإخراج]
@@ -16,12 +16,12 @@ s = open(SRC + 'maps/' + ('data.js' if AR else 'data_tr.js'), encoding='utf-8').
 i = s.index(f'window.{var} = ') + len(f'window.{var} = '); obj, _ = json.JSONDecoder().raw_decode(s[i:])
 url = f'https://tevhidim.com/{"" if AR else "tr/"}map.html#l{n}'  # الباركود يفتح الخريطة الأصلية
 qr = segno.make(url, error='m').svg_inline(dark='#14181A', border=2, omitsize=True)
-D = '٠١٢٣٤٥٦٧٨٩' if AR else '0123456789'
+D = '0123456789'
 num = lambda k: ''.join(D[int(c)] for c in str(k))
 T = dict(
  ar=dict(p1='الخريطة', p2='اختبر حفظك', hot='مسألة يكثر فيها الخطأ', cnt='عدد المسائل',
    how1='احفظ الفروع بأرقامها، ثم مسائل كل فرع بعددها.', how2='غطِّ الصفحة الأولى، واكتب كل مسألة في مكانها، ثم صحّح منها.',
-   jam='العبارة الجامعة', jamw='اكتب العبارة الجامعة من حفظك', rev='راجعها', days=['اليوم', 'غدًا', 'بعد ٣ أيام', 'بعد أسبوع', 'بعد شهر'],
+   jam='العبارة الجامعة', jamw='اكتب العبارة الجامعة من حفظك', rev='راجعها', days=['اليوم', 'غدًا', 'بعد 3 أيام', 'بعد أسبوع', 'بعد شهر'],
    scan='امسح الرمز لتفتح الخريطة التفاعلية', score='صحيح: ____ من'),
  tr=dict(p1='Harita', p2='Ezberini sına', hot='Sık hata yapılan mesele', cnt='Mesele sayısı',
    how1='Önce dalları numaralarıyla, sonra her dalın meselelerini sayısıyla ezberle.', how2='İlk sayfayı kapat, her meseleyi yerine yaz, sonra ondan kontrol et.',
