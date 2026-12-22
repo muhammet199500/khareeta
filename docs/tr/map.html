@@ -459,6 +459,22 @@ html[lang=ar] .ov .big { font-family: 'Amiri', serif; }
 .ov .mthm { background: transparent; color: var(--onband); border: 1.5px solid rgba(255,255,255,.55); }
 .ov .mthm:hover { background: var(--onband); color: var(--band); box-shadow: none; }
 .ov .lrow { gap: 8px; }
+
+/* شاشة البداية: شرح الفأرة ولوحة المفاتيح لمن عنده فأرة، وشرح الأصابع لمن يلمس الشاشة */
+.help .tc { display: none; }
+@media (hover: none) and (pointer: coarse) { .help .kb { display: none; } .help .tc { display: inline; } }
+/* على الهاتف: زر البدء ظاهر من أول نظرة، والشرح تحته */
+@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) {
+  #intro { padding: 24px 22px 32px; }
+  #intro .box { margin: 0; gap: 14px; position: relative; }
+  #intro .logo { width: 84px; }
+  #intro .lrow { position: absolute; inset-block-start: 18px; inset-inline-end: 0; }
+  #intro h1 { font-size: clamp(32px, 9.4vw, 44px); }
+  #intro .acts { order: 1; margin: 4px 0 10px; }
+  #intro .acts #start { flex: 1 1 100%; }
+  #intro .acts > :not(#start) { flex: 1 1 auto; justify-content: center; padding-inline: 14px; font-size: 15px; }
+  #intro .help { order: 2; margin: 0; }
+}
 </style>
 <!--gate--><style>html.gated body>*:not(#gate){display:none!important}html.gated,html.gated body{background:#0F1312!important}html.gated{overflow:hidden}
 #gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;overflow-y:auto;color:#ECEAE4;background:#0F1312;animation:gIn .5s ease both}
@@ -590,9 +606,9 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
   <div class="gl"></div>
   <p class="lead" id="introLead">Dersin etkileşimli haritası: Birbirinden doğan dallar; itikadın anlamından delillerine ve meselelerine kadar.</p>
   <ul class="help">
-    <li><b>Sonraki / Önceki</b><br>Dersi adım adım ilerletir. Klavye: boşluk veya → sonraki, ← önceki.</li>
+    <li><b>Sonraki / Önceki</b><br>Dersi adım adım ilerletir. <span class="kb">Klavye: boşluk veya → sonraki, ← önceki.</span></li>
     <li><b>Herhangi bir dala tıklayın</b><br>Alt dallarını açar; üzerinde yeşil nokta varsa açıklama kartını gösterir.</li>
-    <li><b>Sürükleyin ve yakınlaştırın</b><br>Haritayı sürükleyerek gezinin; fare tekerleği ya da + ve − düğmeleriyle yakınlaştırın.</li>
+    <li><b>Sürükleyin ve yakınlaştırın</b><br>Haritayı sürükleyerek gezinin; <span class="kb">fare tekerleği ya da + ve − düğmeleriyle yakınlaştırın.</span><span class="tc">iki parmağınızı açarak ya da + ve − düğmeleriyle yakınlaştırın.</span></li>
   </ul>
   <div class="acts"><button id="start">Dersi başlat</button><button id="explore" class="ghost">Haritanın tamamını keşfet</button><a class="home" href="la-ilaha.html">Seri sayfası</a><a id="hifzI" class="hifz" hidden download>Ezber haritasını indir (PDF)</a></div>
 </div></div>

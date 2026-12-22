@@ -12,7 +12,7 @@
    - hadith encyclopedia data (large, versioned file names) is kept across publishes and downloaded only when the
      encyclopedia is opened.
    Videos are never saved (too large). */
-const VERSION = 'b01ab602da76';
+const VERSION = '58c4a4607f04';
 const REV = {
 "assets/SOLAR-LICENSE.txt": "5ba0448222",
 "assets/arch.svg": "b4ecf97255",
@@ -76,8 +76,8 @@ const REV = {
 "assets/lessons/c-107.jpg": "1b58edc70d",
 "assets/lessons/c-2.jpg": "9c2af98bb5",
 "assets/lessons/c-3.jpg": "3ca0545d6d",
-"assets/site.css": "ec30c8e754",
-"assets/site.js": "9fe9330a2c",
+"assets/site.css": "773ef0807c",
+"assets/site.js": "eb180c2b11",
 "assets/slides.css": "cf61976d14",
 "assets/slides.js": "e5f20d9b49",
 "assets/summary.css": "986564dc2b",
@@ -156,7 +156,7 @@ const REV = {
 "l3/text.html": "2e966123de",
 "la-ilaha.html": "97a3fe80bf",
 "manifest.webmanifest": "25b3c56e15",
-"map.html": "986574a965",
+"map.html": "8fff557790",
 "media/apple-touch-icon.png": "e6a4f4482a",
 "media/icon-192.png": "d047f00db6",
 "media/logo-160.webp": "8482e693e3",
@@ -246,7 +246,7 @@ const REV = {
 "tr/l3/text.html": "7a8b3cff0f",
 "tr/la-ilaha.html": "9e8b56882d",
 "tr/manifest.webmanifest": "3d5832dcb8",
-"tr/map.html": "0b74f8bab4",
+"tr/map.html": "eb8587e6b1",
 "tr/privacy.html": "8895588430",
 "tr/quiz-all.html": "f3912e2d59",
 "tr/search.json": "e1c2db9ac7",

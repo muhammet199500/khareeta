@@ -457,6 +457,22 @@ html[lang=ar] .ov .big { font-family: 'Amiri', serif; }
 .ov .mthm { background: transparent; color: var(--onband); border: 1.5px solid rgba(255,255,255,.55); }
 .ov .mthm:hover { background: var(--onband); color: var(--band); box-shadow: none; }
 .ov .lrow { gap: 8px; }
+
+/* شاشة البداية: شرح الفأرة ولوحة المفاتيح لمن عنده فأرة، وشرح الأصابع لمن يلمس الشاشة */
+.help .tc { display: none; }
+@media (hover: none) and (pointer: coarse) { .help .kb { display: none; } .help .tc { display: inline; } }
+/* على الهاتف: زر البدء ظاهر من أول نظرة، والشرح تحته */
+@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) {
+  #intro { padding: 24px 22px 32px; }
+  #intro .box { margin: 0; gap: 14px; position: relative; }
+  #intro .logo { width: 84px; }
+  #intro .lrow { position: absolute; inset-block-start: 18px; inset-inline-end: 0; }
+  #intro h1 { font-size: clamp(32px, 9.4vw, 44px); }
+  #intro .acts { order: 1; margin: 4px 0 10px; }
+  #intro .acts #start { flex: 1 1 100%; }
+  #intro .acts > :not(#start) { flex: 1 1 auto; justify-content: center; padding-inline: 14px; font-size: 15px; }
+  #intro .help { order: 2; margin: 0; }
+}
 </style>
 <!--gate--><style>html.gated body>*:not(#gate){display:none!important}html.gated,html.gated body{background:#0F1312!important}html.gated{overflow:hidden}
 #gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;overflow-y:auto;color:#ECEAE4;background:#0F1312;animation:gIn .5s ease both}
@@ -588,9 +604,9 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
   <div class="gl"></div>
   <p class="lead" id="introLead">خريطة الدرس التفاعلية: تفريعاتٌ ينبثق بعضها من بعض، من معنى الاعتقاد إلى أدلته ومسائله.</p>
   <ul class="help">
-    <li><b>التالي / السابق</b><br>يسير بك في الدرس خطوة خطوة. لوحة المفاتيح: المسافة أو ← للتالي، و→ للسابق.</li>
+    <li><b>التالي / السابق</b><br>يسير بك في الدرس خطوة خطوة. <span class="kb">لوحة المفاتيح: المسافة أو ← للتالي، و→ للسابق.</span></li>
     <li><b>اضغط على أي فرع</b><br>لتفتح تفريعاته، أو تعرض بطاقة شرحه إن كانت عليه نقطة خضراء.</li>
-    <li><b>اسحب وكبّر</b><br>اسحب الخريطة للتنقل، واستعمل عجلة الفأرة أو أزرار + و − للتكبير.</li>
+    <li><b>اسحب وكبّر</b><br>اسحب الخريطة للتنقل، <span class="kb">واستعمل عجلة الفأرة أو أزرار + و − للتكبير.</span><span class="tc">وباعد بين إصبعيك أو اضغط + و − للتكبير.</span></li>
   </ul>
   <div class="acts"><button id="start">ابدأ الدرس</button><button id="explore" class="ghost">استكشف الخريطة كاملة</button><a class="home" href="la-ilaha.html">صفحة السلسلة</a><a id="hifzI" class="hifz" hidden download>تنزيل خريطة الحفظ (PDF)</a></div>
 </div></div>

@@ -105,3 +105,19 @@ html[lang=ar] .ov .big { font-family: 'Amiri', serif; }
 .ov .mthm { background: transparent; color: var(--onband); border: 1.5px solid rgba(255,255,255,.55); }
 .ov .mthm:hover { background: var(--onband); color: var(--band); box-shadow: none; }
 .ov .lrow { gap: 8px; }
+
+/* شاشة البداية: شرح الفأرة ولوحة المفاتيح لمن عنده فأرة، وشرح الأصابع لمن يلمس الشاشة */
+.help .tc { display: none; }
+@media (hover: none) and (pointer: coarse) { .help .kb { display: none; } .help .tc { display: inline; } }
+/* على الهاتف: زر البدء ظاهر من أول نظرة، والشرح تحته */
+@media (max-width: 760px) and (not ((pointer: fine) and (min-width: 761px))) {
+  #intro { padding: 24px 22px 32px; }
+  #intro .box { margin: 0; gap: 14px; position: relative; }
+  #intro .logo { width: 84px; }
+  #intro .lrow { position: absolute; inset-block-start: 18px; inset-inline-end: 0; }
+  #intro h1 { font-size: clamp(32px, 9.4vw, 44px); }
+  #intro .acts { order: 1; margin: 4px 0 10px; }
+  #intro .acts #start { flex: 1 1 100%; }
+  #intro .acts > :not(#start) { flex: 1 1 auto; justify-content: center; padding-inline: 14px; font-size: 15px; }
+  #intro .help { order: 2; margin: 0; }
+}
