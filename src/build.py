@@ -1809,8 +1809,9 @@ def page_summary(lang, L):
 </main>
 ''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{P["assets"]}site.js"></script>\n' + """<script>
 (() => { const w = document.getElementById('sheetWrap'), sh = document.getElementById('sheet');
-  const fit = () => { const cs = getComputedStyle(w), z = Math.min(1, (w.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / 794); if (z > 0) sh.style.zoom = z; };   /* 0 = still hidden behind the entry page */
-  fit(); addEventListener('resize', fit); if (window.ResizeObserver) new ResizeObserver(fit).observe(w); })();
+  const bd = sh.querySelector('.sh-body'), tight = () => { if (sh.clientWidth && bd.scrollHeight > bd.clientHeight + 1) sh.classList.add('tight'); };
+  const fit = () => { const cs = getComputedStyle(w), z = Math.min(1, (w.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / 794); if (z > 0) sh.style.zoom = z; tight(); };   /* 0 = still hidden behind the entry page */
+  fit(); addEventListener('resize', fit); if (window.ResizeObserver) new ResizeObserver(fit).observe(w); if (document.fonts) document.fonts.ready.then(tight); })();
 </script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 المسائل تُكتب يدويًا في src/hifz/<slug>.json (ar و tr)، ولا تُؤخذ من بيانات الخريطة.
 الاستعمال: ابنِ الموقع وشغّل الخادم، ثم:
   python3 src/tools/gen_hifz.py ar FIQH5 105 f5 f5a [مجلد الإخراج]
-يحتاج: playwright و segno و pdfunite. انظر guide/hifz-maps.md."""
-import asyncio, sys, json, segno, subprocess, os
+يحتاج: playwright و segno. انظر guide/hifz-maps.md."""
+import asyncio, sys, json, segno, re, os
 from playwright.async_api import async_playwright
 lang, var, n, slug = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
@@ -41,15 +41,15 @@ document.addEventListener('DOMContentLoaded',()=>{const st=document.createElemen
 COMMON = f'''
 #top,#card,#tools,#bar,#prog,.wm,#orn,.node .more,.node.hascard::after{{display:none!important}}
 body,#stage{{background:#F5F4EF!important}} #stage::before,#stage::after{{display:none!important}}
-#ph{{position:fixed;top:0;inset-inline:0;height:68px;background:#1E4A37;color:#FFFFFF;display:flex;align-items:center;gap:12px;padding:0 24px;z-index:9;font-family:{UF}}}
+#ph{{position:fixed;top:0;inset-inline:0;height:68px;background:#174538;color:#FFFFFF;display:flex;align-items:center;gap:12px;padding:0 24px;z-index:9;font-family:{UF}}}
 #ph img{{width:50px}} #ph .eb{{color:#9FD0B8;font-size:13px;font-weight:700;margin:0}}
 #ph h1{{margin:0;font-family:{HF};font-size:27px;font-weight:600;line-height:1.2}}
-#ph .pg{{background:#FFFFFF;color:#1E4A37;border-radius:3px;padding:3px 12px;font-weight:700;font-size:14px;margin-inline-start:8px}}
+#ph .pg{{background:#FFFFFF;color:#174538;border-radius:3px;padding:3px 12px;font-weight:700;font-size:14px;margin-inline-start:8px}}
 #ph .lg{{margin-inline-start:auto;display:flex;gap:14px;align-items:center;font-size:13.5px;font-weight:600;color:#FFFFFF}}
 #ph .lg span{{display:flex;align-items:center;gap:6px}}
 #ph .sw{{width:20px;height:12px;border-radius:4px;background:linear-gradient(90deg,#1F6B4F 0 33%,#2B4C7E 33% 66%,#8C2F39 66%);border:1.5px solid #FFFFFF;display:inline-block}}
 #ph .how{{font-size:13.5px;font-weight:600;color:#FFFFFF;max-width:420px;line-height:1.45}}
-.cnt{{position:absolute;z-index:3;background:#1E4A37;color:#FFFFFF;font-family:{UF};font-weight:700;border-radius:50%;display:grid;place-items:center;border:2px solid #FFFFFF}}
+.cnt{{font-style:normal;position:absolute;z-index:3;background:#174538;color:#FFFFFF;font-family:{UF};font-weight:700;border-radius:50%;display:grid;place-items:center;border:2px solid #FFFFFF}}
 #pf{{position:fixed;bottom:8px;inset-inline:20px;display:flex;gap:10px;z-index:9;font-family:{UF};height:80px}}
 #pf .box{{background:#E6EEE9;border-radius:4px;padding:6px 14px;color:#14181A;flex:1;overflow:hidden}}
 #pf h4{{margin:0;font-family:{HF};font-size:12px;font-weight:600}}
@@ -58,18 +58,18 @@ body,#stage{{background:#F5F4EF!important}} #stage::before,#stage::after{{displa
 #pf .rev .ds{{display:grid;grid-template-columns:repeat(5,auto);gap:3px 10px;margin-top:4px}}
 #pf .rev .ds span{{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}}
 #pf .rev .ds i{{width:15px;height:15px;border:1.5px solid #CFCCC2;border-radius:2px;display:block}}
-#pf .qr{{display:flex;align-items:center;gap:8px;background:#1E4A37;color:#DCE8E2;border-radius:4px;padding:6px 10px;font-size:9.4px}}
+#pf .qr{{display:flex;align-items:center;gap:8px;background:#174538;color:#DCE8E2;border-radius:4px;padding:6px 10px;font-size:9.4px}}
 #pf .qr svg{{width:64px;height:64px;background:#fff;padding:2px;border-radius:6px;flex:none;box-sizing:content-box}}
 #pf .u{{direction:ltr;unicode-bidi:isolate;color:#FFFFFF;font-weight:600}}
 #pf .lines{{background:#fff;border:1px solid #E2E0D8;border-radius:4px;padding:5px 14px;flex:1;color:#646C71;font-size:10.5px}}
 #pf .lines i{{display:block;border-bottom:1px dashed #CFCCC2;height:19px}}
-#pf .score{{background:#1E4A37;color:#FFFFFF;border-radius:4px;padding:6px 14px;display:flex;flex-direction:column;justify-content:center;font-size:12px;font-weight:700}}
+#pf .score{{background:#174538;color:#FFFFFF;border-radius:4px;padding:6px 14px;display:flex;flex-direction:column;justify-content:center;font-size:12px;font-weight:700}}
 '''
 BLANK = '''
 .node.d2{color:transparent!important;background:#fff!important;border:3px dashed #CFCCC2!important;box-shadow:none!important}
-.node.d2.hot{border:3.5px dashed #1E4A37!important;background:#E6EEE9!important}
+.node.d2.hot{border:3.5px dashed #174538!important;background:#E6EEE9!important}
 .node.d2 .ix{color:#646C71;position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);font-size:.8em;font-weight:700;font-family:sans-serif}
-.node.d2.hot .ix{color:#1E4A37}
+.node.d2.hot .ix{color:#174538}
 '''
 def header(page):
     pl = (T['p1'] if page == 1 else T['p2']) + (f' ({PART})' if PART else '')
@@ -89,8 +89,38 @@ def footer(page):
 BADGES = """(blank)=>{const W=document.getElementById('world');
  document.querySelectorAll('.node.d1').forEach(b=>{const k=b.dataset.k; });
 }"""
+def unite(files, out):
+    # ضمّ ملفات PDF التي يخرجها Chrome في ملف واحد، بلا برنامج خارجي
+    objs, kids, base = {}, [], 2
+    for f in files:
+        d = open(f, 'rb').read(); x = int(re.search(rb'startxref\s+(\d+)\s+%%EOF\s*$', d)[1])
+        head = re.match(rb'xref\s+0 (\d+)\s+', d[x:]); n = int(head[1]); at = x + head.end()
+        shift = lambda b: re.sub(rb'(?<![\d.])(\d+) 0 R\b', lambda m: b'%d 0 R' % (int(m[1]) + base), b)
+        for i in range(n):
+            row = d[at + i * 20:at + i * 20 + 20]
+            if row[17:18] != b'n': continue
+            p = int(row[:10]); h = re.match(rb'\d+ 0 obj\s*', d[p:p + 40]); p += h.end()
+            s = re.compile(rb'stream\r?\n').search(d, p); e = d.index(b'endobj', p)
+            if s and s.start() < e:
+                dic = d[p:s.start()]; L = int(re.search(rb'/Length (\d+)(?! 0 R)', dic)[1])
+                objs[i + base] = shift(dic) + b'stream\n' + d[s.end():s.end() + L] + b'\nendstream'
+            else:
+                o = d[p:e].strip()
+                if re.search(rb'/Type\s*/Page\b(?!s)', o):
+                    kids.append(i + base); o = re.sub(rb'/Parent \d+ 0 R', b'/Parent @@', o)
+                objs[i + base] = shift(o).replace(b'/Parent @@', b'/Parent 2 0 R')
+        base += n
+    objs[1] = b'<</Type /Catalog /Pages 2 0 R>>'
+    objs[2] = b'<</Type /Pages /Count %d /Kids [%s]>>' % (len(kids), b' '.join(b'%d 0 R' % k for k in kids))
+    assert len(kids) == len(files)
+    b = b'%PDF-1.4\n%\xd3\xeb\xe9\xe1\n'; pos = {}
+    for i in sorted(objs): pos[i] = len(b); b += b'%d 0 obj\n' % i + objs[i] + b'\nendobj\n'
+    N = max(objs) + 1; x = len(b)
+    b += b'xref\n0 %d\n' % N + b''.join(b'%010d 00000 n \n' % pos[i] if i in pos else b'0000000000 65535 f \n' for i in range(N))
+    open(out, 'wb').write(b + b'trailer\n<</Size %d /Root 1 0 R>>\nstartxref\n%d\n%%%%EOF\n' % (N, x))
 async def render(pg, page, path):
     await pg.goto(base + f'map.html#l{n}', wait_until='networkidle'); await pg.wait_for_timeout(900)
+    assert not await pg.evaluate("document.documentElement.classList.contains('gated')"), 'شاشة الدخول ظاهرة'
     await pg.evaluate("document.getElementById('explore').click()"); await pg.wait_for_timeout(1800)
     await pg.add_style_tag(content=COMMON + (BLANK if page == 2 else ''))
     await pg.evaluate("h=>document.body.insertAdjacentHTML('beforeend',h)", header(page) + footer(page))
@@ -111,17 +141,19 @@ async def render(pg, page, path):
       document.querySelectorAll('#links path').forEach(p=>{const n=p.getAttribute('d').match(/-?[\\d.]+/g).map(Number); const ex=n[n.length-2], ey=n[n.length-1];
         let best=null,bd=1e9; pts.forEach(q=>{if(q.d===0)return; const dd=Math.min(Math.hypot(q.x-q.w/2-ex,q.y-ey),Math.hypot(q.x+q.w/2-ex,q.y-ey)); if(dd<bd){bd=dd;best=q}});
         if(best&&best.b!==undefined) p.setAttribute('stroke',cols[+best.b]);});
-      document.getElementById('fitb').click();}""".replace('__COLS__', json.dumps([b.get('color','#1E4A37') for b in obj['branches']])).replace('__CNT__', json.dumps(counts)), [counts, D, page == 2])
+      document.getElementById('fitb').click();}""".replace('__COLS__', json.dumps([b.get('color','#174538') for b in obj['branches']])).replace('__CNT__', json.dumps(counts)), [counts, D, page == 2])
     await pg.wait_for_timeout(1400)
     await pg.screenshot(path=path + '.png')
     await pg.pdf(path=path + '.pdf', width='297mm', height='210mm', print_background=True)
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(**({'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {})); ctx = await b.new_context(viewport={'width': 1123, 'height': 794}, device_scale_factor=2)
+        b = await p.chromium.launch(**({'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {'channel': 'msedge'} if os.name == 'nt' else {})); ctx = await b.new_context(viewport={'width': 1123, 'height': 794}, device_scale_factor=2)
+        # شاشة الدخول لا تعني هذا التوليد: نفتح الخريطة كأنّ الرمز أُدخل من قبل، وإلا طُبعت شاشة الدخول مكان الورقة
+        await ctx.add_init_script("try{localStorage.setItem('tvh_w',JSON.stringify({k:'gen'}))}catch(e){}")
         await ctx.add_init_script(INIT.replace('__H__', json.dumps(H, ensure_ascii=False)).replace('__V__', var))
         for k in (1, 2):
             pg = await ctx.new_page(); await render(pg, k, OUT + f'_hifz-{HZ}-{lang}-{k}'); await pg.close()
         await b.close()
-    subprocess.run(['pdfunite', OUT + f'_hifz-{HZ}-{lang}-1.pdf', OUT + f'_hifz-{HZ}-{lang}-2.pdf', OUT + f'hifz-{HZ}-{lang}.pdf'], check=True)
+    unite([OUT + f'_hifz-{HZ}-{lang}-{k}.pdf' for k in (1, 2)], OUT + f'hifz-{HZ}-{lang}.pdf')
     print('ok', total)
 asyncio.run(main())

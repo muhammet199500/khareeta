@@ -23,7 +23,7 @@ E = html.escape
 CSS = """
 html, body { margin: 0; }
 .card { width: 1080px; height: 1080px; position: relative; overflow: hidden; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; text-align: center;
-  background: #1E4A37; }
+  background: #174538; }
 .logo { position: relative; width: 210px; margin-top: 168px; }
 .eb { position: relative; margin: 30px 0 0; font: 600 28px/1.3 var(--uf); color: #9FD0B8; }
 h1 { position: relative; margin: 10px 60px 0; font: 700 80px/1.2 var(--hf); }
@@ -35,6 +35,7 @@ h1 { position: relative; margin: 10px 60px 0; font: 700 80px/1.2 var(--hf); }
 .foot b { display: block; font: 700 32px/1.3 var(--hf); color: #FFFFFF; }
 .foot span { display: block; margin-top: 6px; font: 500 26px/1.4 var(--uf); color: #9FD0B8; }
 .foot .url { direction: ltr; unicode-bidi: isolate; font: 600 24px/1.3 'IBM Plex Sans', sans-serif; color: #FFFFFF; }
+html[lang=tr] .logo { margin-top: 112px; }
 html[lang=tr] h1 { font-size: 72px; line-height: 1.2; }
 html[lang=tr] h1.long { font-size: 60px; }
 """
@@ -65,13 +66,13 @@ def page(lang, L):
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(**({'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {}))
+        b = await p.chromium.launch(**({'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {'channel': 'msedge'} if os.name == 'nt' else {}))
         pg = await b.new_page(viewport={'width': 1080, 'height': 1080})
         for L in B.ALL_LIVE:
             for lang in ('ar', 'tr'):
                 tmp = os.path.join(DOCS, '_share_tmp.html')
                 open(tmp, 'w', encoding='utf-8').write(page(lang, L))
-                await pg.goto(BASE + '_share_tmp.html', wait_until='networkidle')
+                await pg.goto(BASE + f'_share_tmp.html?{L["slug"]}-{lang}', wait_until='networkidle')   # عنوان مختلف لكل صورة، وإلا أعاد المتصفح الصفحة السابقة
                 os.remove(tmp)
                 await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(300)
                 png = f'{MEDIA}share-{L["slug"]}-{lang}.png'
