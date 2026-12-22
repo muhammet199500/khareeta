@@ -1006,7 +1006,7 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
   });
 }
 </script>
-<script>(()=>{const H={"105": "media/hifz-f5-ar.pdf"};const A=window.LESSONS||[window.LESSON];const m=/^#l(\d+)/.exec(location.hash);const n=m?+m[1]:(A[0]&&A[0].n)||1;const f=H[n];if(!f)return;["hifzI","hifzT","hifzM"].forEach(i=>{const a=document.getElementById(i);if(a){a.href=f;a.hidden=false;}});})();</script>
+<script>(()=>{const H={};const A=window.LESSONS||[window.LESSON];const m=/^#l(\d+)/.exec(location.hash);const n=m?+m[1]:(A[0]&&A[0].n)||1;const f=H[n];if(!f)return;["hifzI","hifzT","hifzM"].forEach(i=>{const a=document.getElementById(i);if(a){a.href=f;a.hidden=false;}});})();</script>
 <script>(()=>{const mq=matchMedia('(prefers-color-scheme: dark)');const cur=()=>document.documentElement.dataset.theme||(mq.matches?'dark':'light');
 const bs=[...document.querySelectorAll('.mthm')];const label=()=>bs.forEach(b=>{const x=cur()==='dark'?b.dataset.light:b.dataset.dark;b.setAttribute('aria-label',x);b.title=x});
 bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('wt.theme',n)}catch(x){}label()}));
