@@ -1013,8 +1013,8 @@ def page_test():
 <style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5F4EF;color:#4A5257;font-family:'Readex Pro',Tahoma,sans-serif}}
 main{{width:100%;max-width:420px;padding:28px 22px;box-sizing:border-box}}h1{{color:#14181A;font-size:24px;margin:0 0 6px}}p{{line-height:1.8;margin:0 0 14px}}
 input{{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border-radius:3px;border:1px solid #CFCCC2;background:#FFFFFF;color:#14181A;margin-bottom:14px}}
-button{{font:inherit;font-size:17px;font-weight:600;background:#1E4A37;color:#FFFFFF;border:0;border-radius:3px;padding:12px 28px;cursor:pointer;width:100%}}button:disabled{{opacity:.5}}
-#msg{{min-height:3em;margin-top:16px;color:#1E4A37}}#st{{font-size:15px;opacity:.85}}</style></head>
+button{{font:inherit;font-size:17px;font-weight:600;background:#0F2E2A;color:#FFFFFF;border:0;border-radius:3px;padding:12px 28px;cursor:pointer;width:100%}}button:disabled{{opacity:.5}}
+#msg{{min-height:3em;margin-top:16px;color:#0F2E2A}}#st{{font-size:15px;opacity:.85}}</style></head>
 <body><main><h1>تجربة الإشعار</h1><p id="st"></p>
 <input id="sec" type="password" autocomplete="off" placeholder="كلمة السر" aria-label="كلمة السر">
 <button id="go" type="button">أرسل لي إشعارًا تجريبيًا</button><p id="msg" role="status"></p></main>
@@ -2314,13 +2314,13 @@ NEWS_CSS = ('#news{position:fixed;inset:0;z-index:9000;display:flex;align-items:
             '#news .nb{position:relative;width:100%;max-width:420px;max-height:96vh;overflow:auto;background:var(--card,#FFFFFF);color:var(--ink,#14181A);border:1px solid var(--line,#E2E0D8);'
             'border-radius:6px;padding:26px 20px 18px;box-shadow:0 14px 40px rgba(20,24,26,.20);font-family:var(--uf,sans-serif);text-align:center;'
             'transform:scale(.94);transition:transform .25s}#news.on .nb{transform:none}'
-            '#news .pi{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft,#E6EEE9);color:var(--primary,#1E4A37)}'
+            '#news .pi{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft,#CFE3D5);color:var(--primary,#0F2E2A)}'
             '#news .pi svg{width:34px;height:34px;margin-inline-start:4px}'
             '#news .nt{margin:0 0 4px;font-size:22px;font-weight:700;line-height:1.5}#news .ns{margin:0 0 16px;color:var(--muted,#646C71);font-size:16px}'
-            '#news .ab{margin:16px 0 0;padding:12px;border-radius:3px;background:var(--parch2,#EFEDE6);border:1px solid var(--primary,#1E4A37);'
-            'font-family:\'Readex Pro\',sans-serif;direction:rtl;color:var(--primary,#1E4A37);font-weight:600;font-size:17px;line-height:1.6}'
+            '#news .ab{margin:16px 0 0;padding:12px;border-radius:3px;background:var(--parch2,#EFEDE6);border:1px solid var(--primary,#0F2E2A);'
+            'font-family:\'Readex Pro\',sans-serif;direction:rtl;color:var(--primary,#0F2E2A);font-weight:600;font-size:17px;line-height:1.6}'
             '#news .lg{display:flex;gap:10px}#news .lg button{flex:1;min-height:56px;border-radius:3px;font:700 18px var(--uf,sans-serif);cursor:pointer;'
-            'border:1px solid var(--line2,#CFCCC2);background:transparent;color:var(--ink,#14181A)}#news .lg button.me{background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);border-color:var(--primary,#1E4A37)}'
+            'border:1px solid var(--line2,#CFCCC2);background:transparent;color:var(--ink,#14181A)}#news .lg button.me{background:var(--primary,#0F2E2A);color:var(--on-primary,#FFFFFF);border-color:var(--primary,#0F2E2A)}'
             '#news .lg button[lang=ar]{font-family:\'Readex Pro\',sans-serif}#news .lg button[lang=tr]{font-family:\'Readex Pro\',sans-serif}'
             '#news .lt{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted,#646C71);font:600 15px var(--uf,sans-serif);text-decoration:underline;cursor:pointer;min-height:40px}'
             '#news .nv{padding:10px}#news video{display:block;width:100%;max-height:calc(96vh - 90px);aspect-ratio:9/16;object-fit:contain;background:#0F1312;border-radius:4px}'
@@ -2328,13 +2328,13 @@ NEWS_CSS = ('#news{position:fixed;inset:0;z-index:9000;display:flex;align-items:
             '#news .nb.nv{overflow:visible}#news .nv .x{top:18px;inset-inline-end:18px;background:rgba(20,24,26,.70);color:#ECEAE4;border:1px solid rgba(236,234,228,.40);box-shadow:0 4px 12px rgba(0,0,0,.3)}'
             '#newsFab{position:fixed;z-index:8000;left:0;top:0;width:56px;height:56px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}'
             '#newsFab.snap{transition:left .22s ease,top .22s ease}#newsFab.drag .pl{transform:scale(1.08);cursor:grabbing}'
-            '#newsFab .pl{width:100%;height:100%;border-radius:50%;border:0;padding:0;background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);display:grid;place-items:center;cursor:pointer;'
+            '#newsFab .pl{width:100%;height:100%;border-radius:50%;border:0;padding:0;background:var(--primary,#0F2E2A);color:var(--on-primary,#FFFFFF);display:grid;place-items:center;cursor:pointer;'
             'box-shadow:0 8px 22px rgba(20,24,26,.25);animation:nfab 2.4s ease-in-out infinite;transition:transform .15s}'
             '#newsFab .pl svg{width:24px;height:24px;margin-inline-start:3px}'
             '#newsFab .fx{position:absolute;top:-7px;inset-inline-end:-7px;width:26px;height:26px;border-radius:50%;padding:0;border:2px solid var(--card,#FFFFFF);'
             'background:#3B4245;color:#FFFFFF;font:700 15px/1 sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}'
             '#newsFab .fx::before{content:"";position:absolute;inset:-9px}'
-            '@keyframes nfab{0%,100%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 0 rgba(30,74,55,.40)}50%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 10px rgba(30,74,55,0)}}'
+            '@keyframes nfab{0%,100%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 0 rgba(15,46,42,.40)}50%{box-shadow:0 8px 22px rgba(20,24,26,.25),0 0 0 10px rgba(15,46,42,0)}}'
             '@media (prefers-reduced-motion:reduce){#newsFab .pl{animation:none}#newsFab.snap{transition:none}}@media print{#newsFab{display:none}}')
 NEWS_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
 
@@ -2399,7 +2399,7 @@ FEAT_TXT = {
 FEAT_ICON = ('<svg viewBox="0 0 48 48" aria-hidden="true"><text x="13" y="27" text-anchor="middle" font-size="19" font-family="Amiri,serif" fill="currentColor">ع</text>'
              '<text x="35" y="33" text-anchor="middle" font-size="16" font-weight="700" font-family="\'Readex Pro\',sans-serif" fill="currentColor">Tr</text>'
              '<path d="M20 15h10l-3-3M28 37H18l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-FEAT_CSS = NEWS_CSS + '#news .pi.fe svg{width:46px;height:46px;margin:0}#news .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:3px;background:var(--primary,#1E4A37);color:var(--on-primary,#FFFFFF);font:700 18px var(--uf,sans-serif);text-decoration:none}#news .ns.fs{line-height:1.7;margin-bottom:18px}'
+FEAT_CSS = NEWS_CSS + '#news .pi.fe svg{width:46px;height:46px;margin:0}#news .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:3px;background:var(--primary,#0F2E2A);color:var(--on-primary,#FFFFFF);font:700 18px var(--uf,sans-serif);text-decoration:none}#news .ns.fs{line-height:1.7;margin-bottom:18px}'
 
 def feat_tag(lang, root):
     T = FEAT_TXT[lang]; rtl = ' dir="rtl"' if lang == 'ar' else ''
@@ -2431,7 +2431,7 @@ EARLY_LANG = ("<script>try{(function(){var n=performance.getEntriesByType('navig
 # while a page hands over to its other-language twin: the site's own loading screen (logo and a moving gold line), never a blank page
 LOADER = ('<style>html.lgo{background:#F5F4EF url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}html.lgo body{visibility:hidden}'
           '@media (prefers-color-scheme:dark){html.lgo{background:#0F1312 url(/media/logo.webp) 50% 44%/120px no-repeat fixed!important}}'
-          'html.lgo::after{content:"";position:fixed;top:0;left:0;height:3px;width:35%;background:#1E4A37;animation:lgoB 1.1s ease-in-out infinite}'
+          'html.lgo::after{content:"";position:fixed;top:0;left:0;height:3px;width:35%;background:#0F2E2A;animation:lgoB 1.1s ease-in-out infinite}'
           '@media (prefers-color-scheme:dark){html.lgo::after{background:#7FAF94}}'
           '@keyframes lgoB{from{transform:translateX(-100%)}to{transform:translateX(300%)}}</style>')
 # بعد الضغط على رابط لصفحة أخرى: خط ذهبي متحرك أعلى الشاشة فورًا، فيرى القارئ أن ضغطته وصلت حتى تظهر الصفحة.

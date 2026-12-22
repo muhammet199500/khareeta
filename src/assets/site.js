@@ -754,7 +754,7 @@
       const gap = h => { y += h; };
       const rule = (c = '#E2E0D8') => { if (draw) { ctx.fillStyle = c; ctx.fillRect(M, y, inner, 2); } y += 2; };
       /* header */
-      if (draw) { ctx.fillStyle = '#1E4A37'; ctx.fillRect(0, 0, W, 300); }
+      if (draw) { ctx.fillStyle = '#0F2E2A'; ctx.fillRect(0, 0, W, 300); }
       y = 40;
       if (logo) { if (draw) ctx.drawImage(logo, W / 2 - 70, y, 140, 140 * logo.height / logo.width); y += 140 * logo.height / logo.width + 18; }
       ctx.textAlign = 'center';
@@ -769,30 +769,30 @@
       days.forEach(d => {
         const g = log.get(d.date), done = !!dn[d.date];
         wrap(dayName(d.date), { f: HF, w: 700 }, 34, 48, '#14181A');
-        if (d.segment) wrap(L(d.segment), { f: UF, w: 600 }, 24, 36, '#1E4A37');
+        if (d.segment) wrap(L(d.segment), { f: UF, w: 600 }, 24, 36, '#0F2E2A');
         gap(6);
         const yn = (label, v) => {
           const mark = v === 1 ? '✓ ' + T('yes') : v === 0 ? '✗ ' + T('no') : T('imgNA');
-          const col = v === 1 ? '#1E4A37' : v === 0 ? '#A8402A' : '#646C71';
+          const col = v === 1 ? '#0F2E2A' : v === 0 ? '#A8402A' : '#646C71';
           ctx.font = `600 26px ${UF}`; const lw = ctx.measureText(label + '  ').width;
           if (draw) { ctx.fillStyle = '#4A5257'; ctx.textAlign = align; ctx.fillText(label, R ? W - M : M, y);
             ctx.fillStyle = col; ctx.font = `700 26px ${UF}`; ctx.fillText(mark, R ? W - M - lw - 20 : M + lw + 20, y); }
           y += 40;
         };
         if (week.track) { yn(WL(week, 'tSeg'), g.seg); yn(WL(week, 'tKept'), g.kept); if (week.labels && week.labels.tHifz) yn(WL(week, 'tHifz'), g.hifz); if ((g.why || '').trim()) wrap(T('why') + ': ' + g.why.trim(), { f: BF }, 24, 38, '#4A5257'); }
-        wrap(done ? '✓ ' + T('imgDone') : '○ ' + T('imgNot'), { f: UF, w: 700 }, 24, 38, done ? '#1E4A37' : '#646C71');
+        wrap(done ? '✓ ' + T('imgDone') : '○ ' + T('imgNot'), { f: UF, w: 700 }, 24, 38, done ? '#0F2E2A' : '#646C71');
         gap(16); rule(); gap(24);
       });
       /* final review */
       if (fin) {
-        wrap(L(fin.title), { f: HF, w: 700 }, 36, 52, '#1E4A37'); gap(6);
+        wrap(L(fin.title), { f: HF, w: 700 }, 36, 52, '#0F2E2A'); gap(6);
         const opts = fin.q1opts && (fin.q1opts[LANG] || fin.q1opts.ar) || [];
         if (fin.q1) { wrap(L(fin.q1), { f: UF, w: 600 }, 25, 38, '#4A5257'); wrap(fk.q1 != null ? '◉ ' + opts[fk.q1] : T('imgNA'), { f: UF, w: 700 }, 26, 42, '#14181A'); gap(8); }
         [['q2', fin.q2], ['q3', fin.q3]].forEach(([k, q]) => { if (!q || (fin.private || []).includes(k)) return; wrap(L(q), { f: UF, w: 600 }, 25, 38, '#4A5257'); wrap((fk[k] || '').trim() || T('imgNA'), { f: BF }, 26, 42, '#14181A'); gap(8); });
-        if (fin.pledge) { gap(6); wrap(T('pledgeT') + ': ' + L(fin.pledge), { f: BF, w: 600 }, 25, 42, '#14181A'); wrap(fk.pledge ? T('pledgeOn') : T('imgNA'), { f: UF, w: 700 }, 25, 40, fk.pledge ? '#1E4A37' : '#646C71'); }
+        if (fin.pledge) { gap(6); wrap(T('pledgeT') + ': ' + L(fin.pledge), { f: BF, w: 600 }, 25, 42, '#14181A'); wrap(fk.pledge ? T('pledgeOn') : T('imgNA'), { f: UF, w: 700 }, 25, 40, fk.pledge ? '#0F2E2A' : '#646C71'); }
       }
       gap(30);
-      if (draw) { ctx.fillStyle = '#1E4A37'; ctx.fillRect(0, y, W, 90); ctx.fillStyle = '#FFFFFF'; ctx.font = `600 24px ${UF}`; ctx.textAlign = 'center'; ctx.fillText(AR ? 'وتواصوا بالحق' : 'Ve Tevâsav bi’l-Hak', W / 2, y + 32); }
+      if (draw) { ctx.fillStyle = '#0F2E2A'; ctx.fillRect(0, y, W, 90); ctx.fillStyle = '#FFFFFF'; ctx.font = `600 24px ${UF}`; ctx.textAlign = 'center'; ctx.fillText(AR ? 'وتواصوا بالحق' : 'Ve Tevâsav bi’l-Hak', W / 2, y + 32); }
       return y + 90;
     };
     const m = document.createElement('canvas').getContext('2d');
