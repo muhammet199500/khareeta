@@ -926,7 +926,7 @@
         if (days[i].date === TODAY) b.classList.add('today');
         b.dataset.date = days[i].date;
       } else if (p === fin) { b.append(el('b', null, L(week.final.title)), el('span', null, '✦')); b.classList.add('fin'); }
-      else { const ic = el('span'); ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v5h14v-5"/></svg>'; b.append(el('b', null, T('sendTab')), ic); b.classList.add('send'); }
+      else { const ic = el('span'); ic.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="m16.245 7.76l5.172-5.171l-.003-.003c-1.187-1.187-3.436-.438-7.935 1.062L8.33 5.364C4.7 6.574 2.885 7.18 2.37 8.067a2.72 2.72 0 0 0 0 2.73c.515.888 2.33 1.493 5.96 2.704c.45.15.957.042 1.294-.291l5.506-5.455a.79.79 0 0 1 1.116.005" clip-rule="evenodd"/><path fill="currentColor" d="m18.635 15.67l1.717-5.15c1.498-4.495 2.248-6.744 1.064-7.932l-5.172 5.171a.79.79 0 0 1-.005 1.117l-5.416 5.367a1.4 1.4 0 0 0-.324 1.426c1.21 3.631 1.815 5.446 2.703 5.962a2.71 2.71 0 0 0 2.73 0c.888-.516 1.493-2.33 2.703-5.962" opacity=".5"/></svg>'; b.append(el('b', null, T('sendTab')), ic); b.classList.add('send'); }
       b.addEventListener('click', () => show(i, true)); bar.append(b); return b;
     });
     /* «not recorded yet» notes: on today's page and on the send page */
@@ -998,7 +998,7 @@
     shade(() => true);
     await writeSW({ id: null });
   }
-  const BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>';
+  const BELL = '<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M18.7491 9V9.7041C18.7491 10.5491 18.9903 11.3752 19.4422 12.0782L20.5496 13.8012C21.5612 15.3749 20.789 17.5139 19.0296 18.0116C14.4273 19.3134 9.57274 19.3134 4.97036 18.0116C3.21105 17.5139 2.43882 15.3749 3.45036 13.8012L4.5578 12.0782C5.00972 11.3752 5.25087 10.5491 5.25087 9.7041V9C5.25087 5.13401 8.27256 2 12 2C15.7274 2 18.7491 5.13401 18.7491 9Z" opacity=".5"/><path fill="currentColor" d="M7.24316 18.5452C7.8941 20.5504 9.77767 22 11.9998 22C14.222 22 16.1055 20.5504 16.7565 18.5452C13.611 19.1355 10.3886 19.1355 7.24316 18.5452Z"/></svg>';
   async function paintCards() {
     const on = await isOn().catch(() => false);
     document.querySelectorAll('[data-rcard]').forEach(card => {

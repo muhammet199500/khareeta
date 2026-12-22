@@ -1095,8 +1095,8 @@ body.hx .hadlead { display: none; }
 body.hx .hadform { max-width: 720px; margin: 0; flex-wrap: nowrap; gap: 8px; height: 58px; padding-block: 0; padding-inline: 18px 6px; border-radius: 30px;
   background: var(--hx-field); border: 1px solid var(--hx-fieldBd); box-shadow: var(--hx-shadow); }
 body.hx .hadform::before { content: ""; flex: none; width: 18px; height: 18px; background: var(--hx-mu);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat; }
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='11.5' cy='11.5' r='9.5'/%3E%3Cpath d='M18.5 18.5L22 22'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='11.5' cy='11.5' r='9.5'/%3E%3Cpath d='M18.5 18.5L22 22'/%3E%3C/svg%3E") center/contain no-repeat; }
 body.hx .hadform input { flex: 1 1 auto; min-height: 0; height: 100%; padding: 0; border: 0; background: transparent; box-shadow: none; font-family: var(--hx-ui); font-size: 16px; color: var(--hx-ink); }
 body.hx .hadform input:focus { box-shadow: none; }
 body.hx .hadform:focus-within { border-color: var(--hx-acc); box-shadow: 0 0 0 1px var(--hx-acc), var(--hx-shadow); }
