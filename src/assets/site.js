@@ -48,7 +48,7 @@
       a.classList.toggle('done', !!l[k[1]]);
       if (k[1] === 'quiz' && a.classList.contains('tool')) {
         let b = a.querySelector('.best');
-        if (l.best) { if (!b) { b = document.createElement('span'); b.className = 'best'; a.lastElementChild.appendChild(b); } b.textContent = TP.best(l.best[0], l.best[1]); }
+        if (l.best) { if (!b) { b = document.createElement('span'); b.className = 'best'; a.querySelector('.ic + span').appendChild(b); } b.textContent = TP.best(l.best[0], l.best[1]); }
         else if (b) b.remove();
       }
     });
@@ -89,6 +89,10 @@
     if (h) h.textContent = !sts.length ? '' : fin === sts.length ? d.h2 : !any ? d.h0
       : d.h1.replace('{k}', num(fin)).replace('{m}', num(sts.length)).replace('{c}', $('li[data-st="' + cur + '"] b', J).textContent);
     const g = $('.hxgo'); if (!g) return;
+    /* كلمة «ابدأ» أو «تابع» على أول أداة لم ينهها الطالب، في قائمة الهاتف */
+    const nx = $('.hxst .nxt') || Object.assign(document.createElement('span'), { className: 'nxt' });
+    nx.hidden = !ord[0]; nx.textContent = any ? g.dataset.g1 : g.dataset.g0;
+    if (ord[0]) ord[0].appendChild(nx);
     const a = ord[0] || $('.hxst a.tool'), k = toolOf(a)[1], lab = d['l' + k[0].toUpperCase() + k.slice(1)];
     g.href = a.href;
     $('span', g).textContent = (ord[0] ? (any ? g.dataset.g1 : g.dataset.g0) : g.dataset.g2) + ': ' + lab;

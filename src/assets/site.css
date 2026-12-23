@@ -1587,7 +1587,25 @@ body.hxless .hxj .hint { background: transparent; border: 0; padding: 0; border-
   body.hxless .bar nav a.lang { width: auto; padding: 0 14px; border-radius: 22px; }
 }
 body.hxless .hxst .soonv em { display: none; }
-@media (max-width: 760px) { body.hxless .hxst .soonv small { display: block; font-family: var(--hx-ui); font-size: 11px; line-height: 1.4; color: var(--hx-mu); } }
+/* أدوات الدرس على الهاتف: قائمة واحدة هادئة مرتّبة على محطات الطريق (المحطات نفسها ظاهرة فوقها في «طريق الدرس») */
+body.hxless .hxst .tool .nxt { display: none; }
+@media (max-width: 760px) {
+  body.hxless .hxsts { display: block; background: var(--hx-card); border: 1px solid var(--hx-line); border-radius: 22px; overflow: hidden; position: relative; }
+  body.hxless .hxst, body.hxless .hxst[data-state=here] { display: block; background: none; border: 0; border-radius: 0; padding: 0; }
+  body.hxless .hxst + .hxst { border-top: 1px solid var(--hx-line); }
+  body.hxless .hxst header { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  body.hxless .hxst .tg { display: block; }
+  body.hxless .hxst .tool, :root[data-theme=dark] body.hxless .hxst .tool { flex-direction: row; align-items: center; text-align: start; gap: 14px; min-height: 64px; padding: 10px 16px; border: 0; border-radius: 0; background: none; }
+  body.hxless .hxst .tool + .tool, :root[data-theme=dark] body.hxless .hxst .tool + .tool { border-top: 1px solid var(--hx-line); }
+  body.hxless .hxst .tool .ic { width: 42px; height: 42px; }
+  body.hxless .hxst .tool .ic + span { flex: 1; min-width: 0; }
+  body.hxless .hxst .tool b { font-size: 16px; }
+  body.hxless .hxst .soonv { display: none; }   /* له مكانه أسفل الصفحة: «فيديو الدرس» */
+  body.hxless .hxst .tool .nxt { display: block; flex: none; font-family: var(--hx-ui); font-size: 13px; font-weight: 600; line-height: 1; padding: 8px 14px; border-radius: 999px; background: var(--hx-acc); color: var(--hx-card); }
+  body.hxless .hxst .tool::after { content: ""; flex: none; box-sizing: border-box; width: 9px; height: 9px; margin-inline-end: 4px; border: solid var(--hx-mu); border-width: 0; border-inline-end-width: 1.75px; border-top-width: 1.75px; transform: rotate(45deg); }
+  [dir=rtl] body.hxless .hxst .tool::after { border-top-width: 0; border-bottom-width: 1.75px; }
+  body.hxless .hxst .tool.done::after, [dir=rtl] body.hxless .hxst .tool.done::after { content: "✓"; position: static; margin: 0; width: 24px; height: 24px; border: 0; transform: none; font-size: 13px; background: var(--hx-acc); color: var(--hx-card); }
+}
 
 /* ================================================================
    صفحة السلسلة بالهوية الجديدة (body.hxser): غلاف السلسلة بلونها، شريط الدروس، الأقسام، دروس القسم بأغلفتها
