@@ -4,23 +4,13 @@
   python3 tests/visual/run.py [--ref origin/main] [--modes phone,desktop,dark] [--only تعبير] [--out مجلد]
 يخرج برمز 1 إن اختلفت صفحة أو نقصت، ويضع صورة الفرق (قبل | بعد) في مجلد diff. وصفحة جديدة لا مقابل لها ليست خطأ.
 محاكاة لحجم الشاشة في Chromium، لا هاتف حقيقي. يحتاج: playwright لـ node، وPillow وnumpy."""
-import argparse, os, re, shutil, subprocess, sys, tempfile
+import argparse, os, re, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
+from sites import build, build_ref
 A = argparse.ArgumentParser(); A.add_argument('--ref', default='origin/main'); A.add_argument('--modes', default='phone,desktop,dark'); A.add_argument('--only', default='')
 A.add_argument('--out'); A.add_argument('--port', type=int, default=8770); A.add_argument('--jobs', type=int, default=2); A = A.parse_args()
-
-
-def build(src, out):
-    """الموقع كما يُنشر: المولَّد من المصدر، ومعه الفيديوهات المرفوعة باليد في docs/media"""
-    r = subprocess.run([sys.executable, 'src/build.py', out], cwd=src, capture_output=True, text=True)
-    if r.returncode: sys.exit(r.stdout + r.stderr)
-    media = os.path.join(src, 'docs', 'media')
-    for dp, _, fs in os.walk(media):
-        for f in fs:
-            to = os.path.join(out, 'media', os.path.relpath(os.path.join(dp, f), media))
-            if not os.path.exists(to): os.makedirs(os.path.dirname(to), exist_ok=True); shutil.copy(os.path.join(dp, f), to)
 
 
 def shoot(site, out, only):
@@ -58,9 +48,9 @@ def find(names, rounds):
     return left
 
 
-out = os.path.abspath(A.out or tempfile.mkdtemp(prefix='visual-')); os.makedirs(out, exist_ok=True); old = os.path.join(out, 'src-before'); os.makedirs(old, exist_ok=True)
-subprocess.run(f'git -C "{ROOT}" archive {A.ref} | tar -x -C "{old}"', shell=True, check=True)
-build(old, os.path.join(out, 'site-before')); build(ROOT, os.path.join(out, 'site-after')); shutil.rmtree(old)
+out = os.path.abspath(A.out or tempfile.mkdtemp(prefix='visual-')); os.makedirs(out, exist_ok=True)
+if not build_ref(A.ref, os.path.join(out, 'site-before')): sys.exit(f'النسخة {A.ref} ليست في هذا المستودع')
+build(os.path.join(out, 'site-after'))
 names, left = None, None
 # حواف الحروف قد تختلف نقاطها من تشغيل إلى آخر للموقع نفسه: ما اختلف يُصوَّر من جديد في النسختين، ولا يُعدّ مختلفًا إلا إن بقي مختلفًا كل مرة
 for r in range(1, 4):
