@@ -13,7 +13,8 @@ function makePartsEngine(C, post) {
   var man = null, url = "", base = "", refreshing = null;
 
   // ------------------------------------------------ جلب الأجزاء، بذاكرة محدودة: الأقدم استعمالًا يخرج أولًا
-  var MEM = 6e6, mem = new Map(), used = 0, loading = new Map();
+  // 12 م.ب من الملفات: تكفي بحثًا متتابعًا في موسوعة اليوم بلا إعادة فتح للأجزاء (مع 6 كان أبطأ ثلاث مرات)، ولا تزيد بزيادة الأحاديث
+  var MEM = 12e6, mem = new Map(), used = 0, loading = new Map();
   function fingerprint(buf) {
     var s = typeof crypto !== "undefined" && crypto.subtle; if (!s) return Promise.resolve("");
     return s.digest("SHA-256", buf).then(function (h) {
