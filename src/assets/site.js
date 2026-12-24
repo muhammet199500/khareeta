@@ -1239,6 +1239,18 @@ document.addEventListener('click', e => {
   band.hidden = false;
 })();
 
+/* ---- quiz and memory cards: a double tap counts once ----
+   after the first tap the page moves under the finger, so the second one would answer the next question,
+   judge a card before its answer is read, or open a link in the footer (and the quiz is lost). */
+(function () {
+  const box = document.querySelector('#qcard, #cBox'); if (!box) return;
+  let last = null;
+  document.addEventListener('click', e => {
+    if (last && e.detail && e.timeStamp - last.timeStamp < 500 && Math.hypot(e.clientX - last.clientX, e.clientY - last.clientY) < 24) { e.preventDefault(); e.stopPropagation(); return; }
+    last = box.contains(e.target) && e.target.closest('button') ? e : null;
+  }, true);
+})();
+
 /* press feedback: a control you really can press dips a little, so the tap is seen to land.
    Nothing happens on things that do nothing (a tile with no link, the page you are already on, a chosen tab). */
 (function () {

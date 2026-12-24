@@ -1922,6 +1922,12 @@ html[lang=ar] body {{ word-spacing: .14em; }}
   mb.onclick = e => { e.stopPropagation(); mm.hidden = !mm.hidden; mb.setAttribute('aria-expanded', !mm.hidden); };
   mm.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mm.hidden = true; mb.setAttribute('aria-expanded', false); $(b.dataset.m).click(); });
   addEventListener('click', e => { if (!mm.hidden && !e.target.closest('#moreMenu')) { mm.hidden = true; mb.setAttribute('aria-expanded', false); } });
+  /* the quiz: a double tap counts once, so it does not answer the next question before it is read (as in site.js) */
+  let lastTap = null;
+  addEventListener('click', e => {
+    if (lastTap && e.detail && e.timeStamp - lastTap.timeStamp < 500 && Math.hypot(e.clientX - lastTap.clientX, e.clientY - lastTap.clientY) < 24) { e.preventDefault(); e.stopPropagation(); return; }
+    lastTap = e.target.closest('#qcard button') ? e : null;
+  }, true);
   let tt; const toast = () => { if (!narrow()) return; const t = $('toast'); t.hidden = false; t.style.opacity = 1; clearTimeout(tt); tt = setTimeout(() => { t.style.opacity = 0; setTimeout(() => { t.hidden = true; }, 400); }, 3200); };
   $('all').addEventListener('click', toast); $('explore').addEventListener('click', toast);
   if (L.home) document.querySelectorAll('#brand, #moreMenu a, .ov .acts a.home').forEach(a => { a.href = L.home; });
