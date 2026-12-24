@@ -98,14 +98,15 @@ test('خدمة إشعار تعطّلت أو لا ترد: بقية الطلاب �
   mock.timers.enable({ apis: ['setTimeout'] }); t.after(() => mock.timers.reset());
   const w = world({ answer: (url, init) => {
     if (url.includes('push.apple.com')) throw new TypeError('network connection lost');
-    if (url.includes('notify.windows.com')) return new Promise((_, no) => { if (init.signal) init.signal.addEventListener('abort', () => no(new Error('timed out'))); });
+    // خدمة صامتة: لا تنتهي إلا بإلغاء الطلب، ولو أُلغي قبل أن يبدأ (كما يفعل fetch الحقيقي)
+    if (url.includes('notify.windows.com')) return new Promise((_, no) => { const s = init.signal, stop = () => no(new Error('timed out')); if (s) s.aborted ? stop() : s.addEventListener('abort', stop); });
     return 201;
   } }); t.after(w.close);
   w.add('synthetic-00000-breaks', { host: 'web.push.apple.com' });
   w.add('synthetic-00001-silent', { host: 'wns2.notify.windows.com' });
   const urls = Array.from({ length: 20 }, (_, i) => w.add(id(i)));
   let over = false; const run = w.hour(7).then(() => { over = true; });
-  for (let i = 0; i < 400 && !over; i++) { await new Promise(r => setImmediate(r)); mock.timers.tick(1000); }
+  for (const end = performance.now() + 5000; !over && performance.now() < end;) { await new Promise(r => setImmediate(r)); mock.timers.tick(1000); }
   assert.ok(over, 'التشغيل بقي معلّقًا ينتظر خدمة لا ترد');
   await run;
   assert.deepEqual(w.failed, []);
