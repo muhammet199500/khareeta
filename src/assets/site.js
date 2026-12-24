@@ -345,26 +345,13 @@
     }
     $('#qretry').onclick = () => { if (ALL) Q = pick(); qi = 0; score = 0; wrong = []; done = false; chosen = -1; finished = false; render(); };
 
-    /* the language switch */
-    const lb = $('#qlang');
+    /* the language switch: the page carries its questions in the other language too (script#quizData, see lesson_data.py);
+       the button is offered only if both languages hold the same questions with the same answers */
+    const lb = $('#qlang'), OTH = window.LESSONS_OTHER;
     let L10N = {}; try { L10N = JSON.parse(qz.dataset.l10n || '{}'); } catch (e) {}
-    const ds = document.querySelector('script[src$="data.js"], script[src$="data_tr.js"]');
-    if (lb && ds && L10N.ar && L10N.tr) {
-      const src = ds.getAttribute('src');
-      const otherSrc = AR ? src.replace(/data\.js$/, 'tr/data_tr.js') : src.replace(/data_tr\.js$/, '../data.js');
-      const OTHER = AR ? 'tr' : 'ar';
-      async function load() {
-        if (DATA[OTHER]) return true;
-        try {
-          const t = await fetch(otherSrc).then(r => { if (!r.ok) throw 0; return r.text(); });
-          const w = {}; new Function('window', t)(w);
-          const A = w.LESSONS || [w.LESSON]; norm(A);
-          /* only switch if both languages hold the same questions */
-          const same = A.length === window.LESSONS.length && window.LESSONS.every((x, i) => (x.quiz || []).length === (A[i].quiz || []).length && (x.quiz || []).every((q, k) => q.a === A[i].quiz[k].a));
-          if (!same) return false;
-          DATA[OTHER] = A; return true;
-        } catch (e) { return false; }
-      }
+    const same = OTH && OTH.length === window.LESSONS.length && window.LESSONS.every((x, i) => (x.quiz || []).length === (OTH[i].quiz || []).length && (x.quiz || []).every((q, k) => q.a === OTH[i].quiz[k].a));
+    if (lb && same && L10N.ar && L10N.tr) {
+      norm(OTH); DATA[AR ? 'tr' : 'ar'] = OTH;
       const setChrome = () => {
         const T = L10N[lang], o = lang === 'ar' ? 'tr' : 'ar';
         qz.lang = lang; qz.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -373,10 +360,8 @@
         set('qwrongT', T.wrongT); set('qretry', T.retry); set('qtoqa', T.toQA); set('qback', T.back); set('qbackHome', T.backHome);
       };
       lb.hidden = false;
-      lb.onclick = async () => {
-        const to = lang === 'ar' ? 'tr' : 'ar';
-        if (!DATA[to]) { lb.disabled = true; const ok = await load(); lb.disabled = false; if (!ok) { lb.hidden = true; return; } }
-        lang = to; setChrome();
+      lb.onclick = () => {
+        lang = lang === 'ar' ? 'tr' : 'ar'; setChrome();
         if (finished) finish(false); else render();
       };
     }
@@ -1121,12 +1106,7 @@ document.addEventListener('click', e => {
   const ls = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } },
                set(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} } };
 
-  /* the review questions come with the page; the gathering sentence comes from the map's data file */
   const all = D.cards.slice();
-  (window.LESSONS || []).forEach((L, i) => {
-    const n = L.n || i + 1;
-    if (L && L.jamia && D.lessons[n]) all.push({ id: 'j' + n, n: n, q: T.jamiaQ, a: L.jamia, j: 1 });
-  });
 
   const box = id => (ls.get()[id] || [0, TODAY])[0];
   const due = c => { const r = ls.get()[c.id]; return !r || r[1] <= TODAY; };
@@ -1188,7 +1168,7 @@ document.addEventListener('click', e => {
     stats();
   }
   /* the language switch: same card, same place in the round, same answer shown or hidden */
-  const host = document.getElementById('cards'), ds = document.querySelector('script[src$="data.js"], script[src$="data_tr.js"]'), link = document.querySelector('a.lang[hreflang]');
+  const host = document.getElementById('cards'), link = document.querySelector('a.lang[hreflang]');
   if (host && link) {
     const wrapB = document.createElement('div'); wrapB.className = 'qlang';
     const lb = document.createElement('button'); lb.type = 'button'; wrapB.appendChild(lb); host.prepend(wrapB);
@@ -1202,11 +1182,6 @@ document.addEventListener('click', e => {
         const h = await fetch(link.href).then(r => { if (!r.ok) throw 0; return r.text(); });
         const doc = new DOMParser().parseFromString(h, 'text/html'), od = JSON.parse(doc.getElementById('cardData').textContent);
         const m = {}; od.cards.forEach(c => { m[c.id] = { q: c.q, a: c.a }; });
-        if (ds) {
-          const src = ds.getAttribute('src'), os = to === 'tr' ? src.replace(/data\.js$/, 'tr/data_tr.js') : src.replace(/data_tr\.js$/, '../data.js');
-          const t = await fetch(os).then(r => r.ok ? r.text() : ''); const w = {}; if (t) new Function('window', t)(w);
-          (w.LESSONS || []).forEach((L, i) => { const n = L.n || i + 1; if (L.jamia) m['j' + n] = { q: od.t.jamiaQ, a: L.jamia }; });
-        }
         /* only switch when every card has its twin */
         if (!all.every(c => m[c.id])) return false;
         TX[to] = m; PAGES[to] = { D: od }; return true;

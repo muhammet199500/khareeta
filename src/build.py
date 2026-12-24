@@ -13,6 +13,7 @@ from sharh import SHARH, GLOSS, GLOSS_TR_SRC, BOOK
 import sozluk, gate
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
 import check_private
+import functools, lesson_data
 import io, segno
 SITE = 'https://tevhidim.com/'
 
@@ -1678,7 +1679,6 @@ def page_qa(lang, L):
 
 def page_quiz(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
-    data = '../data.js' if lang == 'ar' else '../data_tr.js'
     return hx_body(head(lang, f'{s["quizT"]} · {L[lang]}', depth, image=share_img(lang, L))) + bar(lang, depth, P['other']('quiz.html'), 1) + f'<main id="main" data-lesson="{L["n"]}" data-page="quiz">\n' + hx_ihead(lang, L, s['quizT'], f'{L[lang]} · ' + s['quizS'], s['quizT']) + f'''<section class="hxtb"><div class="wrap">
   <div class="quiz" id="quiz" data-lesson="{L['n']}"{quiz_lang(lang)[0]} aria-live="polite">
     {quiz_lang(lang)[1]}<div id="qcard">
@@ -1700,7 +1700,7 @@ def page_quiz(lang, L):
   </div>
 </div></section>
 </main>
-''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{data}"></script>\n<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + lesson_data.quiz_script(lang, [L['n']]) + f'\n<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
 
 def page_slides(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
@@ -1819,35 +1819,29 @@ def page_summary(lang, L):
 
 # ------------------------------------------------------------------ map pages
 # tap-a-word meanings inside the map's cards: the same glossary (sozluk.py) as the written lessons.
-# data.js stays as it is (other pages read it too); the map page gets, right after it, a small table
-# «original card text → the same text with the glossary words marked», applied before the map is drawn.
+# Each lesson's map has its own small file (l1/map.js …, cut from maps/data.js by lesson_data.py) with those words
+# already marked, so opening one map does not load the others.
 _MAP_DOCS = {'LESSON': 'lesson1', 'LESSON2': 'lesson2', 'LESSON3': 'lesson3', **{f'FIQH{i}': f'fiqh{i}' for i in range(1, 8)}}
-def map_gloss(lang):
-    src = open(f'{ROOT}/maps/' + ('data.js' if lang == 'ar' else 'data_tr.js'), encoding='utf-8').read()
-    parts = re.split(r'^window\.([A-Z0-9]+) = \{', src, flags=re.M)
-    marks, gdata = {}, {}
-    for i in range(1, len(parts), 2):
-        doc = _MAP_DOCS.get(parts[i])
-        if not doc: continue
-        m = marks.setdefault(parts[i], {})
-        for f in re.finditer(r'\b(?:body|big): ("(?:[^"\\]|\\.)*")', parts[i + 1]):
-            txt = json.loads(f.group(1))
-            out, gd = gloss_mark(txt, lang, doc)
-            if out != txt: m[txt] = out; gdata.update(gd)
-    marks = {k: v for k, v in marks.items() if v}
-    if not marks: return ''
+@functools.lru_cache(None)
+def map_files(lang):
+    """({lesson number: text of its map.js}, what the map page needs for the meanings)"""
+    gdata, out = {}, {}
+    for n, x in lesson_data.lessons(lang)[0].items():
+        doc = _MAP_DOCS.get(x['var'])
+        def mark(txt):
+            m, gd = gloss_mark(txt, lang, doc)
+            if m != txt: gdata.update(gd)
+            return m
+        out[n] = lesson_data.map_js(lang, n, mark if doc else lambda t: t)
+    if not gdata: return out, ''
     j = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
-    patch = ('<script>(function(){var M=' + j(marks) + ';Object.keys(M).forEach(function(v){var o=window[v],m=M[v];if(!o)return;'
-             '(function walk(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(walk);return}'
-             'if(x.card){["body","big"].forEach(function(k){var s=x.card[k];if(s&&m[s])x.card[k]=m[s]})}'
-             'walk(x.root);walk(x.branches);walk(x.children)})(o)})})();</script>')
     font = "'Amiri',serif" if lang == 'ar' else "system-ui,-apple-system,'Segoe UI',sans-serif"
     css = (GL_CSS[:-len('</style>')] + f'\n.glpop{{position:absolute;z-index:60;font:500 16px/1.8 {font};--onband3:#646C71}}'
            f".glpop b{{font-family:'Amiri',serif}}.glpop .ar2{{font-family:'Amiri',serif}}</style>")
     # close the meaning when the card scrolls or another node is tapped (map nodes stop their clicks from reaching the page)
     close = ('<script>(function(){function c(){if(document.querySelector(".glpop"))document.body.click()}addEventListener("scroll",c,true);'
              'addEventListener("click",function(e){var t=e.target;if(t===document.body||(t.closest&&(t.closest(".gl")||t.closest(".glpop"))))return;c()},true)})()</script>')
-    return patch, css + '<script type="application/json" id="glData">' + j(gdata) + '</script>' + SHARH_JS + close
+    return out, css + '<script type="application/json" id="glData">' + j(gdata) + '</script>' + SHARH_JS + close
 
 def page_map(lang):
     src = f'{ROOT}/maps/map-{lang}.html'
@@ -1951,12 +1945,18 @@ html[lang=ar] body {{ word-spacing: .14em; }}
 const bs=[...document.querySelectorAll('.mthm')];const label=()=>bs.forEach(b=>{const x=cur()==='dark'?b.dataset.light:b.dataset.dark;b.setAttribute('aria-label',x);b.title=x});
 bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('wt.theme',n)}catch(x){}label()}));
 if(mq.addEventListener)mq.addEventListener('change',label);label()})();</script>\n</body>""", 1)
-    mg = map_gloss(lang)
-    if mg:
-        dsrc = '<script src="data.js"></script>' if lang == 'ar' else '<script src="data_tr.js"></script>'
-        assert t.count(dsrc) == 1
-        t = t.replace(dsrc, dsrc + '\n' + mg[0], 1).replace('</body>', mg[1] + '\n</body>', 1)
-    return t
+    # only the data of the lesson named in the address (#l101); an unknown number opens the first lesson, as before
+    files, meanings = map_files(lang)
+    assert all(L['slug'] == lesson_data.slug(L['n']) for L in ALL_LIVE)
+    dsrc = '<script src="data.js"></script>' if lang == 'ar' else '<script src="data_tr.js"></script>'
+    assert t.count(dsrc) == 1
+    # and if it cannot be fetched (no connection, and this map was never saved), the words of the offline page (sw_template.js)
+    oh, op, ob, ol = (('لا يوجد اتصال بالإنترنت', 'تعذّر فتح هذه الصفحة الآن. تأكّد من اتصالك ثم حاول مرة أخرى.', 'حاول مرة أخرى', 'مكتبة الدروس') if lang == 'ar' else
+                      ('İnternet bağlantısı yok', 'Bu sayfa şu anda açılamadı. Bağlantınızı kontrol edip tekrar deneyin.', 'Tekrar dene', 'Ders Kütüphanesi'))
+    t = t.replace(dsrc, f'''<template id="mapOff"><style>#mapoff{{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px;text-align:center;background:var(--parch);color:var(--ink)}}#mapoff h1{{font-size:24px;margin:0}}#mapoff p{{font-size:17px;line-height:1.7;margin:0;max-width:420px}}#mapoff button{{font:inherit;font-weight:700;border:0;border-radius:3px;padding:12px 30px;background:var(--primary);color:var(--on-primary);cursor:pointer}}#mapoff a{{color:var(--primary)}}</style><div id="mapoff" role="alert"><h1>{oh}</h1><p>{op}</p><button type="button" onclick="location.reload()">{ob}</button><a href="index.html">{ol}</a></div></template>
+<script>function mapOff(){{document.body.append(document.getElementById('mapOff').content.cloneNode(true))}}
+(function(){{var A={json.dumps(list(files), separators=(',', ':'))},m=/^#l(\\d+)/.exec(location.hash),n=m&&A.indexOf(+m[1])>-1?+m[1]:A[0];document.write('<script src="'+(n>100?'f'+(n-100):'l'+n)+'/map.js" onerror="mapOff()"><\\/script>')}})()</script>''', 1)
+    return t.replace('</body>', meanings + '\n</body>', 1) if meanings else t
 
 def write_app_files():
     """manifest for each language, and the service worker with the list of files saved for offline use."""
@@ -1986,6 +1986,7 @@ def write_app_files():
             if rel.startswith('assets/motion/'): continue   # مقاطع الحركة الزخرفية: تُجلب عند الحاجة، ولا تُحفظ للعمل بلا إنترنت
             if rel in ('sw.js', '404.html', '.nojekyll') or rel.startswith('.'): continue
             if os.path.basename(rel).startswith('_'): continue   # private pages (e.g. _test.html) are never listed or saved offline
+            if rel in ('data.js', 'tr/data_tr.js'): continue   # لا تطلبهما صفحة من هذا النشر (انظر build)
             files.append(rel)
     files.sort()
     # كل ملف ببصمة محتواه: النشر الجديد لا يُنزِّل على أجهزة الطلاب إلا ما تغيّر فعلًا
@@ -2188,8 +2189,7 @@ QALL = {
 }
 
 def card_data(lang):
-    """The cards built at build time: the review questions of every published lesson.
-       The lesson's gathering sentence is added in the page itself, from the map's data file."""
+    """The cards, built at build time: the review questions of every published lesson, then each lesson's gathering sentence."""
     DQ = DOCQA if lang == 'ar' else DOCQA_TR
     fx = (lambda h: arabify(ayahify(h))) if lang == 'tr' else ayahify
     out = []
@@ -2197,6 +2197,8 @@ def card_data(lang):
         n = L['n']
         for k, (q, a, _tf) in enumerate(DQ.get(n, [])):
             out.append(dict(id=f'q{n}-{k}', n=n, q=fx(q), a=fx(a)))
+    live = {L['n'] for L in ALL_LIVE}
+    out += [dict(id=f'j{n}', n=n, q=CARDS[lang]['jamiaQ'], a=x['jamia'], j=1) for n, x in lesson_data.lessons(lang)[0].items() if n in live]
     return out
 
 def page_cards(lang):
@@ -2237,7 +2239,7 @@ def page_cards(lang):
 </div></section>
 </main>
 <script type="application/json" id="cardData">{data}</script>
-''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
 def quiz_lang(lang):
     """the in-quiz language switch: a button for the other language, and both languages' result-screen labels"""
@@ -2276,7 +2278,7 @@ def page_quiz_all(lang):
   </div>
 </div></section>
 </main>
-''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + lesson_data.quiz_script(lang, [n for n, x in lesson_data.lessons(lang)[0].items() if x['series'] == 'taghut']) + f'\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
 # بصمة SHA-256 لمفتاح توقيع تطبيق Google Play، مثل '14:6D:E9:...' — تُستخرج كما في guide/android-play.md
 PLAY_SHA256 = ''
@@ -2513,10 +2515,11 @@ def build():
     leaked = [os.path.join(dp, f) for dp, _, fs in os.walk(f'{OUT}/media') for f in fs if f.endswith('.bin')]
     if leaked: raise SystemExit('Personal welcome files must not be published: ' + ', '.join(leaked[:5]))
     # الفحص الشامل يجري في آخر البناء، بعد كتابة كل الملفات (tools/check_private.py)
-    w('data.js', open(f'{ROOT}/maps/data.js', encoding='utf-8').read().replace('tag: "تنبيه للمعلم"', 'tag: "تنبيه"'))
-    os.makedirs(f'{OUT}/tr', exist_ok=True)
-    w('tr/data_tr.js', open(f'{ROOT}/maps/data_tr.js', encoding='utf-8').read().replace('tag: "Öğretmene not"', 'tag: "Not"'))
-    w('map.html', page_map('ar')); w('tr/map.html', page_map('tr'))
+    # الصفحات لا تطلب هذين الملفين الآن (لكل درس ملفه map.js)؛ يبقيان لصفحة قديمة محفوظة في هاتف طالب تطلبهما، ويجوز حذفهما بعد ثلاثة أشهر من نشر هذا التغيير
+    w('data.js', lesson_data.source('ar')); w('tr/data_tr.js', lesson_data.source('tr'))
+    for lang, pre in (('ar', ''), ('tr', 'tr/')):
+        w(pre + 'map.html', page_map(lang))
+        for n, js in map_files(lang)[0].items(): w(f'{pre}{lesson_data.slug(n)}/map.js', js)
     w('index.html', page_library('ar')); w('tr/index.html', page_library('tr'))
     for X in SERIES:
         if X['status'] == 'live': w(X['page'], page_series('ar', X)); w('tr/' + X['page'], page_series('tr', X))
