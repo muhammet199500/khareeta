@@ -2285,8 +2285,9 @@ def page_quiz_all(lang):
 </main>
 ''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
-# بصمة SHA-256 لمفتاح توقيع تطبيق Google Play، مثل '14:6D:E9:...' — تُستخرج كما في guide/android-play.md
-PLAY_SHA256 = ''
+# بصمتا SHA-256 لتطبيق Google Play، مثل ('14:6D:E9:...', 'A0:3F:...'): مفتاح الرفع الذي عندنا، ومفتاح التوقيع الذي عند Google.
+# نسخة المتجر يوقّعها Google بمفتاحه هو، فمفتاح الرفع وحده يُظهر شريط المتصفح لكل من نزّل التطبيق من المتجر. الطريقة في guide/android-play.md
+PLAY_SHA256 = ()
 
 # ------------------------------------------------------------------ write
 # Cloudflare Web Analytics: visit counts for the teacher only; no cookies, no tracking of individual students
@@ -2555,12 +2556,12 @@ def build():
     w('.nojekyll', '')
     # custom domain for GitHub Pages, and files for search engines
     w('CNAME', 'tevhidim.com\n')
-    # تطبيق Google Play: بعد إنشاء مفتاح التوقيع (الدليل في guide/android-play.md) توضع بصمته في PLAY_SHA256
+    # تطبيق Google Play: بعد إنشاء مفتاح التوقيع (الدليل في guide/android-play.md) توضع البصمتان في PLAY_SHA256
     # فيُنشر الملف الذي يثبت أن التطبيق لهذا الموقع، ويفتح التطبيق بلا شريط متصفح
     if PLAY_SHA256:
-        w('.well-known/assetlinks.json', '[{"relation": ["delegate_permission/common.handle_all_urls"], '
-          '"target": {"namespace": "android_app", "package_name": "com.tevhidim.app", '
-          '"sha256_cert_fingerprints": ["' + PLAY_SHA256 + '"]}}]\n')
+        if any(not re.fullmatch('[0-9A-F]{2}(:[0-9A-F]{2}){31}', f) for f in PLAY_SHA256): raise SystemExit('PLAY_SHA256: كل بصمة ٣٢ زوجًا من الأرقام والحروف الكبيرة بينها نقطتان، والبصمات بين قوسين () تفصلها فاصلة.')
+        w('.well-known/assetlinks.json', json.dumps([{'relation': ['delegate_permission/common.handle_all_urls'], 'target': {
+          'namespace': 'android_app', 'package_name': 'com.tevhidim.app', 'sha256_cert_fingerprints': list(PLAY_SHA256)}}]) + '\n')
     pages = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, '/') for dp, dn, fn in os.walk(OUT) for f in fn if f.endswith('.html') and f not in ('404.html',) and not f.startswith('_'))
     urls = ''.join(f'  <url><loc>{SITE}{p[:-10] if p.endswith("index.html") else p}</loc></url>\n' for p in pages)
     w('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
