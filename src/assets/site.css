@@ -1559,7 +1559,9 @@ body.hxless .hxpg .pv b { font-size: 16px; font-weight: 600; }
   body.hxless .hxback svg { width: 18px; height: 18px; }
   html[dir=ltr] body.hxless .hxback svg { transform: scaleX(-1); }
   body.hxless .hxtx { padding: 0 20px; margin-top: -14px; position: relative; z-index: 1; }
-  body.hxless .hxtx .eb, body.hxless .hxtx h1 { display: none; }
+  body.hxless .hxtx .eb { display: none; }
+  /* the title is drawn inside the cover here; the heading stays for screen readers, unseen */
+  body.hxless .hxtx h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   body.hxless .hxtx .lead { font-size: 16px; line-height: 1.9; max-width: none; margin-bottom: 8px; }
   body.hxless .hxj .top { display: none; }
   body.hxless .hxgo { display: flex; width: 100%; box-sizing: border-box; }

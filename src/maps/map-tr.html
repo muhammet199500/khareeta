@@ -190,7 +190,7 @@ body:focus{outline:none}
 </style>
 </head>
 <body tabindex="-1">
-<div id="stage">
+<div id="stage" role="main">
   <img class="wm" src="" data-wm="" alt="" aria-hidden="true">
   <div id="world">
     <div id="orn" aria-hidden="true"></div>
@@ -198,7 +198,7 @@ body:focus{outline:none}
   </div>
 </div>
 
-<div id="top"><div class="tl"><a class="lang" data-base="../" href="../" lang="ar" hreflang="ar" aria-label="النسخة العربية">AR</a><div id="crumb"></div></div><div id="brand"><img src="" data-logo="" alt="وتواصوا بالحق"><span id="brandT">Tâğuta İbadetin Bâtıl Olduğuna İtikad</span></div></div>
+<div id="top"><div class="tl"><a class="lang" data-base="../" href="../" lang="ar" hreflang="ar" aria-label="AR · النسخة العربية">AR</a><div id="crumb"></div></div><div id="brand"><img src="" data-logo="" alt="وتواصوا بالحق"><span id="brandT">Tâğuta İbadetin Bâtıl Olduğuna İtikad</span></div></div>
 
 <div id="card" aria-live="polite"><div class="in"><button class="x" id="cardX" aria-label="Kartı kapat">×</button><div id="cardBody"></div></div></div>
 
@@ -220,7 +220,7 @@ body:focus{outline:none}
 
 <div id="intro" class="ov show"><div class="box">
   <img class="logo" src="" data-logo="" alt="وتواصوا بالحق">
-  <div class="lrow"><a class="lang" data-base="../" href="../" lang="ar" hreflang="ar" aria-label="النسخة العربية">AR</a></div>
+  <div class="lrow"><a class="lang" data-base="../" href="../" lang="ar" hreflang="ar" aria-label="AR · النسخة العربية">AR</a></div>
   <p class="eb" id="introEb">Tâğutu inkârın keyfiyeti · Birinci husus</p>
   <h1 id="introH1">Tâğuta İbadetin Bâtıl Olduğuna İtikad</h1>
   <div class="gl"></div>
@@ -495,6 +495,10 @@ body:focus{outline:none}
     moveTo({ nodes, zmax: .6 }, 900);
   }
   function restart() { extra.clear(); goTo(0); $('intro').classList.add('show'); }
+  /* شاشة تغطي الخريطة كلها (المقدمة، والاختبار، والخاتمة): ما تحتها لا يصل إليه المؤشر ولا قارئ الشاشة حتى تُغلق */
+  const covers = ['intro', 'jamia', 'quiz', 'close'].map($), under = ['stage', 'top', 'card', 'tools', 'bar', 'moreMenu'].map($);
+  const seal = new MutationObserver(() => { const on = covers.some(c => c.classList.contains('show')); under.forEach(e => { if (e) e.inert = on; }); });
+  covers.forEach(c => seal.observe(c, { attributes: true, attributeFilter: ['class'] }));
 
   /* ---------- pan & zoom ---------- */
   const ptrs = new Map(); let moved = false, pinch = null, last = null;
@@ -572,7 +576,9 @@ body:focus{outline:none}
     $('qfb').innerHTML = `<p class="${ok ? 'ok' : 'no'}">${ok ? U.correct : U.wrong}</p><p>${it.x}</p>`;
     $('qnext').textContent = qi + 1 < Q.length ? U.next : U.finish; $('qnext').hidden = false; $('qnext').focus();
   }
-  $('qnext').onclick = () => { if (qi + 1 < Q.length) { qi++; renderQ(); $('quiz').scrollTop = 0; } else showRes(); };
+  /* لمن يستعمل لوحة المفاتيح: الزر الذي ضغطه اختفى، فيقف على السؤال الجديد لا في أول الصفحة */
+  const toQ = () => { $('qtext').tabIndex = -1; $('qtext').focus({ preventScroll: true }); };
+  $('qnext').onclick = () => { if (qi + 1 < Q.length) { qi++; renderQ(); toQ(); $('quiz').scrollTop = 0; } else showRes(); };
   function showRes() {
     $('qcard').hidden = true; $('qres').hidden = false;
     $('qscore').textContent = U.score(U.digits(qs), U.digits(Q.length));
@@ -580,7 +586,7 @@ body:focus{outline:none}
     $('qcont').focus();
   }
   function startQuiz() { qi = 0; qs = 0; renderQ(); }
-  $('qretry').onclick = startQuiz;
+  $('qretry').onclick = () => { startQuiz(); toQ(); };
   $('qcont').onclick = () => next();
   let quizFrom = null;
   const quizIdx = () => steps.findIndex(s => s.overlay === 'quiz');

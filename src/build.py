@@ -495,6 +495,9 @@ def head(lang, title, depth, desc='', extra='', image=None):
 <a class="skip" href="#main">{S[lang]['skip']}</a>
 '''
 
+CRUMBS = {'ar': 'مسار الصفحة', 'tr': 'Sayfa yolu'}   # أسماء لا تظهر: يقرؤها قارئ الشاشة بلغة الصفحة
+CLOSE = {'ar': 'إغلاق', 'tr': 'Kapat'}
+
 def bar(lang, depth, other, active=-1):
     """other: href to the same page in the other language (relative to this page).
     active: the current section, numbered as in hx_nav (0 home, 1 series, 2 tasks, 3 hadith; -1 none)."""
@@ -505,7 +508,7 @@ def bar(lang, depth, other, active=-1):
     olong = 'Türkçe sürüm' if lang == 'ar' else 'النسخة العربية'
     return f'''<header class="bar"><div class="wrap">
   <a class="brand" href="{home_of(lang, depth)}"><img src="{root_up(lang, depth)}media/logo-160.webp" alt="{E(s['brand'])}" width="160" height="148"><span>{E(s['brand'])}</span></a>
-  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}"{cur(0)}>{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series"{cur(1)}>{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth, cur(2))}{hadith_link(lang, depth, cur(3))}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}" aria-label="{olong}" title="{olong}">{olabel}</a></nav>
+  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}"{cur(0)}>{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series"{cur(1)}>{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth, cur(2))}{hadith_link(lang, depth, cur(3))}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}" aria-label="{olabel} · {olong}" title="{olong}">{olabel}</a></nav>
 </div></header>
 '''
 
@@ -548,7 +551,7 @@ def ios_dialog(lang):
     steps = ''.join(f'<li><span class="ic">{IOS_I[i]}</span><span>{E(s[k])}</span></li>'
                     for i, k in (('share', 'ios1'), ('add', 'ios2'), ('ok', 'ios3')))
     return f'''<dialog id="iosDlg" aria-labelledby="iosDlgT">
-  <div class="dbar"><span id="iosDlgT">{E(s['iosT'])}</span><button id="iosDlgX" aria-label="×">×</button></div>
+  <div class="dbar"><span id="iosDlgT">{E(s['iosT'])}</span><button id="iosDlgX" aria-label="{CLOSE[lang]}">×</button></div>
   <div class="ios-in"><p>{E(s['iosIntro'])}</p><ol class="ios-steps">{steps}</ol><p class="ios-note">{E(s['iosSafari'])}</p></div>
 </dialog>
 '''
@@ -556,7 +559,7 @@ def ios_dialog(lang):
 def dialog(lang):
     s = S[lang]
     return f'''<dialog id="dlg" aria-labelledby="dlgT">
-  <div class="dbar"><span id="dlgT"></span><button id="dlgX" aria-label="×">×</button></div>
+  <div class="dbar"><span id="dlgT"></span><button id="dlgX" aria-label="{CLOSE[lang]}">×</button></div>
   <img id="dlgImg" alt="">
   <p class="dnote"><span>{E(s['sumNote'])}</span><a class="btn line" id="dlgDl" href="#" download>{E(s['download'])}</a></p>
 </dialog>
@@ -622,7 +625,7 @@ function cut(s){var o=[];while(s.length>260){var j=Math.max(s.lastIndexOf('،',2
 function chunks(t){var o=[];t.split('\u0001').forEach(function(p,k){if(k)o.push(null);(p.match(/[^.!?؟؛]+[.!?؟؛]*|[.!?؟؛]+/g)||[]).forEach(function(x){x=x.trim();if(/[A-Za-zÀ-ɏء-ي0-90-9]/.test(x))o=o.concat(cut(x))})});return o}
 function pick(){var v=S.getVoices(),m=v.filter(function(x){return (x.lang||'').toLowerCase().indexOf(LG)===0});
 voice=m.filter(function(x){return x.localService})[0]||m[0]||null;return v.length>0&&m.length===0}
-function mark(i){if(cur)cur.classList.remove('spk-on');cur=U[i]||null;if(cur){cur.classList.add('spk-on');cur.scrollIntoView({block:'center',behavior:'smooth'})}}
+function mark(i){if(cur)cur.classList.remove('spk-on');cur=U[i]||null;if(cur){cur.classList.add('spk-on');cur.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 var fab=B.querySelector('.spk-fab');document.body.appendChild(fab);fab.addEventListener('click',function(){stop(false)});
 function ui(){pb.setAttribute('aria-pressed',on);lb.textContent=on?B.dataset.pause:B.dataset.play;fab.classList.toggle('on',on)}
 function stop(end){tok++;on=false;try{S.cancel()}catch(e){}if(end){qi=0;mark(-1)}ui()}
@@ -927,7 +930,7 @@ def page_series(lang, X=None):
     head_ = head_.replace('<body tabindex="-1">', f'<body tabindex="-1" class="hx hxser" style="--ser:{acc};--serD:{accD};--serB:{btn};--serT:{tint}">', 1)
     chev = CHEV
     return head_ + bar(lang, depth, other, 1) + f'''<main id="main">
-<nav class="crumbs hxcr" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><a href="index.html#series">{E(cat)}</a><span class="sep">›</span><span>{E(X[lang])}</span></nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><a href="index.html#series">{E(cat)}</a><span class="sep">›</span><span>{E(X[lang])}</span></nav>
 <section class="hxsh1"><div class="wrap">
   <div class="hxscv"><a class="hxback" href="index.html#series" aria-label="{E(y['back'])}">{chev}</a>{cov}</div>
   <div class="hxstx">
@@ -1080,7 +1083,7 @@ def page_tasks(lang):
     head_ = head(lang, f'{t["title"]} · {s["brand"]}', depth, t['sub'])
     head_ = head_.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxtsk">', 1)
     return head_ + bar(lang, depth, other, 2) + f'''<main id="main" class="tasks-page" {tasks_attrs(lang)}>
-<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{crumbs}</nav>
 <section class="hxth"><div class="wrap">
   <h1>{E(t['title'])}</h1><p>{E(t['sub'])}</p>
 </div></section>
@@ -1156,7 +1159,7 @@ def page_credits(lang):
                     for who, f, pl in COV_PHOTOS)
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(C["title"])}</span>'
     return hx_body(head(lang, f'{C["title"]} · {s["brand"]}', depth, C['sub']), ' hxtxt hxpg') + bar(lang, depth, other) + f'''<main id="main">
-<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{crumbs}</nav>
 <section class="hxth"><div class="wrap">
   <h1>{E(C['title'])}</h1><p>{E(C['sub'])}</p>
 </div></section>
@@ -1201,8 +1204,8 @@ def page_library(lang):
     other = 'tr/index.html' if lang == 'ar' else '../index.html'
     catname = dict((c, ar if lang == 'ar' else tr) for c, ar, tr in CATS)
     counts = {c: sum(1 for x in SERIES if x['cat'] == c) for c, _, _ in CATS}
-    cats = f'<li><button type="button" class="on" data-cat="">{E(lb["all"])}<span>{DIG(lang, len(SERIES))}</span></button></li>'
-    cats += ''.join(f'<li><button type="button" data-cat="{c}">{E(catname[c])}<span>{DIG(lang, counts[c])}</span></button></li>' for c, _, _ in CATS if counts[c])
+    cats = f'<li><button type="button" class="on" aria-pressed="true" data-cat="">{E(lb["all"])}<span>{DIG(lang, len(SERIES))}</span></button></li>'
+    cats += ''.join(f'<li><button type="button" aria-pressed="false" data-cat="{c}">{E(catname[c])}<span>{DIG(lang, counts[c])}</span></button></li>' for c, _, _ in CATS if counts[c])
     cards, soon = [], []
     # ready series first, then the ones in preparation, then «soon»; the order inside each group stays as in SERIES
     for x in sorted(SERIES, key=lambda x: ('live', 'prep', 'soon').index(x['status'])):
@@ -1311,7 +1314,7 @@ def phead(lang, L, title, sub, crumbs_extra=None):
     else:
         cr += f'<span>{E(s["lesson"])} {DIG(lang, k)}</span>'
     return f'''<section class="phead">{ORN}<div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb">{cr}</nav>
+  <nav class="crumbs" aria-label="{CRUMBS[lang]}">{cr}</nav>
   <p class="eb">{E(eb)}</p><h1>{E(title)}</h1>{f'<p>{E(sub)}</p>' if sub else ''}
 </div></section>
 '''
@@ -1322,7 +1325,7 @@ def hx_ihead(lang, L, title, sub, crumb):
     cr = (f'<a href="../index.html">{E(s["home"])}</a><span class="sep">›</span><a href="../{X["page"]}#{SEC["key"]}">{E(X[lang])}</a><span class="sep">›</span>'
           f'<a href="index.html">{E(s["lesson"])} {DIG(lang, k)}</a><span class="sep">›</span><span>{E(crumb)}</span>')
     bk = f'<a class="hxbk" href="index.html">{CHEV}<span>{E(s["lesson"])} {DIG(lang, k)} · {E(L[lang])}</span></a>'
-    return (f'<nav class="crumbs hxcr" aria-label="breadcrumb">{cr}</nav>\n'
+    return (f'<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{cr}</nav>\n'
             f'<section class="hxth"><div class="wrap">{bk}<h1>{E(title)}</h1>' + (f'<p>{E(sub)}</p>' if sub else '') + '</div></section>\n')
 
 def hx_body(page, extra=''):
@@ -1421,7 +1424,7 @@ def page_hub(lang, L):
     assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
     page = page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxless">', 1)
     return page + bar(lang, depth, P['other']('index.html'), 1) + f'''<main id="main" data-lesson="{n}">
-<nav class="crumbs hxcr" aria-label="breadcrumb">{cr}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{cr}</nav>
 <section class="hxlh"><div class="wrap">
   <div class="hxcvw">{back}{cov}</div>
   <div class="hxtx">
@@ -1767,11 +1770,11 @@ def page_slides(lang, L):
 <body tabindex="-1">
 <div class="sv" data-lesson="{L['n']}">
   <div class="sv-top">
-    <div class="g"><a href="index.html" aria-label="{E(s['backLesson'])}"><span aria-hidden="true">{'→' if lang == 'ar' else '←'}</span> <span class="lbl">{E(s['lesson'])} {DIG(lang, L['num'])}</span></a><img src="{P['media']}logo.webp" alt=""></div>
+    <div class="g"><a href="index.html" aria-label="{E(s['backLesson'])} · {E(s['lesson'])} {DIG(lang, L['num'])}"><span aria-hidden="true">{'→' if lang == 'ar' else '←'}</span> <span class="lbl">{E(s['lesson'])} {DIG(lang, L['num'])}</span></a><img src="{P['media']}logo.webp" alt=""></div>
     <div class="t">{E(L[lang])}</div>
     <div class="g"><button id="svGridBtn" aria-pressed="false" aria-label="{E(s['grid'])}"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M6.5 10.5C4.61438 10.5 3.67157 10.5 3.08579 9.91421C2.5 9.32843 2.5 8.38562 2.5 6.5C2.5 4.61438 2.5 3.67157 3.08579 3.08579C3.67157 2.5 4.61438 2.5 6.5 2.5C8.38562 2.5 9.32843 2.5 9.91421 3.08579C10.5 3.67157 10.5 4.61438 10.5 6.5C10.5 8.38562 10.5 9.32843 9.91421 9.91421C9.32843 10.5 8.38562 10.5 6.5 10.5Z"/><path d="M17.5 21.5C15.6144 21.5 14.6716 21.5 14.0858 20.9142C13.5 20.3284 13.5 19.3856 13.5 17.5C13.5 15.6144 13.5 14.6716 14.0858 14.0858C14.6716 13.5 15.6144 13.5 17.5 13.5C19.3856 13.5 20.3284 13.5 20.9142 14.0858C21.5 14.6716 21.5 15.6144 21.5 17.5C21.5 19.3856 21.5 20.3284 20.9142 20.9142C20.3284 21.5 19.3856 21.5 17.5 21.5Z"/><path d="M6.5 21.5C4.61438 21.5 3.67157 21.5 3.08579 20.9142C2.5 20.3284 2.5 19.3856 2.5 17.5C2.5 15.6144 2.5 14.6716 3.08579 14.0858C3.67157 13.5 4.61438 13.5 6.5 13.5C8.38562 13.5 9.32843 13.5 9.91421 14.0858C10.5 14.6716 10.5 15.6144 10.5 17.5C10.5 19.3856 10.5 20.3284 9.91421 20.9142C9.32843 21.5 8.38562 21.5 6.5 21.5Z"/><path d="M17.5 10.5C15.6144 10.5 14.6716 10.5 14.0858 9.91421C13.5 9.32843 13.5 8.38562 13.5 6.5C13.5 4.61438 13.5 3.67157 14.0858 3.08579C14.6716 2.5 15.6144 2.5 17.5 2.5C19.3856 2.5 20.3284 2.5 20.9142 3.08579C21.5 3.67157 21.5 4.61438 21.5 6.5C21.5 8.38562 21.5 9.32843 20.9142 9.91421C20.3284 10.5 19.3856 10.5 17.5 10.5Z"/></g></svg> <span class="lbl">{E(s['grid'])}</span></button><button id="svFs" aria-label="{E(s['fs'])}"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 14C22 17.7712 22 19.6569 20.8284 20.8284C19.6569 22 17.7712 22 14 22"/><path d="M10 22C6.22876 22 4.34315 22 3.17157 20.8284C2 19.6569 2 17.7712 2 14"/><path d="M10 2C6.22876 2 4.34315 2 3.17157 3.17157C2 4.34315 2 6.22876 2 10"/><path d="M14 2C17.7712 2 19.6569 2 20.8284 3.17157C22 4.34315 22 6.22876 22 10"/></g></svg> <span class="lbl">{E(s['fs'])}</span></button><a lang="{'tr' if lang == 'ar' else 'ar'}" href="{P['other']('slides.html')}">{'TR' if lang == 'ar' else 'AR'}</a></div>
   </div>
-  <div class="sv-stage" id="svStage">
+  <div class="sv-stage" id="svStage" role="main">
     <div class="sv-canvas" id="svCanvas">
 {chr(10).join(secs)}
     </div>
@@ -2173,7 +2176,7 @@ def page_privacy(lang):
     body = ''.join(f'<h2>{E(h)}</h2>' + ''.join(f'<p>{E(x)}</p>' for x in paras) for h, paras in P['body'])
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(P["title"])}</span>'
     return hx_body(head(lang, f'{P["title"]} · {s["brand"]}', depth, P['sub']), ' hxtxt hxpg') + bar(lang, depth, other) + f'''<main id="main">
-<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{crumbs}</nav>
 <section class="hxth"><div class="wrap">
   <h1>{E(P['title'])}</h1><p>{E(P['sub'])}</p>
 </div></section>
@@ -2253,7 +2256,7 @@ def page_cards(lang):
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(c["title"])}</span>'
     head_ = head(lang, f'{c["title"]} · {s["brand"]}', depth, c['sub']).replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxqz">', 1)
     return head_ + bar(lang, depth, other) + f'''<main id="main">
-<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{crumbs}</nav>
 <section class="hxth"><div class="wrap">
   <h1>{E(c['title'])}</h1><p>{E(c['sub'])}</p>
 </div></section>
@@ -2296,7 +2299,7 @@ def page_quiz_all(lang):
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><a href="{MAIN_PAGE}#taghut">{E(MAIN[lang])}</a><span class="sep">›</span><span>{E(qa["title"])}</span>'
     head_ = head(lang, f'{qa["title"]} · {s["brand"]}', depth, qa['sub']).replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxqz">', 1)
     return head_ + bar(lang, depth, other) + f'''<main id="main">
-<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{crumbs}</nav>
 <section class="hxth"><div class="wrap">
   <h1>{E(qa['title'])}</h1><p>{E(qa['sub'])}</p>
 </div></section>

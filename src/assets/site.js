@@ -329,7 +329,9 @@
       $('#qscoreNow').textContent = (isAr() ? 'الصحيح: ' : 'Doğru: ') + dg(score);
       show(); $('#qnext').focus();
     }
-    $('#qnext').onclick = () => { if (qi + 1 < Q.length) { qi++; done = false; chosen = -1; render(); qz.scrollIntoView({ block: 'start' }); } else finish(true); };
+    /* keyboard and screen reader: the pressed button is gone, so stand on the new question, not at the top of the page */
+    const toQ = () => { const q = $('#qtext'); q.tabIndex = -1; q.focus({ preventScroll: true }); };
+    $('#qnext').onclick = () => { if (qi + 1 < Q.length) { qi++; done = false; chosen = -1; render(); toQ(); qz.scrollIntoView({ block: 'start' }); } else finish(true); };
     let finished = false;
     function finish(save) {
       finished = true;
@@ -348,7 +350,7 @@
       paint();
       res.querySelector('button, a').focus();
     }
-    $('#qretry').onclick = () => { if (ALL) Q = pick(); qi = 0; score = 0; wrong = []; done = false; chosen = -1; finished = false; render(); };
+    $('#qretry').onclick = () => { if (ALL) Q = pick(); qi = 0; score = 0; wrong = []; done = false; chosen = -1; finished = false; render(); toQ(); };
 
     /* the language switch: the page carries its questions in the other language too (script#quizData, see lesson_data.py);
        the button is offered only if both languages hold the same questions with the same answers */
@@ -519,7 +521,7 @@
     });
   }
   $$('.cats button').forEach(b => b.addEventListener('click', () => {
-    cat = b.dataset.cat; $$('.cats button').forEach(x => x.classList.toggle('on', x === b)); apply();
+    cat = b.dataset.cat; $$('.cats button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); apply();
   }));
   q.addEventListener('input', apply);
   addEventListener('online', () => { if (!IDX && norm(q.value || '').length >= 2) apply(); });
@@ -932,6 +934,7 @@
     const wd = new Intl.DateTimeFormat(AR ? 'ar-u-nu-latn' : 'tr-TR', { weekday: 'long' });
     const dm = new Intl.DateTimeFormat(AR ? 'ar-u-nu-latn' : 'tr-TR', { day: 'numeric', month: 'long' });
     const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bar = el('div', 'daytabs'); bar.setAttribute('role', 'tablist');
     const tabs = panels.map((p, i) => {
       const b = el('button'); b.type = 'button'; b.setAttribute('role', 'tab');
@@ -962,7 +965,7 @@
         missed.forEach(i => {
           const row = el('p'); row.append(el('span', null, T('missed').replace('{d}', wd.format(dt(days[i].date)))));
           const go = el('button', 'linkbtn', T('missedBtn')); go.type = 'button';
-          go.addEventListener('click', () => { show(i, true); tabs[i].parentNode.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+          go.addEventListener('click', () => { show(i, true); tabs[i].parentNode.scrollIntoView({ block: 'start', behavior: still() ? 'auto' : 'smooth' }); });
           row.append(go); n.append(row);
         });
       });
@@ -976,7 +979,7 @@
     function centerTab(b, smooth) {
       const r = b.getBoundingClientRect(), q = bar.getBoundingClientRect();
       const dx = (r.left + r.width / 2) - (q.left + q.width / 2);
-      try { bar.scrollBy({ left: dx, behavior: smooth ? 'smooth' : 'auto' }); } catch (err) { bar.scrollLeft += dx; }
+      try { bar.scrollBy({ left: dx, behavior: smooth && !still() ? 'smooth' : 'auto' }); } catch (err) { bar.scrollLeft += dx; }
     }
     const start = ti >= 0 ? ti : (TODAY < days[0].date ? 0 : (fin ? panels.indexOf(fin) : days.length - 1));
     document.querySelector('#taskList').before(bar);
@@ -1062,7 +1065,7 @@
   async function offerOnce() {
     if (!can || Notification.permission !== 'default' || ls.get('wt.remind.asked', false) || await isOn().catch(() => true)) return;
     ls.set('wt.remind.asked', true);
-    const t = el('div', 'rtoast'); t.setAttribute('role', 'dialog');
+    const t = el('div', 'rtoast'); t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', T('askQ'));
     const ic = el('span', 'ric'); ic.innerHTML = BELL;
     const yes = el('button', 'btn', T('rOn')), no = el('button', 'linkbtn', T('askNo')); yes.type = no.type = 'button';
     const row = el('div', 'rtrow'); row.append(yes, no);
@@ -1180,7 +1183,7 @@ document.addEventListener('click', e => {
     if (ok) { const nb = Math.min(b + 1, 5); rec[c.id] = [nb, plus(DAYS[nb])]; seen++; }
     else { rec[c.id] = [1, TODAY]; queue.push(c); }      /* forgotten: comes back at the end of this round */
     ls.set(rec); stats();
-    if (!queue.length) finish(false); else render();
+    if (!queue.length) { finish(false); $('#cDoneT').tabIndex = -1; $('#cDoneT').focus({ preventScroll: true }); } else render();
   }
   let lastNone = false;
   function finish(nothingDue) {
