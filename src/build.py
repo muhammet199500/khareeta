@@ -1921,7 +1921,8 @@ html[lang=ar] body {{ word-spacing: .14em; }}
   const mm = $('moreMenu'), mb = $('more');
   mb.onclick = e => { e.stopPropagation(); mm.hidden = !mm.hidden; mb.setAttribute('aria-expanded', !mm.hidden); };
   mm.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mm.hidden = true; mb.setAttribute('aria-expanded', false); $(b.dataset.m).click(); });
-  addEventListener('click', e => { if (!mm.hidden && !e.target.closest('#moreMenu')) { mm.hidden = true; mb.setAttribute('aria-expanded', false); } });
+  /* capture: a tap on a branch closes the menu too, although the branch keeps the click to itself */
+  addEventListener('click', e => { if (!mm.hidden && !e.target.closest('#moreMenu, #more')) { mm.hidden = true; mb.setAttribute('aria-expanded', false); } }, true);
   /* the quiz: a double tap counts once, so it does not answer the next question before it is read (as in site.js) */
   let lastTap = null;
   addEventListener('click', e => {
