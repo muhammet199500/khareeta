@@ -13,6 +13,7 @@ from sharh import SHARH, GLOSS, GLOSS_TR_SRC, BOOK
 import sozluk, gate
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
 import check_private
+import functools, lesson_data
 import io, segno
 SITE = 'https://tevhidim.com/'
 
@@ -432,18 +433,22 @@ def og_tags(lang, title, desc, image=None):
 <meta name="twitter:card" content="{'summary' if image else 'summary_large_image'}">'''
 
 def app_tags(lang, root):
-    """Installable app (manifest) and offline support (service worker) for every page."""
+    """Installable app (manifest) and offline support (service worker) for every page.
+    A few seconds after the page is ready, the rest of the library in this language is saved quietly for offline use (not on
+    data-saver or a 2G connection); this is asked for again if a new version takes over while the page is open. `first` is
+    the last lesson opened, then those with progress: they come first once the library is too large to save whole (sw_template.js)."""
     man = f'{root}manifest.webmanifest' if lang == 'ar' else f'{root}tr/manifest.webmanifest'
     return f'''<link rel="manifest" href="{man}">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="{E(S[lang]['brand'])}">
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => {{ navigator.serviceWorker.register('{root}sw.js').catch(() => {{}});
-  /* a few seconds after the page is ready, the rest of the library in this language is saved quietly for offline use
-     (not on data-saver or a 2G connection) */
-  setTimeout(() => {{ const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
-    navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({{ type: 'warm', lang: '{lang}' }})).catch(() => {{}}); }}, 6000); }});</script>'''
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => {{ const sw = navigator.serviceWorker; sw.register('{root}sw.js').catch(() => {{}});
+  const save = () => setTimeout(() => {{ const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+    const get = k => {{ try {{ return JSON.parse(localStorage.getItem(k)) || {{}}; }} catch (e) {{ return {{}}; }} }};
+    const first = [get('wt.last.{lang}').n, ...Object.keys(get('wt.progress.v1'))].map(Number).filter(Boolean);
+    sw.ready.then(r => r.active && r.active.postMessage({{ type: 'warm', lang: '{lang}', first }})).catch(() => {{}}); }}, 6000);
+  save(); sw.addEventListener('controllerchange', save); }});</script>'''
 
 # applies the student's saved day/night choice before first paint, so the page never flashes the other scheme
 THEME_BOOT = "<script>try{var t=localStorage.getItem('wt.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>"
@@ -895,7 +900,7 @@ def page_series(lang, X=None):
                      (I['qa'], s['chipQA'], f'{b}qa.html'), (I['quiz'], s['chipQuiz'], f'{b}quiz.html')]
             if (L['n'], lang) in SUM: chips.append((I['sum'], s['chipSum'], f'{b}summary.html'))
             ch = ''.join(f'<a class="chip" href="{h}">{ic}{E(t)}</a>' for ic, t, h in chips)
-            rows.append(f'<li class="lrow live"><a class="lth" href="{b}index.html" tabindex="-1" aria-hidden="true">{hx_lcover(L, lang, u)}</a><div class="lb"><p class="no">{E(s["lesson"])} {n}</p>'
+            rows.append(f'<li class="lrow live"><a class="lth" href="{b}index.html" tabindex="-1" aria-hidden="true">{hx_lcover(L, lang, u, lazy=True)}</a><div class="lb"><p class="no">{E(s["lesson"])} {n}</p>'
                         f'<h3><a href="{b}index.html">{E(L[lang])}</a></h3><p class="ds">{E(desc(L))}</p><div class="chips">{ch}</div><p class="lprog" data-lesson="{L["n"]}" hidden></p></div>'
                         f'<a class="pill" href="{b}index.html">{E(s["open"])}</a></li>')
         else:
@@ -956,6 +961,16 @@ def page_series(lang, X=None):
 REMIND_URL = 'https://khareeta.wtawasaw.workers.dev'
 TASKS = json.load(open(f'{ROOT}/tasks.json', encoding='utf-8'))
 HAS_TASKS = any(w.get('days') for w in TASKS.get('weeks', []))
+# ملف الواجبات المنشور لا يكبر مع الشهور: فيه آخر أسبوعين (بترتيب تواريخهما لا بيوم البناء، فالمصدر نفسه يعطي الملف نفسه دائمًا)،
+# ولكل أسبوع قبلهما ملفه tasks/<أول أيامه>.json، تطلبه الصفحة فقط إن كان الأسبوعان كلاهما لم يبدآ بعد. وsrc/tasks.json يبقى فيه كل شيء.
+week_start = lambda k: min(d['date'] for d in k['days'])
+WEEKS = sorted((k for k in TASKS.get('weeks', []) if k.get('days')), key=week_start)
+def write_weeks():
+    older = WEEKS[:-2]
+    if not older: return                                      # أسبوعان فأقل: الملف كما هو
+    if len(set(map(week_start, WEEKS))) < len(WEEKS): raise SystemExit('أسبوعان في tasks.json يبدآن في يوم واحد')
+    w('tasks.json', json.dumps({**TASKS, 'weeks': WEEKS[-2:], 'older': [week_start(k) for k in older]}, ensure_ascii=False))
+    for k in older: w(f'tasks/{week_start(k)}.json', json.dumps(k, ensure_ascii=False))
 TS = {
  'ar': dict(nav='الواجبات', title='واجبات الأسبوع',
     sub='واجب صغير كل يوم. اضغط «أنهيتُ» حين تنتهي منه، ويصلك تذكير كل ساعتين نهارًا حتى تضغطه.',
@@ -1083,13 +1098,24 @@ def page_tasks(lang):
 ''' + hx_nav(lang, depth, 2) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 def today_band(lang):
-    """card on the home page with today's task (filled by site.js); only when tasks are published"""
+    """card on the home page with today's task; only when tasks are published. The page carries the last two weeks' light data
+       (titles and task texts, not the lessons' texts) and the function that draws the card (from site.js), so the card is
+       there at the first paint and nothing below it moves. site.js draws it again if tasks.json is newer."""
     if not HAS_TASKS: return ''
     t = TS[lang]
+    pick = lambda o: o if isinstance(o, str) else (o.get(lang) or o.get('ar') or '')
+    light = lambda o, keys: {k: pick(o[k]) for k in keys if o.get(k)}
+    weeks = [{**light(k, ('title', 'sub')), **({'labels': {x: pick(v) for x, v in k['labels'].items()}} if k.get('labels') else {}),
+              'days': [{'date': d['date'], **light(d, ('segment', 'ilm', 'amal', 'tatbiq', 'href')), **({} if d.get('ilm') or d.get('amal') or d.get('tatbiq') else {lang: pick(d)})}
+                       for d in k['days']]} for k in WEEKS[-2:]]
+    js = open(f'{ROOT}/assets/site.js', encoding='utf-8').read()
+    draw = re.sub(r' */\*.*?\*/', '', js[js.index('/*<homecard>'):js.index('/*</homecard>*/')], flags=re.S)
+    data = json.dumps(weeks, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'''<section class="band" id="todayBand" hidden {tasks_attrs(lang)}><div class="wrap">
   <div class="today"><span class="ic">{I['quiz']}</span><div><p class="where" id="todayWhere">{E(t['today'])}</p><p class="tseg" id="todaySeg"></p><p class="ttext" id="todayText"></p><a class="btn tgo" href="tasks.html">{E(t['all'])}</a></div><button class="donebtn" type="button" id="todayDone"></button></div>
   <div class="rcard" data-rcard="home" hidden></div>
 </div></section>
+<script>(function () {{ const box = document.getElementById('todayBand');{draw}homeCard(window.__wk = {data}); }})()</script>
 '''
 
 SEARCH_I = '<svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></g></svg>'
@@ -1141,15 +1167,17 @@ def page_credits(lang):
 </main>
 ''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
-def hx_cover(slug, lang, u):
-    """غلاف السلسلة بالتصميم الجديد: الصورة، وفوقها نصّها في مواضعه المعتمدة (الصورة بلا كتابة)"""
+def hx_cover(slug, lang, u, lazy=False):
+    """غلاف السلسلة بالتصميم الجديد: الصورة، وفوقها نصّها في مواضعه المعتمدة (الصورة بلا كتابة).
+       lazy (الرئيسية): لا تُنزَّل الصورة إلا حين يقترب القارئ منها، فلا يثقل فتح الرئيسية بكثرة السلاسل"""
     k = COVKEY.get(slug)
     if not k: return ''
     g = COVERS[lang][k]
     # العنوان وسطره داخل الإطار الذهبي للرقّ، بحجم واحد لكل السلاسل؛ السطر الطويل ينقسم سطرين متوازنين ولا يخرج من الإطار
     t = ''.join(f'<span>{E(l["t"])}</span>' for l in g['lines'])
-    return (f'<span class="hxcov" aria-hidden="true" style="--img:url(home/cov-{k}.jpg)">'
-            f'<span class="c" style="top:22.8%;--fs:{g["catSize"]}">{E(g["cat"])}</span>'
+    return ((f'<span class="hxcov" aria-hidden="true"><img src="{u}assets/home/cov-{k}.jpg" alt="" loading="lazy" decoding="async">' if lazy else
+             f'<span class="hxcov" aria-hidden="true" style="--img:url(home/cov-{k}.jpg)">')
+            + f'<span class="c" style="top:22.8%;--fs:{g["catSize"]}">{E(g["cat"])}</span>'
             f'<span class="fr"><span class="t">{t}</span><span class="s">{E(g["sub"])}</span></span></span>')
 
 def hx_nav(lang, depth, active):
@@ -1190,9 +1218,9 @@ def page_library(lang):
             title = f'<a href="{x["page"]}">{E(x[lang])}</a>'
         else:
             # not available yet: one short card (title + state), so the student reaches the lessons sooner
-            cards.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u)}<div class="cover"><div class="top"><p class="tag">{E(catname[x['cat']])}</p><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div><h3>{E(x[lang])}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div></li>''')
+            cards.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u, lazy=True)}<div class="cover"><div class="top"><p class="tag">{E(catname[x['cat']])}</p><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div><h3>{E(x[lang])}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div></li>''')
             continue
-        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u)}<div class="cover"><p class="tag">{E(catname[x['cat']])}</p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div>
+        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u, lazy=True)}<div class="cover"><p class="tag">{E(catname[x['cat']])}</p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div>
 <div class="bd">{body}</div></li>''')
     # latest lessons, newest first, from every live series
     rows, cont = [], {}
@@ -1328,8 +1356,8 @@ def hx_verse(ar, tr=''):
     ar = ar if ar.startswith('<') else f'<span lang="ar" dir="rtl">{E(ar)}</span>'
     return f'<div class="hxq"><p class="a">{ar}</p>' + (f'<p class="m">{E(tr)}</p>' if tr else '') + '</div>'
 
-def hx_lcover(L, lang, base):
-    """غلاف الدرس بالتصميم الجديد: الصورة بلا كتابة، وفوقها النص في مواضعه المعتمدة"""
+def hx_lcover(L, lang, base, lazy=False):
+    """غلاف الدرس بالتصميم الجديد: الصورة بلا كتابة، وفوقها النص في مواضعه المعتمدة. lazy (صفحة السلسلة): كما في hx_cover"""
     g = LCOV[lang].get(str(L['n']))
     if not g: return ''
     cx = g['cx']
@@ -1338,7 +1366,8 @@ def hx_lcover(L, lang, base):
     def div(top):
         return f'<span class="dv" style="top:{top};left:{cx};width:{g["divW"]}"><i></i></span>'
     t = ''.join(at(l['top'], 't', l['t'], g['tSize']) for l in g['lines'])
-    return (f'<div class="lcov" aria-hidden="true" style="--img:url(lessons/{g["img"]}.jpg)">'
+    return ((f'<div class="lcov" aria-hidden="true"><img src="{base}assets/lessons/{g["img"]}.jpg" alt="" loading="lazy" decoding="async">' if lazy else
+             f'<div class="lcov" aria-hidden="true" style="--img:url(lessons/{g["img"]}.jpg)">')
             + at(g['catTop'], 'c', g['cat'], g['catSize']) + div(g['d1']) + t + div(g['d2']) + at(g['subTop'], 's', g['sub'], g['subSize']) + '</div>')
 
 def page_hub(lang, L):
@@ -1681,7 +1710,6 @@ def page_qa(lang, L):
 
 def page_quiz(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
-    data = '../data.js' if lang == 'ar' else '../data_tr.js'
     return hx_body(head(lang, f'{s["quizT"]} · {L[lang]}', depth, image=share_img(lang, L))) + bar(lang, depth, P['other']('quiz.html'), 1) + f'<main id="main" data-lesson="{L["n"]}" data-page="quiz">\n' + hx_ihead(lang, L, s['quizT'], f'{L[lang]} · ' + s['quizS'], s['quizT']) + f'''<section class="hxtb"><div class="wrap">
   <div class="quiz" id="quiz" data-lesson="{L['n']}"{quiz_lang(lang)[0]} aria-live="polite">
     {quiz_lang(lang)[1]}<div id="qcard">
@@ -1703,7 +1731,7 @@ def page_quiz(lang, L):
   </div>
 </div></section>
 </main>
-''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{data}"></script>\n<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + lesson_data.quiz_script(lang, [L['n']]) + f'\n<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
 
 def page_slides(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
@@ -1822,35 +1850,29 @@ def page_summary(lang, L):
 
 # ------------------------------------------------------------------ map pages
 # tap-a-word meanings inside the map's cards: the same glossary (sozluk.py) as the written lessons.
-# data.js stays as it is (other pages read it too); the map page gets, right after it, a small table
-# «original card text → the same text with the glossary words marked», applied before the map is drawn.
+# Each lesson's map has its own small file (l1/map.js …, cut from maps/data.js by lesson_data.py) with those words
+# already marked, so opening one map does not load the others.
 _MAP_DOCS = {'LESSON': 'lesson1', 'LESSON2': 'lesson2', 'LESSON3': 'lesson3', **{f'FIQH{i}': f'fiqh{i}' for i in range(1, 8)}}
-def map_gloss(lang):
-    src = open(f'{ROOT}/maps/' + ('data.js' if lang == 'ar' else 'data_tr.js'), encoding='utf-8').read()
-    parts = re.split(r'^window\.([A-Z0-9]+) = \{', src, flags=re.M)
-    marks, gdata = {}, {}
-    for i in range(1, len(parts), 2):
-        doc = _MAP_DOCS.get(parts[i])
-        if not doc: continue
-        m = marks.setdefault(parts[i], {})
-        for f in re.finditer(r'\b(?:body|big): ("(?:[^"\\]|\\.)*")', parts[i + 1]):
-            txt = json.loads(f.group(1))
-            out, gd = gloss_mark(txt, lang, doc)
-            if out != txt: m[txt] = out; gdata.update(gd)
-    marks = {k: v for k, v in marks.items() if v}
-    if not marks: return ''
+@functools.lru_cache(None)
+def map_files(lang):
+    """({lesson number: text of its map.js}, what the map page needs for the meanings)"""
+    gdata, out = {}, {}
+    for n, x in lesson_data.lessons(lang)[0].items():
+        doc = _MAP_DOCS.get(x['var'])
+        def mark(txt):
+            m, gd = gloss_mark(txt, lang, doc)
+            if m != txt: gdata.update(gd)
+            return m
+        out[n] = lesson_data.map_js(lang, n, mark if doc else lambda t: t)
+    if not gdata: return out, ''
     j = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
-    patch = ('<script>(function(){var M=' + j(marks) + ';Object.keys(M).forEach(function(v){var o=window[v],m=M[v];if(!o)return;'
-             '(function walk(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(walk);return}'
-             'if(x.card){["body","big"].forEach(function(k){var s=x.card[k];if(s&&m[s])x.card[k]=m[s]})}'
-             'walk(x.root);walk(x.branches);walk(x.children)})(o)})})();</script>')
     font = "'Amiri',serif" if lang == 'ar' else "system-ui,-apple-system,'Segoe UI',sans-serif"
     css = (GL_CSS[:-len('</style>')] + f'\n.glpop{{position:absolute;z-index:60;font:500 16px/1.8 {font};--onband3:#646C71}}'
            f".glpop b{{font-family:'Amiri',serif}}.glpop .ar2{{font-family:'Amiri',serif}}</style>")
     # close the meaning when the card scrolls or another node is tapped (map nodes stop their clicks from reaching the page)
     close = ('<script>(function(){function c(){if(document.querySelector(".glpop"))document.body.click()}addEventListener("scroll",c,true);'
              'addEventListener("click",function(e){var t=e.target;if(t===document.body||(t.closest&&(t.closest(".gl")||t.closest(".glpop"))))return;c()},true)})()</script>')
-    return patch, css + '<script type="application/json" id="glData">' + j(gdata) + '</script>' + SHARH_JS + close
+    return out, css + '<script type="application/json" id="glData">' + j(gdata) + '</script>' + SHARH_JS + close
 
 def page_map(lang):
     src = f'{ROOT}/maps/map-{lang}.html'
@@ -1961,12 +1983,18 @@ html[lang=ar] body {{ word-spacing: .14em; }}
 const bs=[...document.querySelectorAll('.mthm')];const label=()=>bs.forEach(b=>{const x=cur()==='dark'?b.dataset.light:b.dataset.dark;b.setAttribute('aria-label',x);b.title=x});
 bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('wt.theme',n)}catch(x){}label()}));
 if(mq.addEventListener)mq.addEventListener('change',label);label()})();</script>\n</body>""", 1)
-    mg = map_gloss(lang)
-    if mg:
-        dsrc = '<script src="data.js"></script>' if lang == 'ar' else '<script src="data_tr.js"></script>'
-        assert t.count(dsrc) == 1
-        t = t.replace(dsrc, dsrc + '\n' + mg[0], 1).replace('</body>', mg[1] + '\n</body>', 1)
-    return t
+    # only the data of the lesson named in the address (#l101); an unknown number opens the first lesson, as before
+    files, meanings = map_files(lang)
+    assert all(L['slug'] == lesson_data.slug(L['n']) for L in ALL_LIVE)
+    dsrc = '<script src="data.js"></script>' if lang == 'ar' else '<script src="data_tr.js"></script>'
+    assert t.count(dsrc) == 1
+    # and if it cannot be fetched (no connection, and this map was never saved), the words of the offline page (sw_template.js)
+    oh, op, ob, ol = (('لا يوجد اتصال بالإنترنت', 'تعذّر فتح هذه الصفحة الآن. تأكّد من اتصالك ثم حاول مرة أخرى.', 'حاول مرة أخرى', 'مكتبة الدروس') if lang == 'ar' else
+                      ('İnternet bağlantısı yok', 'Bu sayfa şu anda açılamadı. Bağlantınızı kontrol edip tekrar deneyin.', 'Tekrar dene', 'Ders Kütüphanesi'))
+    t = t.replace(dsrc, f'''<template id="mapOff"><style>#mapoff{{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px;text-align:center;background:var(--parch);color:var(--ink)}}#mapoff h1{{font-size:24px;margin:0}}#mapoff p{{font-size:17px;line-height:1.7;margin:0;max-width:420px}}#mapoff button{{font:inherit;font-weight:700;border:0;border-radius:3px;padding:12px 30px;background:var(--primary);color:var(--on-primary);cursor:pointer}}#mapoff a{{color:var(--primary)}}</style><div id="mapoff" role="alert"><h1>{oh}</h1><p>{op}</p><button type="button" onclick="location.reload()">{ob}</button><a href="index.html">{ol}</a></div></template>
+<script>function mapOff(){{document.body.append(document.getElementById('mapOff').content.cloneNode(true))}}
+(function(){{var A={json.dumps(list(files), separators=(',', ':'))},m=/^#l(\\d+)/.exec(location.hash),n=m&&A.indexOf(+m[1])>-1?+m[1]:A[0];document.write('<script src="'+(n>100?'f'+(n-100):'l'+n)+'/map.js" onerror="mapOff()"><\\/script>')}})()</script>''', 1)
+    return t.replace('</body>', meanings + '\n</body>', 1) if meanings else t
 
 def write_app_files():
     """manifest for each language, and the service worker with the list of files saved for offline use."""
@@ -1996,6 +2024,7 @@ def write_app_files():
             if rel.startswith('assets/motion/'): continue   # مقاطع الحركة الزخرفية: تُجلب عند الحاجة، ولا تُحفظ للعمل بلا إنترنت
             if rel in ('sw.js', '404.html', '.nojekyll', 'task-dates.json') or rel.startswith('.'): continue
             if os.path.basename(rel).startswith('_'): continue   # private pages (e.g. _test.html) are never listed or saved offline
+            if rel in ('data.js', 'tr/data_tr.js'): continue   # لا تطلبهما صفحة من هذا النشر (انظر build)
             files.append(rel)
     files.sort()
     # كل ملف ببصمة محتواه: النشر الجديد لا يُنزِّل على أجهزة الطلاب إلا ما تغيّر فعلًا
@@ -2198,8 +2227,7 @@ QALL = {
 }
 
 def card_data(lang):
-    """The cards built at build time: the review questions of every published lesson.
-       The lesson's gathering sentence is added in the page itself, from the map's data file."""
+    """The cards, built at build time: the review questions of every published lesson, then each lesson's gathering sentence."""
     DQ = DOCQA if lang == 'ar' else DOCQA_TR
     fx = (lambda h: arabify(ayahify(h))) if lang == 'tr' else ayahify
     out = []
@@ -2207,6 +2235,8 @@ def card_data(lang):
         n = L['n']
         for k, (q, a, _tf) in enumerate(DQ.get(n, [])):
             out.append(dict(id=f'q{n}-{k}', n=n, q=fx(q), a=fx(a)))
+    live = {L['n'] for L in ALL_LIVE}
+    out += [dict(id=f'j{n}', n=n, q=CARDS[lang]['jamiaQ'], a=x['jamia'], j=1) for n, x in lesson_data.lessons(lang)[0].items() if n in live]
     return out
 
 def page_cards(lang):
@@ -2247,7 +2277,7 @@ def page_cards(lang):
 </div></section>
 </main>
 <script type="application/json" id="cardData">{data}</script>
-''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
 def quiz_lang(lang):
     """the in-quiz language switch: a button for the other language, and both languages' result-screen labels"""
@@ -2286,7 +2316,7 @@ def page_quiz_all(lang):
   </div>
 </div></section>
 </main>
-''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + lesson_data.quiz_script(lang, [n for n, x in lesson_data.lessons(lang)[0].items() if x['series'] == 'taghut']) + f'\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
 # بصمتا SHA-256 لتطبيق Google Play، مثل ('14:6D:E9:...', 'A0:3F:...'): مفتاح الرفع الذي عندنا، ومفتاح التوقيع الذي عند Google.
 # نسخة المتجر يوقّعها Google بمفتاحه هو، فمفتاح الرفع وحده يُظهر شريط المتصفح لكل من نزّل التطبيق من المتجر. الطريقة في guide/android-play.md
@@ -2524,10 +2554,11 @@ def build():
     leaked = [os.path.join(dp, f) for dp, _, fs in os.walk(f'{OUT}/media') for f in fs if f.endswith('.bin')]
     if leaked: raise SystemExit('Personal welcome files must not be published: ' + ', '.join(leaked[:5]))
     # الفحص الشامل يجري في آخر البناء، بعد كتابة كل الملفات (tools/check_private.py)
-    w('data.js', open(f'{ROOT}/maps/data.js', encoding='utf-8').read().replace('tag: "تنبيه للمعلم"', 'tag: "تنبيه"'))
-    os.makedirs(f'{OUT}/tr', exist_ok=True)
-    w('tr/data_tr.js', open(f'{ROOT}/maps/data_tr.js', encoding='utf-8').read().replace('tag: "Öğretmene not"', 'tag: "Not"'))
-    w('map.html', page_map('ar')); w('tr/map.html', page_map('tr'))
+    # الصفحات لا تطلب هذين الملفين الآن (لكل درس ملفه map.js)؛ يبقيان لصفحة قديمة محفوظة في هاتف طالب تطلبهما، ويجوز حذفهما بعد ثلاثة أشهر من نشر هذا التغيير
+    w('data.js', lesson_data.source('ar')); w('tr/data_tr.js', lesson_data.source('tr'))
+    for lang, pre in (('ar', ''), ('tr', 'tr/')):
+        w(pre + 'map.html', page_map(lang))
+        for n, js in map_files(lang)[0].items(): w(f'{pre}{lesson_data.slug(n)}/map.js', js)
     w('index.html', page_library('ar')); w('tr/index.html', page_library('tr'))
     for X in SERIES:
         if X['status'] == 'live': w(X['page'], page_series('ar', X)); w('tr/' + X['page'], page_series('tr', X))
@@ -2552,6 +2583,7 @@ def build():
             w(f'{pre}{sl}/text.html', page_text(lang, L))
             if n in SHARH: w(f'{pre}{sl}/sharh.html', page_sharh(lang, L))
     w('404.html', page_404())
+    write_weeks()
     # what the home-page search looks in; saved for offline use like the rest of the site
     w('search.json', json.dumps(search_index('ar'), ensure_ascii=False))
     w('tr/search.json', json.dumps(search_index('tr'), ensure_ascii=False))

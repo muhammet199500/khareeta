@@ -346,26 +346,13 @@
     }
     $('#qretry').onclick = () => { if (ALL) Q = pick(); qi = 0; score = 0; wrong = []; done = false; chosen = -1; finished = false; render(); };
 
-    /* the language switch */
-    const lb = $('#qlang');
+    /* the language switch: the page carries its questions in the other language too (script#quizData, see lesson_data.py);
+       the button is offered only if both languages hold the same questions with the same answers */
+    const lb = $('#qlang'), OTH = window.LESSONS_OTHER;
     let L10N = {}; try { L10N = JSON.parse(qz.dataset.l10n || '{}'); } catch (e) {}
-    const ds = document.querySelector('script[src$="data.js"], script[src$="data_tr.js"]');
-    if (lb && ds && L10N.ar && L10N.tr) {
-      const src = ds.getAttribute('src');
-      const otherSrc = AR ? src.replace(/data\.js$/, 'tr/data_tr.js') : src.replace(/data_tr\.js$/, '../data.js');
-      const OTHER = AR ? 'tr' : 'ar';
-      async function load() {
-        if (DATA[OTHER]) return true;
-        try {
-          const t = await fetch(otherSrc).then(r => { if (!r.ok) throw 0; return r.text(); });
-          const w = {}; new Function('window', t)(w);
-          const A = w.LESSONS || [w.LESSON]; norm(A);
-          /* only switch if both languages hold the same questions */
-          const same = A.length === window.LESSONS.length && window.LESSONS.every((x, i) => (x.quiz || []).length === (A[i].quiz || []).length && (x.quiz || []).every((q, k) => q.a === A[i].quiz[k].a));
-          if (!same) return false;
-          DATA[OTHER] = A; return true;
-        } catch (e) { return false; }
-      }
+    const same = OTH && OTH.length === window.LESSONS.length && window.LESSONS.every((x, i) => (x.quiz || []).length === (OTH[i].quiz || []).length && (x.quiz || []).every((q, k) => q.a === OTH[i].quiz[k].a));
+    if (lb && same && L10N.ar && L10N.tr) {
+      norm(OTH); DATA[AR ? 'tr' : 'ar'] = OTH;
       const setChrome = () => {
         const T = L10N[lang], o = lang === 'ar' ? 'tr' : 'ar';
         qz.lang = lang; qz.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -374,10 +361,8 @@
         set('qwrongT', T.wrongT); set('qretry', T.retry); set('qtoqa', T.toQA); set('qback', T.back); set('qbackHome', T.backHome);
       };
       lb.hidden = false;
-      lb.onclick = async () => {
-        const to = lang === 'ar' ? 'tr' : 'ar';
-        if (!DATA[to]) { lb.disabled = true; const ok = await load(); lb.disabled = false; if (!ok) { lb.hidden = true; return; } }
-        lang = to; setChrome();
+      lb.onclick = () => {
+        lang = lang === 'ar' ? 'tr' : 'ar'; setChrome();
         if (finished) finish(false); else render();
       };
     }
@@ -418,26 +403,26 @@
   /* ---- searching inside the lessons themselves ----
      The same normalising as above, but one character at a time, keeping for each normalised character
      the place it came from. So a word is found however it is written (with the marks above the letters
-     or without them), while the snippet is still shown as the lesson writes it. */
-  const normChar = c => c.toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ٰٟـ’'ʿ‘]/g, '')
+     or without them), while the snippet is still shown as the lesson writes it.
+     Each passage is normalised once (row[4], see loadIndex) and a search only looks its words up there; the places
+     and the snippet are worked out for the hits shown, not for every passage at every key pressed. */
+  /*<search>*/                                           /* this part alone is tested in tests/unit/search.test.mjs */
+  const plainChar = c => c.toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ٰٟـ’'ʿ‘]/g, '')
     .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ı/g, 'i');
+  const seenChars = new Map();                           /* the same few hundred characters come back all the time */
+  function normChar(c) { let v = seenChars.get(c); if (v === undefined) seenChars.set(c, v = plainChar(c)); return v; }
+  /* the whole passage normalised: the letters that stay as they are (most of any text) are skipped, the others go through normChar */
+  const flat = s => s.replace(/[^ -&(-@[-~\u0621\u0627\u0628\u062a-\u063a\u0641-\u0648\u064a\u060c\u061b\u061f\u00ab\u00bb]/g, c => normChar(c));
   function normMap(s) {
     let out = '', map = [];
     for (let i = 0; i < s.length; i++) { const c = normChar(s[i]); for (const ch of c) { out += ch; map.push(i); } }
     return [out, map];
   }
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const SHOW = 8;                                        /* hits shown before «show more» */
-  let IDX = null, idxTried = false, hits = [], hshown = SHOW;
-  const inBand = $('#inBand'), hitsEl = $('#inHits'), moreB = $('#inMore'), countEl = $('#inCount');
-  async function loadIndex() {
-    if (IDX || idxTried) return IDX;
-    idxTried = true;
-    try { IDX = await (await fetch('search.json')).json(); } catch (e) { IDX = null; }
-    return IDX;
-  }
   /* A passage is a hit when every word of the query is in it, in any order.
      Each of those words is then highlighted in the piece of the passage shown. */
+  const wordsOf = t => t.split(' ').filter(w => w.length >= 2);
+  const find = (rows, words) => words.length ? rows.filter(r => words.every(w => r[4].includes(w))) : [];
   function spansOf(nt, map, words) {
     const spans = [];
     for (const w of words) {
@@ -462,22 +447,34 @@
     }
     return (from ? '…' : '') + out + esc(text.slice(at, to)) + (to < text.length ? '…' : '');
   }
+  const hitHTML = (row, title, words) => {
+    const nm = normMap(row[3]);
+    return `<li class="hit"><a href="${row[2]}"><span class="hw">${esc((title || '') + (row[1] ? ' · ' + row[1] : ''))}</span><span class="hs">${snippet(row[3], spansOf(nm[0], nm[1], words))}</span></a></li>`;
+  };
+  /*</search>*/
+  const SHOW = 8;                                        /* hits shown before «show more» */
+  let IDX = null, idxP = null, idxDone = false, hits = [], hwords = [], hshown = SHOW;
+  const inBand = $('#inBand'), hitsEl = $('#inHits'), moreB = $('#inMore'), countEl = $('#inCount');
+  /* loaded once, at the first search; then every passage is normalised, a few milliseconds at a time so typing never waits */
+  async function readIndex() {
+    try {
+      const rows = await (await fetch('search.json')).json();
+      let t = performance.now();
+      for (const r of rows) {
+        r[4] = flat(r[3]);
+        if (performance.now() - t > 8) { await new Promise(f => setTimeout(f)); t = performance.now(); }
+      }
+      IDX = rows;
+    } catch (e) {}
+    idxDone = true;
+  }
+  const loadIndex = () => idxP || (idxP = readIndex());
   function paintHits() {
-    hitsEl.innerHTML = hits.slice(0, hshown).map(h =>
-      `<li class="hit"><a href="${h.u}"><span class="hw">${esc(h.w)}</span><span class="hs">${h.s}</span></a></li>`).join('');
+    hitsEl.innerHTML = hits.slice(0, hshown).map(r => hitHTML(r, D[r[0]] && D[r[0]].t, hwords)).join('');
     moreB.hidden = hits.length <= hshown;
   }
   function searchIn(t) {
-    hits = []; hshown = SHOW;
-    const words = t.split(' ').filter(w => w.length >= 2);
-    if (IDX && words.length) {
-      for (const row of IDX) {
-        const n = row[0], where = row[1], url = row[2], text = row[3];
-        const nm = normMap(text), spans = spansOf(nm[0], nm[1], words);
-        if (!spans) continue;
-        hits.push({ u: url, w: ((D[n] && D[n].t) || '') + (where ? ' · ' + where : ''), s: snippet(text, spans) });
-      }
-    }
+    hshown = SHOW; hwords = wordsOf(t); hits = IDX ? find(IDX, hwords) : [];
     if (inBand) {
       inBand.hidden = !hits.length;
       if (hits.length) { countEl.textContent = AR ? num(hits.length) + ' موضعًا' : hits.length + ' yer'; paintHits(); }
@@ -487,6 +484,7 @@
   if (moreB) moreB.addEventListener('click', () => { hshown += SHOW * 2; paintHits(); });
   let cat = '';
   const q = $('#libQ');
+  const titles = new Map(), titleOf = e => { if (!titles.has(e)) titles.set(e, norm(e.dataset.q)); return titles.get(e); };
   /* «latest lessons» starts open; if the reader folds it, it stays folded (and opens by itself while searching) */
   const dd = $('#latestDD');
   if (dd) dd.addEventListener('toggle', () => { if (!norm(q.value || '')) dd.dataset.u = dd.open ? '1' : ''; });
@@ -502,13 +500,15 @@
     /* while searching, the results come right under the search box: the other cards step aside */
     const lib = document.querySelector('main.lib'); if (lib) lib.classList.toggle('searching', !!t);
     let shown = 0;
-    $$('.scard').forEach(c => { const ok = (!cat || c.dataset.cat === cat) && (!t || norm(c.dataset.q).includes(t)); c.hidden = !ok; if (ok) shown++; });
+    $$('.scard').forEach(c => { const ok = (!cat || c.dataset.cat === cat) && (!t || titleOf(c).includes(t)); c.hidden = !ok; if (ok) shown++; });
     let rowsShown = 0;
-    $$('#latest .lrow').forEach(r => { const ok = !t || norm(r.dataset.q).includes(t); r.hidden = !ok; if (ok) rowsShown++; });
+    $$('#latest .lrow').forEach(r => { const ok = !t || titleOf(r).includes(t); r.hidden = !ok; if (ok) rowsShown++; });
     $('#latest').hidden = !rowsShown;
     const inside = searchIn(t);
-    $('#noResult').hidden = !!(shown || rowsShown || inside);
-    if (t.length >= 2 && !IDX) loadIndex().then(ix => { if (ix && norm(q.value || '') === t) apply(); });
+    /* while the lessons' text is still on its way, «no results» would not be true yet; the search is done again when it arrives */
+    const wait = t.length >= 2 && !idxDone;
+    $('#noResult').hidden = !!(shown || rowsShown || inside || wait);
+    if (wait) loadIndex().then(() => { if (norm(q.value || '') === t) apply(); });
   }
   $$('.cats button').forEach(b => b.addEventListener('click', () => {
     cat = b.dataset.cat; $$('.cats button').forEach(x => x.classList.toggle('on', x === b)); apply();
@@ -527,12 +527,12 @@
 /* ---- weekly tasks: today's task, daily check-in, «I finished», and reminders that repeat until the student presses it ---- */
 (function () {
   const box = document.querySelector('[data-remind]'); if (!box) return;
+  /*<homecard> the build copies this part into the home page too, right after the card, with the homework of the last two
+     weeks (today_band in build.py): the card is complete at the first paint, and nothing moves when tasks.json arrives */
   const $ = s => document.querySelector(s);
   const AR = document.documentElement.lang === 'ar', LANG = AR ? 'ar' : 'tr';
   const TS = JSON.parse(box.dataset.ts || '{}'), T = k => TS[k] || '';
-  const API = box.dataset.remind, TASKS = new URL(box.dataset.tasks, location.href).href;
-  const ROOT = TASKS.replace(/tasks\.json$/, ''), SETTINGS = ROOT + '__wt_settings.json';
-  const DKEY = 'wt.tasks.v1', LKEY = 'wt.tasklog.v1', IDKEY = 'wt.remind.id';
+  const ROOT = new URL(box.dataset.tasks, location.href).href.replace(/tasks\.json$/, ''), DKEY = 'wt.tasks.v1';
   const pad = n => String(n).padStart(2, '0');
   const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const TODAY = iso(new Date());
@@ -541,8 +541,45 @@
   /* a damaged value (null, or text where a list of days is expected) counts as nothing saved; f says what kind is expected */
   const ls = { get(k, f) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null || (f !== null && typeof v !== typeof f) ? f : v; } catch (e) { return f; } },
                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-  const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const fmt = new Intl.DateTimeFormat(AR ? 'ar-u-nu-latn' : 'tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dayName = s => { const [y, m, d] = s.split('-').map(Number); return fmt.format(new Date(y, m - 1, d)); };
+  const link = (href, label) => { const a = el('a', 'go', label + (AR ? ' ←' : ' →')); a.href = ROOT + (AR ? '' : 'tr/') + href; return a; };
+  /* a day may carry two homeworks: amal (practical, from al-Kaba'ir) and ilm (knowledge, from the taghut lesson) */
+  /* a week may name its own labels (week.labels[key] = {ar, tr}); otherwise the site's default labels are used */
+  const WL = (w, k) => (w && w.labels && w.labels[k]) ? L(w.labels[k]) : T(k);
+  const dayParts = (d, w) => [['ilmT', d.ilm], ['amalT', d.amal], ['tatbiqT', d.tatbiq]].filter(x => x[1]).map(x => [WL(w, x[0]), L(x[1])]);
+  /* home: today's card; with no task today it points to this week's (or the coming week's) task. Can be drawn again at any time */
+  function homeCard(weeks) {
+    const band = $('#todayBand'), has = f => weeks.find(w => w.days.some(f));
+    const week = has(d => d.date === TODAY) || has(d => d.date >= TODAY), day = week && week.days.find(d => d.date === TODAY);
+    band.hidden = !week; if (!week) return;
+    const parts = day ? dayParts(day, week) : [], text = $('#todayText'), seg = $('#todaySeg'), go = $('#todayBand .tgo'), btn = $('#todayDone');
+    $('#todayWhere').textContent = T(day ? 'today' : 'week');
+    seg.textContent = L(day ? day.segment : week.title); seg.hidden = !seg.textContent;
+    text.textContent = !day ? L(week.sub) : parts.length ? parts.map(x => x[0] + ' ' + x[1]).join('\n') : L(day);
+    band.querySelectorAll('.today .go').forEach(a => a.remove());
+    if (day && day.href) text.after(link(day.href, T('open')));
+    go.textContent = day ? T('all') : T('openWeek') + (AR ? ' ←' : ' →');
+    const done = ls.get(DKEY, {}), on = !!done[TODAY];
+    btn.hidden = !day; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.textContent = T(on ? 'doneOn' : 'doneOff');
+    /* the week's progress under the text: one dot per day (done / today / missed / to come) */
+    let prog = band.querySelector('.wkprog');
+    if (!prog) { prog = el('div', 'wkprog'); prog.setAttribute('aria-live', 'polite'); prog.append(el('span', 'dots'), el('span', 'plab')); go.before(prog); }
+    const [dots, lab] = prog.children, days = week.days.slice().sort((a, b) => a.date < b.date ? -1 : 1);
+    dots.textContent = '';
+    days.forEach(d => { const e = el('span', 'dot ' + (done[d.date] ? 'done' : d.date === TODAY ? 'now' : d.date < TODAY ? 'miss' : 'later')); e.title = dayName(d.date); dots.append(e); });
+    const n = days.filter(d => done[d.date]).length;
+    const said = days[0].date > TODAY ? T('progStart').replace('{d}', dayName(days[0].date))
+      : n === days.length ? T('progAll') : T('progDone').replace('{a}', num(n)).replace('{b}', num(days.length));
+    if (lab.textContent !== said) lab.textContent = said;
+    band.querySelector('.today').classList.toggle('isdone', on);
+  }
+  /*</homecard>*/
+  const API = box.dataset.remind, TASKS = new URL(box.dataset.tasks, location.href).href;
+  const SETTINGS = ROOT + '__wt_settings.json';
+  const LKEY = 'wt.tasklog.v1', IDKEY = 'wt.remind.id';
+  const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
 
   /* settings shared with the service worker (it cannot read localStorage) */
   async function readSW() { try { const c = await caches.open('wt-settings'); const r = await c.match(SETTINGS); return r ? await r.json() : {}; } catch (e) { return {}; } }
@@ -564,14 +601,11 @@
     if (on && date === TODAY) shade(() => true);
   }
   const log = { get: k => (ls.get(LKEY, {})[k] || {}), set(k, patch) { const all = ls.get(LKEY, {}); all[k] = Object.assign(all[k] || {}, patch); ls.set(LKEY, all); } };
-  const fmt = new Intl.DateTimeFormat(AR ? 'ar-u-nu-latn' : 'tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-  const dayName = s => { const [y, m, d] = s.split('-').map(Number); return fmt.format(new Date(y, m - 1, d)); };
   function doneBtn(btn, date) {
     const paint = () => { const on = !!ls.get(DKEY, {})[date]; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.textContent = on ? T('doneOn') : T('doneOff'); };
     btn.addEventListener('click', () => { setDone(date, !ls.get(DKEY, {})[date]); paint(); });
     paint();
   }
-  const link = (href, label) => { const a = el('a', 'go', label + (AR ? ' ←' : ' →')); a.href = ROOT + (AR ? '' : 'tr/') + href; return a; };
 
   /* yes / no pair stored in the day's log */
   function yesNo(key, field, label, onChange) {
@@ -600,17 +634,6 @@
       const d = el('details', 'wkdet'); d.append(el('summary', null, T(t)));
       const list = el(tag); items.forEach(x => list.append(el('li', null, x))); d.append(list); host.append(d);
     });
-  }
-
-  /* a day may carry two homeworks: amal (practical, from al-Kaba'ir) and ilm (knowledge, from the taghut lesson) */
-  /* a week may name its own labels (week.labels[key] = {ar, tr}); otherwise the site's default labels are used */
-  const WL = (w, k) => (w && w.labels && w.labels[k]) ? L(w.labels[k]) : T(k);
-  function dayParts(d, w) {
-    return [['ilmT', d.ilm], ['amalT', d.amal], ['tatbiqT', d.tatbiq]].filter(x => x[1]).map(x => [WL(w, x[0]), L(x[1])]);
-  }
-  function dayFlat(d) {
-    const ps = dayParts(d, d.week);
-    return ps.length ? ps.map(x => x[0] + ' ' + x[1]).join('\n') : L(d);
   }
 
   function renderDay(week, d, first, last) {
@@ -829,63 +852,34 @@
     return new Blob(parts, { type: 'application/pdf' });
   }
 
+  /* home: the «I finished» button, and tapping anywhere on the card opens the task page (its own links and the button keep their job) */
+  let homeWeeks = window.__wk || [];                     /* the weeks written in the page itself */
+  if ($('#todayBand')) {
+    const card = $('#todayBand .today'); card.classList.add('tap');
+    $('#todayDone').addEventListener('click', () => { setDone(TODAY, !ls.get(DKEY, {})[TODAY]); homeCard(homeWeeks); });
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button') || String(getSelection && getSelection())) return;
+      if (window.__ngo) window.__ngo();
+      location.href = $('#todayBand .tgo').href;
+    });
+  }
+
   async function load() {
     await mergeFromSW();
+    if (homeWeeks.length && $('#todayBand')) homeCard(homeWeeks);   /* «finished» may have been pressed on the reminder itself */
     shade(n => ls.get(DKEY, {})[TODAY] || !n.data || n.data.date !== TODAY);
     let data; try { data = await (await fetch(TASKS, { cache: 'no-cache' })).json(); } catch (e) { data = { weeks: [] }; }
     const weeks = (data.weeks || []).filter(w => (w.days || []).length);
-    const all = weeks.flatMap(w => w.days.map(d => Object.assign({ week: w }, d)));
-    const today = all.find(d => d.date === TODAY);
-    /* home: today's card */
-    if ($('#todayBand') && today) {
-      $('#todaySeg').textContent = L(today.segment); $('#todaySeg').hidden = !today.segment;
-      $('#todayText').textContent = dayFlat(today);
-      if (today.href) $('#todayText').after(link(today.href, T('open')));
-      doneBtn($('#todayDone'), TODAY); $('#todayBand').hidden = false;
-    } else if ($('#todayBand')) {
-      /* no task today: point to this week's (or the coming week's) task */
-      const next = weeks.find(w => w.days.some(d => d.date >= TODAY));
-      if (next) {
-        $('#todayWhere').textContent = T('week'); $('#todaySeg').textContent = L(next.title);
-        $('#todayText').textContent = L(next.sub) || ''; $('#todayDone').hidden = true;
-        const a = $('#todayBand .tgo'); a.textContent = T('openWeek') + (AR ? ' ←' : ' →');
-        $('#todayBand').hidden = false;
-      }
+    /* the file holds the last two weeks. If both are still to come (several weeks published at once), the week that has
+       begun and the one after it are read from their own files (data.older: the first day of each earlier week) */
+    const older = data.older || [];
+    if (older.length && weeks.every(w => w.days.every(d => d.date > TODAY))) {
+      const i = Math.max(0, older.filter(d => d <= TODAY).length - 1);
+      const got = await Promise.all(older.slice(i, i + 2).map(d => fetch(ROOT + 'tasks/' + d + '.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null)));
+      weeks.unshift(...got.filter(Boolean));
     }
-    /* home: tapping anywhere on the card opens the task page (its own links and the «done» button keep their job) */
-    const tcard = $('#todayBand:not([hidden]) .today');
-    if (tcard) {
-      tcard.classList.add('tap');
-      tcard.addEventListener('click', e => {
-        if (e.target.closest('a, button') || String(getSelection && getSelection())) return;
-        if (window.__ngo) window.__ngo();
-        location.href = $('#todayBand .tgo').href;
-      });
-    }
-    /* home: the week's progress under the card: one dot per day (done / today / missed / to come) */
-    const pw = weeks.find(w => w.days.some(d => d.date === TODAY)) || weeks.find(w => w.days.some(d => d.date >= TODAY));
-    const band = $('#todayBand');
-    if (band && pw && !band.hidden) {
-      const days = pw.days.slice().sort((a, b) => a.date < b.date ? -1 : 1);
-      const box = el('div', 'wkprog'); box.setAttribute('aria-live', 'polite');
-      const dots = el('span', 'dots'), lab = el('span', 'plab'); box.append(dots, lab);
-      const paint = () => {
-        const done = ls.get(DKEY, {}); dots.textContent = '';
-        let n = 0;
-        days.forEach(d => {
-          const st = done[d.date] ? 'done' : d.date === TODAY ? 'now' : d.date < TODAY ? 'miss' : 'later';
-          if (done[d.date]) n++;
-          const s = el('span', 'dot ' + st); s.title = dayName(d.date); dots.append(s);
-        });
-        const started = days[0].date <= TODAY;
-        lab.textContent = !started ? T('progStart').replace('{d}', dayName(days[0].date))
-          : n === days.length ? T('progAll') : T('progDone').replace('{a}', num(n)).replace('{b}', num(days.length));
-        band.querySelector('.today').classList.toggle('isdone', !!done[TODAY]);
-      };
-      paint();
-      $('#todayBand .tgo').before(box);
-      band.addEventListener('click', e => { if (e.target.closest('#todayDone')) setTimeout(paint, 0); });
-    }
+    /* home: the card is already there, from the weeks written in the page; the file may be newer */
+    if ($('#todayBand') && weeks.length) homeCard(homeWeeks = weeks);
     /* tasks page: the current week (holding today, else the latest started, else the next one) */
     const list = $('#taskList'); if (!list) return;
     const started = weeks.filter(w => w.days.some(d => d.date <= TODAY));
@@ -1124,12 +1118,7 @@ document.addEventListener('click', e => {
   const ls = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } },
                set(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} } };
 
-  /* the review questions come with the page; the gathering sentence comes from the map's data file */
   const all = D.cards.slice();
-  (window.LESSONS || []).forEach((L, i) => {
-    const n = L.n || i + 1;
-    if (L && L.jamia && D.lessons[n]) all.push({ id: 'j' + n, n: n, q: T.jamiaQ, a: L.jamia, j: 1 });
-  });
 
   const box = id => (ls.get()[id] || [0, TODAY])[0];
   const due = c => { const r = ls.get()[c.id]; return !r || r[1] <= TODAY; };
@@ -1191,7 +1180,7 @@ document.addEventListener('click', e => {
     stats();
   }
   /* the language switch: same card, same place in the round, same answer shown or hidden */
-  const host = document.getElementById('cards'), ds = document.querySelector('script[src$="data.js"], script[src$="data_tr.js"]'), link = document.querySelector('a.lang[hreflang]');
+  const host = document.getElementById('cards'), link = document.querySelector('a.lang[hreflang]');
   if (host && link) {
     const wrapB = document.createElement('div'); wrapB.className = 'qlang';
     const lb = document.createElement('button'); lb.type = 'button'; wrapB.appendChild(lb); host.prepend(wrapB);
@@ -1205,11 +1194,6 @@ document.addEventListener('click', e => {
         const h = await fetch(link.href).then(r => { if (!r.ok) throw 0; return r.text(); });
         const doc = new DOMParser().parseFromString(h, 'text/html'), od = JSON.parse(doc.getElementById('cardData').textContent);
         const m = {}; od.cards.forEach(c => { m[c.id] = { q: c.q, a: c.a }; });
-        if (ds) {
-          const src = ds.getAttribute('src'), os = to === 'tr' ? src.replace(/data\.js$/, 'tr/data_tr.js') : src.replace(/data_tr\.js$/, '../data.js');
-          const t = await fetch(os).then(r => r.ok ? r.text() : ''); const w = {}; if (t) new Function('window', t)(w);
-          (w.LESSONS || []).forEach((L, i) => { const n = L.n || i + 1; if (L.jamia) m['j' + n] = { q: od.t.jamiaQ, a: L.jamia }; });
-        }
         /* only switch when every card has its twin */
         if (!all.every(c => m[c.id])) return false;
         TX[to] = m; PAGES[to] = { D: od }; return true;
