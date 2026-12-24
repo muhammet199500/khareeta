@@ -210,7 +210,7 @@ window.FIQH2 = {
               "card": {
                 "tag": "Güzel ahlak",
                 "title": "Yemeğinden yedi",
-                "body": "Yahudi bir genç Nebî’yi (s.a.v.) arpa ekmeği ve kokusu değişmiş yağa davet etti, o da yedi. Ahmed; Elbânî sahih kabul etmiştir."
+                "body": "Yahudi bir genç Nebî’yi (s.a.v.) arpa ekmeği ve kokusu değişmiş yağa davet etti, o da yedi. Ahmed rivayet etmiştir."
               }
             }
           ]

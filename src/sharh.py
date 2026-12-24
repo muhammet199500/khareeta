@@ -3,7 +3,7 @@
 # كيف تُكتب الفقرة:
 #   ar      نص الكتاب بحروفه. الكلمة المشروحة تُكتب هكذا: [[الكلمة|المفتاح]] والمفتاح من GLOSS بالأسفل.
 #   tr      ترجمة الفقرة إلى التركية (تظهر في الصفحة التركية تحت المتن العربي).
-#   fn      حواشي الكتاب على الفقرة، بحروفها.
+#   fn      حواشي الكتاب على الفقرة، مختصرة: حُذف منها بعض أحكام المعاصرين على الأحاديث.
 #   note    تنبيه منّا على الحاشية إن لزم (ar, tr).
 #   sharh   شرح الفقرة (ar, tr): يُضاف لاحقًا. يُكتب Markdown بسيطًا، ويظهر تحت المتن إن وُجد.
 #   audio   ملف الشرح الصوتي في media/ (ar, tr): يُضاف لاحقًا، ويظهر مشغّل تحت المتن إن وُجد.
@@ -142,7 +142,7 @@ SHARH = {
      '1/ 2'),
    P('لقوله تعالى: ﴿وَيُنَزِّلُ عَلَيْكُمْ مِنَ السَّمَاءِ مَاءً لِيُطَهِّرَكُمْ بِهِ﴾ [الأنفال: 11]. ولقوله تعالى: ﴿وَأَنْزَلْنَا مِنَ السَّمَاءِ مَاءً طَهُورًا﴾ [الفرقان: 48]. ولقول النبي ﷺ: «اللهم اغسلني من خطاياي بالماء والثلج والبرد» (1). ولقوله ﷺ عن ماء البحر: «هو الطهور ماؤه، الحِلُّ ميتته» (2).',
      'Delili Allah Teâlâ’nın şu sözleridir: «Sizi onunla temizlemek için üzerinize gökten su indiriyordu.» [Enfâl, 11] ve «Gökten tertemiz bir su indirdik.» [Furkân, 48]. Nebî’nin (sallallâhu aleyhi ve sellem) şu sözü: «Allah’ım! Beni hatalarımdan su, kar ve dolu ile yıka.» (1) Ve deniz suyu hakkındaki şu sözü: «Onun suyu temizleyicidir, ölüsü helaldir.» (2)',
-     '1/ 2', fn=['(1) أخرجه البخاري برقم (744)، ومسلم برقم (598).', '(2) أخرجه أبو داود برقم (83)، والترمذي برقم (69)، والنسائي برقم (59)، وابن ماجه برقم (3246)، قال الترمذي: حديث حسن صحيح. وصححه الألباني (صحيح سنن النسائي برقم 58).']),
+     '1/ 2', fn=['(1) أخرجه البخاري برقم (744)، ومسلم برقم (598).', '(2) أخرجه أبو داود برقم (83)، والترمذي برقم (69)، والنسائي برقم (59)، وابن ماجه برقم (3246)، قال الترمذي: حديث حسن صحيح.']),
    P('ولا تحصل الطهارة بماء غير الماء كالخل والبنزين والعصير والليمون، وما شابه ذلك؛ لقوله تعالى: ﴿فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا [[صَعِيدًا|said]] طَيِّبًا﴾ [المائدة: 6] فلو كانت الطهارة تحصل بماء غير الماء لنقل عادم الماء إليه، ولم ينقل إلى التراب.',
      'Sirke, benzin, meyve suyu, limon ve benzeri su dışındaki sıvılarla taharet gerçekleşmez. Delil Allah Teâlâ’nın şu sözüdür: «Su bulamazsanız temiz bir toprakla teyemmüm edin.» [Mâide, 6]. Eğer taharet su dışındaki bir sıvıyla gerçekleşseydi, suyu bulamayan kimse ona yönlendirilirdi; toprağa yönlendirilmezdi.',
      '1/ 2'),
@@ -153,8 +153,8 @@ SHARH = {
      '1/ 2–3', fn=['(1) القلة هي الجرة، جمعها قُلل وقلال. وهي تساوي ما يقارب 93.075 صاعًا = 160.5 لترًا من الماء، والقلتان خمس قرب تقريبًا.']),
    P('والدليل على ذلك حديث أبي سعيد الخدري رضي الله عنه قال: قال رسول الله ﷺ: «إن الماء طهور لا ينجسه شيء» (2)، وحديث ابن عمر رضي الله عنهما أن رسول الله ﷺ قال: «إذا بلغ الماء قلتين لم يحمل الخبث» (3).',
      'Bunun delili Ebû Saîd el-Hudrî’nin (radıyallâhu anh) hadisidir: Rasûlullah (sallallâhu aleyhi ve sellem) şöyle buyurdu: «Su temizleyicidir; onu hiçbir şey necis kılmaz.» (2) Ve İbn Ömer’in (radıyallâhu anhümâ) hadisi: Rasûlullah (sallallâhu aleyhi ve sellem) şöyle buyurdu: «Su iki kulleye ulaşınca pisliği taşımaz.» (3)',
-     '1/ 3', fn=['(2) أخرجه أحمد في مسنده (3/ 15)، وأبو داود في كتاب الطهارة باب ما جاء في بئر بضاعة، برقم (61)، والنسائي في كتاب المياه برقم (277)، والترمذي في كتاب الطهارة، باب أن الماء لا ينجسه شيء برقم (66) وقال: حديث حسن. وصححه الألباني في الإرواء (1/ 45).',
-       '(3) أخرجه أحمد برقم (2/ 27)، وأبو داود في كتاب الطهارة باب ما ينجس الماء برقم (63)، والترمذي في كتاب الطهارة باب أن الماء لا ينجسه شيء برقم (67)، والنسائي كتاب الطهارة برقم (52)، وابن ماجه كتاب الطهارة باب مقدار الماء الذي لا ينجس برقم (517) ولفظه: إذا كان الماء قلتين لم ينجسه شيء، وصححه الألباني في الإرواء (1/ 45).'],
+     '1/ 3', fn=['(2) أخرجه أحمد في مسنده (3/ 15)، وأبو داود في كتاب الطهارة باب ما جاء في بئر بضاعة، برقم (61)، والنسائي في كتاب المياه برقم (277)، والترمذي في كتاب الطهارة، باب أن الماء لا ينجسه شيء برقم (66) وقال: حديث حسن.',
+       '(3) أخرجه أحمد برقم (2/ 27)، وأبو داود في كتاب الطهارة باب ما ينجس الماء برقم (63)، والترمذي في كتاب الطهارة باب أن الماء لا ينجسه شيء برقم (67)، والنسائي كتاب الطهارة برقم (52)، وابن ماجه كتاب الطهارة باب مقدار الماء الذي لا ينجس برقم (517) ولفظه: إذا كان الماء قلتين لم ينجسه شيء.'],
      note=dict(ar='تنبيه على الحاشية (2): حديث بئر بضاعة في «سنن أبي داود» برقم (66)، أما رقم (61) فهو حديث «مفتاح الصلاة الطهور».',
                tr='(2) numaralı dipnot hakkında: Budâa kuyusu hadisi Ebû Dâvûd’un Sünen’inde 66 numaradadır; 61 numara ise «Namazın anahtarı temizliktir» hadisidir.')),
   ]),
@@ -189,7 +189,7 @@ SHARH = {
      '1/ 4–5'),
    P('ودليل ذلك: الحديث السابق، وفيه: أنه ﷺ سُئل عن الماء، وما ينوبه من الدواب والسباع، فقال: «إذا بلغ الماء قلتين لم يحمل الخبث»، وقوله ﷺ في الهرة وقد شربت من الإناء: «إنها ليست بنجس، إنما هي من [[الطَّوَّافين|tawwaf]] عليكم والطوافات» (1)، ولأنه يشق التحرز منها في الغالب. فلو قلنا بنجاسة سؤرها، ووجوب غسل الأشياء، لكان في ذلك مشقة، وهي مرفوعة عن هذه الأمة.',
      'Delili önceki hadistir; onda Nebî’ye (sallallâhu aleyhi ve sellem) su ve ona uğrayan hayvanlarla yırtıcılar sorulmuş, o da «Su iki kulleye ulaşınca pisliği taşımaz» buyurmuştur. Bir de kaptan içen kedi hakkındaki şu sözü: «O necis değildir; o, aranızda dolaşan erkek ve dişilerdendir.» (1) Ayrıca çoğu zaman ondan sakınmak zordur. Artığının necis olduğunu ve eşyaların yıkanmasının gerektiğini söyleseydik bunda meşakkat olurdu; meşakkat ise bu ümmetten kaldırılmıştır.',
-     '1/ 5', fn=['(1) أخرجه أحمد برقم (5/ 296) وأبو داود في كتاب الطهارة باب سؤر الهرة برقم (75)، والترمذي في كتاب الطهارة باب ما جاء في سؤر الهرة برقم (92) وقال: حديث حسن صحيح، وصححه الألباني (الإرواء رقم 23).']),
+     '1/ 5', fn=['(1) أخرجه أحمد برقم (5/ 296) وأبو داود في كتاب الطهارة باب سؤر الهرة برقم (75)، والترمذي في كتاب الطهارة باب ما جاء في سؤر الهرة برقم (92) وقال: حديث حسن صحيح.']),
    P('أما سؤر الكلب فإنه نجس، وكذلك الخنزير. أما الكلب: فعن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: «طهور إناء أحدكم إذا [[وَلَغ|walagh]] (2) فيه الكلب، أن يغسله سبع مرات، أولاهن بالتراب» (3). وأما الخنزير: فلنجاسته، وخبثه، وقذارته، قال الله تعالى: ﴿فَإِنَّهُ [[رِجْسٌ|rijs]]﴾ [الأنعام: 145].',
      'Köpeğin artığına gelince necistir; domuzunki de öyledir. Köpek hakkında Ebû Hureyre’den (radıyallâhu anh): Rasûlullah (sallallâhu aleyhi ve sellem) şöyle buyurdu: «Birinizin kabına köpek ağzını daldırırsa (2) onun temizlenmesi, ilki toprakla olmak üzere yedi kez yıkanmasıdır.» (3) Domuz ise necis, habis ve pis olduğu içindir. Allah Teâlâ şöyle buyurur: «…çünkü o pistir.» [En’âm, 145]',
      '1/ 5', fn=['(2) وَلَغَ: شرب منه بلسانه.', '(3) رواه البخاري (172)، ومسلم برقم (279) - 91، واللفظ لمسلم.']),
@@ -368,11 +368,11 @@ SHARH[102] = [
      '1/ 7',
      'دليل ثالث على أن الأصل في آنيتهم الطهارة: أن الله أباح لنا طعام أهل الكتاب بقوله: ﴿وَطَعَامُ الَّذِينَ أُوتُوا الْكِتَابَ حِلٌّ لَكُمْ﴾ [المائدة: 5]، ومعلوم أنهم يقدّمونه في أوانيهم. فلو كانت آنيتهم نجسة لما أُبيح لنا طعامهم بلا غسل.\n\n'
      'وفي قصة الغلام اليهودي **حسن خلق النبي ﷺ**: دعاه إلى طعام بسيط، خبز شعير وشحم قد تغيّرت رائحته، فأجاب دعوته وأكل منه.\n\n'
-     '**شرح الحواشي:** (3) الحديث رواه أحمد من حديث أنس رضي الله عنه، وصحّحه الألباني. و**الإهالة** الشحم أو الزيت، و**السَّنِخة** التي تغيّرت ريحها لطول بقائها.',
+     '**شرح الحواشي:** (3) الحديث رواه أحمد من حديث أنس رضي الله عنه، وأورده الضياء المقدسي في «الأحاديث المختارة». و**الإهالة** الشحم أو الزيت، و**السَّنِخة** التي تغيّرت ريحها لطول بقائها.',
      'Kaplarında asıl olanın temizlik olduğuna üçüncü delil: Allah, «Kendilerine kitap verilenlerin yemeği size helâldir» [Mâide, 5] buyurarak Ehl-i Kitab’ın yemeğini bize helâl kılmıştır. Onların yemeği kendi kaplarında sundukları da bilinmektedir. Kapları necis olsaydı, yemekleri bize yıkamadan helâl kılınmazdı.\n\n'
      'Yahudi gencin kıssasında **Nebî’nin (sallallâhu aleyhi ve sellem) güzel ahlakı** vardır: Genç onu sade bir yemeğe, arpa ekmeği ve kokusu değişmiş yağa davet etmiş; o da davetine icabet edip ondan yemiştir.\n\n'
-     '**Dipnotların şerhi:** (3) Hadisi Ahmed, Enes’ten (radıyallâhu anh) rivayet etmiş, Elbânî sahih kabul etmiştir. **İhâle** iç yağı veya sıvı yağdır; **sanıha** uzun süre kaldığı için kokusu değişmiş olandır.',
-     fn=['(3) أخرجه أحمد (3/ 210، 211). وصححه الألباني في الإرواء (1/ 71) والإهالة: الشحم والزيت. والسنخة: المتغيرة الريح.']),
+     '**Dipnotların şerhi:** (3) Hadisi Ahmed, Enes’ten (radıyallâhu anh) rivayet etmiş, Ziyâ el-Makdisî de «el-Ehâdîsü’l-Muhtâre»ye almıştır. **İhâle** iç yağı veya sıvı yağdır; **sanıha** uzun süre kaldığı için kokusu değişmiş olandır.',
+     fn=['(3) أخرجه أحمد (3/ 210، 211). والإهالة: الشحم والزيت. والسنخة: المتغيرة الريح.']),
  ]),
  dict(ar='المسألة الرابعة: الطهارة في الآنية المتخذة من جلود الميتة', tr='Dördüncü mesele: Ölü hayvan derisinden yapılan kaplarda taharet', paras=[
   PS('جلد الميتة إذا دبغ طهر وجاز استعماله لقوله ﷺ: (أيما [[إهاب|ihab]] (4) دبغ فقد طهر) (5).',
@@ -523,12 +523,12 @@ SHARH[103] = [
      'هذه الحالة الثانية: **في البنيان، أو خلف حائل**، فلا بأس. والدليل فعل النبي ﷺ في بيته، وفهم ابن عمر رضي الله عنهما للنهي: إنما هو في الفضاء.\n\n'
      '**كيف نجمع بين الحديثين؟** حديث أبي أيوب في الفضاء بلا حائل، وحديث ابن عمر في البنيان؛ فلا تعارض.\n\n'
      'ثم قال الكتاب: **والأفضل ترك ذلك حتى في البنيان**؛ احتياطًا وتعظيمًا للقبلة. فإن شقّ عليه ذلك، كحمّام بُني إلى جهة القبلة، فلا حرج.\n\n'
-     '**شرح الحواشي:** (1) حديث ابن عمر متفق عليه. (2) أثر ابن عمر رواه أبو داود والدارقطني والحاكم، وصحّحه جماعة من الأئمة، وحسّنه ابن حجر والألباني.',
+     '**شرح الحواشي:** (1) حديث ابن عمر متفق عليه. (2) أثر ابن عمر رواه أبو داود والدارقطني والحاكم، وصحّحه جماعة من الأئمة، وحسّنه ابن حجر.',
      'Bu ikinci durumdur: **binada veya bir engelin arkasında** sakınca yoktur. Delili, Nebî’nin (sallallâhu aleyhi ve sellem) evindeki fiili ve İbn Ömer’in (radıyallâhu anhümâ) yasağı anlayışıdır: Yasak yalnızca açık araziyle ilgilidir.\n\n'
      '**İki hadisi nasıl bağdaştırırız?** Ebû Eyyûb hadisi engelsiz açık arazi, İbn Ömer hadisi bina hakkındadır; çelişki yoktur.\n\n'
      'Sonra kitap şöyle der: **Binada bile bunu terk etmek daha faziletlidir**; ihtiyat ve kıbleye saygı için. Kıbleye doğru yapılmış bir tuvalet gibi zorluk varsa günah yoktur.\n\n'
-     '**Dipnotların şerhi:** (1) İbn Ömer hadisi Buhârî ve Müslim’dedir. (2) İbn Ömer’in bu sözünü Ebû Dâvûd, Dârekutnî ve Hâkim rivayet etmiş; bir grup imam sahih, İbn Hacer ve Elbânî hasen saymıştır.',
-     fn=['(1) رواه البخاري برقم (148)، ومسلم برقم (266).', '(2) رواه أبو داود برقم (11)، والدارقطني برقم (158)، والحاكم (1/ 154). وصححه الدارقطني، والحاكم ووافقه الذهبي، وحَسنه الحافظ ابن حجر، والحازمي، والألباني (انظر: الإرواء برقم 61).'],
+     '**Dipnotların şerhi:** (1) İbn Ömer hadisi Buhârî ve Müslim’dedir. (2) İbn Ömer’in bu sözünü Ebû Dâvûd, Dârekutnî ve Hâkim rivayet etmiş; bir grup imam sahih, İbn Hacer hasen saymıştır.',
+     fn=['(1) رواه البخاري برقم (148)، ومسلم برقم (266).', '(2) رواه أبو داود برقم (11)، والدارقطني برقم (158)، والحاكم (1/ 154). وصححه الدارقطني، والحاكم ووافقه الذهبي، وحَسنه الحافظ ابن حجر، والحازمي.'],
      note=dict(ar='تنبيه: الراوي في المصادر «مروان الأصفر»، بالفاء.', tr='Not: Kaynaklarda râvinin adı «Mervân el-Asfar»dır.')),
  ]),
  dict(ar='المسألة الثالثة: ما يسن فعله لداخل الخلاء', tr='Üçüncü mesele: Tuvalete giren kimse için sünnet olanlar', paras=[
@@ -545,20 +545,20 @@ SHARH[103] = [
      'Bunların hepsinin delilleri şunlardır: Câbir’in (radıyallâhu anh) hadisi: «Rasûlullah (sallallâhu aleyhi ve sellem) ile bir yolculuğa çıktık; Rasûlullah ihtiyacını gidermeye, gözden kaybolup görünmeyecek bir yere gitmeden gitmezdi.» (3) Ali’nin (radıyallâhu anh) hadisi: Rasûlullah (sallallâhu aleyhi ve sellem) şöyle buyurdu: «Âdemoğlu tuvalete girdiğinde cinlerle onun avret yerleri arasındaki perde, “Bismillah” demesidir.» (4) Enes’in (radıyallâhu anh) hadisi: Nebî (sallallâhu aleyhi ve sellem) tuvalete girince «Allah’ım! Erkek ve dişi şeytanlardan sana sığınırım» derdi. (5)',
      '1/ 10',
      'في حديث علي أن **البسملة ستر** يحجب عورات بني آدم عن أعين الجن؛ وفي حديث أنس أن الخلاء موضع الشياطين، فيستعيذ المسلم بالله منهم. وفي حديث جابر **الحياء والستر**: كان ﷺ يبتعد حتى لا يُرى.\n\n'
-     '**شرح الحواشي:** (3) حديث جابر رواه أبو داود وابن ماجه بإسناد صحيح. (4) حديث علي رواه الترمذي وابن ماجه، وصحّحه الألباني. (5) حديث أنس متفق عليه.',
+     '**شرح الحواشي:** (3) حديث جابر رواه أبو داود وابن ماجه بإسناد صحيح. (4) حديث علي رواه الترمذي وابن ماجه، وضعّف الترمذي إسناده، وقوّاه مغلطاي. (5) حديث أنس متفق عليه.',
      'Ali hadisinde **besmelenin bir perde olduğu** bildirilir: Âdemoğlunun avret yerlerini cinlerin gözlerinden örter. Enes hadisinde tuvaletin şeytanların bulunduğu yer olduğu, Müslümanın onlardan Allah’a sığındığı anlaşılır. Câbir hadisinde **hayâ ve örtünme** vardır: Nebî (sallallâhu aleyhi ve sellem) görünmemek için uzaklaşırdı.\n\n'
-     '**Dipnotların şerhi:** (3) Câbir hadisini Ebû Dâvûd ve İbn Mâce sahih isnadla rivayet etmiştir. (4) Ali hadisini Tirmizî ve İbn Mâce rivayet etmiş, Elbânî sahih saymıştır. (5) Enes hadisi Buhârî ve Müslim’dedir.',
-     fn=['(3) رواه أبو داود برقم (2)، وابن ماجه برقم (335)، واللفظ له، وإسناده صحيح. انظر صحيح ابن ماجه (1/ 60).', '(4) رواه ابن ماجه برقم (297)، والترمذي برقم (606) وحسنه أحمد شاكر في حاشية الترمذي، وصححه الألباني. صحيح الجامع الصغير برقم (3611).', '(5) رواه البخاري برقم (142)، ومسلم برقم (375).']),
+     '**Dipnotların şerhi:** (3) Câbir hadisini Ebû Dâvûd ve İbn Mâce sahih isnadla rivayet etmiştir. (4) Ali hadisini Tirmizî ve İbn Mâce rivayet etmiş; Tirmizî isnadını zayıf, Moğultay kuvvetli saymıştır. (5) Enes hadisi Buhârî ve Müslim’dedir.',
+     fn=['(3) رواه أبو داود برقم (2)، وابن ماجه برقم (335)، واللفظ له، وإسناده صحيح.', '(4) رواه ابن ماجه برقم (297)، والترمذي برقم (606) وحسنه أحمد شاكر في حاشية الترمذي.', '(5) رواه البخاري برقم (142)، ومسلم برقم (375).']),
   PS('وحديث عائشة ﵂: (كان ﷺ إذا خرج من الخلاء قال: غفرانك) (1). وحديث ابن عمر ﵄: (أن النبي ﷺ كان إذا أراد الحاجة لا يرفع ثوبه حتى يدنو من الأرض) (2).',
      'Âişe’nin (radıyallâhu anhâ) hadisi: «Nebî (sallallâhu aleyhi ve sellem) tuvaletten çıkınca “Bağışlamanı dilerim” derdi.» (1) İbn Ömer’in (radıyallâhu anhümâ) hadisi: «Nebî (sallallâhu aleyhi ve sellem) ihtiyacını gidermek istediğinde yere yaklaşmadan elbisesini kaldırmazdı.» (2)',
      '1/ 11',
      '**«غفرانك»** أي: أسألك غفرانك. وفيه أن المسلم يذكر ربه ويستغفره عند خروجه. وفي إخراج الأذى من البدن **نعمة عظيمة**، من حُرمها عرف قدرها.\n\n'
      'وفي حديث ابن عمر **أدب الستر**: لا يرفع ثوبه إلا عند الحاجة، حين يقرب من الأرض.\n\n'
-     '**شرح الحواشي:** (1) حديث عائشة رواه أبو داود والترمذي، وحسّنه الألباني. (2) حديث ابن عمر رواه أبو داود والترمذي، وصحّحه الألباني.',
+     '**شرح الحواشي:** (1) حديث عائشة رواه أبو داود والترمذي وحسّنه، وصحّحه النووي. (2) حديث ابن عمر رواه أبو داود والترمذي وضعّفاه، وقال النووي: هذا الأدب مستحب بالاتفاق.',
      '**«Gufrâneke»**, «bağışlamanı dilerim» demektir. Müslüman tuvaletten çıkarken Rabbini anar ve O’ndan bağışlanma diler. Eziyet veren şeyin bedenden çıkması **büyük bir nimettir**; ondan mahrum kalan onun değerini bilir.\n\n'
      'İbn Ömer hadisinde **örtünme edebi** vardır: Elbisesini ancak ihtiyaç anında, yere yaklaşınca kaldırır.\n\n'
-     '**Dipnotların şerhi:** (1) Âişe hadisini Ebû Dâvûd ve Tirmizî rivayet etmiş, Elbânî hasen saymıştır. (2) İbn Ömer hadisini Ebû Dâvûd ve Tirmizî rivayet etmiş, Elbânî sahih saymıştır.',
-     fn=['(1) رواه أبو داود برقم (17)، والترمذي برقم (7)، وقال: حسن غريب. وحسنه الألباني (صحيح الجامع الصغير 4707).', '(2) رواه أبو داود برقم (14)، والترمذي برقم (14) وصححه الألباني، انظر صحيح الجامع الصغير برقم (4652).'],
+     '**Dipnotların şerhi:** (1) Âişe hadisini Ebû Dâvûd ve Tirmizî rivayet etmiş; Tirmizî hasen, Nevevî sahih saymıştır. (2) İbn Ömer hadisini Ebû Dâvûd ve Tirmizî rivayet etmiş, ikisi de zayıf saymıştır. Nevevî, bu edebin ittifakla müstehap olduğunu söylemiştir.',
+     fn=['(1) رواه أبو داود برقم (17)، والترمذي برقم (7)، وقال: حسن غريب.', '(2) رواه أبو داود برقم (14)، والترمذي برقم (14).'],
      note=dict(ar='تنبيه على الحاشية (1): حديث «غفرانك» في «سنن أبي داود» برقم (30)؛ أما (17) فرقم الباب في بعض الطبعات.', tr='(1) numaralı dipnot hakkında: «Gufrâneke» hadisi Ebû Dâvûd’un Sünen’inde 30 numaradadır; 17, bazı baskılarda babın numarasıdır.')),
  ]),
  dict(ar='المسألة الرابعة: ما يحرم فعله على من أراد قضاء الحاجة', tr='Dördüncü mesele: İhtiyacını gidermek isteyene haram olanlar', paras=[
@@ -583,19 +583,19 @@ SHARH[103] = [
      'İnsanların yararlandığı her yer buna girer: **yol** (geçtikleri yer), **gölge** (dinlendikleri yer), **umumi parklar**, **meyve veren ağaç** (meyvesi düşüp necis olabilir) ve **su kaynakları**.\n\n'
      'Burada genel bir edep vardır: Müslüman, insanların aleyhine dua etmesine yol açabilecek her şeyden sakınır.\n\n'
      '**Dipnotların şerhi:** (5) Muâz hadisini Ebû Dâvûd ve İbn Mâce rivayet etmiştir; isnadı hasendir. (6) Ebû Hureyre hadisi Müslim’in Sahîh’indedir.',
-     fn=['(5) رواه أبو داود برقم (26)، وابن ماجه برقم (328). وإسناده حسن انظر إرواء الغليل (1/ 100).', '(6) رواه مسلم برقم (269).']),
+     fn=['(5) رواه أبو داود برقم (26)، وابن ماجه برقم (328). وإسناده حسن.', '(6) رواه مسلم برقم (269).']),
   PS('كما يحرم عليه قراءة القرآن، ويحرم عليه الاستجمار بالروث أو العظم أو بالطعام المحترم؛ لحديث جابر ﵁: (نهى النبي ﷺ أن يتمسح بعظم أو ببعر) (7). ويحرم قضاء الحاجة بين قبور المسلمين، قال النبي ﷺ: (لا أبالي أوسط القبور قضيت حاجتي، أو وسط السوق؟) (8).',
      'Ayrıca ona Kur’ân okumak haramdır; tezek, kemik veya saygın bir yiyecekle isticmâr yapmak da haramdır. Câbir’in (radıyallâhu anh) hadisi buna delildir: «Nebî (sallallâhu aleyhi ve sellem) kemikle veya tezekle silinmeyi nehyetti.» (7) Müslümanların kabirleri arasında ihtiyaç gidermek de haramdır. Nebî (sallallâhu aleyhi ve sellem) şöyle buyurmuştur: «Kabirlerin ortasında mı ihtiyacımı gidermişim, çarşının ortasında mı, umursamam.» (8)',
      '1/ 11',
      '**قراءة القرآن** حال قضاء الحاجة تحرم، تعظيمًا لكلام الله.\n\n'
      '**والعظم والروث** لا يُستجمر بهما؛ فالروث نجس لا يُطهِّر، والعظم لا يُنقي، وقد جاء في الحديث أنهما طعام الجن ودوابّهم. **والطعام المحترم** أولى بالمنع.\n\n'
      'وفي حديث القبور تقبيح شديد: قضاء الحاجة بين القبور مثل قضائها وسط السوق أمام الناس، فكلاهما قبيح. **وللموتى حرمة** كحرمة الأحياء.\n\n'
-     '**شرح الحواشي:** (7) حديث جابر في صحيح مسلم. (8) حديث القبور رواه ابن ماجه، وصحّحه الألباني.',
+     '**شرح الحواشي:** (7) حديث جابر في صحيح مسلم. (8) حديث القبور رواه ابن ماجه، وصحّح البوصيري إسناده.',
      '**Kur’ân okumak** ihtiyaç giderirken haramdır; Allah’ın kelâmına saygı içindir.\n\n'
      '**Kemik ve tezekle** isticmâr yapılmaz: Tezek necistir, temizlemez; kemik temizlemez; hadiste bunların cinlerin ve hayvanlarının yiyeceği olduğu gelmiştir. **Saygın yiyecek** ise yasağa öncelikle girer.\n\n'
      'Kabir hadisinde ağır bir kınama vardır: Kabirlerin arasında ihtiyaç gidermek, çarşının ortasında insanların önünde gidermek gibidir; ikisi de çirkindir. **Ölülerin de dirilerin saygınlığı gibi bir saygınlığı vardır.**\n\n'
-     '**Dipnotların şerhi:** (7) Câbir hadisi Müslim’in Sahîh’indedir. (8) Kabir hadisini İbn Mâce rivayet etmiş, Elbânî sahih saymıştır.',
-     fn=['(7) رواه مسلم برقم (263).', '(8) رواه ابن ماجه برقم (1567) وصححه الألباني في إرواء الغليل (1/ 102).']),
+     '**Dipnotların şerhi:** (7) Câbir hadisi Müslim’in Sahîh’indedir. (8) Kabir hadisini İbn Mâce rivayet etmiş, Bûsîrî isnadını sahih saymıştır.',
+     fn=['(7) رواه مسلم برقم (263).', '(8) رواه ابن ماجه برقم (1567).']),
  ]),
  dict(ar='المسألة الخامسة: ما يكره فعله للمُتَخَلِّي', tr='Beşinci mesele: Tuvaletteki kimse için mekruh olanlar', paras=[
   PS('يكره حال قضاء الحاجة استقبال مهب الريح بلا حائل؛ لئلا يرتد البول إليه، ويكره الكلام؛ فقد مرّ رجل والنبي ﷺ يبول، فسلَّم عليه، فلم يردّ عليه (1).',
@@ -623,11 +623,11 @@ SHARH[103] = [
      '1/ 12',
      'كان خاتم النبي ﷺ منقوشًا عليه «محمد رسول الله»، فكان يضعه عند دخول الخلاء. ومثله اليوم: **قلادة أو حُليّ فيه لفظ الجلالة**، يُنزع قبل الدخول إن أمكن.\n\n'
      '**والحاجة تُبيح ذلك:** كالنقود التي فيها اسم الله، يخاف عليها السرقة أو النسيان.\n\n'
-     '**شرح الحواشي:** (3) الحديث رواه أصحاب السنن، وضعّفه أبو داود والألباني. ومع ضعفه فالأولى ألا يدخل الخلاء بما فيه اسم الله بلا حاجة، **إكرامًا لاسمه تعالى**، كما قالت الحاشية.',
+     '**شرح الحواشي:** (3) الحديث رواه أصحاب السنن، وضعّفه أبو داود والنسائي والبيهقي. ومع ضعفه فالأولى ألا يدخل الخلاء بما فيه اسم الله بلا حاجة، **إكرامًا لاسمه تعالى**، كما قالت الحاشية.',
      'Nebî’nin (sallallâhu aleyhi ve sellem) yüzüğünde «Muhammed Rasûlullah» yazılıydı; tuvalete girerken onu çıkarırdı. Bugün bunun benzeri, **üzerinde Allah lafzı bulunan bir kolye veya takıdır**; mümkünse girmeden önce çıkarılır.\n\n'
      '**İhtiyaç bunu mubah kılar:** Çalınmasından veya unutulmasından korkulan, üzerinde Allah’ın adı bulunan paralar gibi.\n\n'
-     '**Dipnotların şerhi:** (3) Hadisi Sünen sahipleri rivayet etmiş; Ebû Dâvûd ve Elbânî zayıf saymıştır. Zayıf olsa da, dipnotta denildiği gibi, **Allah’ın adına saygı için** ihtiyaç olmadan içinde Allah’ın adı bulunan bir şeyle tuvalete girmemek daha uygundur.',
-     fn=['(3) رواه أبو داود برقم (19)، والترمذي برقم (1746)، والنسائي برقم (5228)، وابن ماجه برقم (303)، وقال أبو داود بعد إخراجه: هذا حديث منكر. وقال الترمذي: هذا حديث حسن غريب. وضعفه الألباني؛ وعلى القول بضعف هذا الحديث وعدم صلاحيته للاحتجاج في هذه المسألة، فإن الأولى والأفضل ألا يدخل الخلاء بشيء فيه اسم الله بلا ضرورة؛ إكراماً لاسمه تعالى وإجلالاً.']),
+     '**Dipnotların şerhi:** (3) Hadisi Sünen sahipleri rivayet etmiş; Ebû Dâvûd, Nesâî ve Beyhakî zayıf saymıştır. Zayıf olsa da, dipnotta denildiği gibi, **Allah’ın adına saygı için** ihtiyaç olmadan içinde Allah’ın adı bulunan bir şeyle tuvalete girmemek daha uygundur.',
+     fn=['(3) رواه أبو داود برقم (19)، والترمذي برقم (1746)، والنسائي برقم (5228)، وابن ماجه برقم (303)، وقال أبو داود بعد إخراجه: هذا حديث منكر. وقال الترمذي: هذا حديث حسن غريب؛ وعلى القول بضعف هذا الحديث وعدم صلاحيته للاحتجاج في هذه المسألة، فإن الأولى والأفضل ألا يدخل الخلاء بشيء فيه اسم الله بلا ضرورة؛ إكراماً لاسمه تعالى وإجلالاً.']),
   PS('أما المصحف فإنه يحرم الدخول به سواء كان ظاهراً أو خفياً؛ لأنه كلام الله وهو أشرف الكلام، ودخول الخلاء به فيه نوع من الإهانة.',
      'Mushafla girmek ise, açıkta olsun gizli olsun, haramdır; çünkü o, sözlerin en şereflisi olan Allah’ın kelâmıdır ve onunla tuvalete girmekte bir tür saygısızlık vardır.',
      '1/ 12',
@@ -672,11 +672,11 @@ SHARH[104] = [
      '1/ 13',
      '**الحكم:** سنة في كل وقت. **والدليل على العموم:** أن النبي ﷺ رغّب فيه ترغيبًا مطلقًا، ولم يخصّه بوقت؛ فيدخل فيه الصائم في أول النهار وآخره.\n\n'
      '**وفي الحديث الثاني قاعدة أصولية:** أن **الأمر يقتضي الوجوب**. فالنبي ﷺ ترك أن يأمر بالسواك عند كل صلاة **خوف المشقة**؛ لأنه لو أمر به لصار واجبًا. فدلّ على أنه سنة مؤكدة لا واجب، وعلى رحمته ﷺ بأمته.\n\n'
-     '**شرح الحواشي:** (1) حديث «السواك مطهرة» ذكره البخاري بلا إسناد بصيغة الجزم، ووصله أحمد والنسائي، وصحّحه الألباني. (2) حديث «لولا أن أشق» متفق عليه من حديث أبي هريرة رضي الله عنه.',
+     '**شرح الحواشي:** (1) حديث «السواك مطهرة» ذكره البخاري بلا إسناد بصيغة الجزم، ووصله أحمد والنسائي، وحسّنه النووي. (2) حديث «لولا أن أشق» متفق عليه من حديث أبي هريرة رضي الله عنه.',
      '**Hüküm:** Her vakitte sünnettir. **Genellik delili:** Nebî (sallallâhu aleyhi ve sellem) onu bir vakte tahsis etmeden genel olarak teşvik etmiştir; günün başında ve sonunda oruçlu da buna girer.\n\n'
      '**İkinci hadiste usûle dair bir kaide vardır:** **Emir vacipliği gerektirir.** Nebî (sallallâhu aleyhi ve sellem) her namazda misvakı emretmeyi **zorluk korkusuyla** terk etmiştir; çünkü emretseydi vacip olurdu. Bu, misvakın vacip değil, müekked bir sünnet olduğunu ve onun ümmetine olan rahmetini gösterir.\n\n'
-     '**Dipnotların şerhi:** (1) «Misvak ağzı temizler» hadisini Buhârî kesinlik bildiren bir ifadeyle senetsiz zikretmiş; Ahmed ve Nesâî senedli rivayet etmiş, Elbânî sahih saymıştır. (2) «Zorluk vermeyecek olsaydım» hadisi Ebû Hureyre’den (radıyallâhu anh) Buhârî ve Müslim’dedir.',
-     fn=['(1) أخرجه البخاري في كتاب الصوم 2/ 40 معلقاً بصيغة الجزم، ورواه أحمد (6/ 47)، والنسائي (1/ 10). وصححه الألباني في الإرواء (1/ 105).', '(2) متفق عليه: البخاري برقم (887)، ومسلم في كتاب الطهارة برقم (252).']),
+     '**Dipnotların şerhi:** (1) «Misvak ağzı temizler» hadisini Buhârî kesinlik bildiren bir ifadeyle senetsiz zikretmiş; Ahmed ve Nesâî senedli rivayet etmiş, Nevevî hasen saymıştır. (2) «Zorluk vermeyecek olsaydım» hadisi Ebû Hureyre’den (radıyallâhu anh) Buhârî ve Müslim’dedir.',
+     fn=['(1) أخرجه البخاري في كتاب الصوم 2/ 40 معلقاً بصيغة الجزم، ورواه أحمد (6/ 47)، والنسائي (1/ 10).', '(2) متفق عليه: البخاري برقم (887)، ومسلم في كتاب الطهارة برقم (252).']),
  ]),
  dict(ar='المسألة الثانية: متى يتأكد؟', tr='İkinci mesele: Ne zaman daha da önem kazanır?', paras=[
   PS('ويتأكد عند الوضوء، وعند الانتباه من النوم، وعند تغير رائحة الفم، وعند قراءة القرآن، وعند الصلاة. وكذا عند دخول المسجد والمنزل؛ لحديث القدام بن شريح، عن أبيه قال: سألت عائشة، قلت: بأيِّ شيء كان يبدأ النبي ﷺ إذا دخل بيته؟ قالت: بالسواك (3). ويتأكد كذلك عند طول السكوت، وصفرة الأسنان، للأحاديث السابقة.',
@@ -890,11 +890,11 @@ SHARH[105] = [
      '1/ 18',
      'هذا اختيار الكتاب: **يجب مسح الرأس كله**. ووجهه أن الباء في ﴿بِرُءُوسِكُمْ﴾ للإلصاق، أي ألصقوا المسح برؤوسكم، وقد بيّن النبي ﷺ ذلك بفعله: بدأ بمقدّم رأسه حتى ذهب بيديه إلى قفاه، ثم ردّهما إلى المكان الذي بدأ منه.\n\n'
      'و**الأذنان من الرأس**، فتُمسحان معه، ولا تحتاجان ماءً جديدًا.\n\n'
-     '**شرح الحواشي:** (2) الحديث رواه الترمذي وابن ماجه، وصحّحه الألباني وجمع طرقه.',
+     '**شرح الحواشي:** (2) الحديث رواه الترمذي وابن ماجه، وقوّى المنذري وابن دقيق العيد رواية ابن ماجه.',
      'Kitabın tercihi budur: **Başın tamamını meshetmek farzdır.** Gerekçesi şudur: «Başlarınızı» kelimesindeki «bi» harfi yapıştırma içindir, yani meshi başlarınıza ulaştırın. Nebî (sallallâhu aleyhi ve sellem) bunu fiiliyle açıklamıştır: Başının önünden başlayıp ellerini ensesine kadar götürmüş, sonra başladığı yere geri getirmiştir.\n\n'
      '**Kulaklar baştandır**; onunla birlikte meshedilir, yeni su gerekmez.\n\n'
-     '**Dipnotların şerhi:** (2) Hadisi Tirmizî ve İbn Mâce rivayet etmiş; Elbânî sahih saymış ve yollarını toplamıştır.',
-     fn=['(2) رواه الترمذي برقم (37) وابن ماجه برقم (443) وصححه الألباني (صحيح سنن ابن ماجه برقم 357، والسلسلة الصحيحة برقم 36) وأفاض الشيخ ﵀ في جمع طرقه والكلام عليه.']),
+     '**Dipnotların şerhi:** (2) Hadisi Tirmizî ve İbn Mâce rivayet etmiş; Münzirî ve İbn Dakîkul‘îd, İbn Mâce’nin rivayetini kuvvetli saymıştır.',
+     fn=['(2) رواه الترمذي برقم (37) وابن ماجه برقم (443).']),
   PS('4 - غسل الرجلين إلى الكعبين؛ لقوله تعالى: ﴿وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾ [المائدة: 6]. 5 - الترتيب: لأن الله تعالى ذكره مرتباً؛ وتوضأ رسول الله ﷺ مرتباً على حسب ما ذكر الله سبحانه: الوجه، فاليدين، فالرأس، فالرجلين، كما ورد ذلك في صفة وضوئه ﷺ في حديث عبد الله بن زيد (1) وغيره.',
      '4. Ayakları topuklarla birlikte yıkamak; «topuklara kadar ayaklarınızı» [Mâide, 6] âyeti gereği. 5. Tertip: Çünkü Allah Teâlâ onları sıralı zikretmiş; Rasûlullah (sallallâhu aleyhi ve sellem) de Allah’ın zikrettiği sıraya göre abdest almıştır: yüz, eller, baş, ayaklar. Abdullah b. Zeyd’in (1) ve başkalarının Nebî’nin (sallallâhu aleyhi ve sellem) abdestini anlattığı hadislerde böyle gelmiştir.',
      '1/ 19',
@@ -911,12 +911,12 @@ SHARH[105] = [
      '**الموالاة:** ألا يؤخّر غسل عضو حتى ينشف الذي قبله في الزمن المعتدل.\n\n'
      '**ووجه الدلالة من الحديث دقيق:** الرجل كان قد صلّى، أي طال الفصل بين وضوئه وتدارك اللمعة، ففاتت الموالاة؛ فأمره بإعادة الوضوء كله. ولو كانت الموالاة غير واجبة لكفاه أن يغسل اللمعة وحدها.\n\n'
      'وفي الحديث درس عملي: **تفقّد ظهور القدمين والعقبين** عند الوضوء، فهي مواضع يقصّر فيها الناس.\n\n'
-     '**شرح الحواشي:** (2) الحديث رواه أحمد وأبو داود، وصحّحه الألباني.',
+     '**شرح الحواشي:** (2) الحديث رواه أحمد وأبو داود، وقال أحمد: إسناده جيد.',
      '**Muvâlât:** Normal havada önceki organ kurumadan sonrakini yıkamayı geciktirmemek.\n\n'
      '**Hadisteki delil yönü incedir:** Adam namazını kılmıştı; yani abdesti ile kuru yeri telafi etmesi arasında uzun bir ara geçmiş, muvâlât kaçmıştı. Bu yüzden bütün abdesti yeniden almasını emretti. Muvâlât vacip olmasaydı, yalnızca kuru yeri yıkaması yeterdi.\n\n'
      'Hadiste pratik bir ders vardır: Abdest alırken **ayakların üstünü ve topukları kontrol etmek**; insanlar buralarda kusur eder.\n\n'
-     '**Dipnotların şerhi:** (2) Hadisi Ahmed ve Ebû Dâvûd rivayet etmiş, Elbânî sahih saymıştır.',
-     fn=['(2) رواه أحمد (3/ 424)، وأبو داود برقم (175)، وصححه الألباني. انظر إرواء الغليل (1/ 127).']),
+     '**Dipnotların şerhi:** (2) Hadisi Ahmed ve Ebû Dâvûd rivayet etmiş; Ahmed «isnadı ceyyiddir (iyidir)» demiştir.',
+     fn=['(2) رواه أحمد (3/ 424)، وأبو داود برقم (175).']),
  ]),
  dict(ar='المسألة الخامسة: سننه', tr='Beşinci mesele: Sünnetleri', paras=[
   PS('هناك أفعال يستحب فعلها عند الوضوء ويؤجر عليها من فعلها، ومن تركها فلا حرج عليه، وتسمى هذه الأفعال بسنن الوضوء، وهي: 1 - التسمية في أوله: لقوله ﷺ: (لا وضوء لمن لم يذكر اسم الله عليه) (3). 2 - السواك: لقوله ﷺ: (لولا أن أشق على أمتي لأمرتهم بالسواك مع كل وضوء) (4). 3 - غسل الكفين ثلاثاً في أول الوضوء: لفعله ﷺ ذلك، إذ كان يغسل كفيه ثلاثاً كما ورد في صفة وضوئه.',
@@ -924,21 +924,21 @@ SHARH[105] = [
      '1/ 19',
      '**الفرق بين الفرض والسنة:** الفرض لا يصح الوضوء بدونه، والسنة كمال يُؤجر عليه ولا يبطل الوضوء بتركه.\n\n'
      '**التسمية:** قول «بسم الله» عند البدء. **والسواك:** تقدّم أنه يتأكد عند الوضوء. **وغسل الكفين ثلاثًا** أول الوضوء سنة، وليس هو غسل اليدين المفروض.\n\n'
-     '**شرح الحواشي:** (3) حديث التسمية أخرجه أحمد وأبو داود وغيرهما، وحسّنه جماعة من الأئمة والألباني. (4) حديث السواك ذكره البخاري معلّقًا بصيغة الجزم، ووصله النسائي.',
+     '**شرح الحواشي:** (3) حديث التسمية أخرجه أحمد وأبو داود وغيرهما، وحسّنه جماعة من الأئمة. (4) حديث السواك ذكره البخاري معلّقًا بصيغة الجزم، ووصله النسائي.',
      '**Farz ile sünnet arasındaki fark:** Farz olmadan abdest sahih olmaz; sünnet ise sevap kazandıran bir kemaldir, terk edilmesi abdesti bozmaz.\n\n'
      '**Besmele:** Başlarken «Bismillah» demek. **Misvak:** Abdestte daha da önem kazandığı geçmişti. **Elleri üç kez yıkamak** abdestin başında sünnettir; farz olan elleri yıkamak bu değildir.\n\n'
-     '**Dipnotların şerhi:** (3) Besmele hadisini Ahmed, Ebû Dâvûd ve başkaları rivayet etmiş; bir grup imam ve Elbânî hasen saymıştır. (4) Misvak hadisini Buhârî kesinlik bildiren ifadeyle muallak zikretmiş, Nesâî senedli rivayet etmiştir.',
-     fn=['(3) أخرجه أحمد (2/ 418)، وأبو داود برقم (101)، والحاكم (1/ 147) وغيرهم من حديث أبي هريرة ﵁، وحسنه: ابن الصلاح، وابن كثير، والعراقي، وقواه المنذري وابن حجر، وقال الألباني: حسن. (إرواء الغليل 1/ 122).', '(4) أخرجه البخاري معلقاً بصيغة جزم: ك الصيام، ب سواك الرطب واليابس للصائم. ووصله النسائي (انظر: فتح الباري 4/ 159).']),
+     '**Dipnotların şerhi:** (3) Besmele hadisini Ahmed, Ebû Dâvûd ve başkaları rivayet etmiş; bir grup imam hasen saymıştır. (4) Misvak hadisini Buhârî kesinlik bildiren ifadeyle muallak zikretmiş, Nesâî senedli rivayet etmiştir.',
+     fn=['(3) أخرجه أحمد (2/ 418)، وأبو داود برقم (101)، والحاكم (1/ 147) وغيرهم من حديث أبي هريرة ﵁، وحسنه: ابن الصلاح، وابن كثير، والعراقي، وقواه المنذري وابن حجر.', '(4) أخرجه البخاري معلقاً بصيغة جزم: ك الصيام، ب سواك الرطب واليابس للصائم. ووصله النسائي (انظر: فتح الباري 4/ 159).']),
   PS('4 - المبالغة في المضمضة والاستنشاق لغير الصائم: فقد ورد في صفة وضوئه ﷺ: (فمضمضَ واستنثَر)، ولقوله ﷺ: (وبالغ في الاستنشاق إلا أن تكون صائماً) (1). 5 - الدلك، وتخليل اللحية الكثيفة بالماء حتى يدخل الماء في داخلها: لفعله ﷺ، فإنه (كان إذا توضأ يدلك ذراعيه) (2)، وكذلك (كان يدخل الماء تحت حنكه ويخلل به لحيته) (3).',
      '4. Oruçlu olmayan için mazmaza ve istinşakta mübalağa: Nebî’nin (sallallâhu aleyhi ve sellem) abdestinin tarifinde «Ağzını çalkaladı ve burnuna su çekip sümkürdü» geçmiştir; ayrıca «Oruçlu olman hariç, suyu buruna çekmede mübalağa et» buyurmuştur. (1) 5. Ovmak ve sık sakalı, su içine girecek şekilde hilâllemek: Nebî’nin (sallallâhu aleyhi ve sellem) fiili gereği; o, abdest alınca kollarını ovardı (2) ve suyu çenesinin altına sokup sakalını hilâllerdi. (3)',
      '1/ 20',
      '**المبالغة:** المضمضة إدخال الماء في الفم وإدارته، والمبالغة تحريكه بقوة في جميع الفم؛ والاستنشاق جذب الماء بالنفَس إلى الأنف، والمبالغة جذبه إلى أقصاه. **واستثنى الصائم** لئلا يصل الماء إلى جوفه فيفسد صومه.\n\n'
      '**التخليل** للحية **الكثيفة** التي لا تُرى البشرة من تحتها؛ أما الخفيفة فيجب غسل ما تحتها.\n\n'
-     '**شرح الحواشي:** (1) حديث المبالغة رواه أبو داود والنسائي، وصحّحه الألباني. (2) حديث الدلك رواه ابن حبان وابن خزيمة والحاكم وأحمد. (3) حديث التخليل رواه أبو داود، وصحّحه الألباني.',
+     '**شرح الحواشي:** (1) حديث المبالغة رواه أبو داود والنسائي والترمذي، وقال: حسن صحيح. (2) حديث الدلك رواه ابن حبان وابن خزيمة والحاكم وأحمد. (3) حديث التخليل رواه أبو داود، ويشهد له حديث عثمان رضي الله عنه عند الترمذي (31)، وقال: حسن صحيح.',
      '**Mübalağa:** Mazmaza suyu ağza alıp çalkalamak, mübalağa onu bütün ağızda kuvvetlice hareket ettirmektir. İstinşak suyu nefesle buruna çekmek, mübalağa en uca kadar çekmektir. **Oruçlu hariç tutulmuştur**; su midesine ulaşıp orucu bozulmasın diye.\n\n'
      '**Hilâllemek**, altındaki cilt görünmeyen **sık sakal** içindir; seyrek sakalın altını yıkamak ise farzdır.\n\n'
-     '**Dipnotların şerhi:** (1) Mübalağa hadisini Ebû Dâvûd ve Nesâî rivayet etmiş, Elbânî sahih saymıştır. (2) Ovma hadisini İbn Hibbân, İbn Huzeyme, Hâkim ve Ahmed rivayet etmiştir. (3) Hilâlleme hadisini Ebû Dâvûd rivayet etmiş, Elbânî sahih saymıştır.',
-     fn=['(1) أخرجه أبو داود برقم (142)، والنسائي (1/ 66 رقم 87)، وصححه الألباني (صحيح النسائي رقم 85).', '(2) رواه ابن حبان في صحيحه (3/ 363) برقم (1082)، والبيهقي في السنن الكبرى (1/ 196)، والحاكم في المستدرك (1/ 243) وصححه، وابن خزيمة في صحيحه (1/ 62)، والإمام أحمد في مسنده (4/ 39).', '(3) رواه أبو داود برقم (145)، وصححه الألباني (الإرواء برقم 92).']),
+     '**Dipnotların şerhi:** (1) Mübalağa hadisini Ebû Dâvûd, Nesâî ve Tirmizî rivayet etmiş, Tirmizî «hasen sahih» demiştir. (2) Ovma hadisini İbn Hibbân, İbn Huzeyme, Hâkim ve Ahmed rivayet etmiştir. (3) Hilâlleme hadisini Ebû Dâvûd rivayet etmiştir; Osman’ın (radıyallâhu anh) Tirmizî’deki (31) hadisi onu destekler, Tirmizî bu hadise «hasen sahih» demiştir.',
+     fn=['(1) أخرجه أبو داود برقم (142)، والنسائي (1/ 66 رقم 87).', '(2) رواه ابن حبان في صحيحه (3/ 363) برقم (1082)، والبيهقي في السنن الكبرى (1/ 196)، والحاكم في المستدرك (1/ 243) وصححه، وابن خزيمة في صحيحه (1/ 62)، والإمام أحمد في مسنده (4/ 39).', '(3) رواه أبو داود برقم (145).']),
   PS('6 - تقديم اليمنى على اليسرى في اليدين والرجلين: لفعله ﷺ، فإنه (كان يحب التيامن في تنعله وترجله وطهوره وفي شأنه كله) (4). 7 - تثليث الغسل في الوجه واليدين والرجلين: فالواجب مرة واحدة، ويستحب ثلاثاً، لفعله ﷺ فقد ثبت عنه: (أنه توضأ مرة مرة ومرتين مرتين وثلاثاً ثلاثاً) (5).',
      '6. Ellerde ve ayaklarda sağı soldan önce yıkamak: Nebî’nin (sallallâhu aleyhi ve sellem) fiili gereği; o, «ayakkabı giymesinde, taranmasında, temizlenmesinde ve bütün işlerinde sağdan başlamayı severdi.» (4) 7. Yüzü, elleri ve ayakları üçer kez yıkamak: Farz bir kezdir, üç kez müstehaptır; Nebî’nin (sallallâhu aleyhi ve sellem) fiili gereği; ondan «birer kez, ikişer kez ve üçer kez abdest aldığı» sabittir. (5)',
      '1/ 20',
@@ -955,11 +955,11 @@ SHARH[105] = [
      '1/ 20',
      'تأمّل الجمع بين **الطهارتين**: طهارة البدن بالماء، وطهارة القلب بالتوحيد؛ فيختم المسلم وضوءه بكلمة التوحيد، ويسأل الله أن يجعله من التوابين والمتطهرين.\n\n'
      '**ويُسبغ الوضوء:** يتمّه ويعمّ به الأعضاء.\n\n'
-     '**شرح الحواشي:** (6) الحديث في صحيح مسلم، وزاد الترمذي: «اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ، وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ»، وصحّحها الألباني.',
+     '**شرح الحواشي:** (6) الحديث في صحيح مسلم، وزاد الترمذي: «اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ، وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ»، وقال: في إسناده اضطراب. ورأى النووي أن تُضمّ إلى هذا الذكر.',
      'İki temizliğin birleşmesine dikkat edin: bedenin su ile, kalbin tevhid ile temizliği. Müslüman abdestini tevhid kelimesiyle bitirir ve Allah’tan kendisini tövbe edenlerden ve temizlenenlerden kılmasını ister.\n\n'
      '**Abdesti güzelce tamamlamak:** organları kaplayarak eksiksiz yapmak.\n\n'
-     '**Dipnotların şerhi:** (6) Hadis Müslim’in Sahîh’indedir; Tirmizî şunu ekler: «Allah’ım, beni tövbe edenlerden kıl, temizlenenlerden kıl.» Elbânî bu ilaveyi sahih saymıştır.',
-     fn=['(6) أخرجه مسلم برقم (234) وزاد الترمذي: (اللهم اجعلني من التوابين واجعلني من المتطهرين) برقم (55)، وصححه بهذه الزيادة الألباني (الإرواء برقم 96).']),
+     '**Dipnotların şerhi:** (6) Hadis Müslim’in Sahîh’indedir; Tirmizî şunu ekler: «Allah’ım, beni tövbe edenlerden kıl, temizlenenlerden kıl.» Tirmizî, isnadında ızdırap (karışıklık) olduğunu söylemiş; Nevevî ise bu zikre eklenmesini uygun görmüştür.',
+     fn=['(6) أخرجه مسلم برقم (234) وزاد الترمذي: (اللهم اجعلني من التوابين واجعلني من المتطهرين) برقم (55).']),
  ]),
  dict(ar='المسألة السادسة: في نواقضه', tr='Altıncı mesele: Abdesti bozanlar', paras=[
   PS('والنواقض: هي الأشياء التي تبطل الوضوء وتفسده. وهي ستة: 1 - الخارج من السبيلين: أي من مخرج البول والغائط، والخارج: إما أن يكون بولاً أو غائطاً أو منيّاً أو مذيّاً أو دم استحاضة أو ريحاً قليلاً كان أو كثيراً؛ لقوله تعالى: ﴿أَوْ جَاءَ أَحَدٌ مِنْكُمْ مِنَ الْغَائِطِ﴾ [النساء: 43]. وقوله ﷺ: (لا يقبل الله صلاة أحدكم إذا أحدث حتى يتوضأ) وقد تقدَّم. وقوله ﷺ: (ولكن من غائط أو بول ونوم) (1). وقوله ﷺ فيمن شك هل خرج منه ريح أو لا: (فلا ينصرف حتى يسمع صوتاً أو يجد ريحاً) (2).',
@@ -967,11 +967,11 @@ SHARH[105] = [
      '1/ 21',
      '**الناقض الأول** يجمع كل ما خرج من المخرجين: المعتاد (البول والغائط والريح)، وغير المعتاد (كدم الاستحاضة)، **قليلًا كان أو كثيرًا**.\n\n'
      '**وحديث الشكّ قاعدة عظيمة:** اليقين لا يزول بالشك. فمن تيقّن الطهارة وشكّ في الحدث، فهو على طهارته حتى يتيقّن، بسماع صوت أو وجود رائحة. وفي هذا علاج للوسوسة.\n\n'
-     '**شرح الحواشي:** (1) حديث صفوان بن عسّال رواه أحمد والنسائي والترمذي وصحّحه، وحسّنه الألباني. (2) حديث الشك متفق عليه.',
+     '**شرح الحواشي:** (1) حديث صفوان بن عسّال رواه أحمد والنسائي والترمذي وصحّحه. (2) حديث الشك متفق عليه.',
      '**Birinci bozan**, iki çıkış yerinden çıkan her şeyi kapsar: alışılmış olanı (idrar, dışkı ve yel) ve alışılmamış olanı (istihâza kanı gibi), **az olsun çok olsun**.\n\n'
      '**Şüphe hadisi büyük bir kaidedir:** Kesinlik şüpheyle kalkmaz. Temizliğinden emin olup hadesten şüphe eden, ses işitmek veya koku almakla kesin bilinceye kadar temizliği üzeredir. Bunda vesveseye bir tedavi vardır.\n\n'
-     '**Dipnotların şerhi:** (1) Safvân b. Assâl hadisini Ahmed, Nesâî ve Tirmizî rivayet etmiş; Tirmizî sahih, Elbânî hasen saymıştır. (2) Şüphe hadisi Buhârî ve Müslim’dedir.',
-     fn=['(1) رواه أحمد (4/ 239)، والنسائي برقم (1/ 83)، والترمذي برقم (96) وصححه، وحسنه الألباني في الإرواء (1/ 141).', '(2) متفق عليه: البخاري برقم (137)، ومسلم برقم (361).']),
+     '**Dipnotların şerhi:** (1) Safvân b. Assâl hadisini Ahmed, Nesâî ve Tirmizî rivayet etmiş; Tirmizî sahih saymıştır. (2) Şüphe hadisi Buhârî ve Müslim’dedir.',
+     fn=['(1) رواه أحمد (4/ 239)، والنسائي برقم (1/ 83)، والترمذي برقم (96) وصححه.', '(2) متفق عليه: البخاري برقم (137)، ومسلم برقم (361).']),
   PS('2 - خروج النجاسة من بقية البدن: فإن كان بولاً أو غائطاً نقض مطلقاً لدخوله في النصوص السابقة، وإن كان غيرهما كالدم والقيء: فإن فحش وكَثُرَ فالأَولى أن يتوضأ منه؛ عملاً بالأحوط، وإن كان يسيراً فلا يتوضأ منه بالاتفاق.',
      '2. Bedenin diğer yerlerinden necaset çıkması: İdrar veya dışkı ise önceki nasların kapsamına girdiği için her durumda bozar. Kan ve kusmuk gibi başka bir şey ise: Çok ve fahiş olursa ihtiyata uyarak ondan dolayı abdest almak daha iyidir; az olursa ittifakla ondan dolayı abdest alınmaz.',
      '1/ 21',
@@ -982,19 +982,19 @@ SHARH[105] = [
      '1/ 21',
      '**العلّة:** النوم مظنّة الحدث، لأن النائم لا يشعر بما يخرج منه. ولهذا شبّه الحديث العينين **بالوِكاء**، أي الرباط: ما دام مستيقظًا فهو يحسّ بنفسه، فإذا نام انحلّ الرباط.\n\n'
      '**والضابط** في النوم الناقض: **ذهاب الإدراك**، لا هيئة النائم. فالنعاس اليسير الذي يسمع معه من حوله لا ينقض، كما في فعل الصحابة.\n\n'
-     '**شرح الحواشي:** (3) **الوكاء** الخيط الذي تُربط به القربة. (4) **السَّه** الدبر. (5) الحديث رواه أبو داود وابن ماجه، وحسّنه الألباني. (6) نعاس الصحابة في صحيح مسلم.',
+     '**شرح الحواشي:** (3) **الوكاء** الخيط الذي تُربط به القربة. (4) **السَّه** الدبر. (5) الحديث رواه أبو داود وابن ماجه، وحسّنه النووي. (6) نعاس الصحابة في صحيح مسلم.',
      '**Gerekçe:** Uyku, hadesin muhtemel olduğu bir hâldir; çünkü uyuyan kendisinden çıkanı hissetmez. Bu yüzden hadis gözleri **vikâya**, yani bağa benzetmiştir: Uyanık olduğu sürece kendini hisseder; uyuyunca bağ çözülür.\n\n'
      '**Ölçü:** Bozan uykuda ölçü, uyuyanın şekli değil, **farkındalığın gitmesidir**. Etrafındakileri işittiği hafif uyuklama, sahâbenin fiilinde olduğu gibi bozmaz.\n\n'
-     '**Dipnotların şerhi:** (3) **Vikâ**, kırbanın bağlandığı iptir. (4) **Seh**, makattır. (5) Hadisi Ebû Dâvûd ve İbn Mâce rivayet etmiş, Elbânî hasen saymıştır. (6) Sahâbenin uyuklaması Müslim’in Sahîh’indedir.',
-     fn=['(3) الخيط الذي يربط به الخريطة والقربة.', '(4) الدبر. والمعنى: أن العينين في يقظتهما بمنزلة الحبل الذي يربط به، فزوال اليقظة كزوال هذا الرباط.', '(5) رواه أبو داود برقم (203)، وابن ماجه برقم (477)، وحسنه الألباني في الإرواء (1/ 148).', '(6) صحيح مسلم برقم (376).']),
+     '**Dipnotların şerhi:** (3) **Vikâ**, kırbanın bağlandığı iptir. (4) **Seh**, makattır. (5) Hadisi Ebû Dâvûd ve İbn Mâce rivayet etmiş, Nevevî hasen saymıştır. (6) Sahâbenin uyuklaması Müslim’in Sahîh’indedir.',
+     fn=['(3) الخيط الذي يربط به الخريطة والقربة.', '(4) الدبر. والمعنى: أن العينين في يقظتهما بمنزلة الحبل الذي يربط به، فزوال اليقظة كزوال هذا الرباط.', '(5) رواه أبو داود برقم (203)، وابن ماجه برقم (477).', '(6) صحيح مسلم برقم (376).']),
   PS('4 - مس فرج الآدمي بلا حائل: لحديث بسرة بنت صفوان ﵂ أن النبي ﷺ قال: (من مسّ ذكره فليتوضأ) (1). وفي حديث أبي أيوب وأم حبيبة: (من مسّ فرجه فليتوضأ) (2).',
      '4. İnsanın avret yerine engelsiz dokunmak: Büsre bint Safvân’ın (radıyallâhu anhâ) hadisi gereği; Nebî (sallallâhu aleyhi ve sellem) «Kim tenasül organına dokunursa abdest alsın» buyurmuştur. (1) Ebû Eyyûb ve Ümmü Habîbe’nin hadisinde: «Kim avret yerine dokunursa abdest alsın.» (2)',
      '1/ 22',
      'قيدان في هذا الناقض: **بلا حائل**، فمن مسّ من وراء الثوب لم ينتقض وضوؤه؛ و**الفرج**، أي القُبُل أو الدُّبُر. وقوله «فرج الآدمي» يشمل فرجه وفرج غيره، كالأم تغسّل طفلها.\n\n'
-     '**شرح الحواشي:** (1) حديث بسرة رواه أبو داود والنسائي والترمذي وقال: حسن صحيح، وصحّحه الألباني. (2) رواية أم حبيبة عند ابن ماجه وصحّحها الألباني، وحديث أبي أيوب لم يقف الألباني على إسناده.',
+     '**شرح الحواشي:** (1) حديث بسرة رواه أبو داود والنسائي والترمذي وقال: حسن صحيح. (2) رواية أم حبيبة عند ابن ماجه، وصحّحها أحمد والحاكم، وحديث أبي أيوب عند ابن ماجه أيضًا (482) بإسناد ضعيف.',
      'Bu bozanda iki kayıt vardır: **engelsiz**; elbisenin üstünden dokunanın abdesti bozulmaz; ve **avret yeri**, yani ön veya arka. «İnsanın avret yeri» ifadesi, çocuğunu yıkayan anne gibi kendisinin ve başkasının avret yerini kapsar.\n\n'
-     '**Dipnotların şerhi:** (1) Büsre hadisini Ebû Dâvûd, Nesâî ve Tirmizî rivayet etmiş; Tirmizî «hasen sahih» demiş, Elbânî sahih saymıştır. (2) Ümmü Habîbe rivayeti İbn Mâce’dedir, Elbânî sahih saymıştır; Ebû Eyyûb hadisinin isnadını Elbânî bulamamıştır.',
-     fn=['(1) أخرجه أبو داود برقم (181) واللفظ له، والنسائي برقم (163)، والترمذي برقم (82) وقال: حديث حسن صحيح، وابن ماجه برقم (4479)، وصححه الألباني في الإرواء (1/ 150).', '(2) رواية أم حبيبة أخرجها: ابن ماجه برقم (481)، وصححها الألباني في الإرواء (1/ 151)، أما حديث أبي أيوب فقال الألباني: "لم أقف على إسناده" الإرواء (1/ 151).'],
+     '**Dipnotların şerhi:** (1) Büsre hadisini Ebû Dâvûd, Nesâî ve Tirmizî rivayet etmiş; Tirmizî «hasen sahih» demiştir. (2) Ümmü Habîbe rivayeti İbn Mâce’dedir, Ahmed ve Hâkim sahih saymıştır; Ebû Eyyûb hadisi de İbn Mâce’de (482) zayıf bir isnadla geçer.',
+     fn=['(1) أخرجه أبو داود برقم (181) واللفظ له، والنسائي برقم (163)، والترمذي برقم (82) وقال: حديث حسن صحيح، وابن ماجه برقم (4479).', '(2) رواية أم حبيبة أخرجها: ابن ماجه برقم (481).'],
      note=dict(ar='تنبيه على الحاشية (1): حديث بسرة في «سنن ابن ماجه» برقم (479).', tr='(1) numaralı dipnot hakkında: Büsre hadisi İbn Mâce’nin Sünen’inde 479 numaradadır.')),
   PS('5 - أكل لحم الإبل: لحديث جابر بن سمرة أن رجلاً سأل النبي ﷺ: أنتوضأ من لحوم الغنم؟ قال: (إن شئت توضأ وإن شئت لا تتوضأ)، قال: أنتوضأ من لحوم الإبل؟ قال: (نعم توضأ من لحوم الإبل). (3) 6 - الردة عن الإسلام: لقوله تعالى: ﴿وَمَنْ يَكْفُرْ بِالْإِيمَانِ فَقَدْ حَبِطَ عَمَلُهُ﴾ [المائدة: 5]. وكل ما أوجب الغسل أوجب الوضوء غير الموت.',
      '5. Deve eti yemek: Câbir b. Semüre’nin hadisi gereği; bir adam Nebî’ye (sallallâhu aleyhi ve sellem) sordu: «Koyun etinden dolayı abdest alalım mı?» «İstersen al, istersen alma» buyurdu. «Deve etinden dolayı abdest alalım mı?» dedi. «Evet, deve etinden dolayı abdest al» buyurdu. (3) 6. İslam’dan dönmek: Allah Teâlâ’nın «Kim imanı inkâr ederse ameli boşa gitmiştir» [Mâide, 5] sözü gereği. Guslü gerektiren her şey, ölüm hariç, abdesti de gerektirir.',
@@ -1014,18 +1014,18 @@ SHARH[105] = [
      'Mükellefin şunlar için abdest alması farzdır: 1. Namaz: İbn Ömer’in merfû hadisi gereği: «Allah temizlik olmadan namazı, haksız alınan maldan da sadakayı kabul etmez.» (4) 2. Kâbe’yi tavaf, farz olsun nafile olsun: Nebî’nin (sallallâhu aleyhi ve sellem) fiili gereği, «abdest alıp Kâbe’yi tavaf etmiştir» (5); «Kâbe’yi tavaf namazdır; ancak Allah onda konuşmayı mubah kılmıştır» sözü (6) ve hayızlı kadını temizlenene kadar tavaftan alıkoyması (7) gereği.',
      '1/ 22',
      '**الطواف صلاة** في الحكم، إلا أن الكلام فيه مباح؛ فيُشترط له ما يُشترط للصلاة من الطهارة. وفي منع الحائض من الطواف دليل على أن الطهارة شرط له.\n\n'
-     '**شرح الحواشي:** (4) حديث ابن عمر في صحيح مسلم. (5) وضوؤه ثم طوافه في الصحيحين. (6) حديث «الطواف بالبيت صلاة» رواه ابن حبان والحاكم والبيهقي، وصحّحه الألباني. (7) منع الحائض من الطواف في الصحيحين من حديث عائشة رضي الله عنها.',
+     '**شرح الحواشي:** (4) حديث ابن عمر في صحيح مسلم. (5) وضوؤه ثم طوافه في الصحيحين. (6) حديث «الطواف بالبيت صلاة» رواه ابن حبان والبيهقي، والحاكم وصحّحه. (7) منع الحائض من الطواف في الصحيحين من حديث عائشة رضي الله عنها.',
      '**Tavaf** hüküm bakımından **namazdır**; ancak onda konuşmak mubahtır. Bu yüzden namaz için şart olan taharet onun için de şarttır. Hayızlı kadının tavaftan alıkonulması, taharetin tavafın şartı olduğuna delildir.\n\n'
-     '**Dipnotların şerhi:** (4) İbn Ömer hadisi Müslim’in Sahîh’indedir. (5) Abdest alıp tavaf etmesi Buhârî ve Müslim’dedir. (6) «Kâbe’yi tavaf namazdır» hadisini İbn Hibbân, Hâkim ve Beyhakî rivayet etmiş, Elbânî sahih saymıştır. (7) Hayızlının tavaftan alıkonulması Âişe’den (radıyallâhu anhâ) Buhârî ve Müslim’dedir.',
-     fn=['(4) رواه مسلم برقم (224)، والترمذي برقم (1).', '(5) رواه البخاري برقم (1614)، ومسلم برقم (1235).', '(6) رواه ابن حبان برقم (3836)، والحاكم (1/ 459) وصحح إسناده، ووافقه الذهبي، والبيهقي (5/ 87) وغيرهم، وصححه الألباني (الإرواء برقم 121).', '(7) رواه البخاري برقم (305)، ومسلم برقم (1211).']),
+     '**Dipnotların şerhi:** (4) İbn Ömer hadisi Müslim’in Sahîh’indedir. (5) Abdest alıp tavaf etmesi Buhârî ve Müslim’dedir. (6) «Kâbe’yi tavaf namazdır» hadisini İbn Hibbân, Hâkim ve Beyhakî rivayet etmiş, Hâkim sahih saymıştır. (7) Hayızlının tavaftan alıkonulması Âişe’den (radıyallâhu anhâ) Buhârî ve Müslim’dedir.',
+     fn=['(4) رواه مسلم برقم (224)، والترمذي برقم (1).', '(5) رواه البخاري برقم (1614)، ومسلم برقم (1235).', '(6) رواه ابن حبان برقم (3836)، والحاكم (1/ 459) وصحح إسناده، ووافقه الذهبي، والبيهقي (5/ 87) وغيرهم.', '(7) رواه البخاري برقم (305)، ومسلم برقم (1211).']),
   PS('3 - مس المصحف ببشرته بلا حائل: لقوله تعالى: ﴿لَا يَمَسُّهُ إِلَّا الْمُطَهَّرُونَ﴾ [الواقعة: 79]. ولقوله ﷺ: (لا يمس القرآن إلا طاهر) (1).',
      '3. Mushafa cildiyle engelsiz dokunmak: Allah Teâlâ’nın «Ona tertemiz olanlardan başkası dokunamaz» [Vâkıa, 79] sözü ve Nebî’nin (sallallâhu aleyhi ve sellem) «Kur’ân’a ancak temiz olan dokunur» sözü (1) gereği.',
      '1/ 23',
      'فرّق بين أمرين: **قراءة القرآن من الحفظ**، فلا يجب لها الوضوء بل يُستحب؛ و**مسّ المصحف** بالبشرة بلا حائل، فيجب له الوضوء. فمن أراد أن يقرأ من المصحف وهو محدث، أمسكه بحائل.\n\n'
-     '**شرح الحواشي:** (1) الحديث أخرجه مالك والدارقطني والبيهقي والحاكم، وصحّحه الألباني.',
+     '**شرح الحواشي:** (1) الحديث أخرجه مالك والدارقطني والبيهقي، والحاكم وصحّحه.',
      'İki şeyi ayırın: **Ezberden Kur’ân okumak** için abdest farz değil, müstehaptır; **Mushafa** cildiyle engelsiz **dokunmak** için ise abdest farzdır. Abdestsiz olarak Mushaftan okumak isteyen, onu bir engelle tutar.\n\n'
-     '**Dipnotların şerhi:** (1) Hadisi Mâlik, Dârekutnî, Beyhakî ve Hâkim rivayet etmiş; Elbânî sahih saymıştır.',
-     fn=['(1) أخرجه مالك (1/ 199)، والدارقطني (1/ 121)، والبيهقي (1/ 87)، والحاكم (1/ 395) وصححه، وصححه الألباني (الإرواء برقم 122).']),
+     '**Dipnotların şerhi:** (1) Hadisi Mâlik, Dârekutnî, Beyhakî ve Hâkim rivayet etmiş; Hâkim sahih saymıştır.',
+     fn=['(1) أخرجه مالك (1/ 199)، والدارقطني (1/ 121)، والبيهقي (1/ 87)، والحاكم (1/ 395) وصححه.']),
  ]),
  dict(ar='المسألة الثامنة: ما يستحب له الوضوء', tr='Sekizinci mesele: Abdestin müstehap olduğu durumlar', paras=[
   PS('يستحب الوضوء ويندب في الأحوال التالية: 1 - عند ذكر الله تعالى وقراءة القرآن. 2 - عند كل صلاة: لمواظبته ﷺ على ذلك، كما في حديث أنس ﵁ قال: (كان النبي ﷺ يتوضأ عند كل صلاة) (2).',
@@ -1147,10 +1147,10 @@ SHARH[106] = [
      'Meshedilmesi meşru olan yer mestin üstüdür; farz olan, «mesh» adının verilebileceği kadarıdır. Meshin şekli: Mestin üstünün çoğunu meshetmektir. Muğîre b. Şu’be’nin, Rasûlullah’ın (sallallâhu aleyhi ve sellem) abdestte mesti üzerine meshini anlattığı hadisi gereği: «Nebî’yi (sallallâhu aleyhi ve sellem) mestlerin üzerine, üst taraflarına meshederken gördüm.» (2)',
      '1/ 25',
      '**المسح** غير الغسل: هو إمرار اليد المبلولة بالماء على ظاهر الخف. فلا يُغسل الخف، ولا يُتتبّع بالماء.\n\n'
-     '**شرح الحواشي:** (2) الحديث رواه الترمذي، وحسّنه، وقال الألباني: حسن صحيح.',
+     '**شرح الحواشي:** (2) الحديث رواه الترمذي وحسّنه.',
      '**Mesh** yıkamak değildir: Suyla ıslatılmış eli mestin üstünden geçirmektir. Mest yıkanmaz, her yerine su ulaştırılmaya çalışılmaz.\n\n'
-     '**Dipnotların şerhi:** (2) Hadisi Tirmizî rivayet etmiş ve hasen demiştir; Elbânî «hasen sahih» demiştir.',
-     fn=['(2) أخرجه الترمذي برقم (98)، وقال: حسن. وقال الألباني: حسن صحيح (صحيح الترمذي برقم 85).']),
+     '**Dipnotların şerhi:** (2) Hadisi Tirmizî rivayet etmiş ve hasen demiştir.',
+     fn=['(2) أخرجه الترمذي برقم (98)، وقال: حسن.']),
   PS('ولا يجزئ مسح أسفله وعقبه ولا يسن. لقول عليٍّ ﵁: (لو كان الدين بالرأي لكان أسفل الخف أولى بالمسح من أعلاه، وقد رأيت النبي ﷺ يمسح على ظاهر خفه) (3). ولو جمع بين الأعلى والأسفل صَحَّ مع الكراهة.',
      'Altını ve topuğunu meshetmek yeterli değildir, sünnet de değildir. Ali’nin (radıyallâhu anh) şu sözü gereği: «Din akılla olsaydı mestin altı meshedilmeye üstünden daha lâyık olurdu. Ben Nebî’yi (sallallâhu aleyhi ve sellem) mestinin üstüne meshederken gördüm.» (3) Üstüyle altını birlikte meshederse sahih olur, fakat mekruhtur.',
      '1/ 25',
@@ -1178,10 +1178,10 @@ SHARH[106] = [
      'Mesh şunlarla bozulur: 1. Guslü gerektiren bir şey olursa mesh bozulur. Safvân b. Assâl’ın hadisi gereği: «Nebî (sallallâhu aleyhi ve sellem), yolcu olduğumuzda cünüplük dışında mestlerimizi üç gün üç gece çıkarmamamızı bize emrederdi.» (2)',
      '1/ 26',
      '**«سَفْرًا»:** مسافرين. ووجه الدلالة في قوله **«إلا من جنابة»**: أن الجنابة استُثنيت، فمن أجنب وجب عليه أن ينزع الخفين ويغسل جميع بدنه. فالمسح على الخفين للحدث الأصغر فقط.\n\n'
-     '**شرح الحواشي:** (2) الحديث رواه أحمد والنسائي والترمذي وصحّحه، وحسّنه الألباني.',
+     '**شرح الحواشي:** (2) الحديث رواه أحمد والنسائي والترمذي وصحّحه.',
      '**«Sefran»:** yolcular. Delil yönü **«cünüplük dışında»** sözündedir: Cünüplük istisna edilmiştir; cünüp olan mestleri çıkarıp bütün bedenini yıkamalıdır. Yani mest üzerine mesh yalnızca küçük hades içindir.\n\n'
-     '**Dipnotların şerhi:** (2) Hadisi Ahmed, Nesâî ve Tirmizî rivayet etmiş, Tirmizî sahih saymış; Elbânî hasen demiştir.',
-     fn=['(2) رواه أحمد (4/ 239)، والنسائي (1/ 84)، والترمذي برقم (96) وصححه، وحسنه الألباني في (الإرواء برقم 104).']),
+     '**Dipnotların şerhi:** (2) Hadisi Ahmed, Nesâî ve Tirmizî rivayet etmiş, Tirmizî sahih saymıştır.',
+     fn=['(2) رواه أحمد (4/ 239)، والنسائي (1/ 84)، والترمذي برقم (96) وصححه.']),
   PS('2 - إذا ظهر بعض محل الفرض، أي: ظهور بعض القدم، بطل المسح. 3 - نرع الخفين يبطل المسح، ونزع أحد الخفين كنزعهما في قول أكثر أهل العلم. 4 - انقضاء مدة المسح مبطل له؛ لأن المسح مؤقت بزمن معين من قبل الشارع، فلا تجوز الزيادة على المدة المقررة لمفهوم أحاديث التوقيت.',
      '2. Farz yerinin bir kısmı, yani ayağın bir kısmı görünürse mesh bozulur. 3. Mestleri çıkarmak meshi bozar; âlimlerin çoğuna göre birini çıkarmak ikisini çıkarmak gibidir. 4. Mesh süresinin bitmesi onu bozar; çünkü mesh Şâri’ tarafından belirli bir zamanla sınırlanmıştır; süreyi belirleyen hadislerin mefhumu gereği belirlenen sürenin aşılması caiz değildir.',
      '1/ 26',
@@ -1270,10 +1270,10 @@ SHARH[107] = [
      '3. Gerektirenler: Gusül şu sebeplerle farz olur: 1. Meninin çıkış yerinden çıkması: Erkekten veya kadından, atılarak ve lezzetle çıkması şarttır. Allah Teâlâ’nın «Eğer cünüp iseniz temizlenin» [Mâide, 6] sözü ve Nebî’nin (sallallâhu aleyhi ve sellem) Ali’ye: «Suyu atarak çıkardığında gusül abdesti al» (1)(2) sözü gereği. Uyuyan ve benzeri ise bundan hariçtir; onda lezzet şart değildir, çünkü uyuyan bunu hissetmeyebilir. Ayrıca Nebî’ye (s.a.v.) «Kadın ihtilam olursa ona gusül gerekir mi?» diye sorulunca «Evet, suyu (meniyi) görürse» (3) buyurmuştur. Bunların hepsinde icmâ vardır.',
      '1/ 28',
      'في المستيقظ **شرطان**: الدفق واللذة. فإن خرج منه شيء بلا لذة، لمرض أو برد، لم يجب الغسل. أما **النائم** فالعبرة عنده بوجود الماء بعد الاستيقاظ، شعر بلذة أو لم يشعر.\n\n'
-     '**شرح الحواشي:** (1) الفضخ: الدفق. (2) حديث علي رواه أبو داود، وصحّحه الألباني. (3) حديث أم سليم في صحيح مسلم.',
+     '**شرح الحواشي:** (1) الفضخ: الدفق. (2) حديث علي رواه أبو داود، وأخرجه ابن خزيمة في «صحيحه». (3) حديث أم سليم في صحيح مسلم.',
      'Uyanık olanda **iki şart** vardır: atılarak çıkması ve lezzet. Hastalık veya soğuk sebebiyle lezzetsiz bir şey çıkarsa gusül farz olmaz. **Uyuyanda** ise ölçü, uyandıktan sonra meniyi görmesidir; lezzet hissetsin veya hissetmesin.\n\n'
-     '**Dipnotların şerhi:** (1) Fadh: atarak çıkarmak. (2) Ali hadisini Ebû Dâvûd rivayet etmiş, Elbânî sahih saymıştır. (3) Ümmü Süleym hadisi Müslim’in Sahîh’indedir.',
-     fn=['(1) فَضْخُ الماء: أي دَفْقُهُ، والمراد المَنِيّ.', '(2) رواه أبو داود برقم (206)، وصححه الألباني (الإرواء برقم 125).', '(3) رواه مسلم برقم (313).']),
+     '**Dipnotların şerhi:** (1) Fadh: atarak çıkarmak. (2) Ali hadisini Ebû Dâvûd rivayet etmiş, İbn Huzeyme de «Sahîh»ine almıştır. (3) Ümmü Süleym hadisi Müslim’in Sahîh’indedir.',
+     fn=['(1) فَضْخُ الماء: أي دَفْقُهُ، والمراد المَنِيّ.', '(2) رواه أبو داود برقم (206).', '(3) رواه مسلم برقم (313).']),
   PS('2 - تغييب حشفة الذكر كلها أو قدرها في الفرج، وإن لم يحصل إنزال بلا حائل: لقوله ﷺ: (إذا جلس بين شعبها الأربع، ومس الختانُ الختانَ، وجب الغسل) (4). لكن لا يجب الغسل في هذه الحالة إلا على ابن عشر أو بنت تسع فما فوق.',
      '2. Birleşme, meni gelmese bile, engel olmaksızın: Nebî’nin (sallallâhu aleyhi ve sellem) şu sözü gereği: «Erkek, kadının dört uzvu arasına oturur ve sünnet yerleri birbirine değerse gusül farz olur.» (4) Ancak bu durumda gusül, on yaşındaki erkek çocuk ve dokuz yaşındaki kız çocuğu ile daha büyükleri için farzdır.',
      '1/ 28',
@@ -1287,11 +1287,11 @@ SHARH[107] = [
      '1/ 29',
      '**إسلام الكافر:** يغتسل عند دخوله في الإسلام، ولو كان مرتدًّا ثم رجع.\n\n'
      '**«إذا أدبرت»:** أي انقطع الدم وانتهت أيام الحيض؛ فالغسل يجب **بانقطاع** الدم، لا بخروجه.\n\n'
-     '**شرح الحواشي:** (1) حديث قيس بن عاصم رواه أبو داود والنسائي والترمذي وحسّنه، وصحّحه الألباني. (2) حديث عائشة متفق عليه.',
+     '**شرح الحواشي:** (1) حديث قيس بن عاصم رواه أبو داود والنسائي والترمذي وحسّنه. (2) حديث عائشة متفق عليه.',
      '**Kâfirin Müslüman olması:** İslam’a girerken gusleder; dinden dönüp sonra geri gelmiş olsa bile.\n\n'
      '**«Gittiğinde»:** yani kan kesilip hayız günleri bitince; gusül kanın çıkmasıyla değil, **kesilmesiyle** farz olur.\n\n'
-     '**Dipnotların şerhi:** (1) Kays b. Âsım hadisini Ebû Dâvûd, Nesâî ve Tirmizî rivayet etmiş, Tirmizî hasen demiş, Elbânî sahih saymıştır. (2) Âişe hadisi Buhârî ve Müslim’dedir.',
-     fn=['(1) رواه أبو داود برقم (355)، والنسائي (1/ 109)، والترمذي برقم (605) وحسنه، وصححه الألباني في الإرواء (1/ 163 - 164).', '(2) رواه البخاري برقم (320)، ومسلم برقم (333).']),
+     '**Dipnotların şerhi:** (1) Kays b. Âsım hadisini Ebû Dâvûd, Nesâî ve Tirmizî rivayet etmiş, Tirmizî hasen demiştir. (2) Âişe hadisi Buhârî ve Müslim’dedir.',
+     fn=['(1) رواه أبو داود برقم (355)، والنسائي (1/ 109)، والترمذي برقم (605) وحسنه.', '(2) رواه البخاري برقم (320)، ومسلم برقم (333).']),
   PS('5 - الموت: لقوله ﷺ في حديث غسل ابنته زينب حين توفيت: (اغسلنها) (3). وقال في المحرم: (اغسلوه بماء وسدر) (4). وذلك تعبداً؛ لأنه لو كان عن حدث لم يرتفع مع بقاء سببه.',
      '5. Ölüm: Nebî’nin (sallallâhu aleyhi ve sellem) kızı Zeyneb vefat ettiğinde onun yıkanmasıyla ilgili hadiste «Onu yıkayın» (3) sözü ve ihramlı ölen hakkında «Onu su ve sidirle yıkayın» (4) sözü gereği. Bu, ibadet (taabbüd) olarak yapılır; çünkü hadesten dolayı olsaydı, sebebi devam ettiği sürece kalkmazdı.',
      '1/ 29',
@@ -1334,19 +1334,19 @@ SHARH[107] = [
      'Farz gusüller açıklandı. Sünnet ve müstehap gusüller ise şunlardır: 1. Her birleşmede gusletmek: Ebû Râfi’nin hadisi gereği; Nebî (sallallâhu aleyhi ve sellem) bir gece hanımlarının her birinin yanında gusletti. «Ey Allah’ın Rasûlü! Bunu tek bir gusül yapsan olmaz mı?» dedim. Buyurdu ki: «Bu daha temiz, daha güzel ve daha arıdır.» (3) 2. Cuma için gusül: «Biriniz cumaya geldiğinde gusletsin» (4) sözü gereği. Bu, müstehap gusüllerin en kuvvetlisidir.',
      '1/ 30',
      '**«آكد الأغسال المستحبة»:** أي أشدّها تأكيدًا، فلا ينبغي للمسلم أن يتركه.\n\n'
-     '**شرح الحواشي:** (3) حديث أبي رافع رواه أبو داود وابن ماجه، وحسّنه الألباني. (4) حديث الجمعة في صحيح البخاري.',
+     '**شرح الحواشي:** (3) حديث أبي رافع رواه أبو داود وابن ماجه، وقال أبو داود: حديث أنس أصح منه. وجمع النووي بينهما بأن هذا كان في وقت وذاك في وقت. (4) حديث الجمعة في صحيح البخاري.',
      '**«En kuvvetlisi»:** yani en çok vurgulananı; Müslüman onu terk etmemelidir.\n\n'
-     '**Dipnotların şerhi:** (3) Ebû Râfi’ hadisini Ebû Dâvûd ve İbn Mâce rivayet etmiş, Elbânî hasen saymıştır. (4) Cuma hadisi Buhârî’nin Sahîh’indedir.',
-     fn=['(3) رواه أبو داود برقم (216)، وابن ماجه برقم (590)، وحسَّنه الألباني (صحيح ابن ماجه برقم 486).', '(4) أخرجه البخاري برقم (877).'],
+     '**Dipnotların şerhi:** (3) Ebû Râfi’ hadisini Ebû Dâvûd ve İbn Mâce rivayet etmiş; Ebû Dâvûd «Enes’in hadisi bundan daha sahihtir» demiştir. Nevevî ikisini, biri bir vakitte, diğeri başka bir vakitte olmuştur diyerek bağdaştırmıştır. (4) Cuma hadisi Buhârî’nin Sahîh’indedir.',
+     fn=['(3) رواه أبو داود برقم (216)، وابن ماجه برقم (590).', '(4) أخرجه البخاري برقم (877).'],
      note=dict(ar='تنبيه على الحاشية (3): الحديث في «سنن أبي داود» برقم (219) في الترقيم المشهور، لا (216).', tr='(3) numaralı dipnot hakkında: Hadis, meşhur numaralandırmada Ebû Dâvûd’da 216 değil 219 numaradadır.')),
   PS('3 - الاغتسال للعيدين. 4 - الاغتسال عند الإحرام بالعمرة والحج: فإنه ﷺ اغتسل لإحرامه. 5 - الغسل من غسل الميت: لقوله ﷺ: (من غَسَّلَ ميتاً فليغتسل) (5).',
      '3. İki bayram için gusül. 4. Umre ve hac için ihrama girerken gusül: Çünkü Nebî (sallallâhu aleyhi ve sellem) ihramı için gusletmiştir. 5. Ölü yıkayanın gusletmesi: «Ölü yıkayan gusletsin» (5) sözü gereği.',
      '1/ 30',
      'هذه الأغسال **مستحبة لا واجبة**؛ فمن تركها لم يأثم، ومن فعلها أُجر.\n\n'
-     '**شرح الحواشي:** (5) الحديث رواه ابن ماجه، وصحّحه الألباني.',
+     '**شرح الحواشي:** (5) الحديث رواه ابن ماجه، وحسّنه الترمذي، وصحّحه ابن حبان.',
      'Bu gusüller **farz değil, müstehaptır**: Terk eden günaha girmez, yapan sevap kazanır.\n\n'
-     '**Dipnotların şerhi:** (5) Hadisi İbn Mâce rivayet etmiş, Elbânî sahih saymıştır.',
-     fn=['(5) رواه ابن ماجه برقم (1463)، وصححه الألباني (الإرواء برقم 144).']),
+     '**Dipnotların şerhi:** (5) Hadisi İbn Mâce rivayet etmiş; Tirmizî hasen, İbn Hibbân sahih saymıştır.',
+     fn=['(5) رواه ابن ماجه برقم (1463).']),
  ]),
  dict(ar='المسألة الرابعة: الأحكام المترتبة على من وجب عليه الغسل', tr='Dördüncü mesele: Gusül gereken kimseyle ilgili hükümler', paras=[
   PS('1 - لا يجوز له المكث في المسجد إلا عابر سبيل لقوله تعالى: (وَلَا جُنُبًا إِلَّا عَابِرِي سَبِيلٍ حَتَّى تَغْتَسِلُوا) [النساء: 43]، فإذا توضأ جاز له المكث في المسجد، لثبوت ذلك عن جماعة من الصحابة على عهد النبي ﷺ، ولأن الوضوء يخفف الحدث، والوضوء أحد الطهورين.',
@@ -1358,9 +1358,9 @@ SHARH[107] = [
      '2. Mushafa dokunması caiz değildir: Allah Teâlâ’nın «Ona tertemiz olanlardan başkası dokunamaz» [Vâkıa, 79] sözü ve Nebî’nin (s.a.v.) «Mushafa ancak temiz olan dokunur» (1) sözü gereği. 3. Kur’ân okuması caiz değildir: Cünüp, gusledinceye kadar Kur’ân’dan hiçbir şey okumaz. Ali’nin hadisi gereği: «Onu (aleyhissalâtü vesselâm) Kur’ân okumaktan cünüplükten başka hiçbir şey alıkoymazdı.» (2) Ayrıca okumaktan alıkonulması, onu gusletmeye ve okumasına engel olan şeyi gidermeye acele etmeye teşvik eder. Ona şunlar da haramdır: 4. Namaz. 5. Kâbe’yi tavaf; beşinci bölümde «Abdestin farz olduğu durumlar» meselesinde açıklandığı gibi.',
      '1/ 31',
      'فرّق بين **المحدث حدثًا أصغر**، فيجوز له أن يقرأ من حفظه ولا يمسّ المصحف، وبين **الجنب**، فلا يقرأ ولا يمسّ حتى يغتسل.\n\n'
-     '**شرح الحواشي:** (1) الحديث أخرجه مالك والحاكم، وصحّحه الألباني. (2) حديث علي رواه أحمد وابن ماجه والترمذي وقال: حسن صحيح.',
+     '**شرح الحواشي:** (1) الحديث أخرجه مالك، والحاكم وصحّحه. (2) حديث علي رواه أحمد وابن ماجه والترمذي وقال: حسن صحيح.',
      '**Küçük hadesli** ile **cünübü** ayırın: Küçük hadesli ezberden okuyabilir ama Mushafa dokunamaz; cünüp ise gusledinceye kadar ne okur ne dokunur.\n\n'
-     '**Dipnotların şerhi:** (1) Hadisi Mâlik ve Hâkim rivayet etmiş, Elbânî sahih saymıştır. (2) Ali hadisini Ahmed, İbn Mâce ve Tirmizî rivayet etmiş; Tirmizî «hasen sahih» demiştir.',
-     fn=['(1) أخرجه مالك في الموطأ (468)، والحاكم في المستدرك (3/ 485)، وصححه الألباني (الإرواء برقم 122).', '(2) رواه الإمام أحمد برقم (1014)، وابن ماجه برقم (594)، والترمذي برقم (146)، قال الترمذي: حسن صحيح. وصححه الحاكم (المستدرك 4/ 107). ونقل الحافظ ابن حجر تصحيحه عن: ابن السكن، وعبد الحق، والبغوي، وأن شعبة حسَّنه. (التلخيص الحبير 1/ 139).']),
+     '**Dipnotların şerhi:** (1) Hadisi Mâlik ve Hâkim rivayet etmiş, Hâkim sahih saymıştır. (2) Ali hadisini Ahmed, İbn Mâce ve Tirmizî rivayet etmiş; Tirmizî «hasen sahih» demiştir.',
+     fn=['(1) أخرجه مالك في الموطأ (468)، والحاكم في المستدرك (3/ 485).', '(2) رواه الإمام أحمد برقم (1014)، وابن ماجه برقم (594)، والترمذي برقم (146)، قال الترمذي: حسن صحيح. وصححه الحاكم (المستدرك 4/ 107). ونقل الحافظ ابن حجر تصحيحه عن: ابن السكن، وعبد الحق، والبغوي، وأن شعبة حسَّنه. (التلخيص الحبير 1/ 139).']),
  ]),
 ]

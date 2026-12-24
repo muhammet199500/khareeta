@@ -57,7 +57,7 @@ Abdestin farzları, yani organları ve rükünleri **altıdır**:
 | --- | --- |
 | **1. Yüzün tamamını yıkamak**; mazmaza ve istinşak da buna dahildir | «Yüzlerinizi yıkayın»; ağız ve burun yüzdendir |
 | **2. Elleri dirseklerle birlikte yıkamak** | «Dirseklere kadar ellerinizi» |
-| **3. Kulaklarla birlikte başın tamamını meshetmek** | «Başlarınızı meshedin» ve «Kulaklar baştandır»: Tirmizî (37) ve İbn Mâce (443); Elbânî sahih kabul etmiştir |
+| **3. Kulaklarla birlikte başın tamamını meshetmek** | «Başlarınızı meshedin» ve «Kulaklar baştandır»: Tirmizî (37) ve İbn Mâce (443); Münzirî ve İbn Dakîkul‘îd, İbn Mâce’nin rivayetini kuvvetli saymıştır |
 | **4. Ayakları topuklarla birlikte yıkamak** | «Topuklara kadar ayaklarınızı» |
 | **5. Tertip** | Allah onları sıralı zikretmiş, Nebî (sallallâhu aleyhi ve sellem) sıralı abdest almıştır; Abdullah b. Zeyd hadisi, Müslim (235) |
 | **6. Muvâlât** | Her organı, öncekinin ardından gecikmeden yıkamak |
@@ -66,7 +66,7 @@ Abdestin farzları, yani organları ve rükünleri **altıdır**:
 
 **Başın tamamını meshetmek:** Bir kısmını meshetmek yetmez; çünkü Nebî (sallallâhu aleyhi ve sellem) meshi fiiliyle açıklamıştır: Başının önünden başlayıp elleriyle ensesine kadar götürmüş, sonra başladığı yere geri getirmiştir.
 
-**Muvâlâtın delili:** Hâlid b. Ma’dân’ın hadisi: «Nebî (sallallâhu aleyhi ve sellem) namaz kılan bir adam gördü; ayağının üstünde, su değmemiş dirhem büyüklüğünde bir lum’a (kuru yer) vardı; ona abdesti yeniden almasını emretti.» Ahmed ve Ebû Dâvûd (175) rivayet etmiş, Elbânî sahih kabul etmiştir.
+**Muvâlâtın delili:** Hâlid b. Ma’dân’ın hadisi: «Nebî (sallallâhu aleyhi ve sellem) namaz kılan bir adam gördü; ayağının üstünde, su değmemiş dirhem büyüklüğünde bir lum’a (kuru yer) vardı; ona abdesti yeniden almasını emretti.» Ahmed ve Ebû Dâvûd (175) rivayet etmiş; Ahmed «isnadı ceyyiddir (iyidir)» demiştir.
 
 **Delil yönü:** Muvâlât şart olmasaydı, yalnızca yıkanmayan yeri yıkamasını emrederdi; bütün abdesti yeniden almasını emretmezdi.
 
@@ -74,10 +74,10 @@ Abdestin farzları, yani organları ve rükünleri **altıdır**:
 
 Sünnetler: Yapılması müstehap olan, yapana sevap verilen, terk edene günah olmayan fiillerdir.
 
-1. **Başta besmele:** «لَا وُضُوءَ لِمَنْ لَمْ يَذْكُرِ اسْمَ اللَّهِ عَلَيْهِ» «Allah’ın adını anmayanın abdesti yoktur.» Ahmed ve Ebû Dâvûd (101); Elbânî hasen kabul etmiştir.
+1. **Başta besmele:** «لَا وُضُوءَ لِمَنْ لَمْ يَذْكُرِ اسْمَ اللَّهِ عَلَيْهِ» «Allah’ın adını anmayanın abdesti yoktur.» Ahmed ve Ebû Dâvûd (101); İbnü’s-Salâh ve İbn Kesîr hasen kabul etmiştir.
 2. **Misvak:** «Ümmetime zorluk vermeyecek olsaydım, onlara her abdestte misvak kullanmalarını emrederdim.» Buhârî muallak olarak zikretmiş, Nesâî senedli rivayet etmiştir.
 3. Başta **elleri üç kez yıkamak**; Nebî’nin (sallallâhu aleyhi ve sellem) fiili.
-4. Oruçlu olmayan için **mazmaza ve istinşakta mübalağa**: «Oruçlu olman hariç, suyu buruna çekmede mübalağa et.» Ebû Dâvûd (142) ve Nesâî (87); Elbânî sahih kabul etmiştir.
+4. Oruçlu olmayan için **mazmaza ve istinşakta mübalağa**: «Oruçlu olman hariç, suyu buruna çekmede mübalağa et.» Ebû Dâvûd (142), Nesâî (87) ve Tirmizî (788); Tirmizî «hasen sahih» demiştir.
 5. **Ovmak ve sık sakalı hilâllemek:** Nebî (sallallâhu aleyhi ve sellem) abdest alırken kollarını ovar, suyu çenesinin altına sokup sakalını hilâllerdi. Ebû Dâvûd (145).
 6. Ellerde ve ayaklarda **sağdan başlamak**: «Ayakkabı giymesinde, taranmasında, temizlenmesinde ve bütün işlerinde sağdan başlamak hoşuna giderdi.» Buhârî (168) ve Müslim (268).
 7. **Üçer kez yıkamak:** Farz bir kezdir; üç kez müstehaptır. Nebî (sallallâhu aleyhi ve sellem) birer, ikişer ve üçer kez abdest almıştır. Buhârî (157, 158, 159).
@@ -123,8 +123,8 @@ Abdesti bozanlar, onu geçersiz kılan ve ifsat eden şeylerdir; **altı tanedir
 **Farz olduğu durumların delilleri:**
 
 - **Namaz:** «Allah temizlik olmadan namazı kabul etmez.» Müslim (224).
-- **Farz veya nafile tavaf:** Nebî (sallallâhu aleyhi ve sellem) abdest alıp tavaf etmiştir. Buhârî (1614) ve Müslim (1235). «Kâbe’yi tavaf namazdır; ancak Allah onda konuşmayı mubah kılmıştır.» İbn Hibbân ve Hâkim; Elbânî sahih kabul etmiştir.
-- **Mushafa dokunmak:** ﴿لَا يَمَسُّهُ إِلَّا الْمُطَهَّرُونَ﴾ «Ona tertemiz olanlardan başkası dokunamaz.» [Vâkıa, 79] «Kur’ân’a ancak temiz olan dokunur.» Mâlik ve Dârekutnî; Elbânî sahih kabul etmiştir.
+- **Farz veya nafile tavaf:** Nebî (sallallâhu aleyhi ve sellem) abdest alıp tavaf etmiştir. Buhârî (1614) ve Müslim (1235). «Kâbe’yi tavaf namazdır; ancak Allah onda konuşmayı mubah kılmıştır.» İbn Hibbân ve Hâkim; Hâkim sahih kabul etmiştir.
+- **Mushafa dokunmak:** ﴿لَا يَمَسُّهُ إِلَّا الْمُطَهَّرُونَ﴾ «Ona tertemiz olanlardan başkası dokunamaz.» [Vâkıa, 79] «Kur’ân’a ancak temiz olan dokunur.» Mâlik, Dârekutnî ve Hâkim; Hâkim sahih kabul etmiştir.
 
 **Abdestin müstehap olduğu durumlar:**
 

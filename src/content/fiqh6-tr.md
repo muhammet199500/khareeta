@@ -51,7 +51,7 @@ Mesh ancak beş şartla sahih olur. Âlimler bunları Nebî’nin (sallallâhu a
 
 **Meshedilecek yer:** Mestin üstü (dış yüzü). **Farz olan:** «mesh» denebilecek kadarıdır.
 
-**Şekli:** Mestin **üstünün çoğunu** meshetmektir. Muğîre b. Şu’be’nin (radıyallâhu anh) hadisi gereği: «رَأَيْتُ النَّبِيَّ ﷺ يَمْسَحُ عَلَى الْخُفَّيْنِ: عَلَى ظَاهِرِهِمَا» «Nebî’yi (sallallâhu aleyhi ve sellem) mestlerin üzerine, üst taraflarına meshederken gördüm.» Tirmizî (98) rivayet etmiş, «hasen» demiştir; Elbânî «hasen sahih» demiştir.
+**Şekli:** Mestin **üstünün çoğunu** meshetmektir. Muğîre b. Şu’be’nin (radıyallâhu anh) hadisi gereği: «رَأَيْتُ النَّبِيَّ ﷺ يَمْسَحُ عَلَى الْخُفَّيْنِ: عَلَى ظَاهِرِهِمَا» «Nebî’yi (sallallâhu aleyhi ve sellem) mestlerin üzerine, üst taraflarına meshederken gördüm.» Tirmizî (98) rivayet etmiş, «hasen» demiştir.
 
 **Altını ve topuğunu meshetmek yeterli değildir, sünnet de değildir.** Ali’nin (radıyallâhu anh) şu sözü gereği: «لَوْ كَانَ الدِّينُ بِالرَّأْيِ لَكَانَ أَسْفَلُ الْخُفِّ أَوْلَى بِالْمَسْحِ مِنْ أَعْلَاهُ، وَقَدْ رَأَيْتُ رَسُولَ اللَّهِ ﷺ يَمْسَحُ عَلَى ظَاهِرِ خُفَّيْهِ» «Din akılla olsaydı, mestin altı meshedilmeye üstünden daha lâyık olurdu. Ben Rasûlullah’ı (sallallâhu aleyhi ve sellem) mestlerinin üstüne meshederken gördüm.» Ebû Dâvûd (162); Hâfız İbn Hacer sahih saymıştır.
 
@@ -96,7 +96,7 @@ Mesh ancak beş şartla sahih olur. Âlimler bunları Nebî’nin (sallallâhu a
 
 Mesh dört şeyle bozulur:
 
-1. **Guslü gerektiren şey**, cünüplük gibi. Safvân b. Assâl’ın (radıyallâhu anh) hadisi gereği: «كَانَ رَسُولُ اللَّهِ ﷺ يَأْمُرُنَا إِذَا كُنَّا سَفْرًا أَلَّا نَنْزِعَ خِفَافَنَا ثَلَاثَةَ أَيَّامٍ وَلَيَالِيَهُنَّ إِلَّا مِنْ جَنَابَةٍ» «Rasûlullah (sallallâhu aleyhi ve sellem), yolcu olduğumuzda cünüplük dışında mestlerimizi üç gün üç gece çıkarmamamızı bize emrederdi.» Ahmed, Nesâî ve Tirmizî (96) rivayet etmiş, Tirmizî sahih saymış; Elbânî hasen demiştir.
+1. **Guslü gerektiren şey**, cünüplük gibi. Safvân b. Assâl’ın (radıyallâhu anh) hadisi gereği: «كَانَ رَسُولُ اللَّهِ ﷺ يَأْمُرُنَا إِذَا كُنَّا سَفْرًا أَلَّا نَنْزِعَ خِفَافَنَا ثَلَاثَةَ أَيَّامٍ وَلَيَالِيَهُنَّ إِلَّا مِنْ جَنَابَةٍ» «Rasûlullah (sallallâhu aleyhi ve sellem), yolcu olduğumuzda cünüplük dışında mestlerimizi üç gün üç gece çıkarmamamızı bize emrederdi.» Ahmed, Nesâî ve Tirmizî (96) rivayet etmiş, Tirmizî sahih saymıştır.
 2. **Farz yerinin bir kısmının açığa çıkması**, yani ayağın bir kısmının görünmesi.
 3. **Mestleri çıkarmak**; âlimlerin çoğuna göre birini çıkarmak ikisini çıkarmak gibidir.
 4. **Sürenin bitmesi**; çünkü mesh, Şâri’ (dini koyan Allah) tarafından belirli bir zamanla sınırlanmıştır, bu sürenin aşılması caiz değildir.
