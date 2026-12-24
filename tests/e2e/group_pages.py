@@ -2,7 +2,7 @@
 """كل صفحة في الموقع المولَّد، من الهاتف الصغير إلى الحاسوب: بلا أخطاء، ولا ملف ناقص، ولا تجاوز أفقي،
 ولغتها واتجاهها صحيحان، وعنوان رئيس واحد، وروابطها كلها تصل، وزر اللغة يفتح الصفحة نفسها باللغة الأخرى."""
 import os, re, urllib.parse, urllib.request
-from lib import case, eq, main, ok
+from lib import arabic, case, eq, main, ok
 
 WIDTHS = (320, 360, 390, 412, 768, 1366)
 # صفحة من كل نوع
@@ -71,6 +71,7 @@ def every_page(t):
         if not x['title'].strip(): no('بلا عنوان في شريط المتصفح')
         titles.setdefault(x['title'], []).append(path)
         if x['imgs']: no(f"صورة لا تظهر: {x['imgs'][:3]}")
+        for s in arabic(pg): no(s)
         if path != '404.html':
             twin = path[3:] if t.lang == 'tr' else 'tr/' + path
             tongue = twin + ('#1' if path.endswith('slides.html') else '')          # الشرائح: الشريحة نفسها باللغة الأخرى

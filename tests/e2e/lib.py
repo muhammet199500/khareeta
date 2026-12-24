@@ -3,7 +3,7 @@
 خادم محلي يشبه GitHub Pages (ويتعطّل أو يبطؤ حين يطلب الاختبار ذلك)، ومتصفح لا يخرج منه طلب إلى الإنترنت، وسجلّ للنتائج.
 كل ملف group_*.py مجموعة اختبارات تعمل وحدها، ويشغّلها كلها run.py."""
 import argparse, gzip, hashlib, http.server, json, os, re, socket, socketserver, struct, sys, threading, time, traceback, urllib.parse, urllib.request
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -269,6 +269,22 @@ def ls(pg, key):
     return pg.evaluate("k => { const v = localStorage.getItem(k); try { return JSON.parse(v); } catch (e) { return v; } }", key)
 
 
+ARABIC = '''all => {
+  if (document.documentElement.lang !== 'tr') return [];
+  const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const see = (e, s, where) => { if (/[\\u0621-\\u064a]/.test(s) && !/[A-Za-z]/.test(s) && (e.closest('[lang]') || {}).lang === 'tr' && !e.closest('script, style, noscript, #hadZoom') && (all || e.checkVisibility())) out.push(`${where} «${s.trim().slice(0, 50)}»`); };
+  while (w.nextNode()) { const e = w.currentNode.parentElement; see(e, w.currentNode.data, e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.getAttribute('class') ? '.' + e.getAttribute('class').split(' ')[0] : '')); }
+  for (const e of document.querySelectorAll('[aria-label], [title], [placeholder], [alt]')) for (const k of ['aria-label', 'title', 'placeholder', 'alt']) see(e, e.getAttribute(k) || '', k);
+  return out;
+}'''
+
+
+def arabic(pg, all=True):
+    """نص عربي في صفحة تركية لا تصرّح الصفحة بأنه عربي (lang="ar"): إما نص نُسيت ترجمته، وإما آية يقرؤها قارئ الشاشة بصوت تركي.
+    يُفحص أيضًا وحده في آخر كل اختبار، على ما يراه الطالب في الحال التي انتهت إليها الصفحة (all=False). ‏#hadZoom: حرف «أ» في زر حجم الخط."""
+    return [f'نص عربي غير معلَّم في صفحة تركية: {s}' for s in dict.fromkeys(pg.evaluate(ARABIC, all))][:6]
+
+
 def tab_to(pg, sel, most=80):
     """يصل إلى العنصر بمفتاح Tab كما يفعل من لا يستعمل الفأرة."""
     for _ in range(most):
@@ -298,6 +314,9 @@ class Run:
         try:
             c['fn'](t)
             bad = t.left()
+            for pg in [p for x in t.contexts for p in x.pages] if lang == 'tr' and not c['known'] else []:
+                try: bad += arabic(pg, all=False)
+                except PlaywrightError: pass        # صفحة أغلقها الاختبار أو تنتقل الآن
             if bad: raise AssertionError('أخطاء أثناء الاختبار: ' + ' | '.join(dict.fromkeys(bad)))
         except Skip as e:
             res.update(status='skip', error=str(e))

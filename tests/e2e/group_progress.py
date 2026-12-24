@@ -106,6 +106,15 @@ def continue_band(t):
     ok(not pg.is_visible('#contBand'), 'لكل لغة موضعها')
 
 
+@case('ما حفظه هاتف الطالب من قبل يُقرأ كما هو: «تابع من حيث توقفت»، وحجم الخط، والوضع الليلي')
+def yesterday(t):
+    # القيم مكتوبة هنا كما تكتبها النسخة المنشورة، لا كما يكتبها كود اليوم: من غيّر اسمًا منها أضاع على الطلاب ما حفظوه
+    pg = t.open(store={f'wt.last.{t.lang}': {'n': '2', 'p': 'l2/qa.html'}, 'wt.fs': 3, 'wt.theme': 'dark'}); ok(pg.is_visible('#contBand'), 'بطاقة «تابع»'); eq(pg.evaluate('document.documentElement.dataset.theme'), 'dark', 'الوضع الليلي')
+    pg.click('#contA'); pg.wait_for_load_state(); eq(pg.url.replace(t.base, ''), t.pre + 'l2/qa.html', 'الصفحة التي توقف عندها')
+    size = "parseFloat(getComputedStyle(document.querySelector('.prose')).fontSize)"; pg.goto(t.url('l1/text.html')); big = pg.evaluate(size)
+    pg.evaluate("localStorage.removeItem('wt.fs')"); pg.reload(); ok(big > pg.evaluate(size), 'حجم الخط الكبير')
+
+
 @case('مسح التقدّم: يسأل أولًا، والإلغاء لا يمسح شيئًا، والموافقة تمسح')
 def reset(t):
     pg = t.open('la-ilaha.html', store={KEY: {'1': dict(FULL, lesson=1)}})

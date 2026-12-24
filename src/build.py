@@ -1619,6 +1619,7 @@ SHARH_CSS = """<style>
 .sh-fn{margin:8px 4px 0;font-size:.9em}
 .sh-fn summary{cursor:pointer;color:var(--primary);font-family:var(--uf);font-weight:600}
 .sh-fn ol{list-style:none;margin:6px 0 0;padding:0;font-family:var(--af);direction:rtl;text-align:right;line-height:1.9;color:var(--body)}
+html[lang=tr] .sh-fn ol[lang]{font-size:1em;line-height:1.9}
 .sh-note{margin:8px 4px 0;padding:8px 12px;border-inline-start:3px solid var(--primary);background:var(--primary-soft);border-radius:3px;font-size:.92em}
 .sh-sharh{margin:12px 4px 0}
 .sh-sharh .lbl{font-family:var(--uf);font-weight:700;color:var(--primary)}
@@ -1663,7 +1664,7 @@ def page_sharh(lang, L):
             if p.get('audio') and p['audio'].get(lang):
                 h += f'<audio class="sh-audio" controls preload="none" src="{P["media"]}{p["audio"][lang]}"></audio>'
             if p['fn']:
-                h += f'<details class="sh-fn"><summary>{E(s["sharhFn"])}</summary><ol>' + ''.join(f'<li>{E(x)}</li>' for x in p['fn']) + '</ol></details>'
+                h += f'<details class="sh-fn"><summary>{E(s["sharhFn"])}</summary><ol lang="ar">' + ''.join(f'<li>{E(x)}</li>' for x in p['fn']) + '</ol></details>'
             out.append(h + '</div>')
     gdata = {}
     for k in dict.fromkeys(used):
@@ -1746,6 +1747,7 @@ def page_slides(lang, L):
         t = re.sub(r'src="/_blob/[0-9a-f]+"', f'src="{P["media"]}logo.webp"', t)
         t = re.sub(r'<aside>.*?</aside>', '', t, flags=re.S)
         t = t.replace('>تنبيه للمعلم<', '>تنبيه<').replace('>Öğretmene not<', '>Not<')
+        if lang == 'tr': t = re.sub(r'<(p|span)( class="[^"]*")?>(?=[^<A-Za-z]*[ء-ي])', r'<\1\2 lang="ar">', t)   # ليقرأ قارئ الشاشة الآية بصوت عربي
         secs.append(t)
     # خطوط الشرائح هي خطوط الموقع نفسها: Readex Pro للنص، وNoto Naskh Arabic / EB Garamond للعناوين
     hf = "'Noto Naskh Arabic', 'Amiri', serif" if lang == 'ar' else "'EB Garamond', Georgia, serif"
