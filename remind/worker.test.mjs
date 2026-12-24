@@ -52,7 +52,7 @@ function world({ tasks = [DAY], answer = () => 201, site = 'both' } = {}) {
     if (url.endsWith('/task-dates.json')) return site === 'old' ? new Response('Not found', { status: 404 }) : new Response(JSON.stringify(tasks));
     if (url.endsWith('/tasks.json')) return site === 'gated' ? new Response('Unauthorized', { status: 401 }) : new Response(JSON.stringify({ weeks: [{ days: tasks.map(date => ({ date })) }] }));
     const a = await answer(url, init);
-    pushes.push({ url, auth: init.headers.Authorization, status: a });
+    pushes.push({ url, auth: init.headers.Authorization, urgency: init.headers.Urgency, ttl: init.headers.TTL, status: a });
     return new Response(null, { status: a });
   };
   const add = (id, { tz = 'Europe/Istanbul', done = '', host = 'fcm.googleapis.com' } = {}) => {
@@ -191,6 +191,12 @@ test('توقيع كل إشعار صحيح وموجَّه إلى خدمته', asy
     assert.ok(claim.exp > Date.now() / 1000 && claim.exp <= Date.now() / 1000 + 24 * 3600);
     assert.ok(await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pub, Buffer.from(s, 'base64url'), Buffer.from(h + '.' + b)));
   }
+});
+
+test('التذكير عاجل لأنه لساعته: لا تؤخره خدمة الإشعارات إلى أن يستيقظ الهاتف، ولا تسلّمه بعد ساعته', async t => {
+  const w = world(); t.after(w.close); w.add(id(1));
+  await w.hour(7);
+  assert.deepEqual(w.pushes.map(p => [p.urgency, p.ttl]), [['high', '3600']]);
 });
 
 test('يوم بلا واجب: لا إشعار', async t => {

@@ -121,7 +121,9 @@ async function remindAll(env, now = new Date()) {
     if (!signed.has(aud)) signed.set(aud, vapidHeader(v, sub.endpoint));
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), PUSH_WAIT);
     let res;
-    try { res = await fetch(sub.endpoint, { method: 'POST', signal: stop.signal, headers: { TTL: '3600', Urgency: 'normal', 'Content-Length': '0', Authorization: await signed.get(aud) } }); }
+    /* high: the reminder is for this very hour. A push service may hold a «normal» message until a sleeping phone wakes
+       (RFC 8030 §5.3; Firebase says so of Android's Doze), and this one is dropped after an hour (TTL) */
+    try { res = await fetch(sub.endpoint, { method: 'POST', signal: stop.signal, headers: { TTL: '3600', Urgency: 'high', 'Content-Length': '0', Authorization: await signed.get(aud) } }); }
     finally { clearTimeout(timer); }
     if (res.body) await res.body.cancel();
     if (res.status === 404 || res.status === 410) { await env.REMIND.delete(name); removed++; }
