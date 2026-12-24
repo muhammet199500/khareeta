@@ -1926,6 +1926,10 @@ body.hxqz .quiz .qlang { margin: 0 0 12px; justify-content: flex-start; }
 body.hxqz .quiz .qlang button { min-height: 40px; padding: 0 18px; border-radius: 20px; border: 1.5px solid var(--hx-line); background: var(--hx-bg); color: var(--hx-ink); }
 /* البطاقات */
 body.hxqz .cstat { font-family: var(--hx-ui); font-size: 13.5px; color: var(--hx-mu); margin: 0 0 12px; }
+/* cards, until the script draws them: the line above the card keeps its place, and the empty card has the usual height of a full one */
+body.hxqz .cstat[hidden] { display: block !important; visibility: hidden; }
+body.hxqz .cstat[hidden]::before { content: "\00a0"; }
+body.hxqz .cstat[hidden] + #cards { min-height: 302px; }
 body.hxqz .quiz .ctag { font-family: var(--hx-ui); font-size: 13px; font-weight: 700; color: var(--tk); margin: 0 0 8px; }
 body.hxqz #cards .ca, body.hxqz #cards .ca .ayah { color: var(--tksi); }
 body.hxqz .quiz .ca { font-family: var(--hx-ui); font-size: 16px; line-height: 2; color: var(--tksi); background: var(--tks); border-radius: 18px; padding: 14px 16px; margin: 0 0 4px; }
