@@ -1281,7 +1281,7 @@ def page_library(lang):
 
 <section class="band tight" id="teaserBand"><div class="wrap">
   <div class="teaser">
-    <div class="vbox player" data-soon="{E(s['tzSoon'])}" data-logo="{u}media/logo.webp"><video controls preload="metadata" playsinline poster="{u}media/poster-teaser.jpg" data-check><source src="{u}media/teaser.mp4" type="video/mp4"></video></div>
+    <div class="vbox player" data-soon="{E(s['tzSoon'])}" data-logo="{u}media/logo.webp"><video controls preload="none" playsinline poster="{u}media/poster-teaser.jpg" data-check data-near><source src="{u}media/teaser.mp4" type="video/mp4"></video></div>
     <div><h2>{E(s['tzT'])}</h2><p>{E(s['tzD'])}</p></div>
   </div>
 </div></section>
