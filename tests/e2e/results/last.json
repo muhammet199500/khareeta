@@ -1,0 +1,3097 @@
+{
+ "seconds": 546.7,
+ "browser": "159.0.8154.112",
+ "groups": [
+  {
+   "group": "upgrade",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 120.9,
+   "cases": [
+    {
+     "name": "يوم النشر ثم الرجوع عنه: التقدم والبطاقات والمفضلة باقية، والصفحات تعمل بلا خطأ وبلا اتصال في كل مرحلة",
+     "id": "publish_and_back",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 119.87
+    }
+   ]
+  },
+  {
+   "group": "upgrade",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 103.5,
+   "cases": [
+    {
+     "name": "يوم النشر ثم الرجوع عنه: التقدم والبطاقات والمفضلة باقية، والصفحات تعمل بلا خطأ وبلا اتصال في كل مرحلة",
+     "id": "publish_and_back",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 102.68
+    }
+   ]
+  },
+  {
+   "group": "offline",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 54.4,
+   "cases": [
+    {
+     "name": "التثبيت على الهاتف: ملف التطبيق سليم بلغة الصفحة، وأيقوناته بمقاسها، والمتصفح لا يرى مانعًا من التثبيت",
+     "id": "manifest",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.72
+    },
+    {
+     "name": "زيارة أولى ثم انقطاع: ما فُتح يعمل، وما لم يُفتح تظهر له صفحة «لا اتصال» بلغته، وزرها يفتح الصفحة إذا عاد الاتصال",
+     "id": "first_visit",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.55
+    },
+    {
+     "name": "بعد الحفظ في الخلفية تعمل كل صفحات اللغة بلا اتصال، بلا ملف ناقص، والفيديو والصوت لا يُحفظان",
+     "id": "everything",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 30.5
+    },
+    {
+     "name": "الصفحة تطلب الحفظ في الخلفية بعد ثوانٍ من فتحها، إلا مع «توفير البيانات»",
+     "id": "background",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.23
+    },
+    {
+     "name": "واجبات الأسبوع بلا اتصال: آخر نسخة وصلت تظهر، و«أنهيتُ» يُحفظ",
+     "id": "homework",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.05
+    },
+    {
+     "name": "نسخة جديدة من الموقع: تصل وحدها، ولا تجتمع صفحة قديمة وتنسيق جديد، ولا يُنزَّل إلا ما تغيّر",
+     "id": "new_version",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.13
+    },
+    {
+     "name": "النشر لم يكتمل على الخادم بعد: يبقى القارئ على النسخة السابقة كاملة، ثم تصل الجديدة",
+     "id": "half_published",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 7.4
+    },
+    {
+     "name": "انقطع الاتصال في وسط تحميل صفحة: لا تُحفظ ناقصة، وتُفتح كاملة إذا عاد",
+     "id": "cut_in_the_middle",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.63
+    },
+    {
+     "name": "خادم بطيء: الصفحة المحفوظة تظهر حالًا، وعند إعادة التحميل بعد ثانيتين ونصف على الأكثر لا بعد انتظار الخادم",
+     "id": "slow_server",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.72
+    },
+    {
+     "name": "خطأ في الخادم (500) عند إعادة التحميل: تظهر النسخة المحفوظة لا صفحة الخطأ. أما طلب الدخول (401) فيظهر كما هو",
+     "id": "server_error",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.77
+    }
+   ]
+  },
+  {
+   "group": "offline",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 57.8,
+   "cases": [
+    {
+     "name": "التثبيت على الهاتف: ملف التطبيق سليم بلغة الصفحة، وأيقوناته بمقاسها، والمتصفح لا يرى مانعًا من التثبيت",
+     "id": "manifest",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.67
+    },
+    {
+     "name": "زيارة أولى ثم انقطاع: ما فُتح يعمل، وما لم يُفتح تظهر له صفحة «لا اتصال» بلغته، وزرها يفتح الصفحة إذا عاد الاتصال",
+     "id": "first_visit",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.41
+    },
+    {
+     "name": "بعد الحفظ في الخلفية تعمل كل صفحات اللغة بلا اتصال، بلا ملف ناقص، والفيديو والصوت لا يُحفظان",
+     "id": "everything",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 31.75
+    },
+    {
+     "name": "الصفحة تطلب الحفظ في الخلفية بعد ثوانٍ من فتحها، إلا مع «توفير البيانات»",
+     "id": "background",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.49
+    },
+    {
+     "name": "واجبات الأسبوع بلا اتصال: آخر نسخة وصلت تظهر، و«أنهيتُ» يُحفظ",
+     "id": "homework",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.85
+    },
+    {
+     "name": "نسخة جديدة من الموقع: تصل وحدها، ولا تجتمع صفحة قديمة وتنسيق جديد، ولا يُنزَّل إلا ما تغيّر",
+     "id": "new_version",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.85
+    },
+    {
+     "name": "النشر لم يكتمل على الخادم بعد: يبقى القارئ على النسخة السابقة كاملة، ثم تصل الجديدة",
+     "id": "half_published",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 7.93
+    },
+    {
+     "name": "انقطع الاتصال في وسط تحميل صفحة: لا تُحفظ ناقصة، وتُفتح كاملة إذا عاد",
+     "id": "cut_in_the_middle",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.83
+    },
+    {
+     "name": "خادم بطيء: الصفحة المحفوظة تظهر حالًا، وعند إعادة التحميل بعد ثانيتين ونصف على الأكثر لا بعد انتظار الخادم",
+     "id": "slow_server",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.83
+    },
+    {
+     "name": "خطأ في الخادم (500) عند إعادة التحميل: تظهر النسخة المحفوظة لا صفحة الخطأ. أما طلب الدخول (401) فيظهر كما هو",
+     "id": "server_error",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.48
+    }
+   ]
+  },
+  {
+   "group": "pages",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 34.1,
+   "cases": [
+    {
+     "name": "كل صفحة سليمة: بلا أخطاء، ولغتها واتجاهها وعنوانها صحيحة، ولا تجاوز أفقي من 320 إلى 1366، وروابطها تصل، ولها نظير باللغة الأخرى",
+     "id": "every_page",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 19.02
+    },
+    {
+     "name": "خريطة الموقع sitemap.xml فيها كل الصفحات المنشورة ولا غيرها",
+     "id": "sitemap",
+     "lang": "ar",
+     "status": "ok",
+     "seconds": 0.01
+    },
+    {
+     "name": "زر اللغة في كل نوع من الصفحات: يفتح الصفحة نفسها باللغة الأخرى، ثم يعود إليها",
+     "id": "language_button",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 9.95
+    },
+    {
+     "name": "الوضع الداكن: يُحفظ ويبقى في كل نوع من الصفحات",
+     "id": "dark_theme",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.22
+    },
+    {
+     "name": "عنوان غير موجود: صفحة «غير موجودة» باللغتين، وفيها طريق إلى الرئيسية",
+     "id": "not_found",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.81
+    }
+   ]
+  },
+  {
+   "group": "pages",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 36.6,
+   "cases": [
+    {
+     "name": "كل صفحة سليمة: بلا أخطاء، ولغتها واتجاهها وعنوانها صحيحة، ولا تجاوز أفقي من 320 إلى 1366، وروابطها تصل، ولها نظير باللغة الأخرى",
+     "id": "every_page",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 21.52
+    },
+    {
+     "name": "خريطة الموقع sitemap.xml فيها كل الصفحات المنشورة ولا غيرها",
+     "id": "sitemap",
+     "lang": "tr",
+     "status": "ok",
+     "seconds": 0.01
+    },
+    {
+     "name": "زر اللغة في كل نوع من الصفحات: يفتح الصفحة نفسها باللغة الأخرى، ثم يعود إليها",
+     "id": "language_button",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 9.44
+    },
+    {
+     "name": "الوضع الداكن: يُحفظ ويبقى في كل نوع من الصفحات",
+     "id": "dark_theme",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.58
+    },
+    {
+     "name": "عنوان غير موجود: صفحة «غير موجودة» باللغتين، وفيها طريق إلى الرئيسية",
+     "id": "not_found",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.11
+    }
+   ]
+  },
+  {
+   "group": "a11y",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 58.9,
+   "cases": [
+    {
+     "name": "لكل زر ورابط وخانة وصورة ونافذة اسم يُقرأ بلغة الصفحة، وفيه النص الظاهر، على الهاتف والحاسوب",
+     "id": "names",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 9.45
+    },
+    {
+     "name": "كل صفحة لها عنوان رئيس واحد يُقرأ ومنطقة محتوى واحدة، والعناوين متدرجة",
+     "id": "structure",
+     "lang": "ar",
+     "status": "ok",
+     "seconds": 0.0
+    },
+    {
+     "name": "النص يُقرأ على خلفيته نهارًا وليلًا (4.5 للصغير و3 للكبير)، والباهت عن قصد لا يزيد ولا ينقص",
+     "id": "contrast",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 9.17
+    },
+    {
+     "name": "كل ما يُضغط على هاتف صغير لا يقل عن 24×24 (عدا عقد الخريطة، وهي تُكبَّر)",
+     "id": "targets",
+     "lang": "ar",
+     "status": "ok",
+     "seconds": 0.0
+    },
+    {
+     "name": "مفتاح Tab يمر بكل ما يُضغط في كل صفحة: علامته ظاهرة، وليس مغطى، ولا يعلق في مكان",
+     "id": "focus",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 13.91
+    },
+    {
+     "name": "الاختبار كله بلوحة المفاتيح: بعد «التالي» و«أعد الاختبار» يقف المؤشر على السؤال الجديد لا في أول الصفحة",
+     "id": "quiz_keys",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.25
+    },
+    {
+     "name": "اختبار الخريطة بلوحة المفاتيح: المؤشر على السؤال الجديد بعد «التالي»",
+     "id": "map_quiz_keys",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.81
+    },
+    {
+     "name": "البطاقات بلوحة المفاتيح إلى آخرها: المؤشر على زر كل بطاقة، ثم على شاشة الختام",
+     "id": "cards_keys",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.2
+    },
+    {
+     "name": "نافذة التثبيت على الآيفون: تُفتح بالمفتاح، ولها اسم، والمؤشر لا يخرج منها إلى الصفحة، وEsc يغلقها ويرده إلى الزر",
+     "id": "dialog",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.89
+    },
+    {
+     "name": "باب الدخول لمن يسمع: النافذة باسمها، والخانة باسمها بلغة الباب، وتتغير مع لغته",
+     "id": "gate_names",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.63
+    },
+    {
+     "name": "من طلب إيقاف الحركة في جهازه: لا شيء يتحرك وحده، ولو كانت الصفحة تنتظر الشبكة، ولا تنزلق بل تنتقل فورًا",
+     "id": "still",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 6.95
+    },
+    {
+     "name": "من طلب إيقاف الحركة، بعد الضغط على رابط صفحته بطيئة: يظهر الخط أعلى الشاشة فيعلم أن ضغطته وصلت، ولا يتحرك",
+     "id": "still_leaving",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.06
+    },
+    {
+     "name": "الخط الكبير: 130% على الهاتف و200% على الحاسوب، فلا تخرج الصفحة عن الشاشة ولا ينقطع نص (عدا المختصر عن قصد بـ«…»)",
+     "id": "big_text",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 8.71
+    },
+    {
+     "name": "زر تكبير الخط في نص الدرس إلى أقصاه على هاتف صغير: يكبر النص ويبقى داخل الشاشة، ويبقى الاختيار بعد التحديث",
+     "id": "font_button",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.96
+    }
+   ]
+  },
+  {
+   "group": "a11y",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 57.1,
+   "cases": [
+    {
+     "name": "لكل زر ورابط وخانة وصورة ونافذة اسم يُقرأ بلغة الصفحة، وفيه النص الظاهر، على الهاتف والحاسوب",
+     "id": "names",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 10.99
+    },
+    {
+     "name": "كل صفحة لها عنوان رئيس واحد يُقرأ ومنطقة محتوى واحدة، والعناوين متدرجة",
+     "id": "structure",
+     "lang": "tr",
+     "status": "ok",
+     "seconds": 0.0
+    },
+    {
+     "name": "النص يُقرأ على خلفيته نهارًا وليلًا (4.5 للصغير و3 للكبير)، والباهت عن قصد لا يزيد ولا ينقص",
+     "id": "contrast",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 9.23
+    },
+    {
+     "name": "كل ما يُضغط على هاتف صغير لا يقل عن 24×24 (عدا عقد الخريطة، وهي تُكبَّر)",
+     "id": "targets",
+     "lang": "tr",
+     "status": "ok",
+     "seconds": 0.0
+    },
+    {
+     "name": "مفتاح Tab يمر بكل ما يُضغط في كل صفحة: علامته ظاهرة، وليس مغطى، ولا يعلق في مكان",
+     "id": "focus",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 10.14
+    },
+    {
+     "name": "الاختبار كله بلوحة المفاتيح: بعد «التالي» و«أعد الاختبار» يقف المؤشر على السؤال الجديد لا في أول الصفحة",
+     "id": "quiz_keys",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.15
+    },
+    {
+     "name": "اختبار الخريطة بلوحة المفاتيح: المؤشر على السؤال الجديد بعد «التالي»",
+     "id": "map_quiz_keys",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.82
+    },
+    {
+     "name": "البطاقات بلوحة المفاتيح إلى آخرها: المؤشر على زر كل بطاقة، ثم على شاشة الختام",
+     "id": "cards_keys",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.49
+    },
+    {
+     "name": "نافذة التثبيت على الآيفون: تُفتح بالمفتاح، ولها اسم، والمؤشر لا يخرج منها إلى الصفحة، وEsc يغلقها ويرده إلى الزر",
+     "id": "dialog",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.97
+    },
+    {
+     "name": "باب الدخول لمن يسمع: النافذة باسمها، والخانة باسمها بلغة الباب، وتتغير مع لغته",
+     "id": "gate_names",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.76
+    },
+    {
+     "name": "من طلب إيقاف الحركة في جهازه: لا شيء يتحرك وحده، ولو كانت الصفحة تنتظر الشبكة، ولا تنزلق بل تنتقل فورًا",
+     "id": "still",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 7.42
+    },
+    {
+     "name": "من طلب إيقاف الحركة، بعد الضغط على رابط صفحته بطيئة: يظهر الخط أعلى الشاشة فيعلم أن ضغطته وصلت، ولا يتحرك",
+     "id": "still_leaving",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.22
+    },
+    {
+     "name": "الخط الكبير: 130% على الهاتف و200% على الحاسوب، فلا تخرج الصفحة عن الشاشة ولا ينقطع نص (عدا المختصر عن قصد بـ«…»)",
+     "id": "big_text",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 8.47
+    },
+    {
+     "name": "زر تكبير الخط في نص الدرس إلى أقصاه على هاتف صغير: يكبر النص ويبقى داخل الشاشة، ويبقى الاختيار بعد التحديث",
+     "id": "font_button",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.0
+    }
+   ]
+  },
+  {
+   "group": "quiz",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 51.8,
+   "cases": [
+    {
+     "name": "بيانات الاختبارات متسقة: الجواب المعلَّم واحد في اللغتين، والخيارات مختلفة، ولكل سؤال علّة",
+     "id": "same_answers",
+     "lang": null,
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.13
+    },
+    {
+     "name": "اختبار كل درس بأجوبة صحيحة كلها: الصفحة تعدّ المعلَّم صحيحًا، والنتيجة كاملة، وتظهر في صفحة الدرس",
+     "id": "all_right",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 18.9
+    },
+    {
+     "name": "أجوبة خاطئة كلها ثم مختلطة: النتيجة صحيحة، وقائمة المراجعة فيها ما أخطأ فيه وحده، والإعادة تبدأ من الصفر",
+     "id": "wrong_and_mixed",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.5
+    },
+    {
+     "name": "أفضل نتيجة لا تنقص أبدًا، وترتفع إذا تحسّن الطالب",
+     "id": "best_never_lower",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.79
+    },
+    {
+     "name": "تبديل لغة الاختبار في وسطه: السؤال نفسه والنتيجة نفسها، والجواب المختار يبقى، وشاشة النتيجة تتبدل",
+     "id": "switch_language",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.33
+    },
+    {
+     "name": "اختبار القسم الجامع: 15 سؤالًا مختلفًا من كل دروس القسم، وكل إعادة سحب جديد، وله أفضل نتيجة",
+     "id": "whole_section",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 5.13
+    },
+    {
+     "name": "ضغطة مزدوجة على الخيار لا تُحسب مرتين، وعلى «التالي» لا تجيب عن السؤال الذي بعده ولا تفتح صفحة أخرى",
+     "id": "double_tap",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 6.22
+    },
+    {
+     "name": "بعد الجواب يظهر زر «السؤال التالي» كاملًا على الشاشة، لا تحت الشريط السفلي",
+     "id": "next_in_view",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 6.74
+    }
+   ]
+  },
+  {
+   "group": "quiz",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 50.9,
+   "cases": [
+    {
+     "name": "اختبار كل درس بأجوبة صحيحة كلها: الصفحة تعدّ المعلَّم صحيحًا، والنتيجة كاملة، وتظهر في صفحة الدرس",
+     "id": "all_right",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 18.48
+    },
+    {
+     "name": "أجوبة خاطئة كلها ثم مختلطة: النتيجة صحيحة، وقائمة المراجعة فيها ما أخطأ فيه وحده، والإعادة تبدأ من الصفر",
+     "id": "wrong_and_mixed",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.36
+    },
+    {
+     "name": "أفضل نتيجة لا تنقص أبدًا، وترتفع إذا تحسّن الطالب",
+     "id": "best_never_lower",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.7
+    },
+    {
+     "name": "تبديل لغة الاختبار في وسطه: السؤال نفسه والنتيجة نفسها، والجواب المختار يبقى، وشاشة النتيجة تتبدل",
+     "id": "switch_language",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.5
+    },
+    {
+     "name": "اختبار القسم الجامع: 15 سؤالًا مختلفًا من كل دروس القسم، وكل إعادة سحب جديد، وله أفضل نتيجة",
+     "id": "whole_section",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 5.42
+    },
+    {
+     "name": "ضغطة مزدوجة على الخيار لا تُحسب مرتين، وعلى «التالي» لا تجيب عن السؤال الذي بعده ولا تفتح صفحة أخرى",
+     "id": "double_tap",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 7.31
+    },
+    {
+     "name": "بعد الجواب يظهر زر «السؤال التالي» كاملًا على الشاشة، لا تحت الشريط السفلي",
+     "id": "next_in_view",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 8.16
+    }
+   ]
+  },
+  {
+   "group": "maps",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 50.2,
+   "cases": [
+    {
+     "name": "كل خريطة: خطواتها كلها من أولها إلى الخاتمة بلا خطأ، وهي واحدة في اللغتين",
+     "id": "every_map",
+     "lang": null,
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 23.13
+    },
+    {
+     "name": "السير في الخريطة: «ابدأ» ثم التالي والسابق، والبطاقة تُفتح وتُغلق، والموضع الظاهر داخل الشاشة",
+     "id": "walk",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.51
+    },
+    {
+     "name": "الفروع: الضغط يفتح ما تحت الفرع وضغطة ثانية تطويه، وفرع عليه بطاقة يفتحها، وزرها يغلقها",
+     "id": "fold",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.49
+    },
+    {
+     "name": "التكبير والسحب بالفأرة، وأزرار + و− والملاءمة",
+     "id": "zoom_mouse",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.99
+    },
+    {
+     "name": "الهاتف: التكبير بإصبعين والسحب بإصبع، والأزرار التي في قائمة «المزيد»",
+     "id": "phone",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.64
+    },
+    {
+     "name": "لوحة المفاتيح: السهم نحو جهة القراءة يتقدم، وEsc يغلق البطاقة، و+ و− للتكبير",
+     "id": "keyboard",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.65
+    },
+    {
+     "name": "روابط الخريطة لمن يستعمل لوحة المفاتيح: Enter على «صفحة السلسلة» يفتحها ولا يبدأ الدرس",
+     "id": "keyboard_links",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.52
+    },
+    {
+     "name": "اختبار الخريطة: أسئلة الدرس نفسها، والنتيجة، والإعادة، والرجوع إلى الموضع الذي كان فيه",
+     "id": "quiz",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.37
+    },
+    {
+     "name": "الخاتمة: «أنهيتُ الخريطة» تُحفظ للدرس، والضغطة الثانية تتراجع، ورابط اللغة يفتح خريطة الدرس نفسه",
+     "id": "done",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.99
+    },
+    {
+     "name": "ضغطة مزدوجة على «التالي» في اختبار الخريطة لا تجيب عن السؤال الذي بعده",
+     "id": "quiz_double_tap",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.01
+    },
+    {
+     "name": "خريطة الحفظ: رابطها يظهر للدرس الذي له ملف، ولا يظهر لغيره",
+     "id": "hifz",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.64
+    },
+    {
+     "name": "الملخص: ملف PDF والصورة موجودان وسليمان لكل درس، وزر الطباعة يطبع الورقة وحدها في صفحة واحدة",
+     "id": "summaries",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.81
+    },
+    {
+     "name": "طباعة الدرس المكتوب: الدرس وحده بلا أزرار الموقع وشريطه",
+     "id": "print_text",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.47
+    }
+   ]
+  },
+  {
+   "group": "maps",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 27.0,
+   "cases": [
+    {
+     "name": "السير في الخريطة: «ابدأ» ثم التالي والسابق، والبطاقة تُفتح وتُغلق، والموضع الظاهر داخل الشاشة",
+     "id": "walk",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.68
+    },
+    {
+     "name": "الفروع: الضغط يفتح ما تحت الفرع وضغطة ثانية تطويه، وفرع عليه بطاقة يفتحها، وزرها يغلقها",
+     "id": "fold",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.64
+    },
+    {
+     "name": "التكبير والسحب بالفأرة، وأزرار + و− والملاءمة",
+     "id": "zoom_mouse",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.97
+    },
+    {
+     "name": "الهاتف: التكبير بإصبعين والسحب بإصبع، والأزرار التي في قائمة «المزيد»",
+     "id": "phone",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.75
+    },
+    {
+     "name": "لوحة المفاتيح: السهم نحو جهة القراءة يتقدم، وEsc يغلق البطاقة، و+ و− للتكبير",
+     "id": "keyboard",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.67
+    },
+    {
+     "name": "روابط الخريطة لمن يستعمل لوحة المفاتيح: Enter على «صفحة السلسلة» يفتحها ولا يبدأ الدرس",
+     "id": "keyboard_links",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.56
+    },
+    {
+     "name": "اختبار الخريطة: أسئلة الدرس نفسها، والنتيجة، والإعادة، والرجوع إلى الموضع الذي كان فيه",
+     "id": "quiz",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.26
+    },
+    {
+     "name": "الخاتمة: «أنهيتُ الخريطة» تُحفظ للدرس، والضغطة الثانية تتراجع، ورابط اللغة يفتح خريطة الدرس نفسه",
+     "id": "done",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.94
+    },
+    {
+     "name": "ضغطة مزدوجة على «التالي» في اختبار الخريطة لا تجيب عن السؤال الذي بعده",
+     "id": "quiz_double_tap",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.1
+    },
+    {
+     "name": "خريطة الحفظ: رابطها يظهر للدرس الذي له ملف، ولا يظهر لغيره",
+     "id": "hifz",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.26
+    },
+    {
+     "name": "الملخص: ملف PDF والصورة موجودان وسليمان لكل درس، وزر الطباعة يطبع الورقة وحدها في صفحة واحدة",
+     "id": "summaries",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.76
+    },
+    {
+     "name": "طباعة الدرس المكتوب: الدرس وحده بلا أزرار الموقع وشريطه",
+     "id": "print_text",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.55
+    }
+   ]
+  },
+  {
+   "group": "media",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 26.4,
+   "cases": [
+    {
+     "name": "كل درس: فيديو موجود أو مكانه «قريبًا»، والتسجيل الصوتي في اللغتين أو لا في واحدة، وكل ملف مذكور موجود",
+     "id": "sources",
+     "lang": null,
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 5.81
+    },
+    {
+     "name": "فيديو التعريف في الرئيسية: صورته ومدته تظهران بلا تشغيل، ثم يعمل ويُقدَّم",
+     "id": "teaser",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.38
+    },
+    {
+     "name": "المقطع التعريفي قبل الوصول إليه: لا يُطلب من ملفه شيء، ولو قرأ الموقع حاله في أول لحظة من عمره (المتصفح يسميها «لا مصدر»)",
+     "id": "teaser_first_instant",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.87
+    },
+    {
+     "name": "فيديو لم يُرفع بعد: يظهر «قريبًا» بلغة الصفحة بدل مشغّل معطوب",
+     "id": "teaser_missing",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.98
+    },
+    {
+     "name": "انقطع الاتصال عند تحميل الفيديو: لا يقال «قريبًا» لفيديو موجود، ويعود وحده إذا عاد الاتصال",
+     "id": "teaser_connection",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.98
+    },
+    {
+     "name": "الدرس المسموع: لا يُحمَّل قبل أن يطلبه الطالب، ثم يعمل ويُقدَّم إلى أي موضع، والسرعة المختارة تبقى",
+     "id": "lesson_audio",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.22
+    },
+    {
+     "name": "ضغط الطالب «تشغيل» والاتصال مقطوع: إذا عاد الاتصال عمل الزر من غير إعادة فتح الصفحة، وبالسرعة نفسها",
+     "id": "audio_offline_start",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.75
+    },
+    {
+     "name": "انقطع الاتصال في وسط الدرس المسموع: يكمل من موضعه إذا عاد",
+     "id": "audio_drop",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.13
+    },
+    {
+     "name": "قراءة الدرس بصوت الهاتف: يقرأ الدرس كله بالترتيب وبلغة الصفحة، ولا يقرأ آية أبدًا، ثم يرجع الزر إلى «تشغيل»",
+     "id": "phone_voice",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.7
+    },
+    {
+     "name": "قراءة الهاتف: الإيقاف ثم المتابعة من الفقرة نفسها، والضغط على فقرة يبدأ منها، والسرعة",
+     "id": "phone_voice_controls",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.62
+    },
+    {
+     "name": "هاتف بلا صوت لهذه اللغة، ومتصفح لا يقرأ: رسالة واضحة بدل زر لا يعمل",
+     "id": "phone_voice_missing",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.19
+    },
+    {
+     "name": "المقاطع الزخرفية: صامتة ومخفية عن قارئ الشاشة، ولا تُحمَّل لمن طلب تقليل الحركة",
+     "id": "motion",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.9
+    }
+   ]
+  },
+  {
+   "group": "media",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 20.9,
+   "cases": [
+    {
+     "name": "فيديو التعريف في الرئيسية: صورته ومدته تظهران بلا تشغيل، ثم يعمل ويُقدَّم",
+     "id": "teaser",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.37
+    },
+    {
+     "name": "المقطع التعريفي قبل الوصول إليه: لا يُطلب من ملفه شيء، ولو قرأ الموقع حاله في أول لحظة من عمره (المتصفح يسميها «لا مصدر»)",
+     "id": "teaser_first_instant",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.85
+    },
+    {
+     "name": "فيديو لم يُرفع بعد: يظهر «قريبًا» بلغة الصفحة بدل مشغّل معطوب",
+     "id": "teaser_missing",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.03
+    },
+    {
+     "name": "انقطع الاتصال عند تحميل الفيديو: لا يقال «قريبًا» لفيديو موجود، ويعود وحده إذا عاد الاتصال",
+     "id": "teaser_connection",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.29
+    },
+    {
+     "name": "الدرس المسموع: لا يُحمَّل قبل أن يطلبه الطالب، ثم يعمل ويُقدَّم إلى أي موضع، والسرعة المختارة تبقى",
+     "id": "lesson_audio",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.27
+    },
+    {
+     "name": "ضغط الطالب «تشغيل» والاتصال مقطوع: إذا عاد الاتصال عمل الزر من غير إعادة فتح الصفحة، وبالسرعة نفسها",
+     "id": "audio_offline_start",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.72
+    },
+    {
+     "name": "انقطع الاتصال في وسط الدرس المسموع: يكمل من موضعه إذا عاد",
+     "id": "audio_drop",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.09
+    },
+    {
+     "name": "قراءة الدرس بصوت الهاتف: يقرأ الدرس كله بالترتيب وبلغة الصفحة، ولا يقرأ آية أبدًا، ثم يرجع الزر إلى «تشغيل»",
+     "id": "phone_voice",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.82
+    },
+    {
+     "name": "قراءة الهاتف: الإيقاف ثم المتابعة من الفقرة نفسها، والضغط على فقرة يبدأ منها، والسرعة",
+     "id": "phone_voice_controls",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.65
+    },
+    {
+     "name": "هاتف بلا صوت لهذه اللغة، ومتصفح لا يقرأ: رسالة واضحة بدل زر لا يعمل",
+     "id": "phone_voice_missing",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.98
+    },
+    {
+     "name": "المقاطع الزخرفية: صامتة ومخفية عن قارئ الشاشة، ولا تُحمَّل لمن طلب تقليل الحركة",
+     "id": "motion",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.79
+    }
+   ]
+  },
+  {
+   "group": "cards",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 16.1,
+   "cases": [
+    {
+     "name": "أول زيارة: كل البطاقات مستحقة، والجواب مخفي حتى يُطلب، والعدّاد والشريط يتقدمان",
+     "id": "first_visit",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.52
+    },
+    {
+     "name": "بطاقة يعرفها الطالب كل مرة: تعود بعد 1 ثم 3 ثم 7 ثم 16 ثم 35 يومًا، ولا تظهر قبل موعدها",
+     "id": "schedule",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.91
+    },
+    {
+     "name": "بطاقة قديمة نسيها: ترجع إلى أول الطريق، وتعود في آخر الجولة نفسها",
+     "id": "forgotten_old",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.67
+    },
+    {
+     "name": "بطاقة جديدة نسيها ثم ذكرها في الجولة نفسها لا يتأخر موعدها عن بطاقة ذكرها من أول مرة",
+     "id": "forgotten_new",
+     "lang": "ar",
+     "status": "known",
+     "error": "موعد البطاقة التي نسيها أولًا (الصفحة تَعِد: ما نسيتَه يعود قريبًا): المتوقع '2026-12-23' والموجود '2026-12-25'",
+     "at": "group_cards.py:87",
+     "known": "قرار للمالك: المنسية تعود بعد 3 أيام والمحفوظة من أول مرة بعد يوم واحد (site.js، answer: ‎[1, TODAY] بدل ‎[0, TODAY])",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.61
+    },
+    {
+     "name": "نهاية الجولة، ثم «لا بطاقات مستحقة» عند العودة في اليوم نفسه، ثم المراجعة قبل الموعد",
+     "id": "end_screens",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.76
+    },
+    {
+     "name": "الإحصاء: جديدة وقيد الحفظ وراسخة، والمجموع كل البطاقات",
+     "id": "stats",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.6
+    },
+    {
+     "name": "تبديل اللغة: البطاقة نفسها ومكانها نفسه، والجواب يبقى ظاهرًا إن كان ظاهرًا، والمحفوظ واحد للغتين",
+     "id": "language",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.89
+    },
+    {
+     "name": "لوحة المفاتيح: المسافة أو Enter تُظهر الجواب، و2 «أذكرها»، و1 «لم أذكرها»",
+     "id": "keyboard",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.59
+    },
+    {
+     "name": "لوحة المفاتيح لا تخطف أزرار الصفحة: Enter على زر الوضع الداكن أو على رابط يعمل عمله هو",
+     "id": "keyboard_other_controls",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.96
+    },
+    {
+     "name": "أزرار البطاقة كاملة على الشاشة بعد كل ضغطة: لا تحت الشريط السفلي ولا تحت رأس الصفحة، والهاتف قائم أو نائم",
+     "id": "buttons_in_view",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.31
+    },
+    {
+     "name": "ضغطة مزدوجة على «أظهر الجواب» لا تحكم على البطاقة",
+     "id": "double_tap",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.62
+    },
+    {
+     "name": "بطاقة المراجعة في الرئيسية: لا تظهر لمن لم يبدأ، ثم تعدّ المستحق اليوم",
+     "id": "home_band",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.75
+    }
+   ]
+  },
+  {
+   "group": "cards",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 15.6,
+   "cases": [
+    {
+     "name": "أول زيارة: كل البطاقات مستحقة، والجواب مخفي حتى يُطلب، والعدّاد والشريط يتقدمان",
+     "id": "first_visit",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.71
+    },
+    {
+     "name": "بطاقة يعرفها الطالب كل مرة: تعود بعد 1 ثم 3 ثم 7 ثم 16 ثم 35 يومًا، ولا تظهر قبل موعدها",
+     "id": "schedule",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.02
+    },
+    {
+     "name": "بطاقة قديمة نسيها: ترجع إلى أول الطريق، وتعود في آخر الجولة نفسها",
+     "id": "forgotten_old",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.58
+    },
+    {
+     "name": "بطاقة جديدة نسيها ثم ذكرها في الجولة نفسها لا يتأخر موعدها عن بطاقة ذكرها من أول مرة",
+     "id": "forgotten_new",
+     "lang": "tr",
+     "status": "known",
+     "error": "موعد البطاقة التي نسيها أولًا (الصفحة تَعِد: ما نسيتَه يعود قريبًا): المتوقع '2026-12-23' والموجود '2026-12-25'",
+     "at": "group_cards.py:87",
+     "known": "قرار للمالك: المنسية تعود بعد 3 أيام والمحفوظة من أول مرة بعد يوم واحد (site.js، answer: ‎[1, TODAY] بدل ‎[0, TODAY])",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.59
+    },
+    {
+     "name": "نهاية الجولة، ثم «لا بطاقات مستحقة» عند العودة في اليوم نفسه، ثم المراجعة قبل الموعد",
+     "id": "end_screens",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.77
+    },
+    {
+     "name": "الإحصاء: جديدة وقيد الحفظ وراسخة، والمجموع كل البطاقات",
+     "id": "stats",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.52
+    },
+    {
+     "name": "تبديل اللغة: البطاقة نفسها ومكانها نفسه، والجواب يبقى ظاهرًا إن كان ظاهرًا، والمحفوظ واحد للغتين",
+     "id": "language",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.92
+    },
+    {
+     "name": "لوحة المفاتيح: المسافة أو Enter تُظهر الجواب، و2 «أذكرها»، و1 «لم أذكرها»",
+     "id": "keyboard",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.58
+    },
+    {
+     "name": "لوحة المفاتيح لا تخطف أزرار الصفحة: Enter على زر الوضع الداكن أو على رابط يعمل عمله هو",
+     "id": "keyboard_other_controls",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.87
+    },
+    {
+     "name": "أزرار البطاقة كاملة على الشاشة بعد كل ضغطة: لا تحت الشريط السفلي ولا تحت رأس الصفحة، والهاتف قائم أو نائم",
+     "id": "buttons_in_view",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.78
+    },
+    {
+     "name": "ضغطة مزدوجة على «أظهر الجواب» لا تحكم على البطاقة",
+     "id": "double_tap",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.77
+    },
+    {
+     "name": "بطاقة المراجعة في الرئيسية: لا تظهر لمن لم يبدأ، ثم تعدّ المستحق اليوم",
+     "id": "home_band",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.68
+    }
+   ]
+  },
+  {
+   "group": "errors",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 16.9,
+   "cases": [
+    {
+     "name": "صفحة غير موجودة داخل مجلد: زر الوضع الليلي يعمل ويبقى، و«تخطَّ إلى المحتوى» يبقى فيها ولا يذهب إلى الرئيسية",
+     "id": "missing_page",
+     "lang": null,
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.46
+    },
+    {
+     "name": "لم يصل ملف البرمجة، أو أُوقفت البرمجة في المتصفح: صفحات القراءة تُقرأ كاملة، وروابطها تعمل",
+     "id": "reading_without_scripts",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 5.5
+    },
+    {
+     "name": "لم يصل ملف الاختبار أو البطاقات أو الواجب أو الشرائح أو الخريطة أو الموسوعة: يُقال ذلك بلغة الصفحة، وزره يفتحها إذا عاد الاتصال",
+     "id": "tool_without_script",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 5.74
+    },
+    {
+     "name": "فهرس البحث أو بيانات الموسوعة تالفة: رسالة للطالب لا صفحة معطلة",
+     "id": "broken_data",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.45
+    },
+    {
+     "name": "الصفحة الأخرى للبطاقات تالفة عند تبديل اللغة: البطاقة تبقى كما هي وتكمل",
+     "id": "broken_twin",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.7
+    },
+    {
+     "name": "لم تصل الصور: أسماء السلاسل والدروس تبقى مقروءة، والصفحة داخل الشاشة",
+     "id": "images_lost",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.03
+    }
+   ]
+  },
+  {
+   "group": "errors",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 17.8,
+   "cases": [
+    {
+     "name": "لم يصل ملف البرمجة، أو أُوقفت البرمجة في المتصفح: صفحات القراءة تُقرأ كاملة، وروابطها تعمل",
+     "id": "reading_without_scripts",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 5.59
+    },
+    {
+     "name": "لم يصل ملف الاختبار أو البطاقات أو الواجب أو الشرائح أو الخريطة أو الموسوعة: يُقال ذلك بلغة الصفحة، وزره يفتحها إذا عاد الاتصال",
+     "id": "tool_without_script",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 5.87
+    },
+    {
+     "name": "فهرس البحث أو بيانات الموسوعة تالفة: رسالة للطالب لا صفحة معطلة",
+     "id": "broken_data",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.63
+    },
+    {
+     "name": "الصفحة الأخرى للبطاقات تالفة عند تبديل اللغة: البطاقة تبقى كما هي وتكمل",
+     "id": "broken_twin",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.32
+    },
+    {
+     "name": "لم تصل الصور: أسماء السلاسل والدروس تبقى مقروءة، والصفحة داخل الشاشة",
+     "id": "images_lost",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.56
+    }
+   ]
+  },
+  {
+   "group": "gate",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 17.7,
+   "cases": [
+    {
+     "name": "من لم يدخل لا يرى من أي صفحة شيئًا إلا الباب، بلغة الصفحة؛ وصفحة الخصوصية وصفحة الخطأ مفتوحتان",
+     "id": "closed",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.87
+    },
+    {
+     "name": "رقم خاطئ أو ناقص: رسالة، والباب يبقى، والناقص لا يُرسل إلى الخدمة",
+     "id": "wrong",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.71
+    },
+    {
+     "name": "الرقم الصحيح (بأرقام عربية أيضًا): تحية باسم الطالب، ثم الصفحة نفسها، ولا يُسأل بعدها في أي صفحة ولا بأي لغة",
+     "id": "right",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.92
+    },
+    {
+     "name": "رقم استُعمل على جهاز آخر: رسالة تخصّه، ويعمل على جهازه الأول ولو أُغلقت الصفحة قبل أن تُفتح",
+     "id": "used",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.6
+    },
+    {
+     "name": "لا اتصال أو الخدمة معطلة عند الباب: رسالة عن الاتصال، ثم يدخل بالرقم نفسه حين يعود",
+     "id": "offline",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.2
+    },
+    {
+     "name": "زر اللغة عند الباب يقلب النص والاتجاه، ومن دخل بعده فُتحت له الصفحة نفسها بتلك اللغة",
+     "id": "language",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.49
+    },
+    {
+     "name": "رابط فيه الرقم: يُكتب في خانته ويُزال من العنوان، ولا يدخل الطالب حتى يضغط",
+     "id": "link",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.35
+    },
+    {
+     "name": "خروج الجميع (رفع gen في gate.json): من دخل قبله يُسأل من جديد، وتقدّمه باقٍ",
+     "id": "generation",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.73
+    }
+   ]
+  },
+  {
+   "group": "gate",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 16.3,
+   "cases": [
+    {
+     "name": "من لم يدخل لا يرى من أي صفحة شيئًا إلا الباب، بلغة الصفحة؛ وصفحة الخصوصية وصفحة الخطأ مفتوحتان",
+     "id": "closed",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.45
+    },
+    {
+     "name": "رقم خاطئ أو ناقص: رسالة، والباب يبقى، والناقص لا يُرسل إلى الخدمة",
+     "id": "wrong",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.67
+    },
+    {
+     "name": "الرقم الصحيح (بأرقام عربية أيضًا): تحية باسم الطالب، ثم الصفحة نفسها، ولا يُسأل بعدها في أي صفحة ولا بأي لغة",
+     "id": "right",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.93
+    },
+    {
+     "name": "رقم استُعمل على جهاز آخر: رسالة تخصّه، ويعمل على جهازه الأول ولو أُغلقت الصفحة قبل أن تُفتح",
+     "id": "used",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.55
+    },
+    {
+     "name": "لا اتصال أو الخدمة معطلة عند الباب: رسالة عن الاتصال، ثم يدخل بالرقم نفسه حين يعود",
+     "id": "offline",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.09
+    },
+    {
+     "name": "زر اللغة عند الباب يقلب النص والاتجاه، ومن دخل بعده فُتحت له الصفحة نفسها بتلك اللغة",
+     "id": "language",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.73
+    },
+    {
+     "name": "رابط فيه الرقم: يُكتب في خانته ويُزال من العنوان، ولا يدخل الطالب حتى يضغط",
+     "id": "link",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.26
+    },
+    {
+     "name": "خروج الجميع (رفع gen في gate.json): من دخل قبله يُسأل من جديد، وتقدّمه باقٍ",
+     "id": "generation",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.64
+    }
+   ]
+  },
+  {
+   "group": "hadith",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 7.0,
+   "cases": [
+    {
+     "name": "البحث: الحديث المطلوب أول النتائج بالتشكيل وبدونه، ومع كل نتيجة درجته وتخريجه",
+     "id": "search",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.35
+    },
+    {
+     "name": "التصفح ثم القراءة: الحديث التالي والسابق، وزر الرجوع في الهاتف يعود إلى القائمة",
+     "id": "browse",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.37
+    },
+    {
+     "name": "الرجوع من الحديث إلى قائمته على الهاتف: الحديث الذي قُرئ في وسط الشاشة، لا في أول القائمة",
+     "id": "back_to_place",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.87
+    },
+    {
+     "name": "المفضلة: تُحفظ في الجهاز وتبقى بعد إعادة الفتح، وتُحذف",
+     "id": "favourite",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.22
+    },
+    {
+     "name": "زر الترجمة يعرض الحديث باللغة الأخرى تحت الأصل",
+     "id": "translation",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.72
+    },
+    {
+     "name": "انقطاع الاتصال قبل أن تصل الأحاديث: رسالة للطالب لا انتظار بلا نهاية",
+     "id": "failure",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.45
+    }
+   ]
+  },
+  {
+   "group": "hadith",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 6.3,
+   "cases": [
+    {
+     "name": "البحث: الحديث المطلوب أول النتائج بالتشكيل وبدونه، ومع كل نتيجة درجته وتخريجه",
+     "id": "search",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.15
+    },
+    {
+     "name": "التصفح ثم القراءة: الحديث التالي والسابق، وزر الرجوع في الهاتف يعود إلى القائمة",
+     "id": "browse",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.24
+    },
+    {
+     "name": "الرجوع من الحديث إلى قائمته على الهاتف: الحديث الذي قُرئ في وسط الشاشة، لا في أول القائمة",
+     "id": "back_to_place",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.7
+    },
+    {
+     "name": "المفضلة: تُحفظ في الجهاز وتبقى بعد إعادة الفتح، وتُحذف",
+     "id": "favourite",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.06
+    },
+    {
+     "name": "زر الترجمة يعرض الحديث باللغة الأخرى تحت الأصل",
+     "id": "translation",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.62
+    },
+    {
+     "name": "انقطاع الاتصال قبل أن تصل الأحاديث: رسالة للطالب لا انتظار بلا نهاية",
+     "id": "failure",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.49
+    }
+   ]
+  },
+  {
+   "group": "notify",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 8.8,
+   "cases": [
+    {
+     "name": "متصفح لا يدعم الإشعارات: يقول ذلك في صفحة الواجبات، ولا يُعرض التذكير في الرئيسية ولا بعد «أنهيتُ»",
+     "id": "unsupported",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.3
+    },
+    {
+     "name": "iPhone في Safari قبل التثبيت: تُشرح طريقة التثبيت في الرئيسية وصفحة الواجبات",
+     "id": "iphone",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.81
+    },
+    {
+     "name": "منع الطالب الإشعارات: يُقال له كيف يسمح بها، ولا يُلح عليه في الرئيسية؛ وإن أغلق السؤال بلا جواب بقي الزر",
+     "id": "denied",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.03
+    },
+    {
+     "name": "خدمة التذكير لا تردّ: رسالة واضحة والزر يعمل من جديد، ثم يُفعَّل التذكير، ثم يوقفه الطالب",
+     "id": "service_down",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.14
+    },
+    {
+     "name": "بعد أول «أنهيتُ» يُعرض التذكير مرة واحدة، و«لا، شكرًا» تكفي فلا يعود",
+     "id": "offer",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.85
+    },
+    {
+     "name": "الإشعار: واجب اليوم بلغة الطالب وزر «أنهيتُ»؛ وبلا اتصال من النسخة المحفوظة؛ ومن أنهى واجبه لا يُذكَّر",
+     "id": "notification",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.91
+    },
+    {
+     "name": "زر «أنهيتُ» في الإشعار: يصل إلى خدمة التذكير وتظهر العلامة في الصفحة؛ والضغط على الإشعار يفتح الواجبات",
+     "id": "notification_tap",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.92
+    }
+   ]
+  },
+  {
+   "group": "notify",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 9.0,
+   "cases": [
+    {
+     "name": "متصفح لا يدعم الإشعارات: يقول ذلك في صفحة الواجبات، ولا يُعرض التذكير في الرئيسية ولا بعد «أنهيتُ»",
+     "id": "unsupported",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.31
+    },
+    {
+     "name": "iPhone في Safari قبل التثبيت: تُشرح طريقة التثبيت في الرئيسية وصفحة الواجبات",
+     "id": "iphone",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.89
+    },
+    {
+     "name": "منع الطالب الإشعارات: يُقال له كيف يسمح بها، ولا يُلح عليه في الرئيسية؛ وإن أغلق السؤال بلا جواب بقي الزر",
+     "id": "denied",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.02
+    },
+    {
+     "name": "خدمة التذكير لا تردّ: رسالة واضحة والزر يعمل من جديد، ثم يُفعَّل التذكير، ثم يوقفه الطالب",
+     "id": "service_down",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.17
+    },
+    {
+     "name": "بعد أول «أنهيتُ» يُعرض التذكير مرة واحدة، و«لا، شكرًا» تكفي فلا يعود",
+     "id": "offer",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.84
+    },
+    {
+     "name": "الإشعار: واجب اليوم بلغة الطالب وزر «أنهيتُ»؛ وبلا اتصال من النسخة المحفوظة؛ ومن أنهى واجبه لا يُذكَّر",
+     "id": "notification",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.01
+    },
+    {
+     "name": "زر «أنهيتُ» في الإشعار: يصل إلى خدمة التذكير وتظهر العلامة في الصفحة؛ والضغط على الإشعار يفتح الواجبات",
+     "id": "notification_tap",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.92
+    }
+   ]
+  },
+  {
+   "group": "progress",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 23.3,
+   "cases": [
+    {
+     "name": "«أنهيتُ» في الدرس المكتوب: يُحفظ، ويبقى بعد إعادة التحميل، ويظهر في صفحة الدرس والسلسلة وباللغة الأخرى، والضغطة الثانية تتراجع عنه",
+     "id": "done_button",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.71
+    },
+    {
+     "name": "كل صفحة أداة تحفظ لدرسها هي: رقم الدرس واسم الأداة في زر «أنهيتُ» صحيحان",
+     "id": "done_numbers",
+     "lang": "ar",
+     "status": "ok",
+     "seconds": 0.11
+    },
+    {
+     "name": "محطات الدرس: «ابدأ» ثم «تابع» إلى أول أداة لم تُنه، ثم اكتمال المحطات، ثم «أنهيتُ هذا الدرس» يظهر في السلسلة",
+     "id": "lesson_journey",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.53
+    },
+    {
+     "name": "السلسلة كلها مكتملة: كل الدروس منجزة وزر «راجع»، في السلسلتين",
+     "id": "series_complete",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.0
+    },
+    {
+     "name": "«تابع من حيث وقفت» في الرئيسية: يفتح آخر صفحة درس قرأها الطالب بلغته",
+     "id": "continue_band",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.15
+    },
+    {
+     "name": "مسح التقدّم: يسأل أولًا، والإلغاء لا يمسح شيئًا، والموافقة تمسح",
+     "id": "reset",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.6
+    },
+    {
+     "name": "حجم الخط: يكبر ويصغر ويُحفظ لكل صفحات القراءة",
+     "id": "font_size",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.99
+    },
+    {
+     "name": "ذاكرة فاسدة في أي مفتاح: كل الصفحات تُفتح بلا خطأ برمجي",
+     "id": "corrupt_storage",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 11.04
+    },
+    {
+     "name": "ذاكرة ممتلئة أو ممنوعة: الصفحات تُفتح وتعمل، وإن لم يمكن الحفظ",
+     "id": "full_storage",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.4
+    }
+   ]
+  },
+  {
+   "group": "progress",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 23.6,
+   "cases": [
+    {
+     "name": "«أنهيتُ» في الدرس المكتوب: يُحفظ، ويبقى بعد إعادة التحميل، ويظهر في صفحة الدرس والسلسلة وباللغة الأخرى، والضغطة الثانية تتراجع عنه",
+     "id": "done_button",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.69
+    },
+    {
+     "name": "كل صفحة أداة تحفظ لدرسها هي: رقم الدرس واسم الأداة في زر «أنهيتُ» صحيحان",
+     "id": "done_numbers",
+     "lang": "tr",
+     "status": "ok",
+     "seconds": 0.09
+    },
+    {
+     "name": "محطات الدرس: «ابدأ» ثم «تابع» إلى أول أداة لم تُنه، ثم اكتمال المحطات، ثم «أنهيتُ هذا الدرس» يظهر في السلسلة",
+     "id": "lesson_journey",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.48
+    },
+    {
+     "name": "السلسلة كلها مكتملة: كل الدروس منجزة وزر «راجع»، في السلسلتين",
+     "id": "series_complete",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.06
+    },
+    {
+     "name": "«تابع من حيث وقفت» في الرئيسية: يفتح آخر صفحة درس قرأها الطالب بلغته",
+     "id": "continue_band",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.06
+    },
+    {
+     "name": "مسح التقدّم: يسأل أولًا، والإلغاء لا يمسح شيئًا، والموافقة تمسح",
+     "id": "reset",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.56
+    },
+    {
+     "name": "حجم الخط: يكبر ويصغر ويُحفظ لكل صفحات القراءة",
+     "id": "font_size",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.94
+    },
+    {
+     "name": "ذاكرة فاسدة في أي مفتاح: كل الصفحات تُفتح بلا خطأ برمجي",
+     "id": "corrupt_storage",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 11.73
+    },
+    {
+     "name": "ذاكرة ممتلئة أو ممنوعة: الصفحات تُفتح وتعمل، وإن لم يمكن الحفظ",
+     "id": "full_storage",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 4.08
+    }
+   ]
+  },
+  {
+   "group": "reminders",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 15.1,
+   "cases": [
+    {
+     "name": "تشغيل التذكير: سجل واحد عند الخدمة بمنطقة الطالب ولغته، وفتح الموقع مرة أخرى في الأسبوع نفسه لا يكتب شيئًا",
+     "id": "turn_on",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.62
+    },
+    {
+     "name": "تغيّر عنوان الهاتف عند خدمة الإشعارات، أو سافر الطالب: تعلم الخدمة به عند أول زيارة، والسجل هو نفسه",
+     "id": "address_or_zone_changed",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.65
+    },
+    {
+     "name": "أسقط المتصفح العنوان والإذن باقٍ: يأخذ الموقع عنوانًا جديدًا وحده، ولا يحتاج الطالب إلى تشغيل التذكير من جديد",
+     "id": "address_dropped",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.41
+    },
+    {
+     "name": "فقدت الخدمة سجل الطالب: يعود خلال أسبوع من زيارته، ومن غير كتابة كل يوم",
+     "id": "record_lost",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.48
+    },
+    {
+     "name": "أوقف الطالب التذكير: يبقى موقوفًا في كل زيارة بعدها، ولو أوقفه في لحظة التجديد الأسبوعي",
+     "id": "stays_off",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.66
+    }
+   ]
+  },
+  {
+   "group": "reminders",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 14.9,
+   "cases": [
+    {
+     "name": "تشغيل التذكير: سجل واحد عند الخدمة بمنطقة الطالب ولغته، وفتح الموقع مرة أخرى في الأسبوع نفسه لا يكتب شيئًا",
+     "id": "turn_on",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.9
+    },
+    {
+     "name": "تغيّر عنوان الهاتف عند خدمة الإشعارات، أو سافر الطالب: تعلم الخدمة به عند أول زيارة، والسجل هو نفسه",
+     "id": "address_or_zone_changed",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.78
+    },
+    {
+     "name": "أسقط المتصفح العنوان والإذن باقٍ: يأخذ الموقع عنوانًا جديدًا وحده، ولا يحتاج الطالب إلى تشغيل التذكير من جديد",
+     "id": "address_dropped",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.54
+    },
+    {
+     "name": "فقدت الخدمة سجل الطالب: يعود خلال أسبوع من زيارته، ومن غير كتابة كل يوم",
+     "id": "record_lost",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.34
+    },
+    {
+     "name": "أوقف الطالب التذكير: يبقى موقوفًا في كل زيارة بعدها، ولو أوقفه في لحظة التجديد الأسبوعي",
+     "id": "stays_off",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.71
+    }
+   ]
+  },
+  {
+   "group": "search",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 14.1,
+   "cases": [
+    {
+     "name": "الكلمة نفسها كيفما كُتبت: بالتشكيل وبدونه، وبالهمزة وبدونها، وبالحروف الكبيرة والصغيرة",
+     "id": "spelling",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.81
+    },
+    {
+     "name": "كلمات عدة: كلها في كل نتيجة بأي ترتيب، ومميَّزة في النص المعروض",
+     "id": "several_words",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.36
+    },
+    {
+     "name": "النتيجة تفتح الموضع الذي فيه الكلمة، والرجوع يعيد الكلمة والنتائج ومكان الصفحة",
+     "id": "open_and_back",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.8
+    },
+    {
+     "name": "لا نتيجة: رسالة واضحة، ومسح الخانة يعيد الصفحة كما كانت، والرموز لا تكسر شيئًا",
+     "id": "nothing",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.06
+    },
+    {
+     "name": "الأقسام: العدد المكتوب على القسم هو عدد ما يظهر، ويعمل مع البحث",
+     "id": "categories",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.57
+    },
+    {
+     "name": "والنتائج في الطريق (اتصال بطيء) لا يقال «لا نتائج»",
+     "id": "slow_index",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.11
+    },
+    {
+     "name": "لم يصل نص الدروس: يُقال إن السبب الاتصال لا «لا نتائج»، والبحث يعمل إذا عاد الاتصال من غير إعادة فتح الصفحة",
+     "id": "failed_index",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.59
+    },
+    {
+     "name": "لم يصل نص الدروس ثم كتب الطالب كلمة أخرى وقد عاد الاتصال: تُطلب الدروس من جديد",
+     "id": "failed_then_typed",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.81
+    }
+   ]
+  },
+  {
+   "group": "search",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 14.5,
+   "cases": [
+    {
+     "name": "الكلمة نفسها كيفما كُتبت: بالتشكيل وبدونه، وبالهمزة وبدونها، وبالحروف الكبيرة والصغيرة",
+     "id": "spelling",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.33
+    },
+    {
+     "name": "كلمات عدة: كلها في كل نتيجة بأي ترتيب، ومميَّزة في النص المعروض",
+     "id": "several_words",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.44
+    },
+    {
+     "name": "النتيجة تفتح الموضع الذي فيه الكلمة، والرجوع يعيد الكلمة والنتائج ومكان الصفحة",
+     "id": "open_and_back",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.88
+    },
+    {
+     "name": "لا نتيجة: رسالة واضحة، ومسح الخانة يعيد الصفحة كما كانت، والرموز لا تكسر شيئًا",
+     "id": "nothing",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.13
+    },
+    {
+     "name": "الأقسام: العدد المكتوب على القسم هو عدد ما يظهر، ويعمل مع البحث",
+     "id": "categories",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.33
+    },
+    {
+     "name": "والنتائج في الطريق (اتصال بطيء) لا يقال «لا نتائج»",
+     "id": "slow_index",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.13
+    },
+    {
+     "name": "لم يصل نص الدروس: يُقال إن السبب الاتصال لا «لا نتائج»، والبحث يعمل إذا عاد الاتصال من غير إعادة فتح الصفحة",
+     "id": "failed_index",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.57
+    },
+    {
+     "name": "لم يصل نص الدروس ثم كتب الطالب كلمة أخرى وقد عاد الاتصال: تُطلب الدروس من جديد",
+     "id": "failed_then_typed",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.77
+    }
+   ]
+  },
+  {
+   "group": "slides",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 31.1,
+   "cases": [
+    {
+     "name": "السير بزر «التالي» من أول شريحة إلى آخرها ثم رجوعًا: كل جواب مخفي يظهر في خطوة، والأزرار تتوقف عند الطرفين",
+     "id": "walk",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 5.73
+    },
+    {
+     "name": "كل الدروس: عدد الشرائح والأجوبة واحد في اللغتين، ولا نص يخرج من إطار شريحته",
+     "id": "every_deck",
+     "lang": null,
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 14.74
+    },
+    {
+     "name": "لوحة المفاتيح: السهم نحو جهة القراءة يتقدم وعكسه يرجع، والمسافة وHome وEnd",
+     "id": "keyboard",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.16
+    },
+    {
+     "name": "أزرار الشرائح لمن يستعمل لوحة المفاتيح: Enter والمسافة يعملان على الزر الذي وصل إليه بـ Tab",
+     "id": "keyboard_buttons",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.36
+    },
+    {
+     "name": "كل الشرائح: العدد كامل، والحالية مميَّزة وظاهرة، والضغط على شريحة يفتحها",
+     "id": "grid",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.98
+    },
+    {
+     "name": "اللمس: ضغطة على جهة القراءة تتقدم وعلى الجهة الأخرى ترجع، والسحب كذلك",
+     "id": "touch",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.14
+    },
+    {
+     "name": "تدوير الهاتف وتغيير حجم النافذة: الشريحة نفسها تبقى، كاملة داخل مكانها وبين الشريطين",
+     "id": "rotate",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.95
+    },
+    {
+     "name": "الرابط إلى شريحة: يفتحها، وإعادة التحميل تبقيها، ورقم لا وجود له لا يكسر الصفحة",
+     "id": "deep_link",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.26
+    },
+    {
+     "name": "تبديل اللغة من شريحة في الوسط يفتح الشريحة نفسها باللغة الأخرى",
+     "id": "language_keeps_slide",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.81
+    }
+   ]
+  },
+  {
+   "group": "slides",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 17.8,
+   "cases": [
+    {
+     "name": "السير بزر «التالي» من أول شريحة إلى آخرها ثم رجوعًا: كل جواب مخفي يظهر في خطوة، والأزرار تتوقف عند الطرفين",
+     "id": "walk",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 6.18
+    },
+    {
+     "name": "لوحة المفاتيح: السهم نحو جهة القراءة يتقدم وعكسه يرجع، والمسافة وHome وEnd",
+     "id": "keyboard",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.0
+    },
+    {
+     "name": "أزرار الشرائح لمن يستعمل لوحة المفاتيح: Enter والمسافة يعملان على الزر الذي وصل إليه بـ Tab",
+     "id": "keyboard_buttons",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.53
+    },
+    {
+     "name": "كل الشرائح: العدد كامل، والحالية مميَّزة وظاهرة، والضغط على شريحة يفتحها",
+     "id": "grid",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.96
+    },
+    {
+     "name": "اللمس: ضغطة على جهة القراءة تتقدم وعلى الجهة الأخرى ترجع، والسحب كذلك",
+     "id": "touch",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.23
+    },
+    {
+     "name": "تدوير الهاتف وتغيير حجم النافذة: الشريحة نفسها تبقى، كاملة داخل مكانها وبين الشريطين",
+     "id": "rotate",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.09
+    },
+    {
+     "name": "الرابط إلى شريحة: يفتحها، وإعادة التحميل تبقيها، ورقم لا وجود له لا يكسر الصفحة",
+     "id": "deep_link",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.74
+    },
+    {
+     "name": "تبديل اللغة من شريحة في الوسط يفتح الشريحة نفسها باللغة الأخرى",
+     "id": "language_keeps_slide",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.99
+    }
+   ]
+  },
+  {
+   "group": "tasks",
+   "lang": "ar",
+   "browser": "159.0.8154.112",
+   "seconds": 18.3,
+   "cases": [
+    {
+     "name": "أسبوع اليوم: تُفتح الصفحة على واجب اليوم وحده، ولكل يوم زره، واليوم مميَّز",
+     "id": "current_week",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.91
+    },
+    {
+     "name": "«أنهيتُ» والتراجع: يُحفظ ليومه، ويبقى بعد إعادة التحميل، ويتفق مع بطاقة اليوم في الرئيسية",
+     "id": "done_undo",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.91
+    },
+    {
+     "name": "أيام فاتت بلا تسجيل: تنبيه في واجب اليوم، وزره يفتح ذلك اليوم، ويختفي بعد تسجيله",
+     "id": "missed_days",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.87
+    },
+    {
+     "name": "متابعة اليوم: نعم ولا، وسبب الإخفاق يظهر عند «لا»، والمراجعة الختامية والتعهد تُحفظ كلها",
+     "id": "tracking",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.35
+    },
+    {
+     "name": "إرسال الواجب: يطلب الاسم أولًا، ثم ينزل ملف PDF سليم باسم الطالب، وليس فيه السؤال الخاص ولا جوابه",
+     "id": "send_pdf",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.42
+    },
+    {
+     "name": "إرسال الواجب من الهاتف: يفتح قائمة المشاركة بملف PDF، وإغلاقها ليس خطأ، وانتهاء مهلة الضغطة يظهر له زر",
+     "id": "send_share",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.36
+    },
+    {
+     "name": "إرسال الواجب من iPhone بلا مشاركة ملفات: تظهر صورة الواجب ليحفظها، لا رابط لا يعمل",
+     "id": "send_iphone",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.13
+    },
+    {
+     "name": "قبل بداية الأسبوع، وبين أسبوعين، وبعد آخر أسبوع: الصفحة تعرض أقرب أسبوع، والرئيسية تدل عليه",
+     "id": "around_the_week",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 3.75
+    },
+    {
+     "name": "لا أسبوع منشور: رسالة واضحة بدل صفحة فارغة",
+     "id": "no_week",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.66
+    },
+    {
+     "name": "انقطاع الشبكة أو خطأ الخادم عند جلب الواجب: يُقال إن السبب الاتصال لا إن الواجب لم يُنشر، ويظهر الواجب وحده إذا عاد الاتصال",
+     "id": "load_failure",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.41
+    },
+    {
+     "name": "تنبيه الأسبوع: يظهر مرة في اليوم، ويُغلق بزره وبـ Esc",
+     "id": "notice",
+     "lang": "ar",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.38
+    },
+    {
+     "name": "ملف الواجبات المنشور: كل نص بالعربية والتركية، والتواريخ متتابعة بلا تكرار",
+     "id": "real_file",
+     "lang": null,
+     "status": "ok",
+     "seconds": 0.02
+    }
+   ]
+  },
+  {
+   "group": "tasks",
+   "lang": "tr",
+   "browser": "159.0.8154.112",
+   "seconds": 15.7,
+   "cases": [
+    {
+     "name": "أسبوع اليوم: تُفتح الصفحة على واجب اليوم وحده، ولكل يوم زره، واليوم مميَّز",
+     "id": "current_week",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.98
+    },
+    {
+     "name": "«أنهيتُ» والتراجع: يُحفظ ليومه، ويبقى بعد إعادة التحميل، ويتفق مع بطاقة اليوم في الرئيسية",
+     "id": "done_undo",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.07
+    },
+    {
+     "name": "أيام فاتت بلا تسجيل: تنبيه في واجب اليوم، وزره يفتح ذلك اليوم، ويختفي بعد تسجيله",
+     "id": "missed_days",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.06
+    },
+    {
+     "name": "متابعة اليوم: نعم ولا، وسبب الإخفاق يظهر عند «لا»، والمراجعة الختامية والتعهد تُحفظ كلها",
+     "id": "tracking",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.52
+    },
+    {
+     "name": "إرسال الواجب: يطلب الاسم أولًا، ثم ينزل ملف PDF سليم باسم الطالب، وليس فيه السؤال الخاص ولا جوابه",
+     "id": "send_pdf",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.36
+    },
+    {
+     "name": "إرسال الواجب من الهاتف: يفتح قائمة المشاركة بملف PDF، وإغلاقها ليس خطأ، وانتهاء مهلة الضغطة يظهر له زر",
+     "id": "send_share",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.93
+    },
+    {
+     "name": "إرسال الواجب من iPhone بلا مشاركة ملفات: تظهر صورة الواجب ليحفظها، لا رابط لا يعمل",
+     "id": "send_iphone",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.79
+    },
+    {
+     "name": "قبل بداية الأسبوع، وبين أسبوعين، وبعد آخر أسبوع: الصفحة تعرض أقرب أسبوع، والرئيسية تدل عليه",
+     "id": "around_the_week",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 2.74
+    },
+    {
+     "name": "لا أسبوع منشور: رسالة واضحة بدل صفحة فارغة",
+     "id": "no_week",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.48
+    },
+    {
+     "name": "انقطاع الشبكة أو خطأ الخادم عند جلب الواجب: يُقال إن السبب الاتصال لا إن الواجب لم يُنشر، ويظهر الواجب وحده إذا عاد الاتصال",
+     "id": "load_failure",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 1.72
+    },
+    {
+     "name": "تنبيه الأسبوع: يظهر مرة في اليوم، ويُغلق بزره وبـ Esc",
+     "id": "notice",
+     "lang": "tr",
+     "status": "ok",
+     "outside": [
+      "static.cloudflareinsights.com"
+     ],
+     "seconds": 0.94
+    }
+   ]
+  }
+ ]
+}
