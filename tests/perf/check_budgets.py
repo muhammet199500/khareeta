@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """ميزانيات الأداء: يبني الموقع كما هو، وموقعًا مصنوعًا فيه نحو 100 درس، وموقعًا فيه سنة من الواجبات، ويقيسها، ويخرج بخطأ إن جاوز رقم حدّه.
 
-    python3 tests/perf/check_budgets.py                 # نحو دقيقتين، ولا يكتب شيئًا في المستودع
+    python3 tests/perf/check_budgets.py                 # نحو دقيقة ونصف، ولا يكتب شيئًا في المستودع
     python3 tests/perf/check_budgets.py --prove         # ثم يفسد الموقع عمدًا ويتأكد أن الفحص يكشفه (نصف دقيقة أخرى)
     python3 tests/perf/check_budgets.py --work /tmp/b   # يبقي المواقع المبنية في هذا المجلد (تُبنى من جديد كل مرة)
 
 الحدود في budgets.json، ومعناها في README.md. وكلها أرقام لا تتغيّر بسرعة الجهاز: بايتات وطلبات وعناصر وقفزات،
 وزمن البحث منسوبًا إلى الخوارزمية القديمة على الجهاز نفسه.
 """
-import argparse, gzip, json, os, re, subprocess, sys, tempfile, time
+import argparse, concurrent.futures, gzip, json, os, re, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
 from server import Server, NETS                                          # noqa: E402
@@ -16,6 +16,7 @@ from measure import Lab, PAGES                                           # noqa:
 
 GROWN = 100                                  # دروس الموقع المكبَّر، مهما كان عدد دروس اليوم
 VISIT = ['home', 'homeTr', 'lesson', 'text', 'quiz', 'map', 'cards', 'quizAll', 'tasks']
+NO_FONTS = {'assets/fonts.css': lambda _: b''}   # الصفحة بخط الجهاز وحده: فما قفز فيها قفز لمحتوى تأخّر، لا لتبديل الخط
 node = lambda *a: json.loads(subprocess.run(['node', *a], capture_output=True, text=True, check=True).stdout)
 
 def make(work, name, *args):
@@ -51,10 +52,11 @@ info = lambda d: json.load(open(f'{d}/site.json', encoding='utf-8'))
 def measure(one, big, year):
     """{اسم الرقم: قيمته} لكل ما له حد في budgets.json"""
     m = {}; added = info(big)['lessons'] - info(one)['lessons']
-    a, b = f'{one}/site', f'{big}/site'; A, B = visit(a, VISIT), visit(b, VISIT)
+    a, b = f'{one}/site', f'{big}/site'
+    with concurrent.futures.ThreadPoolExecutor(3) as pool: A, B, still = pool.map(lambda x: visit(*x), [(a, VISIT), (b, VISIT), (b, VISIT, NO_FONTS)])
     for n in VISIT:
         m[f'today.{n}.requests'], m[f'today.{n}.kb'] = A[n]['requests'], A[n]['bytes'] / 1000
-        m[f'grown.{n}.dom'], m[f'grown.{n}.cls'], m[f'today.{n}.cls'] = B[n]['dom'], B[n]['cls'], A[n]['cls']
+        m[f'grown.{n}.dom'], m[f'today.{n}.cls'], m[f'late.{n}.cls'] = B[n]['dom'], max(A[n]['cls'], B[n]['cls']), still[n]['cls']
         m[f'grown.{n}.extraRequests'] = B[n]['requests'] - A[n]['requests']
         m[f'perLesson.{n}.bytes'] = (B[n]['bytes'] - A[n]['bytes']) / added
     for n in ('home', 'homeTr'): m[f'grown.{n}.covers'] = B[n]['covers']
@@ -98,7 +100,7 @@ def prove(one, big, limits):
     whole = swap(b'<script id="quizData">', b'<script src="../data.js"></script><script id="quizData">'); late = swap(rb'homeCard\(window\.__wk = .*?\); \}\)\(\)</script>', b'})()</script>', regex=True)
     q = [visit(s, ['quiz'], {'l1/quiz.html': whole})['quiz']['bytes'] for s in (a, b)]
     cases = [('صفحة الاختبار تنزّل بيانات الدروس كلها', 'perLesson.quiz.bytes', (q[1] - q[0]) / added),
-             ('بطاقة الواجب تظهر بعد طلب الشبكة فتقفز الرئيسية', 'today.home.cls', visit(a, ['home'], {'index.html': late})['home']['cls']),
+             ('بطاقة الواجب تظهر بعد طلب الشبكة فتقفز الرئيسية', 'late.home.cls', visit(a, ['home'], {'index.html': late, **NO_FONTS})['home']['cls']),
              ('المكتبة المكبَّرة كلها تُحفظ في الهاتف', 'grown.background.ar.files', all_saved(b)),
              ('الرئيسية تنزّل مسبقًا ما لم يطلبه القارئ (link rel=prefetch)', 'today.home.kb', visit(a, ['home'], {'index.html': swap(b'</head>', b'<link rel="prefetch" href="search.json"><link rel="prefetch" href="tr/search.json"></head>')})['home']['bytes'] / 1000)]
     for name, k, v in cases:
