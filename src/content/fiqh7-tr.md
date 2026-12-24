@@ -29,7 +29,7 @@ Gusül beş sebeple farz olur:
 
 | Sebep | Delili |
 | --- | --- |
-| **1. Meninin çıkması**, erkekten veya kadından, atılarak ve lezzetle | ﴿وَإِنْ كُنْتُمْ جُنُبًا فَاطَّهَّرُوا﴾ «Eğer cünüp iseniz temizlenin»; Nebî’nin (s.a.v.) Ali’ye sözü: «إِذَا فَضَخْتَ الْمَاءَ فَاغْتَسِلْ» «Suyu (meniyi) atarak çıkardığında gusül abdesti al.» Ebû Dâvûd (206); Elbânî sahih saymıştır |
+| **1. Meninin çıkması**, erkekten veya kadından, atılarak ve lezzetle | ﴿وَإِنْ كُنْتُمْ جُنُبًا فَاطَّهَّرُوا﴾ «Eğer cünüp iseniz temizlenin»; Nebî’nin (s.a.v.) Ali’ye sözü: «إِذَا فَضَخْتَ الْمَاءَ فَاغْتَسِلْ» «Suyu (meniyi) atarak çıkardığında gusül abdesti al.» Ebû Dâvûd (206); İbn Huzeyme de «Sahîh»inde rivayet etmiştir |
 | **2. Cinsel birleşme**, meni gelmese bile | «إِذَا جَلَسَ بَيْنَ شُعَبِهَا الْأَرْبَعِ، وَمَسَّ الْخِتَانُ الْخِتَانَ، فَقَدْ وَجَبَ الْغُسْلُ» «Erkek, kadının dört uzvu arasına oturur ve sünnet yerleri birbirine değerse gusül farz olur.» Müslim (349) |
 | **3. Kâfirin Müslüman olması**, dinden dönmüş olsa bile | Nebî (s.a.v.), Kays b. Âsım Müslüman olduğunda ona gusletmesini emretti. Ebû Dâvûd (355) ve Tirmizî (605); Tirmizî hasen demiştir |
 | **4. Hayız ve lohusalık kanının kesilmesi** | «فَإِذَا أَقْبَلَتِ الْحَيْضَةُ فَدَعِي الصَّلَاةَ، وَإِذَا أَدْبَرَتْ فَاغْتَسِلِي وَصَلِّي» «Hayız geldiğinde namazı bırak; gittiğinde gusledip namaz kıl.» Buhârî (320) ve Müslim (333). Lohusalık icmâ ile hayız gibidir |
@@ -73,11 +73,11 @@ Cünüplük guslünün iki şekli vardır: farzı ve sünneti içeren **kâmil (
 
 ## Dördüncüsü: Müstehap gusüller
 
-1. **Her birleşmeden sonra gusletmek:** Ebû Râfi’nin (radıyallâhu anh) hadisi: Nebî (s.a.v.) bir gece hanımlarının her birinin yanında gusletti. «Bunu tek bir gusül yapsan olmaz mı?» denildi. Buyurdu ki: «هَذَا أَزْكَى وَأَطْيَبُ وَأَطْهَرُ» «Bu daha temiz, daha güzel ve daha arıdır.» Ebû Dâvûd (219) ve İbn Mâce (590); Elbânî hasen saymıştır.
+1. **Her birleşmeden sonra gusletmek:** Ebû Râfi’nin (radıyallâhu anh) hadisi: Nebî (s.a.v.) bir gece hanımlarının her birinin yanında gusletti. «Bunu tek bir gusül yapsan olmaz mı?» denildi. Buyurdu ki: «هَذَا أَزْكَى وَأَطْيَبُ وَأَطْهَرُ» «Bu daha temiz, daha güzel ve daha arıdır.» Ebû Dâvûd (219) ve İbn Mâce (590). Ebû Dâvûd, «Enes’in hadisi bundan daha sahihtir» demiştir; o hadiste Nebî (s.a.v.) hanımlarını tek gusülle dolaşmıştır. Nevevî ikisini, biri bir vakitte, diğeri başka bir vakitte olmuştur diyerek bağdaştırmıştır.
 2. **Cuma için gusül**, müstehap gusüllerin **en kuvvetlisidir**: «إِذَا جَاءَ أَحَدُكُمُ الْجُمُعَةَ فَلْيَغْتَسِلْ» «Biriniz cumaya geldiğinde gusletsin.» Buhârî (877).
 3. **İki bayram için gusül.**
 4. **Umre ve hac için ihrama girerken gusül;** çünkü Nebî (s.a.v.) ihramı için gusletmiştir.
-5. **Ölü yıkayanın gusletmesi:** «مَنْ غَسَّلَ مَيِّتًا فَلْيَغْتَسِلْ» «Ölü yıkayan gusletsin.» İbn Mâce (1463); Elbânî sahih saymıştır.
+5. **Ölü yıkayanın gusletmesi:** «مَنْ غَسَّلَ مَيِّتًا فَلْيَغْتَسِلْ» «Ölü yıkayan gusletsin.» İbn Mâce (1463); Tirmizî hasen, İbn Hibbân sahih saymıştır.
 
 ## Beşincisi: Gusül gereken kimseye haram olanlar
 

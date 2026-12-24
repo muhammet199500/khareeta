@@ -1160,7 +1160,7 @@ window.FIQH1 = {
             "tag": "Delil",
             "title": "İki kulle hadisi",
             "verse": "«إِذَا بَلَغَ الْمَاءُ قُلَّتَيْنِ لَمْ يَحْمِلِ الْخَبَثَ»",
-            "ref": "İbn Ömer’den · Ahmed, Ebû Dâvûd (63), Tirmizî (67), Nesâî (52), İbn Mâce (517); Elbânî sahih kabul etmiştir",
+            "ref": "İbn Ömer’den · Ahmed, Ebû Dâvûd (63), Tirmizî (67), Nesâî (52), İbn Mâce (517); Hâkim ve Nevevî sahih kabul etmiştir",
             "body": "Kulle bir testidir; iki kulle yaklaşık 160,5 litre, yani beş kırba kadar."
           }
         },
@@ -1721,7 +1721,7 @@ window.FIQH2 = {
               "card": {
                 "tag": "Güzel ahlak",
                 "title": "Yemeğinden yedi",
-                "body": "Yahudi bir genç Nebî’yi (s.a.v.) arpa ekmeği ve kokusu değişmiş yağa davet etti, o da yedi. Ahmed; Elbânî sahih kabul etmiştir."
+                "body": "Yahudi bir genç Nebî’yi (s.a.v.) arpa ekmeği ve kokusu değişmiş yağa davet etti, o da yedi. Ahmed rivayet etmiştir."
               }
             }
           ]

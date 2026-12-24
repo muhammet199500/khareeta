@@ -23,7 +23,7 @@ Bölümde beş mesele vardır: misvakın hükmü, ne zaman önem kazandığı, n
 
 **Hükmü:** **Her vakitte sünnettir**; oruçluya bile, günün başında da sonunda da.
 
-**Birinci delil:** Nebî’nin (sallallâhu aleyhi ve sellem) şu sözü: «السِّوَاكُ مَطْهَرَةٌ لِلْفَمِ، مَرْضَاةٌ لِلرَّبِّ» «Misvak ağzı temizler, Rabbi razı eder.» Buhârî kesinlik bildiren bir ifadeyle senetsiz (muallak) olarak zikretmiş; Ahmed ve Nesâî rivayet etmiş, Elbânî İrvâ’da sahih kabul etmiştir.
+**Birinci delil:** Nebî’nin (sallallâhu aleyhi ve sellem) şu sözü: «السِّوَاكُ مَطْهَرَةٌ لِلْفَمِ، مَرْضَاةٌ لِلرَّبِّ» «Misvak ağzı temizler, Rabbi razı eder.» Buhârî kesinlik bildiren bir ifadeyle senetsiz (muallak) olarak zikretmiş; Ahmed ve Nesâî rivayet etmiş, Nevevî hasen kabul etmiştir.
 
 **İkinci delil:** Nebî’nin (sallallâhu aleyhi ve sellem) şu sözü: «لَوْلَا أَنْ أَشُقَّ عَلَى أُمَّتِي لَأَمَرْتُهُمْ بِالسِّوَاكِ عِنْدَ كُلِّ صَلَاةٍ» «Ümmetime zorluk vermeyecek olsaydım, onlara her namazda misvak kullanmalarını emrederdim.» Buhârî (887) ve Müslim (252) rivayet etmiştir.
 

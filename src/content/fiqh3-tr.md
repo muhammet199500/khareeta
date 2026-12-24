@@ -56,7 +56,7 @@ Temizlemede taşa benzeyen her şey ona katılır: **kâğıt peçete, tahta ve 
 
 **İkinci delil:** İbn Ömer’den (radıyallâhu anhümâ): «أَنَّهُ رَأَى رَسُولَ اللَّهِ ﷺ يَبُولُ فِي بَيْتِهِ مُسْتَقْبِلَ الشَّامِ مُسْتَدْبِرَ الْكَعْبَةِ» «Rasûlullah’ı (sallallâhu aleyhi ve sellem) evinde, yüzü Şam’a, sırtı Kâbe’ye dönük olarak küçük abdestini yaparken gördü.» Buhârî (148) ve Müslim (266) rivayet etmiştir.
 
-**Üçüncü delil:** Mervân el-Asfar şöyle dedi: İbn Ömer devesini kıbleye doğru çöktürdü, sonra ona doğru oturup küçük abdestini yaptı. «Ey Ebû Abdirrahman, bundan nehyedilmedi mi?» dedim. Dedi ki: «بَلَى، إِنَّمَا نُهِيَ عَنْ هَذَا فِي الْفَضَاءِ، فَإِذَا كَانَ بَيْنَكَ وَبَيْنَ الْقِبْلَةِ شَيْءٌ يَسْتُرُكَ فَلَا بَأْسَ» «Evet; ama bundan yalnızca açık arazide nehyedildi. Seninle kıble arasında seni örten bir şey varsa sakıncası yoktur.» Ebû Dâvûd (11) rivayet etmiş; Dârekutnî ve Hâkim sahih, Elbânî hasen kabul etmiştir.
+**Üçüncü delil:** Mervân el-Asfar şöyle dedi: İbn Ömer devesini kıbleye doğru çöktürdü, sonra ona doğru oturup küçük abdestini yaptı. «Ey Ebû Abdirrahman, bundan nehyedilmedi mi?» dedim. Dedi ki: «بَلَى، إِنَّمَا نُهِيَ عَنْ هَذَا فِي الْفَضَاءِ، فَإِذَا كَانَ بَيْنَكَ وَبَيْنَ الْقِبْلَةِ شَيْءٌ يَسْتُرُكَ فَلَا بَأْسَ» «Evet; ama bundan yalnızca açık arazide nehyedildi. Seninle kıble arasında seni örten bir şey varsa sakıncası yoktur.» Ebû Dâvûd (11) rivayet etmiş; Dârekutnî ve Hâkim sahih kabul etmiştir.
 
 **Delil yönü:** Yasak, engelsiz açık arazidedir. Nebî’nin (sallallâhu aleyhi ve sellem) evindeki fiili, binada caiz olduğunu gösterir. «Doğuya veya batıya dönün» sözü Medine halkına hitaptır; çünkü onların kıblesi güney yönündedir.
 
@@ -72,10 +72,10 @@ Temizlemede taşa benzeyen her şey ona katılır: **kâğıt peçete, tahta ve 
 
 **Deliller:**
 
-- Ali’den (radıyallâhu anh), Nebî (sallallâhu aleyhi ve sellem) şöyle buyurmuştur: «سِتْرُ مَا بَيْنَ الْجِنِّ وَعَوْرَاتِ بَنِي آدَمَ إِذَا دَخَلَ الْخَلَاءَ أَنْ يَقُولَ: بِسْمِ اللَّهِ» «Âdemoğlu tuvalete girdiğinde cinlerle onun avret yerleri arasındaki perde, “Bismillah” demesidir.» Tirmizî (606) ve İbn Mâce (297) rivayet etmiş, Elbânî sahih kabul etmiştir.
+- Ali’den (radıyallâhu anh), Nebî (sallallâhu aleyhi ve sellem) şöyle buyurmuştur: «سِتْرُ مَا بَيْنَ الْجِنِّ وَعَوْرَاتِ بَنِي آدَمَ إِذَا دَخَلَ الْخَلَاءَ أَنْ يَقُولَ: بِسْمِ اللَّهِ» «Âdemoğlu tuvalete girdiğinde cinlerle onun avret yerleri arasındaki perde, “Bismillah” demesidir.» Tirmizî (606) ve İbn Mâce (297) rivayet etmiş; Tirmizî isnadını zayıf, Moğultay kuvvetli saymıştır.
 - Enes’ten (radıyallâhu anh): Nebî (sallallâhu aleyhi ve sellem) tuvalete girince «اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ» derdi. Buhârî (142) ve Müslim (375) rivayet etmiştir.
-- Âişe’den (radıyallâhu anhâ): Nebî (sallallâhu aleyhi ve sellem) tuvaletten çıkınca «غُفْرَانَكَ» derdi. Ebû Dâvûd (30) ve Tirmizî (7) rivayet etmiş, Elbânî hasen kabul etmiştir.
-- İbn Ömer’den (radıyallâhu anhümâ): «Nebî (sallallâhu aleyhi ve sellem) ihtiyacını gidermek istediğinde yere yaklaşmadan elbisesini kaldırmazdı.» Ebû Dâvûd (14) ve Tirmizî (14) rivayet etmiş, Elbânî sahih kabul etmiştir.
+- Âişe’den (radıyallâhu anhâ): Nebî (sallallâhu aleyhi ve sellem) tuvaletten çıkınca «غُفْرَانَكَ» derdi. Ebû Dâvûd (30) ve Tirmizî (7) rivayet etmiş; Tirmizî hasen, Nevevî sahih kabul etmiştir.
+- İbn Ömer’den (radıyallâhu anhümâ): «Nebî (sallallâhu aleyhi ve sellem) ihtiyacını gidermek istediğinde yere yaklaşmadan elbisesini kaldırmazdı.» Ebû Dâvûd (14) ve Tirmizî (14) rivayet etmiş, ikisi de zayıf saymıştır. Nevevî, bu edebin ittifakla müstehap olduğunu söylemiştir.
 - Câbir’den (radıyallâhu anh): «Rasûlullah (sallallâhu aleyhi ve sellem) ile bir yolculuğa çıktık; Rasûlullah ihtiyacını gidermeye, gözden kaybolup görünmeyecek bir yere gitmeden gitmezdi.» Ebû Dâvûd (2) ve İbn Mâce (335) rivayet etmiştir; lafız İbn Mâce’nindir.
 
 **Uyarı (Not):** Burada önce besmele, sonra istiâze (Allah’a sığınma) gelir; Kur’ân okurken ise önce istiâze, sonra besmele gelir.
@@ -89,7 +89,7 @@ Temizlemede taşa benzeyen her şey ona katılır: **kâğıt peçete, tahta ve 
 | **İnsanların yolunda ve gölgesinde**, su kaynaklarında, umumi parklarda ve meyve veren ağacın altında ihtiyaç gidermek | «Lanete sebep olan iki şeyden sakının.» «Nedir onlar?» dediler. «İnsanların yoluna veya gölgesine ihtiyacını gideren kimse.» Müslim (269) |
 | İhtiyaç giderirken **Kur’ân okumak** | Allah’ın kelâmına saygı için |
 | **Tezek, kemik** veya saygın bir yiyecekle isticmâr yapmak | «Nebî (sallallâhu aleyhi ve sellem) kemikle veya tezekle silinmeyi nehyetti.» Müslim (263) |
-| **Müslümanların kabirleri arasında** ihtiyaç gidermek | «Kabirlerin ortasında mı ihtiyacımı gidermişim, çarşının ortasında mı, umursamam.» İbn Mâce (1567); Elbânî sahih kabul etmiştir |
+| **Müslümanların kabirleri arasında** ihtiyaç gidermek | «Kabirlerin ortasında mı ihtiyacımı gidermişim, çarşının ortasında mı, umursamam.» İbn Mâce (1567); Bûsîrî isnadını sahih kabul etmiştir |
 
 **Bunlara neden «lanete sebep olan iki şey» denildi?** Çünkü yolunda veya gölgelendiği yerde pislik gören kimse çoğu zaman bunu yapana lanet eder; bu ikisi lanete sebep olur. Muâz’ın (radıyallâhu anh) hadisinde şöyledir: «Lanete sebep olan üç şeyden sakının: su kaynaklarına, yolun ortasına ve gölgeye ihtiyaç gidermek.» Ebû Dâvûd (26) ve İbn Mâce (328) rivayet etmiştir; isnadı hasendir.
 

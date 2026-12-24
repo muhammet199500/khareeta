@@ -70,7 +70,7 @@ Taharet **tahûr su** (temizleyici su) ile gerçekleşir. Tahûr su, **kendisi t
 
 **İkinci delil:** Nebî’nin (sallallâhu aleyhi ve sellem) şu duası: «اللَّهُمَّ اغْسِلْنِي مِنْ خَطَايَايَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ» «Allah’ım! Beni hatalarımdan su, kar ve dolu ile yıka.» Buhârî (744) ve Müslim (598).
 
-**Üçüncü delil:** Deniz suyu hakkında: «هُوَ الطَّهُورُ مَاؤُهُ، الْحِلُّ مَيْتَتُهُ» «Onun suyu temizleyicidir, ölüsü helaldir.» Ebû Dâvûd (83), Tirmizî (69), Nesâî (59) ve İbn Mâce (386); Tirmizî «hasen sahih» demiş, Elbânî sahih kabul etmiştir.
+**Üçüncü delil:** Deniz suyu hakkında: «هُوَ الطَّهُورُ مَاؤُهُ، الْحِلُّ مَيْتَتُهُ» «Onun suyu temizleyicidir, ölüsü helaldir.» Ebû Dâvûd (83), Tirmizî (69), Nesâî (59) ve İbn Mâce (386); Tirmizî «hasen sahih» demiştir.
 
 **Taharetin gerçekleşmediği şeyler:** Su dışındaki sıvılardır; sirke, benzin, meyve suyu ve limon gibi. Delil: ﴿فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا صَعِيدًا طَيِّبًا﴾ «Su bulamazsanız temiz bir toprakla teyemmüm edin.» [Mâide, 6]
 
@@ -91,9 +91,9 @@ Hüküm iki şeye bağlıdır: **Üç vasfından biri (koku, tat veya renk) değ
 
 **Çok suyun sınırı:** iki kulle ve fazlasıdır. Kulle, büyük bir testi (küp) demektir; iki kulle yaklaşık **160,5 litre** su yapar, yani yaklaşık beş kırba eder.
 
-**Birinci delil:** Ebû Saîd el-Hudrî’den (radıyallâhu anh): «إِنَّ الْمَاءَ طَهُورٌ لَا يُنَجِّسُهُ شَيْءٌ» «Su temizleyicidir; onu hiçbir şey necis kılmaz.» Ahmed (11257), Ebû Dâvûd (66), Tirmizî (66) ve Nesâî (326) rivayet etmiş; Tirmizî «hasen» demiş, Elbânî İrvâ’da sahih kabul etmiştir.
+**Birinci delil:** Ebû Saîd el-Hudrî’den (radıyallâhu anh): «إِنَّ الْمَاءَ طَهُورٌ لَا يُنَجِّسُهُ شَيْءٌ» «Su temizleyicidir; onu hiçbir şey necis kılmaz.» Ahmed (11257), Ebû Dâvûd (66), Tirmizî (66) ve Nesâî (326) rivayet etmiş; Tirmizî «hasen» demiştir.
 
-**İkinci delil:** İbn Ömer’den (radıyallâhu anhümâ): «إِذَا بَلَغَ الْمَاءُ قُلَّتَيْنِ لَمْ يَحْمِلِ الْخَبَثَ» «Su iki kulleye ulaşınca pisliği taşımaz.» Ahmed, Ebû Dâvûd (63), Tirmizî (67), Nesâî (52) ve İbn Mâce (517); Elbânî İrvâ’da sahih kabul etmiştir.
+**İkinci delil:** İbn Ömer’den (radıyallâhu anhümâ): «إِذَا بَلَغَ الْمَاءُ قُلَّتَيْنِ لَمْ يَحْمِلِ الْخَبَثَ» «Su iki kulleye ulaşınca pisliği taşımaz.» Ahmed, Ebû Dâvûd (63), Tirmizî (67), Nesâî (52) ve İbn Mâce (517); Hâkim ve Nevevî sahih kabul etmiştir.
 
 **Örnek:** Büyük bir su deposuna bir damla idrar düşse ve suyun rengini, tadını, kokusunu değiştirmese, su tahûrdur. Aynı damla bir bardak suya düşerse su necis olur.
 
