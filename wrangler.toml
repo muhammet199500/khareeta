@@ -5,7 +5,7 @@ compatibility_date = "2026-11-01"
 workers_dev = true
 
 [triggers]
-crons = ["0 * * * *"]
+crons = ["*/3 * * * *"]   # every 3 minutes: the reminders of an hour go out in batches (see EVERY in remind/worker.js)
 
 [[kv_namespaces]]
 binding = "REMIND"
