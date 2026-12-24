@@ -15,8 +15,10 @@ def exists(url):
 
 def teaser_page(t):
     """الرئيسية وقد وصل القارئ إلى المقطع التعريفي في أسفلها: لا يُطلب من ملفه (15 م.ب) شيء قبل ذلك."""
-    n = len(t.srv.hits(r'teaser\.mp4')); pg = t.open(''); pg.wait_for_timeout(400)
-    eq(len(t.srv.hits(r'teaser\.mp4')), n, 'لا يُطلب المقطع قبل الوصول إليه'); pg.locator('.player').scroll_into_view_if_needed(); return pg
+    pg, got = t.ctx().new_page(), []          # ما تطلبه هذه الصفحة، لا ما يصل إلى الخادم: قد يصله طلب متأخر من صفحة الاختبار السابق
+    pg.on('request', lambda r: got.append(r.url) if 'teaser.mp4' in r.url else None)
+    pg.goto(t.url('')); pg.wait_for_timeout(400)
+    eq(got, [], 'لا يُطلب المقطع قبل الوصول إليه'); pg.locator('.player').scroll_into_view_if_needed(); return pg
 
 
 def tap_play(pg):
