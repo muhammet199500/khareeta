@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """يقارن ما يراه القارئ في الباحث الحديثي بين نسختين مبنيتين من الموقع بالبيانات نفسها (قبل تغيير وبعده):
   python3 hadith-finder/tests/compare_sites.py SITE_BEFORE SITE_AFTER [--langs ar,tr] [--queries 150] [--port 8841]
-يفعل الأفعال نفسها في النسختين (بحث، عرض المزيد، فتح الأقسام، الأبواب، القراءة والتالي والرجوع، الترجمة، النسخ، المفضلة، الأيام)،
+يفعل الأفعال نفسها في النسختين (بحث، عرض المزيد، فتح الأقسام، الأبواب، القراءة والتالي والرجوع، الترجمة، النسخ، المفضلة،
+حجم الخط، تغيير لغة الموقع، الأيام)،
 ويقارن بعد كل فعل محتوى الصفحة كاملًا حرفًا حرفًا، والعنوان، وموضع التمرير، وموضع التركيز. يخرج برمز 1 إن وجد فرقًا.
 وتُبنى النسختان بـ hadith-finder/bench/scale/prepare_site.py (والسابقة بـ --ref)."""
 import argparse, json, os, random, re, shutil, sys, tempfile, time
@@ -95,6 +96,15 @@ def go(lang, ctx, A_, B_):
     if click('قراءة من المفضلة', '#hadVFav .hadrow', 5): click('إزالة وأنت تقرأ', '.hadread .hadfav'); click('التالي في المفضلة', '.hadpn .next'); both(lambda p, u: p.go_back()); check('رجوع إلى المفضلة')
     both(lambda p, u: p.evaluate("k=>localStorage.setItem(k,'[]')", 'had.fav.' + lang)); load('المفضلة الفارغة', '#fav')
     for tail in ('#browse', '#browse/all', f'#browse/c{C[0]}', f'#browse/c{C[0]}/all', f'#h/{ids[11]}/all', f'#h/{ids[12]}/c{C[5]}', '?q=' + Q[2], '?q=ا', '#h/9999999/all'): load(f'فتح مباشر {tail}', tail)
+    # حجم الخط يبقى محفوظًا بين الزيارات، وزر لغة الموقع وأنت تقرأ حديثًا، ثم الرجوع
+    load('قبل تكبير الخط', f'#h/{ids[13]}/all')
+    for k in range(2): click(f'تكبير الخط {k + 1}', '#hadZoom button', 1)
+    load('الخط المكبّر بعد فتح جديد', f'#h/{ids[13]}/all')
+    for k in range(4): click(f'تصغير الخط {k + 1}', '#hadZoom button', 0)
+    do('بحث بخط مصغّر', SEARCH, Q[3])
+    def switch(p, u):
+        p.locator('a.lang[hreflang]').first.evaluate('e=>e.click()'); p.wait_for_url(lambda x: ('/tr/' in x) == (lang == 'ar')); p.wait_for_selector('#hadOut', state='attached')
+    for tail in (f'#h/{ids[14]}/all', '#browse', '?q=' + Q[2]): load(f'قبل تغيير لغة الموقع {tail}', tail); both(switch); check(f'تغيير لغة الموقع من {tail}')
     # إعادة التحميل على النتائج: تعود النتائج وموضعها (وفي النسخة قبل التقسيم كان الموضع يضيع، فلا يُقارن بها)
     load('الصفحة'); do('بحث قبل إعادة التحميل', SEARCH, Q[1]); both(lambda p, u: p.evaluate('scrollTo(0,900)')); time.sleep(.6); both(lambda p, u: p.reload()); r = check('إعادة التحميل على النتائج', 'y')
     if abs(r['y'] - 900) > 24: fails.append(f'[{lang}] إعادة التحميل: موضع القارئ {r["y"]} بدل 900')

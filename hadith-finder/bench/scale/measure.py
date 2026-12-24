@@ -13,11 +13,12 @@ INIT = """try{localStorage.setItem('tvh_w','{"k":"test"}')}catch(e){}
 (function(){var m=window.__m={},sel={day:'.hadday',card:'#hadOut .hadcard-r',failed:'#hadOut[data-state="data-load-failed"]'};
 function look(){for(var k in sel)if(!(k in m)&&document.querySelector(sel[k]))m[k]=performance.now()}
 new MutationObserver(look).observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['data-state']})})()"""
-QUERY = """async text => {const q=document.getElementById('hadQ'),out=document.getElementById('hadOut'),want=text.replace(/\\s+/g,' ').trim();
- out.removeAttribute('data-q');out.removeAttribute('data-state');const t0=performance.now();q.value=text;document.getElementById('hadForm').requestSubmit();
- return await new Promise(res=>{const end=()=>{const s=out.getAttribute('data-state');if(out.getAttribute('data-q')===want||s==='data-load-failed'){o.disconnect();
- res({ms:Math.round((performance.now()-t0)*10)/10,state:s,cards:out.querySelectorAll('.hadcard-r').length,count:(out.querySelector('.hadrh small')||{}).textContent||''})}};
- const o=new MutationObserver(end);o.observe(out,{attributes:true,childList:true});end()})}"""
+# ms: تمام صفحة النتائج، وfirst: ظهور أول نتيجة جديدة
+QUERY = """async text => {const q=document.getElementById('hadQ'),out=document.getElementById('hadOut'),want=text.replace(/\\s+/g,' ').trim(),C='.hadcard-r,.hadempty';
+ out.removeAttribute('data-q');out.removeAttribute('data-state');const t0=performance.now(),now=()=>Math.round((performance.now()-t0)*10)/10;let first=0;q.value=text;document.getElementById('hadForm').requestSubmit();
+ return await new Promise(res=>{const end=l=>{if(!first&&l&&l.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches(C)||n.querySelector(C)))))first=now();const s=out.getAttribute('data-state');
+ if(out.getAttribute('data-q')===want||s==='data-load-failed'){o.disconnect();const ms=now();res({ms,first:first||ms,state:s,cards:out.querySelectorAll('.hadcard-r').length,count:(out.querySelector('.hadrh small')||{}).textContent||''})}};
+ const o=new MutationObserver(end);o.observe(out,{attributes:true,childList:true,subtree:true});end()})}"""
 VIEW = """async ([hash,sel]) => {const t0=performance.now();document.querySelectorAll('#hadVBrowse,#hadVRead').forEach(b=>{b.textContent='';b.removeAttribute('data-key')});location.hash=hash;
  return await new Promise(res=>{const chk=()=>{const e=document.querySelector(sel);if(e){o.disconnect();res(Math.round((performance.now()-t0)*10)/10)}};const o=new MutationObserver(chk);o.observe(document.body,{childList:true,subtree:true});chk()})}"""
 
@@ -127,11 +128,11 @@ def main():
             if ok:
                 step('first_search', lambda: pg.evaluate(QUERY, probe['first']))
                 def many():
-                    ms, rq, kb, states = [], [], [], {}
+                    ms, fs, rq, kb, states = [], [], [], [], {}
                     for t in probe['queries']:
-                        n = len(srv.log); r = pg.evaluate(QUERY, t); x = srv.since(n); ms.append(r['ms']); rq.append(x['data_requests']); kb.append(x['data_kb']); states[r['state']] = states.get(r['state'], 0) + 1
+                        n = len(srv.log); r = pg.evaluate(QUERY, t); x = srv.since(n); ms.append(r['ms']); fs.append(r['first']); rq.append(x['data_requests']); kb.append(x['data_kb']); states[r['state']] = states.get(r['state'], 0) + 1
                     q = lambda a, f: sorted(a)[min(len(a) - 1, int(len(a) * f))]
-                    return {'n': len(ms), 'p50_ms': q(ms, .5), 'p95_ms': q(ms, .95), 'max_ms': max(ms), 'requests_p50': q(rq, .5), 'requests_p95': q(rq, .95), 'states': states, 'all_ms': ms, 'all_requests': rq}
+                    return {'n': len(ms), 'p50_ms': q(ms, .5), 'p95_ms': q(ms, .95), 'max_ms': max(ms), 'first_p50_ms': q(fs, .5), 'first_p95_ms': q(fs, .95), 'requests_p50': q(rq, .5), 'requests_p95': q(rq, .95), 'states': states, 'all_ms': ms, 'all_requests': rq}
                 step('searches', many)
                 step('browse', lambda: {'ms': pg.evaluate(VIEW, ['#browse', '#hadVBrowse .hadcats .hadcat'])})
                 for i, cid in enumerate(probe['leafs'][:3]): step(f'category_{i + 1}', lambda: {'ms': pg.evaluate(VIEW, [f'#browse/c{cid}', '#hadVBrowse .hadrow'])})
@@ -145,7 +146,7 @@ def main():
                 S['total_until_complete'] = srv.since(start); save()
                 pg.close(); slow = Slow(pid, A.cpu) if A.cpu > 1 else None
                 if slow: slow.start()
-                pg = c.new_page(); step('return_visit', lambda: opened(pg, 'day', page_url)); step('return_search', lambda: pg.evaluate(QUERY, probe['first'])); pg.close(); srv.quiet(3, 60)
+                pg = c.new_page(); step('return_visit', lambda: opened(pg, 'day', page_url)); step('return_search', lambda: pg.evaluate(QUERY, probe['first'])); step('return_searches', many); pg.close(); srv.quiet(3, 60)
                 if A.site2 and 'update' in A.steps:
                     srv.root = os.path.abspath(A.site2); [srv.file(os.path.join(dp, f)) for dp, _, fs in os.walk(os.path.join(A.site2, 'hadith')) for f in fs]; start = len(srv.log)
                     pg = c.new_page(); step('update_visit', lambda: opened(pg, 'day', page_url)); step('update_search', lambda: pg.evaluate(QUERY, probe['first'])); step('update_background', finish)
