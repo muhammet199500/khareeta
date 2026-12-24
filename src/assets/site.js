@@ -1093,7 +1093,7 @@ document.addEventListener('click', e => {
   const t = document.getElementById(decodeURIComponent(u.hash.slice(1)));
   if (!t) return;
   e.preventDefault();
-  try { if (window.__nav) window.__nav.rep(u.hash); else history.replaceState(history.state, '', u.hash); } catch (err) {}
+  try { if (window.__nav) window.__nav.rep(u.hash); else history.replaceState(history.state, '', u.href); } catch (err) {}
   t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   if (!/^(A|BUTTON|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(t.tagName) && !t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
   try { t.focus({ preventScroll: true }); } catch (err) {}

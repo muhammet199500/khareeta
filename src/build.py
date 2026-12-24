@@ -1991,13 +1991,21 @@ if(mq.addEventListener)mq.addEventListener('change',label);label()})();</script>
     assert all(L['slug'] == lesson_data.slug(L['n']) for L in ALL_LIVE)
     dsrc = '<script src="data.js"></script>' if lang == 'ar' else '<script src="data_tr.js"></script>'
     assert t.count(dsrc) == 1
-    # and if it cannot be fetched (no connection, and this map was never saved), the words of the offline page (sw_template.js)
+    # and if it cannot be fetched (no connection, and this map was never saved): off_note
+    t = t.replace(dsrc, off_note(lang, 'index.html') + f'''
+<script>(function(){{var A={json.dumps(list(files), separators=(',', ':'))},m=/^#l(\\d+)/.exec(location.hash),n=m&&A.indexOf(+m[1])>-1?+m[1]:A[0];document.write('<script src="'+(n>100?'f'+(n-100):'l'+n)+'/map.js" onerror="mapOff()"><\\/script>')}})()</script>''', 1)
+    return t.replace('</body>', meanings + '\n</body>', 1) if meanings else t
+
+def off_note(lang, home):
+    """ملف لا تعمل الصفحة بدونه لم يصل (اتصال ضعيف، ولم تُحفظ من قبل): كلام صفحة «لا اتصال» نفسه (sw_template.js) بدل صفحة فارغة. تستدعيها onerror للملف."""
     oh, op, ob, ol = (('لا يوجد اتصال بالإنترنت', 'تعذّر فتح هذه الصفحة الآن. تأكّد من اتصالك ثم حاول مرة أخرى.', 'حاول مرة أخرى', 'مكتبة الدروس') if lang == 'ar' else
                       ('İnternet bağlantısı yok', 'Bu sayfa şu anda açılamadı. Bağlantınızı kontrol edip tekrar deneyin.', 'Tekrar dene', 'Ders Kütüphanesi'))
-    t = t.replace(dsrc, f'''<template id="mapOff"><style>#mapoff{{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px;text-align:center;background:var(--parch);color:var(--ink)}}#mapoff h1{{font-size:24px;margin:0}}#mapoff p{{font-size:17px;line-height:1.7;margin:0;max-width:420px}}#mapoff button{{font:inherit;font-weight:700;border:0;border-radius:3px;padding:12px 30px;background:var(--primary);color:var(--on-primary);cursor:pointer}}#mapoff a{{color:var(--primary)}}</style><div id="mapoff" role="alert"><h1>{oh}</h1><p>{op}</p><button type="button" onclick="location.reload()">{ob}</button><a href="index.html">{ol}</a></div></template>
-<script>function mapOff(){{document.body.append(document.getElementById('mapOff').content.cloneNode(true))}}
-(function(){{var A={json.dumps(list(files), separators=(',', ':'))},m=/^#l(\\d+)/.exec(location.hash),n=m&&A.indexOf(+m[1])>-1?+m[1]:A[0];document.write('<script src="'+(n>100?'f'+(n-100):'l'+n)+'/map.js" onerror="mapOff()"><\\/script>')}})()</script>''', 1)
-    return t.replace('</body>', meanings + '\n</body>', 1) if meanings else t
+    btn = 'background:var(--primary,var(--gold));color:var(--on-primary,var(--ongold,#fff))'   # ألوان الموقع، أو ألوان الخريطة
+    return f'''<template id="mapOff"><style>#mapoff{{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px;text-align:center;background:var(--parch);color:var(--ink)}}#mapoff h1{{font-size:24px;margin:0;color:inherit}}#mapoff p{{font-size:17px;line-height:1.7;margin:0;max-width:420px;color:inherit;text-align:center}}#mapoff button{{font:inherit;font-weight:700;border:0;border-radius:3px;padding:12px 30px;{btn};cursor:pointer}}#mapoff a{{color:inherit}}</style><div id="mapoff" role="alert"><h1>{oh}</h1><p>{op}</p><button type="button" onclick="location.reload()">{ob}</button><a href="{home}">{ol}</a></div></template>
+<script>function mapOff(){{document.getElementById('mapoff')||document.body.append(document.getElementById('mapOff').content.cloneNode(true))}}</script>'''
+
+# صفحات لا تعمل بلا ملفها البرمجي: علامة الصفحة، وملفها
+NEEDS = (('id="quiz"', 'site'), ('id="cards"', 'site'), ('id="taskList"', 'site'), ('id="svStage"', 'slides'), ('id="hadQ"', r'hadith[\w-]*'))
 
 def write_app_files():
     """manifest for each language, and the service worker with the list of files saved for offline use."""
@@ -2196,7 +2204,7 @@ def page_404():
 </div></section>
 <section class="hxtb"><div class="wrap"><div class="acts404"><a class="btn" href="index.html">الصفحة الرئيسية</a><a class="btn line" lang="tr" href="tr/index.html">Ana sayfa</a></div></div></section>
 </main>
-''' + hx_nav('ar', 0, 0) + footer('ar', 0) + '</body>\n</html>\n'
+''' + hx_nav('ar', 0, 0) + footer('ar', 0) + '<script src="assets/site.js"></script>\n</body>\n</html>\n'
 
 # ------------------------------------------------------------------ memory cards, and the section's whole-quiz
 # بطاقات الحفظ: كل بطاقة سؤال ووجهه الآخر جوابه. ما يذكره الطالب يبتعد موعده، وما ينساه يعود قريبًا.
@@ -2535,6 +2543,11 @@ def w(path, text):
             lang = 'tr' if path.startswith('tr/') else 'ar'
             seen = bool(NEWS_PAGE) and path in (NEWS_PAGE, 'tr/' + NEWS_PAGE)
             text = text.replace('</body>', (NEWS_SEEN if seen else news_tag(lang, '../' * path.count('/')) + '\n' + feat_tag(lang, '../' * path.count('/')).replace('id="newsPop"', 'id="featPop"', 1)) + '\n</body>', 1)
+        need = next((f for mark, f in NEEDS if mark in text), None)
+        tag = rf'(<script src="[^"]*assets/{need}\.js")'; at = need and re.search(tag, text)
+        if at:
+            lang = 'tr' if path.startswith('tr/') else 'ar'
+            text = text[:at.start()] + off_note(lang, home_of(lang, path.count('/'))) + '\n' + re.sub(tag, r'\1 onerror="mapOff()"', text[at.start():])
     if path.endswith('.html') and '</head>' in text and 'cloudflareinsights' not in text:
         text = text.replace('</head>', ANALYTICS + '\n</head>', 1)
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
