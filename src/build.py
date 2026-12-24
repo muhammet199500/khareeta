@@ -897,7 +897,7 @@ def page_series(lang, X=None):
                      (I['qa'], s['chipQA'], f'{b}qa.html'), (I['quiz'], s['chipQuiz'], f'{b}quiz.html')]
             if (L['n'], lang) in SUM: chips.append((I['sum'], s['chipSum'], f'{b}summary.html'))
             ch = ''.join(f'<a class="chip" href="{h}">{ic}{E(t)}</a>' for ic, t, h in chips)
-            rows.append(f'<li class="lrow live"><a class="lth" href="{b}index.html" tabindex="-1" aria-hidden="true">{hx_lcover(L, lang, u)}</a><div class="lb"><p class="no">{E(s["lesson"])} {n}</p>'
+            rows.append(f'<li class="lrow live"><a class="lth" href="{b}index.html" tabindex="-1" aria-hidden="true">{hx_lcover(L, lang, u, lazy=True)}</a><div class="lb"><p class="no">{E(s["lesson"])} {n}</p>'
                         f'<h3><a href="{b}index.html">{E(L[lang])}</a></h3><p class="ds">{E(desc(L))}</p><div class="chips">{ch}</div><p class="lprog" data-lesson="{L["n"]}" hidden></p></div>'
                         f'<a class="pill" href="{b}index.html">{E(s["open"])}</a></li>')
         else:
@@ -1164,15 +1164,17 @@ def page_credits(lang):
 </main>
 ''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
-def hx_cover(slug, lang, u):
-    """غلاف السلسلة بالتصميم الجديد: الصورة، وفوقها نصّها في مواضعه المعتمدة (الصورة بلا كتابة)"""
+def hx_cover(slug, lang, u, lazy=False):
+    """غلاف السلسلة بالتصميم الجديد: الصورة، وفوقها نصّها في مواضعه المعتمدة (الصورة بلا كتابة).
+       lazy (الرئيسية): لا تُنزَّل الصورة إلا حين يقترب القارئ منها، فلا يثقل فتح الرئيسية بكثرة السلاسل"""
     k = COVKEY.get(slug)
     if not k: return ''
     g = COVERS[lang][k]
     # العنوان وسطره داخل الإطار الذهبي للرقّ، بحجم واحد لكل السلاسل؛ السطر الطويل ينقسم سطرين متوازنين ولا يخرج من الإطار
     t = ''.join(f'<span>{E(l["t"])}</span>' for l in g['lines'])
-    return (f'<span class="hxcov" aria-hidden="true" style="--img:url(home/cov-{k}.jpg)">'
-            f'<span class="c" style="top:22.8%;--fs:{g["catSize"]}">{E(g["cat"])}</span>'
+    return ((f'<span class="hxcov" aria-hidden="true"><img src="{u}assets/home/cov-{k}.jpg" alt="" loading="lazy" decoding="async">' if lazy else
+             f'<span class="hxcov" aria-hidden="true" style="--img:url(home/cov-{k}.jpg)">')
+            + f'<span class="c" style="top:22.8%;--fs:{g["catSize"]}">{E(g["cat"])}</span>'
             f'<span class="fr"><span class="t">{t}</span><span class="s">{E(g["sub"])}</span></span></span>')
 
 def hx_nav(lang, depth, active):
@@ -1213,9 +1215,9 @@ def page_library(lang):
             title = f'<a href="{x["page"]}">{E(x[lang])}</a>'
         else:
             # not available yet: one short card (title + state), so the student reaches the lessons sooner
-            cards.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u)}<div class="cover"><div class="top"><p class="tag">{E(catname[x['cat']])}</p><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div><h3>{E(x[lang])}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div></li>''')
+            cards.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u, lazy=True)}<div class="cover"><div class="top"><p class="tag">{E(catname[x['cat']])}</p><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div><h3>{E(x[lang])}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div></li>''')
             continue
-        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u)}<div class="cover"><p class="tag">{E(catname[x['cat']])}</p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div>
+        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u, lazy=True)}<div class="cover"><p class="tag">{E(catname[x['cat']])}</p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div>
 <div class="bd">{body}</div></li>''')
     # latest lessons, newest first, from every live series
     rows, cont = [], {}
@@ -1351,8 +1353,8 @@ def hx_verse(ar, tr=''):
     ar = ar if ar.startswith('<') else f'<span lang="ar" dir="rtl">{E(ar)}</span>'
     return f'<div class="hxq"><p class="a">{ar}</p>' + (f'<p class="m">{E(tr)}</p>' if tr else '') + '</div>'
 
-def hx_lcover(L, lang, base):
-    """غلاف الدرس بالتصميم الجديد: الصورة بلا كتابة، وفوقها النص في مواضعه المعتمدة"""
+def hx_lcover(L, lang, base, lazy=False):
+    """غلاف الدرس بالتصميم الجديد: الصورة بلا كتابة، وفوقها النص في مواضعه المعتمدة. lazy (صفحة السلسلة): كما في hx_cover"""
     g = LCOV[lang].get(str(L['n']))
     if not g: return ''
     cx = g['cx']
@@ -1361,7 +1363,8 @@ def hx_lcover(L, lang, base):
     def div(top):
         return f'<span class="dv" style="top:{top};left:{cx};width:{g["divW"]}"><i></i></span>'
     t = ''.join(at(l['top'], 't', l['t'], g['tSize']) for l in g['lines'])
-    return (f'<div class="lcov" aria-hidden="true" style="--img:url(lessons/{g["img"]}.jpg)">'
+    return ((f'<div class="lcov" aria-hidden="true"><img src="{base}assets/lessons/{g["img"]}.jpg" alt="" loading="lazy" decoding="async">' if lazy else
+             f'<div class="lcov" aria-hidden="true" style="--img:url(lessons/{g["img"]}.jpg)">')
             + at(g['catTop'], 'c', g['cat'], g['catSize']) + div(g['d1']) + t + div(g['d2']) + at(g['subTop'], 's', g['sub'], g['subSize']) + '</div>')
 
 def page_hub(lang, L):

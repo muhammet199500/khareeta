@@ -105,6 +105,20 @@ def check_map(lab, srv):
         page.route('**/map.js', lambda r: r.abort()); page.goto('about:blank'); page.goto(srv.url + pre + 'map.html#l2', wait_until='load')
         ok(f'{pre}map.html: إن تعذّر ملف الدرس ظهرت رسالة «لا اتصال» لا صفحة فارغة', page.locator('#mapoff').is_visible() and page.locator('#mapoff button').is_visible()); ctx.close()
 
+# ------------------------------------------------------------------ أغلفة السلاسل والدروس
+def drawn(page, sel):
+    """يمرّ القارئ على الأغلفة كلها: كم غلافًا، وكم صورة ظهرت فعلًا"""
+    for k in range(page.locator(sel).count()): page.locator(sel).nth(k).scroll_into_view_if_needed(); page.wait_for_timeout(60)
+    page.wait_for_timeout(300); return page.evaluate('s => { const c = [...document.querySelectorAll(s)]; return [c.length, c.filter(i => i.complete && i.naturalWidth > 0).length]; }', sel)
+
+def check_covers(lab, srv):
+    print('أغلفة السلاسل والدروس')
+    for path, sel in (('index.html', '.hxcov img'), ('tr/index.html', '.hxcov img'), ('fiqh-muyassar.html', '.lth .lcov img'), ('tr/fiqh-muyassar.html', '.lth .lcov img')):
+        ctx, page = fresh(lab, srv, sw=False); page.goto(srv.url + path, wait_until='load'); page.wait_for_timeout(300)
+        n = page.locator(sel).count(); early = len([x for x in loaded(page) if re.search(r'assets/(home/cov|lessons/c)-', x)])
+        ok(f'{path}: لا تُنزَّل الأغلفة البعيدة عند الفتح', n >= 7 and early < n, (n, early))
+        a = drawn(page, sel); ok(f'{path}: وتظهر كلها حين يصل إليها القارئ، بلا أخطاء', a == [n, n] and clean(page), (a, page.errors, page.bad)); ctx.close()
+
 # ------------------------------------------------------------------ واجب اليوم
 def week(start, t, days=5):
     from datetime import date, timedelta
@@ -160,6 +174,7 @@ def check_offline(lab, srv):
     srv.down = True
     for p, sel in (('l2/text.html', 'main .doc'), ('f1/quiz.html', '#qtext:not(:empty)'), ('map.html#l101', '.node'), ('cards.html', '#cards'), ('quiz-all.html', '#qtext:not(:empty)'), ('index.html', '#todayBand:not([hidden])'), ('tasks.html', '.daytabs')):
         page.goto(srv.url + p); page.wait_for_timeout(400); ok(f'بلا إنترنت: {p}', page.locator(sel).count() > 0)
+    for p, sel in (('index.html', '.hxcov img'), ('fiqh-muyassar.html', '.lth .lcov img')): page.goto(srv.url + p); a = drawn(page, sel); ok(f'بلا إنترنت: أغلفة {p}', a[0] == a[1] > 0, a)
     page.goto(srv.url + 'index.html'); page.fill('#libQ', 'الوضوء'); page.wait_for_timeout(700); ok('بلا إنترنت: البحث داخل الدروس', page.locator('#inHits .hit').count() > 0)
     page.goto(srv.url + 'l1/quiz.html'); page.click('#qlang'); page.wait_for_timeout(200); ok('بلا إنترنت: زر اللغة داخل الاختبار', bool(re.search('[a-zğışçö]{4}', page.inner_text('#qtext'))))
     srv.down = False
@@ -207,7 +222,7 @@ def check_versions(lab, site, old):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('--site', required=True); ap.add_argument('--old', help='موقع النشر السابق (مبنيًّا)')
-    ap.add_argument('--only', default='search,quiz,cards,map,homework,offline,versions'); a = ap.parse_args(); t = time.time()
+    ap.add_argument('--only', default='search,quiz,cards,map,covers,homework,offline,versions'); a = ap.parse_args(); t = time.time()
     lab = Lab(a.site, 'none', cpu=1); srv = Server(a.site).start()
     try:
         for k in a.only.split(','):
