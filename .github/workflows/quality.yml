@@ -1,6 +1,6 @@
 name: جودة الموقع
 
-# يعمل على كل دفع وكل طلب دمج. ثلاثة أبواب مستقلة، ويفشل كل باب وحده فيُعرف موضع الخلل.
+# يعمل على كل دفع وكل طلب دمج. أبواب مستقلة، ويفشل كل باب وحده فيُعرف موضع الخلل.
 # لا يتصل بالموقع الحي ولا بأي خدمة: كل شيء على جهاز الفحص، وببيانات اصطناعية.
 
 on:
@@ -33,3 +33,58 @@ jobs:
         run: |
           python3 -m pip install --quiet 'markdown==3.11.4' 'segno==1.6.6'
           python3 src/tools/check_docs.py
+
+  hadith:
+    name: الموسوعة، بحثها وبياناتها وحدودها
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: البحث والبيانات
+        run: |
+          node --test hadith-finder/tests/*.test.mjs
+          node hadith-finder/tools/build_index.mjs --check
+          node hadith-finder/tools/check_same.mjs
+
+      - name: حدود الطلبات والأحجام والذاكرة، اليوم وبعشرة أضعاف الأحاديث
+        run: node hadith-finder/tools/check_budget.mjs
+
+  students:
+    name: رحلة الطالب في متصفح حقيقي (${{ matrix.lang }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [ar, tr]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # اختبار يوم النشر يبني النسخة المنشورة ويقارن بها
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m pip install --quiet 'markdown==3.11.4' 'segno==1.6.6' 'playwright==1.65.2'
+      - run: python3 tests/e2e/run.py --lang ${{ matrix.lang }}
+
+  budgets:
+    name: حدود السرعة، اليوم وبمئة درس
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m pip install --quiet 'markdown==3.11.4' 'segno==1.6.6' 'playwright==1.65.2'
+      - run: python3 tests/perf/check_budgets.py

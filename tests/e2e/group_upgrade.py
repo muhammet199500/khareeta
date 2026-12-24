@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """يوم النشر ويوم الرجوع عنه: هاتف عليه النسخة المنشورة اليوم كاملة، ثم تُنشر هذه النسخة، ثم يُرجع عنها.
 في كل مرحلة: تصل النسخة وحدها، ويبقى ما حفظه الطالب، وتعمل الصفحات بلا خطأ وبلا اتصال، والصفحة التي كانت مفتوحة لحظة النشر تكمل.
-النسخة المنشورة تُبنى من git: ‏BEFORE=origin/main (أو أي نسخة سابقة)."""
-import atexit, hashlib, json, os, shutil, sys, tempfile
+النسخة المنشورة تُبنى من git: ‏origin/main، فإن كانت هي هذه النسخة نفسها فالتي قبلها. ولاختيار نسخة أخرى: BEFORE=<نسخة>."""
+import atexit, hashlib, json, os, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lib import Skip, case, eq, ls, main, ok, until
-from sites import build_ref
+from sites import ROOT, build_ref
 
 NIYYAH = '4560'
 SAVED = "async () => (await (await caches.open('wt-files')).keys()).map(r => decodeURIComponent(new URL(r.url).pathname.slice(1)))"
@@ -13,11 +13,14 @@ KEEP = ('wt.progress.v1', 'wt.cards.v1', 'wt.tasks.v1', 'had.fav.ar', 'had.fav.t
 built = []
 
 
-def before():
+def before(new):
     if not built:
+        rev = lambda r: subprocess.run(['git', '-C', ROOT, 'rev-parse', '-q', '--verify', r], capture_output=True, text=True).stdout
+        ref = os.environ.get('BEFORE') or ('HEAD^1' if rev('origin/main') == rev('HEAD') else 'origin/main')
         d = tempfile.mkdtemp(prefix='site-before-'); atexit.register(shutil.rmtree, d, True)
-        built.append(build_ref(os.environ.get('BEFORE', 'origin/main'), os.path.join(d, 'site')))
+        built.append(build_ref(ref, os.path.join(d, 'site')))
     if not built[0]: raise Skip('النسخة المنشورة ليست في هذا المستودع (BEFORE)')
+    if open(os.path.join(built[0], 'sw.js'), 'rb').read() == open(os.path.join(new, 'sw.js'), 'rb').read(): raise Skip('لا فرق بين النسختين في الموقع، فلا نشر يُختبر')
     return built[0]
 
 
@@ -68,7 +71,7 @@ def search(t, pg):
 
 @case('يوم النشر ثم الرجوع عنه: التقدم والبطاقات والمفضلة باقية، والصفحات تعمل بلا خطأ وبلا اتصال في كل مرحلة')
 def publish_and_back(t):
-    old, new = before(), t.run.a.site
+    new = t.run.a.site; old = before(new)
     pages = ('', 'l1/', 'l1/text.html', 'l1/quiz.html', 'f2/quiz.html', 'map.html#l1', 'map.html#l101', 'cards.html', 'quiz-all.html', 'tasks.html', 'l3/slides.html')
     t.allow(r'ERR_\w+ /media/')   # الفيديو والصوت لا يُحفظان، فطلبهما بلا اتصال يخفق
     t.srv.root = old
