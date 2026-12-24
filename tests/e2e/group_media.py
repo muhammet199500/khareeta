@@ -15,8 +15,10 @@ def exists(url):
 
 def teaser_page(t):
     """الرئيسية وقد وصل القارئ إلى المقطع التعريفي في أسفلها: لا يُطلب من ملفه (15 م.ب) شيء قبل ذلك."""
-    n = len(t.srv.hits(r'teaser\.mp4')); pg = t.open(''); pg.wait_for_timeout(400)
-    eq(len(t.srv.hits(r'teaser\.mp4')), n, 'لا يُطلب المقطع قبل الوصول إليه'); pg.locator('.player').scroll_into_view_if_needed(); return pg
+    pg, got = t.ctx().new_page(), []          # ما تطلبه هذه الصفحة، لا ما يصل إلى الخادم: قد يصله طلب متأخر من صفحة الاختبار السابق
+    pg.on('request', lambda r: got.append(r.url) if 'teaser.mp4' in r.url else None)
+    pg.goto(t.url('')); pg.wait_for_timeout(400)
+    eq(got, [], 'لا يُطلب المقطع قبل الوصول إليه'); pg.locator('.player').scroll_into_view_if_needed(); return pg
 
 
 def tap_play(pg):
@@ -54,6 +56,15 @@ def teaser(t):
     pg.evaluate(V + '.play()'); until(lambda: pg.evaluate(V + '.currentTime > .3'), 'التشغيل')
     pg.evaluate(V + '.currentTime = 40'); until(lambda: pg.evaluate(f'{V}.currentTime > 40 && {V}.readyState >= 2'), 'التقديم')
     ok(t.srv.hits(r'teaser\.mp4'), 'من الخادم المحلي')
+
+
+@case('المقطع التعريفي قبل الوصول إليه: لا يُطلب من ملفه شيء، ولو قرأ الموقع حاله في أول لحظة من عمره (المتصفح يسميها «لا مصدر»)')
+def teaser_first_instant(t):
+    c = t.ctx()      # networkState في أول لحظة 3 لكل فيديو، سليمًا كان أو لا؛ والمتصفح يتجاوزها بسرعة، فتُثبَّت هنا حتى تكتمل الصفحة
+    c.add_init_script('''{ const p = HTMLMediaElement.prototype, g = Object.getOwnPropertyDescriptor(p, 'networkState').get;
+      Object.defineProperty(p, 'networkState', { get() { return document.readyState === 'complete' ? g.call(this) : 3; } }); }''')
+    pg, got = c.new_page(), []; pg.on('request', lambda r: got.append(f'{r.method} {r.url}') if 'teaser.mp4' in r.url else None)
+    pg.goto(t.url('')); pg.wait_for_timeout(400); eq(got, [], 'ما طُلب من ملف المقطع')
 
 
 @case('فيديو لم يُرفع بعد: يظهر «قريبًا» بلغة الصفحة بدل مشغّل معطوب')
