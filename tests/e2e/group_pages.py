@@ -73,7 +73,8 @@ def every_page(t):
         if x['imgs']: no(f"صورة لا تظهر: {x['imgs'][:3]}")
         if path != '404.html':
             twin = path[3:] if t.lang == 'tr' else 'tr/' + path
-            if not x['tongue'] or set(x['tongue']) != {t.base + twin}: no(f"زر اللغة يفتح {x['tongue']} بدل {twin}")
+            tongue = twin + ('#1' if path.endswith('slides.html') else '')          # الشرائح: الشريحة نفسها باللغة الأخرى
+            if not x['tongue'] or set(x['tongue']) != {t.base + tongue}: no(f"زر اللغة يفتح {x['tongue']} بدل {tongue}")
             if x['al'] and x['al'] != {t.ar('tr', 'ar'): '/' + twin}: no(f"النسخة الأخرى المعلنة لمحركات البحث: {x['al']}")
             try: ids(t, twin)
             except Exception: no(f'لا نظير لها باللغة الأخرى: {twin}')
@@ -87,7 +88,7 @@ def every_page(t):
             if p == '' or p.endswith('/'): p += 'index.html'
             try: there = ids(t, p) if p.endswith('.html') else urllib.request.urlopen(urllib.request.Request(t.base + urllib.parse.quote(p), method='HEAD')) and None
             except Exception as e: no(f'رابط لا يصل: {p} ({e})'); continue
-            if frag and there is not None and frag not in there and not (p.endswith('map.html') and re.fullmatch(r'l\d+', frag)): no(f'رابط إلى قسم غير موجود: {p}#{frag}')
+            if frag and there is not None and frag not in there and not (p.endswith('map.html') and re.fullmatch(r'l\d+', frag) or p.endswith('slides.html') and frag.isdecimal()): no(f'رابط إلى قسم غير موجود: {p}#{frag}')
         for e in dict.fromkeys(t.left()): no(e)
     t.errors.clear()
     bad += [f'عنوان واحد «{ti}» لصفحات مختلفة: {ps}' for ti, ps in titles.items() if len(ps) > 1]
