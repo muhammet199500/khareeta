@@ -16,6 +16,9 @@
  * starts the hour's reminders and sends the first BATCH; if students are left, the following runs of the same hour
  * (every EVERY minutes) continue after the last device. Each device still gets one reminder per listed hour.
  * Room for 20 × 45 = 900 students an hour. Test: node --test remind/worker.test.mjs
+ *
+ * Going back to the older version: revert the commit, so that code and schedule go back together. Never use only
+ * Cloudflare's «Rollback» button: it leaves the schedule, and the older code would then send 20 reminders an hour.
  */
 const SITE = 'https://tevhidim.com/';
 const ORIGINS = ['https://tevhidim.com', 'https://www.tevhidim.com', 'https://muhammet199500.github.io'];
