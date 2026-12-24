@@ -216,12 +216,12 @@ def summaries(t):
         pg.emulate_media(media='screen')
 
 
-@case('طباعة الدرس المكتوب: الدرس وحده بلا أزرار الموقع وشريطه', known='مشغّل الصوت وأزرار حجم الخط تُطبع مع الدرس (site.css، ‎@media print)')
+@case('طباعة الدرس المكتوب: الدرس وحده بلا أزرار الموقع وشريطه')
 def print_text(t):
     pg = t.open('l1/text.html', w=1366, h=768); pg.emulate_media(media='print')
     seen = pg.evaluate("() => ['header.bar', '.hxnav', 'footer', '.fs-ctl', '.donebtn', '.toc', '.listen', '.rd-back', '#newsFab', '.pager'].filter(s => [...document.querySelectorAll(s)].some(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden'))")
     eq(seen, [], 'ما يُطبع مع الدرس')
-    ok(pg.is_visible('.prose h2'), 'نص الدرس')
+    ok(pg.is_visible('.prose h2[id]') and not pg.is_visible('.listen h2'), 'نص الدرس')
 
 
 if __name__ == '__main__': main(__file__)

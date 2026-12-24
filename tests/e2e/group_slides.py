@@ -126,7 +126,7 @@ def deep_link(t):
         eq(at(t.open('l1/slides.html' + h)), want, h)
 
 
-@case('تبديل اللغة من شريحة في الوسط يفتح الشريحة نفسها باللغة الأخرى', known='رابط اللغة في الشرائح يفتح الشريحة الأولى دائمًا، فيضيع موضع الطالب (build.py، صفحة الشرائح)')
+@case('تبديل اللغة من شريحة في الوسط يفتح الشريحة نفسها باللغة الأخرى')
 def language_keeps_slide(t):
     pg = t.open('l1/slides.html#9')
     other = 'tr' if t.lang == 'ar' else 'ar'
