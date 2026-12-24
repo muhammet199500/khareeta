@@ -35,7 +35,7 @@ async function fingerprint(buf) {
 /* a copy is saved ONLY when its content is exactly this publish's version. A copy that differs (a CDN still
    serving the previous publish for a few minutes, or anything on the way that changes files) is shown to the
    student as the server sent it, but never saved: saved copies of two publishes are never mixed.
-   Returns 'ok', 'stale' (the server still sends an earlier publish's copy), 'mismatch' (unknown content) or 'error'. */
+   Returns 'ok', 'stale' (the server still sends an earlier publish's copy), 'mismatch' (unknown content), 'full' (no room on the phone) or 'error'. */
 const META = () => SCOPE + '__sw_meta.json';
 const WAIT_PUBLISH = 30 * 60000;
 /* a small note per publish: when it was first seen, and which files did not match (so the background saving
@@ -72,7 +72,7 @@ async function keep(c, p, res, fromServer = true) {
       return 'mismatch';
     }
     const h = new Headers(); const ct = res.headers.get('Content-Type'); if (ct) h.set('Content-Type', ct);
-    await c.put(key(p), new Response(buf, { status: 200, headers: h }));
+    try { await c.put(key(p), new Response(buf, { status: 200, headers: h })); } catch (e) { return 'full'; }
     return 'ok';
   } catch (e) { return 'error'; }
 }
@@ -179,7 +179,7 @@ async function warm(lang, first) {
       if (miss[p] && Date.now() - miss[p] < 6 * 3600000) continue;   // did not match recently: not downloaded again now
       if (await c.match(key(p))) continue;
       while (Date.now() < quietUntil || busy > 0) { if (newer()) return; await sleep(800); }
-      await ensure(c, p);
+      if (await ensure(c, p) === 'full') return;   // the next page tries again with one file, not with the whole library
       await sleep(120);
     }
   } finally { warming = false; }

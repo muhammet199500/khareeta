@@ -98,6 +98,17 @@ def everything(t):
     ok(not t.left(), 'ملفات ناقصة: ' + ' | '.join(dict.fromkeys(t.left()))[:600])
 
 
+@case('هاتف لا مساحة فيه: الصفحات تُفتح، ولا تُنزَّل المكتبة من جديد مع كل صفحة، ويكتمل الحفظ حين تتسع المساحة')
+def no_room(t):
+    pg = device(t); cdp = pg.context.new_cdp_session(pg); origin = t.base.rstrip('/'); pg.wait_for_timeout(800)
+    cdp.send('Storage.overrideQuotaForOrigin', {'origin': origin, 'quotaSize': pg.evaluate('navigator.storage.estimate().then(e => e.usage)') + 1000})
+    ask = lambda: pg.evaluate("l => navigator.serviceWorker.controller.postMessage({ type: 'warm', lang: l, first: [] })", t.lang)
+    for p in ('l1/', 'l2/text.html'):
+        eq(go(pg, t.url(p)), 200, p); ok(len(pg.inner_text('main')) > 100, f'الصفحة {p}'); pg.wait_for_timeout(500); t.srv.log.clear(); ask(); pg.wait_for_timeout(9000)   # الحفظ يتنحى أربع ثوانٍ بعد فتح الصفحة
+        got = [x[1] for x in t.srv.log if x[1] != '/sw.js']; ok(len(got) <= 2, f'في الخلفية وأنت في {p} طُلب {len(got)} ملفًا لا مكان لها')   # ملف لطلب الصفحة وملف لطلبنا
+    cdp.send('Storage.overrideQuotaForOrigin', {'origin': origin}); before = len(pg.evaluate(SAVED)); ask(); until(lambda: len(pg.evaluate(SAVED)) > before + 20, 'يكمل الحفظ بعد أن اتسع المكان', timeout=30)
+
+
 @case('الصفحة تطلب الحفظ في الخلفية بعد ثوانٍ من فتحها، إلا مع «توفير البيانات»')
 def background(t):
     for save_data in (False, True):

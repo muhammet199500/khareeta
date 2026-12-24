@@ -56,6 +56,19 @@ test('صفحة قديمة لا ترسل دروس الطالب: تُحفظ الم
   assert.deepEqual(mineOf(files, 'ar').filter(p => !b.saved().includes(p)), []);
 });
 
+test('هاتف لا مساحة فيه: كل صفحة تجرّب ملفًا واحدًا لا المكتبة كلها، ويكتمل الحفظ حين تتسع المساحة', async () => {
+  const files = site(10), s = new SimServer(null), b = new SimBrowser(s); publish(s, files); await b.register();
+  b.quota.full = true;
+  for (let n = 0; n < 3; n++) { const i = s.mark(); await b.warm('ar'); assert.equal(s.since(i).requests, 1); }
+  b.quota.full = false; await b.warm('ar'); assert.deepEqual(mineOf(files, 'ar').filter(p => !b.saved().includes(p)), []);
+});
+
+test('هاتف لا مساحة فيه يوم النشر: تصل النسخة الجديدة ولا يُحبس الطالب على القديمة', async () => {
+  const files = site(3), s = new SimServer(null), b = new SimBrowser(s); publish(s, files); await b.register();
+  b.quota.full = true; publish(s, { ...files, 'index.html': Buffer.from('رئيسية جديدة') });
+  assert.equal(await b.register(), true); assert.equal(await (await b.get('index.html')).text(), 'رئيسية جديدة');
+});
+
 test('نشر ملف واحد: لا يُنزَّل إلا هو، والباقي يبقى محفوظًا', async () => {
   const files = site(10), { s, b } = await start(files);
   const next = { ...files, 'l1/text.html': Buffer.from('نص جديد') }; publish(s, next);
