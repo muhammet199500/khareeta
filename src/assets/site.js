@@ -537,7 +537,8 @@
   const TODAY = iso(new Date());
   const num = n => String(n);
   const L = o => o == null ? '' : typeof o === 'string' ? o : (o[LANG] || o.ar || '');
-  const ls = { get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
+  /* a damaged value (null, or text where a list of days is expected) counts as nothing saved; f says what kind is expected */
+  const ls = { get(k, f) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null || (f !== null && typeof v !== typeof f) ? f : v; } catch (e) { return f; } },
                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1233,7 +1234,7 @@ document.addEventListener('click', e => {
   let rec = {}; try { rec = JSON.parse(localStorage.getItem('wt.cards.v1')) || {}; } catch (e) {}
   const started = Object.keys(rec).length;
   if (!started) return;                                  /* the band appears once the student has begun */
-  const n = Object.values(rec).filter(r => r[1] <= TODAY).length;
+  const n = Object.values(rec).filter(r => r && r[1] <= TODAY).length;
   const t = band.dataset;
   document.getElementById('cardMsg').textContent = n ? (t.due || '').replace('{n}', num(n)) : (t.none || '');
   band.hidden = false;
