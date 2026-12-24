@@ -1,0 +1,263 @@
+{
+ "label": "before x1",
+ "lang": "ar",
+ "net": "slow4g",
+ "cpu_slowdown": 4.0,
+ "when": "2026-12-24 07:12 UTC",
+ "machine": "x86_64 4 cores",
+ "limits": "محاكاة على حاسوب، لا هاتف حقيقي",
+ "steps": {
+  "cold_query": {
+   "ms": 17875,
+   "requests": 53,
+   "kb": 2998.9,
+   "data_requests": 2,
+   "data_kb": 2128.8
+  },
+  "first_visit": {
+   "ms": 17832,
+   "requests": 53,
+   "kb": 2998.9,
+   "data_requests": 2,
+   "data_kb": 2128.8
+  },
+  "first_search": {
+   "ms": 132.5,
+   "state": "results",
+   "cards": 20,
+   "count": "3145 نتيجة (يظهر 20)",
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "searches": {
+   "n": 38,
+   "p50_ms": 46.1,
+   "p95_ms": 159.6,
+   "max_ms": 170.4,
+   "requests_p50": 0,
+   "requests_p95": 0,
+   "states": {
+    "results": 38
+   },
+   "all_ms": [
+    78.5,
+    51.8,
+    39.6,
+    126.9,
+    74.3,
+    76.7,
+    3.7,
+    47.3,
+    86.9,
+    117.3,
+    123.1,
+    42.9,
+    159.6,
+    36.8,
+    170.4,
+    35.1,
+    34.2,
+    6.8,
+    38.6,
+    3,
+    5.2,
+    80.5,
+    51.4,
+    45.1,
+    122.2,
+    35.5,
+    33.7,
+    36.6,
+    40,
+    3.1,
+    46.1,
+    36.7,
+    37.2,
+    3.5,
+    89.5,
+    117.3,
+    126.5,
+    123.1
+   ],
+   "all_requests": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "requests": 14,
+   "kb": 391.5,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "browse": {
+   "ms": 622.8,
+   "requests": 1,
+   "kb": 72.7,
+   "data_requests": 1,
+   "data_kb": 72.7
+  },
+  "category_1": {
+   "ms": 4.3,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "category_2": {
+   "ms": 1.7,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "category_3": {
+   "ms": 34.1,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "category_root_all": {
+   "ms": 43.1,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "browse_all": {
+   "ms": 33.3,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "read_1": {
+   "ms": 40.5,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "read_2": {
+   "ms": 4.1,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "read_3": {
+   "ms": 48.4,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "memory": {
+   "page_heap_mb": 3.4,
+   "worker_heap_mb": 22.1,
+   "renderer_private_mb": 160,
+   "renderer_peak_mb": 320,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "background": {
+   "quiet": true,
+   "requests": 113,
+   "kb": 2892.4,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "total_until_complete": {
+   "requests": 181,
+   "kb": 6445.7,
+   "data_requests": 3,
+   "data_kb": 2201.4
+  },
+  "return_visit": {
+   "ms": 4151,
+   "requests": 2,
+   "kb": 0.4,
+   "data_requests": 1,
+   "data_kb": 0.2
+  },
+  "return_search": {
+   "ms": 210.3,
+   "state": "results",
+   "cards": 20,
+   "count": "3145 نتيجة (يظهر 20)",
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "update_visit": {
+   "ms": 16063,
+   "requests": 3,
+   "kb": 2161.0,
+   "data_requests": 2,
+   "data_kb": 2150.4
+  },
+  "update_search": {
+   "ms": 205.2,
+   "state": "results",
+   "cards": 20,
+   "count": "3174 نتيجة (يظهر 20)",
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "update_background": {
+   "quiet": true,
+   "requests": 1,
+   "kb": 0.2,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "update_total": {
+   "requests": 4,
+   "kb": 2161.2,
+   "data_requests": 2,
+   "data_kb": 2150.4
+  }
+ }
+}
