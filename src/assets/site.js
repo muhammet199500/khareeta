@@ -187,7 +187,8 @@
     };
     v.addEventListener('error', onErr, true);
     if (src) src.addEventListener('error', onErr);
-    if (v.networkState === 3) onErr();           // no connection: it had failed before this script ran (3 = no source)
+    // no connection: it may have failed before this script ran (3 = no source). Every video is also 3 in its first instant, so look when the page has loaded
+    addEventListener('load', () => { if (v.networkState === 3 && !retry) onErr(); });
     const start = () => { if (v.dataset.near !== undefined) v.preload = 'metadata'; if (v.dataset.check !== undefined) check(); };
     // data-near (the teaser, at the bottom of the home page): nothing of the video is downloaded until the reader comes near it
     if (v.dataset.near === undefined || !('IntersectionObserver' in window)) { start(); return; }

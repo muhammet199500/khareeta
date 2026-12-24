@@ -58,6 +58,15 @@ def teaser(t):
     ok(t.srv.hits(r'teaser\.mp4'), 'من الخادم المحلي')
 
 
+@case('المقطع التعريفي قبل الوصول إليه: لا يُطلب من ملفه شيء، ولو قرأ الموقع حاله في أول لحظة من عمره (المتصفح يسميها «لا مصدر»)')
+def teaser_first_instant(t):
+    c = t.ctx()      # networkState في أول لحظة 3 لكل فيديو، سليمًا كان أو لا؛ والمتصفح يتجاوزها بسرعة، فتُثبَّت هنا حتى تكتمل الصفحة
+    c.add_init_script('''{ const p = HTMLMediaElement.prototype, g = Object.getOwnPropertyDescriptor(p, 'networkState').get;
+      Object.defineProperty(p, 'networkState', { get() { return document.readyState === 'complete' ? g.call(this) : 3; } }); }''')
+    pg, got = c.new_page(), []; pg.on('request', lambda r: got.append(f'{r.method} {r.url}') if 'teaser.mp4' in r.url else None)
+    pg.goto(t.url('')); pg.wait_for_timeout(400); eq(got, [], 'ما طُلب من ملف المقطع')
+
+
 @case('فيديو لم يُرفع بعد: يظهر «قريبًا» بلغة الصفحة بدل مشغّل معطوب')
 def teaser_missing(t):
     t.allow('404 /media/teaser')
