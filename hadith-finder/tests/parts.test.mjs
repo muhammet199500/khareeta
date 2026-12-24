@@ -86,6 +86,12 @@ test("حُدِّثت البيانات والصفحة مفتوحة: يُعاد ا
   N.serve = f => f === "manifest.json" ? new Response(fs.readFileSync(path.join(D, f))) : new Response("", { status: 404 });                        // جزء ناقص على الخادم والبيان كما هو: إخفاق واضح لا دوران
   const M = open(D); M.serve = f => f.startsWith("parts/") ? new Response("", { status: 404 }) : null; const again = M.parts(); await again("init", { url }); await assert.rejects(again("rows", { lang: "ar", at: [1] }), /404/); assert.ok(M.asked.length <= 4, String(M.asked));
 });
+test("فحص الحدود يقبل السليم، ويرفض كثرة الملفات ولغةً لم تعد تُحفظ كاملة وأجزاءً قديمة", () => {
+  const check = (d, ...a) => node("hadith-finder/tools/check_budget.mjs", "--quick", "--data", d, ...a), d = copy("budget");
+  let r = check(d, ...SMALL); assert.equal(r.status, 1); assert.match(r.stderr, /العربية — ملفات اللغة كلها.*\(الحد 40\)/); assert.match(r.stderr, /العربية — كبرت بياناتها فوق حد الحفظ الكامل/); assert.doesNotMatch(r.stderr, /التركية/);
+  r = check(d); assert.equal(r.status, 1); assert.match(r.stderr, /لا تطابق البيانات/);          // قُسِّمت بغير حد المولّد: أجزاء قديمة
+  assert.equal(node("hadith-finder/tools/build_index.mjs", "--data", d).status, 0); r = check(d); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /✓ الموسوعة ضمن حدودها/);
+});
 test("لا يُطلب من البيان اسم ملف غير متوقع، ولا يُقبل بيان بلا أجزاء", async () => {
   const d = copy("evil"), m = man(d); for (const x of m.parts.langs.ar.docs) x[0] = "../../evil.json"; fs.writeFileSync(path.join(d, "manifest.json"), JSON.stringify(m));
   const { N, call } = await start(d); await assert.rejects(call("rows", { lang: "ar", at: [1] }), /غير متوقع/); assert.deepEqual(N.asked, []);
