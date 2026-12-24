@@ -13,6 +13,7 @@ tmp = os.path.abspath(A.tmp or tempfile.mkdtemp(prefix='hadith-parts-')); os.mak
 GATE = """try{localStorage.setItem('tvh_w','{"k":"test"}')}catch(e){}"""
 SAVED = """async()=>{const o={};for(const r of await (await caches.open('wt-data')).keys())o[r.url.replace(location.origin+'/','')]=1;return Object.keys(o)}"""
 NOSW = 'delete Navigator.prototype.serviceWorker;'
+SAVER = "Object.defineProperty(navigator,'connection',{value:{saveData:true,effectiveType:'4g'}});"
 TESTS = []
 def test(name, old=False): return lambda f: (TESTS.append((name, f, old)), f)[1]
 
@@ -30,7 +31,7 @@ def data(rev):
 class T:
     """جهاز واحد: متصفح بذاكرته وخادمه. go يفتح الباحث، وsearch يبحث ويعيد الحالة والمعرّفات"""
     def __init__(self, pw, root, lang='ar', init='', page='hadith.html'):
-        self.srv = Server(root, A.port, cache_dir=os.path.join(tmp, 'gz')); self.srv.close_cache = False; self.lang, self.dir = lang, tempfile.mkdtemp(prefix='dev-', dir=tmp); self.pre = 'tr/' if lang == 'tr' else ''
+        self.srv = Server(root, A.port, cache_dir=os.path.join(tmp, 'gz')); self.lang, self.dir = lang, tempfile.mkdtemp(prefix='dev-', dir=tmp); self.pre = 'tr/' if lang == 'tr' else ''
         self.c = pw.chromium.launch_persistent_context(self.dir, **({'executable_path': CHROME} if os.path.exists(CHROME) else {}), viewport={'width': 390, 'height': 844},
             args=['--no-sandbox', '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking', '--disable-component-update'])
         self.c.add_init_script(GATE + init); self.c.set_default_timeout(20000); self.p = self.c.new_page(); self.errors = []; self.p.on('pageerror', lambda e: self.errors.append(str(e)))
@@ -62,6 +63,7 @@ class T:
             if f'hadith/manifest.json?whole={lang}' in s and self.parts(lang, more=more) <= {x.split('/')[-1] for x in s}: return True
             time.sleep(.3)
         raise AssertionError('لم يكتمل الحفظ في الخلفية: ' + str(sorted(self.parts(lang, more=more) - {x.split('/')[-1] for x in s}))[:300])
+    def nav(self, h, wait): self.p.evaluate("h=>{location.hash=h}", h); self.p.wait_for_selector(wait); return self   # تنقّل داخل الصفحة المفتوحة، بلا إعادة تحميل
     def cold(self, wait='.hadday'): self.c.new_cdp_session(self.p).send('Network.clearBrowserCache'); return self.go(wait=wait)
     def text(self, sel): return self.p.locator(sel).first.inner_text()
     def close(self): self.c.close(); self.srv.httpd.shutdown(); self.srv.httpd.server_close(); shutil.rmtree(self.dir, ignore_errors=True)
@@ -139,11 +141,36 @@ def rotten(new):
     t = new().go(); q = probe('ar')['first']; want = t.search(q); t.filled()
     t.p.evaluate("""async()=>{const c=await caches.open('wt-data');for(const r of await c.keys())if(/-words-|-docs-/.test(r.url))await c.put(r,new Response('{"w":"a","p":"b","docs":[]}'))}"""); t.go(wait='.hadday'); eq(t.search(q), want); t.close()
 
-@test('تحديث البيانات والصفحة مفتوحة: يُعاد المعروض من البيانات الجديدة وحدها')
+# ما تعرضه صفحة مفتوحة من نسختي البيانات. وفيه ما يميّزهما: عبارة من حديث أُضيف في الثانية، وكلمة شائعة يزيد عدد نتائجها، وأعداد الأبواب، وحديث عُدِّل شرحه
+def common(): return probe('ar')['queries'][-4]
+def shown(t):
+    j = json.load(open(os.path.join(data(2), json.load(open(os.path.join(data(2), 'manifest.json'), encoding='utf-8'))['files']['ar']['file']), encoding='utf-8'))['docs']; o = {}
+    hits = lambda: [*t.result(), t.text('#hadOut .hadrh small') if t.p.locator('#hadOut .hadrh small').count() else '']
+    t.nav('#browse', '#hadVBrowse .hadcats .hadcat'); o['الأبواب'] = t.text('#hadVBrowse')
+    for k in (37, 40):
+        t.nav(f'#h/{j[k]["id"]}/all', f'.hadread[data-id="{j[k]["id"]}"]'); t.p.locator('.hadread details summary').nth(1).click(); t.p.wait_for_function("(d=>d.textContent.length>d.querySelector('summary').textContent.length+20&&!/…$/.test(d.textContent.trim()))(document.querySelectorAll('.hadread details')[1])"); o[f'قراءة {k}'] = t.text('.hadread')
+    t.nav('#search', '#hadOut[data-state]'); o['نتائج معروضة من قبل'] = hits()   # بحث أُجري قبل التحديث ولم يُعَد
+    for q in probe('ar')['queries'][:6] + [' '.join(j[-1]['title'].split()[:4]), common()]: t.search(q); o['بحث ' + q] = hits()
+    return o
+REF = {}
+def refs(new):
+    for rev in (1, 2):
+        if rev not in REF: t = new(port=1, root=data_site(rev), init=NOSW).go(); t.search(common()); REF[rev] = shown(t); t.close()
+    one, two = REF[1], REF[2]; same = [k for k in one if one[k] == two[k]]; assert not {'الأبواب', 'قراءة 37', 'نتائج معروضة من قبل'} & set(same) and len([k for k in one if k.startswith('بحث') and k not in same]) >= 2, f'لا يميّز النسختين: {same}'
+    return one, two
+def gone(t, n): return [e['path'] for e in t.srv.log[n:] if e['status'] == 404]
+def same(got, want, other, what):
+    bad = [k for k in want if got[k] != want[k]]; assert not bad, f'{what}: ' + '، '.join(k + (' (من النسخة الأخرى)' if got[k] == other[k] else '') for k in bad) + f' — {str(got[bad[0]])[:200]} ≠ {str(want[bad[0]])[:200]}'
+
+@test('تحديث البيانات والصفحة مفتوحة وبعض أجزائها لم يُحفظ: يُعاد المعروض كله من البيانات الجديدة وحدها')
 def update_open(new):
-    t = new(); q = probe('ar')['first']; t.go(); t.search(q); i = probe('ar')['ids'][0]; t.srv.root = data_site(2); fresh = new(port=1, root=data_site(2)).go()
-    for x in probe('ar')['queries'][:10] + [q]: eq(t.search(x), fresh.search(x), f'«{x}» بعد التحديث')
-    t.p.evaluate("location.hash='#browse'"); t.p.wait_for_selector('#hadVBrowse .hadcats'); fresh.go('#browse', '#hadVBrowse .hadcats'); eq(t.text('#hadVBrowse'), fresh.text('#hadVBrowse')); fresh.close(); t.close()
+    one, two = refs(new); t = new(init=SAVER).go(); t.search(common())   # توفير البيانات: لا يُكمل الخلفيةُ شيئًا، فملف الأبواب لم يصل قطعًا
+    t.srv.root = data_site(2); n = len(t.srv.log); got = shown(t); assert gone(t, n), 'لم يُطلب جزء محذوف، فلم يُختبر شيء'; same(got, two, one, 'بعد التحديث'); eq(t.errors, []); t.close()
+
+@test('تحديث البيانات والصفحة مفتوحة وكل أجزائها محفوظة: تبقى كلها على نسختها، والزيارة التالية كلها من الجديدة')
+def update_saved(new):
+    one, two = refs(new); t = new().go(); t.search(common()); same(shown(t), one, two, 'قبل التحديث'); t.nav('#search', '#hadOut[data-state]'); t.filled(more=True); t.search(common())
+    t.srv.root = data_site(2); n = len(t.srv.log); same(shown(t), one, two, 'الصفحة المفتوحة'); eq(gone(t, n), [], 'أجزاء طُلبت من الخادم'); t.go(); t.search(common()); same(shown(t), two, one, 'الزيارة التالية'); eq(t.errors, []); t.close()
 
 @test('تحديث البيانات بين زيارتين: لا يُطلب إلا ما تغيّر، وتخرج الأجزاء السابقة بعد اكتمال الجديدة')
 def update_next(new):
@@ -158,7 +185,7 @@ def update_cut(new):
 
 @test('توفير البيانات: لا يُحفظ في الخلفية شيء، ويبقى ما فُتح')
 def saver(new):
-    t = new(init="Object.defineProperty(navigator,'connection',{value:{saveData:true,effectiveType:'4g'}});").twice(); t.search(probe('ar')['first']); time.sleep(9); n = len(t.srv.log); time.sleep(3); eq(t.asked(n), []); s = {x.split('/')[-1] for x in t.saved() if '/parts/' in x}; assert 0 < len(s) < len(t.parts()) and s <= set(t.asked()), s
+    t = new(init=SAVER).twice(); t.search(probe('ar')['first']); time.sleep(9); n = len(t.srv.log); time.sleep(3); eq(t.asked(n), []); s = {x.split('/')[-1] for x in t.saved() if '/parts/' in x}; assert 0 < len(s) < len(t.parts()) and s <= set(t.asked()), s
     t.srv.down = True; t.go(); eq(t.search(probe('ar')['first'])[0], 'results', 'ما فُتح يعمل بلا إنترنت'); t.close()
 
 @test('مكتبة أكبر من الحد: لا تُحفظ كاملة، ويبقى ما فُتح')
