@@ -2,7 +2,7 @@
 """يوم النشر ويوم الرجوع عنه: هاتف عليه النسخة المنشورة اليوم كاملة، ثم تُنشر هذه النسخة، ثم يُرجع عنها.
 في كل مرحلة: تصل النسخة وحدها، ويبقى ما حفظه الطالب، وتعمل الصفحات بلا خطأ وبلا اتصال، والصفحة التي كانت مفتوحة لحظة النشر تكمل.
 النسخة المنشورة تُبنى من git: ‏origin/main، فإن كانت هي هذه النسخة نفسها فالتي قبلها. ولاختيار نسخة أخرى: BEFORE=<نسخة>."""
-import atexit, hashlib, json, os, shutil, subprocess, sys, tempfile
+import atexit, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lib import Skip, case, eq, ls, main, ok, until
 from sites import ROOT, build_ref
@@ -49,11 +49,12 @@ def save_all(t, pg):
 
 
 def arrive(t, pg):
-    """يفتح الطالب الموقع بعد النشر: تصل النسخة في الخلفية وتتولى العمل"""
+    """يفتح الطالب الموقع بعد النشر: تصل النسخة في الخلفية وتتولى العمل (وقد تسبق سؤال الاختبار عنها، فيُسأل عن حالها لا عن لحظة وصولها)"""
     pg.goto('about:blank'); pg.goto(t.url(''))
-    pg.evaluate("""async () => { const r = await navigator.serviceWorker.getRegistration(), see = w => w && w.addEventListener('statechange', () => { if (/activated|redundant/.test(w.state)) window.__sw = w.state; });
-      see(r.installing); see(r.waiting); r.addEventListener('updatefound', () => see(r.installing)); r.update().catch(() => {}); }""")
-    pg.wait_for_function('window.__sw', timeout=30000); eq(pg.evaluate('window.__sw'), 'activated', 'وصول النسخة')
+    state = pg.evaluate("""async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); const w = r.installing || r.waiting || r.active;
+      const end = await Promise.race([new Promise(ok => { const see = () => /activated|redundant/.test(w.state) && ok(w.state); w.addEventListener('statechange', see); see(); }), new Promise(ok => setTimeout(() => ok('بعد دقيقة: ' + w.state), 60000))]);
+      return [end, (await (await caches.match('/__sw_meta.json')).json()).version]; }""")
+    eq(state, ['activated', re.search(r"const VERSION = '(\w+)'", open(os.path.join(t.srv.root, 'sw.js'), encoding='utf-8').read()).group(1)], 'النسخة التي تولّت العمل')
 
 
 def kept(pg): return {k: v for k in KEEP if (v := ls(pg, k)) is not None}
