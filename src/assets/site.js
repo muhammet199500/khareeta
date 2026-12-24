@@ -1215,8 +1215,11 @@ document.addEventListener('click', e => {
   $('#cOk').addEventListener('click', () => answer(true));
   $('#cAgain').addEventListener('click', () => answer(false));
   $('#cAhead').addEventListener('click', () => start(true));
+  /* a link or button reached with the Tab key keeps its own Enter and Space */
+  let tabbed = false; addEventListener('pointerdown', () => { tabbed = false; }, true);
   addEventListener('keydown', e => {
-    if (bBox.hidden) return;
+    if (e.key === 'Tab') tabbed = true;
+    if (bBox.hidden || (tabbed && (e.key === 'Enter' || e.key === ' ') && e.target.closest('a, button'))) return;
     if (e.key === ' ' || e.key === 'Enter') { if (!$('#cShow').hidden) { e.preventDefault(); reveal(); } }
     else if (e.key === '1' && !$('#cAgain').hidden) answer(false);
     else if (e.key === '2' && !$('#cOk').hidden) answer(true);
