@@ -4,11 +4,11 @@
 from lib import case, eq, ls, main, ok, until
 
 KEY = 'wt.progress.v1'
-DATA = '''async u => { const w = {}; new Function('window', await (await fetch(u)).text())(w);
-  return w.LESSONS.map((x, i) => ({ n: x.n || i + 1, series: x.series || 'taghut', quiz: x.quiz })); }'''
 
 
-def data(pg, t, lang): return {x['n']: x for x in pg.evaluate(DATA, t.base + ('data.js' if lang == 'ar' else 'tr/data_tr.js'))}
+def data(pg):
+    """ما تحمله صفحة الاختبار المفتوحة من الأسئلة والأجوبة المعلَّمة: {رقم الدرس: ...}"""
+    return {x['n']: x for x in pg.evaluate("() => window.LESSONS.map((x, i) => ({ n: x.n || i + 1, series: x.series || 'taghut', quiz: x.quiz || [] }))")}
 
 
 def play(pg, quiz, pick):
@@ -36,12 +36,11 @@ MIXED = lambda i, a, n: a if i % 3 else (a + 1) % n
 
 @case('بيانات الاختبارات متسقة: الجواب المعلَّم واحد في اللغتين، والخيارات مختلفة، ولكل سؤال علّة', langs=None)
 def same_answers(t):
-    pg = t.open('privacy.html')
-    ar, tr, bad = data(pg, t, 'ar'), data(pg, t, 'tr'), []
-    eq(sorted(ar), sorted(tr), 'دروس الملفين')
-    eq(sorted(ar), sorted(t.lessons().values()), 'لكل درس منشور بياناته')
-    for n in ar:
-        A, B = ar[n]['quiz'], tr[n]['quiz']
+    c, bad = t.ctx(), []
+    pg = c.new_page()
+    def quiz(slug, n, lang): pg.goto(t.url(f'{slug}/quiz.html', lang)); return data(pg)[n]['quiz']
+    for slug, n in t.lessons().items():
+        A, B = quiz(slug, n, 'ar'), quiz(slug, n, 'tr')
         if len(A) != len(B) or len(A) < 5: bad.append(f'الدرس {n}: {len(A)} و{len(B)} سؤالًا'); continue
         for i, (a, b) in enumerate(zip(A, B)):
             if a['a'] != b['a']: bad.append(f'الدرس {n} السؤال {i + 1}: المعلَّم {a["a"]} في العربية و{b["a"]} في التركية')
@@ -54,11 +53,10 @@ def same_answers(t):
 @case('اختبار كل درس بأجوبة صحيحة كلها: الصفحة تعدّ المعلَّم صحيحًا، والنتيجة كاملة، وتظهر في صفحة الدرس')
 def all_right(t):
     c = t.ctx()
-    pg = t.open('privacy.html', c)
-    D = data(pg, t, t.lang)
+    pg = c.new_page()
     for slug, n in t.lessons().items():
         pg.goto(t.url(f'{slug}/quiz.html'))
-        q = D[n]['quiz']
+        q = data(pg)[n]['quiz']
         eq(play(pg, q, RIGHT), len(q), f'الصحيح في {slug}')
         ok(pg.inner_text('#qscore').count(str(len(q))) == 2, f'نص النتيجة في {slug}: {pg.inner_text("#qscore")}')
         ok(not pg.is_visible('#qwrongT') and not pg.locator('#qwrong li').count(), 'لا أسئلة للمراجعة')
@@ -71,7 +69,7 @@ def all_right(t):
 @case('أجوبة خاطئة كلها ثم مختلطة: النتيجة صحيحة، وقائمة المراجعة فيها ما أخطأ فيه وحده، والإعادة تبدأ من الصفر')
 def wrong_and_mixed(t):
     pg = t.open('l2/quiz.html')
-    q = data(pg, t, t.lang)[2]['quiz']
+    q = data(pg)[2]['quiz']
     eq(play(pg, q, WRONG), 0, 'الصحيح')
     eq(pg.locator('#qwrong li').count(), len(q), 'أسئلة المراجعة')
     ok(q[0]['o'][q[0]['a']] in pg.locator('#qwrong li .ans').first.inner_text(), 'الجواب الصحيح في قائمة المراجعة')
@@ -88,7 +86,7 @@ def wrong_and_mixed(t):
 @case('أفضل نتيجة لا تنقص أبدًا، وترتفع إذا تحسّن الطالب')
 def best_never_lower(t):
     pg = t.open('l2/quiz.html', store={KEY: {'2': {'best': [9, 13], 'text': 1}}})
-    q = data(pg, t, t.lang)[2]['quiz']
+    q = data(pg)[2]['quiz']
     play(pg, q, WRONG)
     eq(ls(pg, KEY)['2'], {'best': [9, 13], 'text': 1}, 'بعد نتيجة أقل')
     pg.click('#qretry'); play(pg, q, RIGHT)
@@ -100,8 +98,9 @@ def best_never_lower(t):
 @case('تبديل لغة الاختبار في وسطه: السؤال نفسه والنتيجة نفسها، والجواب المختار يبقى، وشاشة النتيجة تتبدل')
 def switch_language(t):
     other = 'tr' if t.lang == 'ar' else 'ar'
-    pg = t.open('l1/quiz.html')
-    me, ot = data(pg, t, t.lang)[1]['quiz'], data(pg, t, other)[1]['quiz']
+    pg = t.open('l1/quiz.html', lang=other)
+    ot = data(pg)[1]['quiz']
+    pg.goto(t.url('l1/quiz.html')); me = data(pg)[1]['quiz']
     for i in range(3):
         pg.click(f'.qopt[data-i="{me[i]["a"] if i else (me[0]["a"] + 1) % 4}"]')
         if i < 2: pg.click('#qnext')
@@ -125,7 +124,7 @@ def switch_language(t):
 @case('اختبار القسم الجامع: 15 سؤالًا مختلفًا من كل دروس القسم، وكل إعادة سحب جديد، وله أفضل نتيجة')
 def whole_section(t):
     pg = t.open('quiz-all.html')
-    D = data(pg, t, t.lang)
+    D = data(pg)
     by = {(q['q'], *q['o']): (n, q) for n, x in D.items() if x['series'] == 'taghut' for q in x['quiz']}
     rounds = []
     for r in range(3):

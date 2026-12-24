@@ -36,6 +36,9 @@ def every_map(t):
               return { steps: T, nodes: document.querySelectorAll('.node').length, shown: document.querySelectorAll('.node.on').length, cards, empty, end: $('#close').classList.contains('show') }; }''')
             s = seen[lang]
             if not s['end'] or s['shown'] != s['nodes'] or s['empty'] or s['cards'] < 3: bad.append(f'{lang}/{l}: {s}')
+            QUIZ = 'n => LESSONS.find((x, i) => (x.n || i + 1) === n).quiz.map(q => [q.q, q.o, q.a, q.x])'
+            mine = pg.evaluate(QUIZ, n); pg.goto(t.url(l + '/quiz.html', lang))
+            if mine != pg.evaluate(QUIZ, n): bad.append(f'{lang}/{l}: أسئلة الخريطة غير أسئلة صفحة الاختبار')
             pg.context.close()
         if seen['ar'] != seen['tr']: bad.append(f'{l}: مختلفة بين اللغتين {seen}')
     eq(bad, [], 'الخرائط')
