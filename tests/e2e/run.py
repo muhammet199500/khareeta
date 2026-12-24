@@ -26,15 +26,17 @@ for k in range(A.jobs): ports.put(A.port + k if A.port else 0)
 
 
 def group(name, lang, site, tmp, k=''):
-    """مجموعة بلغة واحدة في عملية مستقلة. ترجع نتائج اختباراتها، أو اختبارًا مخفقًا واحدًا إن انهارت أو لم تنته."""
+    """مجموعة بلغة واحدة في عملية مستقلة. ترجع نتائج اختباراتها، أو اختبارًا مخفقًا واحدًا إن انهارت أو لم تنته أو لم يكن فيها اختبار."""
     port, t0, out = ports.get(), time.time(), os.path.join(tmp, f'{name}-{lang}-{k}.json')
     cmd = [sys.executable, os.path.join(HERE, f'group_{name}.py'), '--site', site, '--lang', lang, '--port', str(port), '--out', out] + (['-k', k] if k else [])
     try:
         r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=LIMIT); said = r.stdout
     except subprocess.TimeoutExpired: said = f'لم تنته في {LIMIT} ثانية'
     finally: ports.put(port)
-    if os.path.exists(out): return json.load(open(out, encoding='utf-8'))
-    return {'group': name, 'lang': lang, 'seconds': round(time.time() - t0, 1), 'cases': [{'name': 'المجموعة كلها', 'id': '', 'lang': lang, 'status': 'fail', 'at': '', 'error': 'انهارت: ' + said.strip()[-600:], 'seconds': 0}]}
+    r = json.load(open(out, encoding='utf-8')) if os.path.exists(out) else None
+    if r and r['cases']: return r
+    why = 'لا اختبار فيها بهذه اللغة' if r else 'انهارت: ' + said.strip()[-600:]
+    return {'group': name, 'lang': lang, 'seconds': round(time.time() - t0, 1), 'cases': [{'name': 'المجموعة كلها', 'id': '', 'lang': lang, 'status': 'fail', 'at': '', 'error': why, 'seconds': 0}]}
 
 
 def one(job, site, tmp):
@@ -75,8 +77,12 @@ def main():
         site = os.path.abspath(A.site) if A.site else build(os.path.join(tmp, 'site'))
         if not os.path.exists(os.path.join(site, 'sw.js')): sys.exit(f'لا موقع في {site}')
         print(f"{len(jobs)} مجموعة ({' و'.join(langs)})، {A.jobs} معًا:", flush=True)
-        with cf.ThreadPoolExecutor(A.jobs) as pool: runs = [r for r in pool.map(lambda j: one(j, site, tmp), jobs) if r['cases']]
+        with cf.ThreadPoolExecutor(A.jobs) as pool: runs = list(pool.map(lambda j: one(j, site, tmp), jobs))
     text = summary(runs, time.time() - t0); print('\n' + text)
+    if os.environ.get('GITHUB_ACTIONS'):               # التشغيل يبقى أخضر، فيُقال في أول صفحته ما أخفق مرة ونجح في الإعادة
+        for r in runs:
+            for c in r['cases']:
+                if c['status'] == 'unstable': print(f"::warning title=اختبار غير مستقر::{r['group']} · {c['name']} [{c['lang'] or 'اللغتان'}]: {c.get('error', '').splitlines()[0][:200] if c.get('error') else ''}")
     if A.out:
         json.dump({'seconds': round(time.time() - t0, 1), 'browser': next((r['browser'] for r in runs if r.get('browser')), ''), 'groups': runs}, open(A.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         open(os.path.splitext(A.out)[0] + '.txt', 'w', encoding='utf-8').write(text + '\n')

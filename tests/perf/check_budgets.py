@@ -88,7 +88,7 @@ def show(m, limits):
         if k not in limits: print(f'  {k:34s} {m[k]:>10.4g}   بلا حد')
 
 def prove(one, big, limits):
-    """ثلاثة أخطاء حقيقية كانت في الموقع قبل المعالجة، تُعاد عمدًا: يجب أن يكشف الفحص كل واحد منها"""
+    """أخطاء تُصنع عمدًا، ثلاثة منها كانت في الموقع قبل المعالجة: يجب أن يكشف الفحص كل واحد منها"""
     a, b = f'{one}/site', f'{big}/site'; added = info(big)['lessons'] - info(one)['lessons']; missed = 0
     def swap(old, new, regex=False):
         def f(t):
@@ -99,7 +99,8 @@ def prove(one, big, limits):
     q = [visit(s, ['quiz'], {'l1/quiz.html': whole})['quiz']['bytes'] for s in (a, b)]
     cases = [('صفحة الاختبار تنزّل بيانات الدروس كلها', 'perLesson.quiz.bytes', (q[1] - q[0]) / added),
              ('بطاقة الواجب تظهر بعد طلب الشبكة فتقفز الرئيسية', 'today.home.cls', visit(a, ['home'], {'index.html': late})['home']['cls']),
-             ('المكتبة المكبَّرة كلها تُحفظ في الهاتف', 'grown.background.ar.files', all_saved(b))]
+             ('المكتبة المكبَّرة كلها تُحفظ في الهاتف', 'grown.background.ar.files', all_saved(b)),
+             ('الرئيسية تنزّل مسبقًا ما لم يطلبه القارئ (link rel=prefetch)', 'today.home.kb', visit(a, ['home'], {'index.html': swap(b'</head>', b'<link rel="prefetch" href="search.json"><link rel="prefetch" href="tr/search.json"></head>')})['home']['bytes'] / 1000)]
     for name, k, v in cases:
         over = judge({k: v}, {k: limits[k]}); missed += not over
         print(f'  {"✓ كُشف" if over else "✗ لم يُكشف"}: {name} · {k} = {v:.4g} والحد {limits[k]:g}')
@@ -122,7 +123,7 @@ def main():
         one, big, year = sites(os.path.realpath(a.work or tmp)); m = measure(one, big, year); show(m, limits); over = judge(m, limits)
         for k, v, lim in over: print(f'✗ {k}: {v} والحد {lim}')
         missed = prove(one, big, limits) if a.prove else 0
-    print('✓ كل الأرقام ضمن الحدود' if not over else f'✗ {len(over)} خارج الحد', *([] if not a.prove else ['✓ والفحص يكشف الأخطاء الثلاثة' if not missed else f'✗ {missed} خطأ لم يكشفه الفحص']), f'{time.time() - t:.0f} ث', sep=' · ')
+    print('✓ كل الأرقام ضمن الحدود' if not over else f'✗ {len(over)} خارج الحد', *([] if not a.prove else ['✓ والفحص يكشف الأخطاء الأربعة المصنوعة' if not missed else f'✗ {missed} خطأ لم يكشفه الفحص']), f'{time.time() - t:.0f} ث', sep=' · ')
     sys.exit(1 if over or missed else 0)
 
 if __name__ == '__main__': main()

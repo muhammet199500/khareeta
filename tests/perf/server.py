@@ -117,7 +117,8 @@ class Server:
         cut = bool(self.fail and self.fail(rel))
         ref = h.headers.get('Referer') or ''
         rec = dict(path=rel, status=status, bytes=0, sw=ref.endswith('sw.js') or h.headers.get('Service-Worker') == 'script',
-                   dest=h.headers.get('Sec-Fetch-Dest') or '', ahead='prefetch' in (h.headers.get('Sec-Purpose') or ''), t=t0, end=0.0)
+                   dest=h.headers.get('Sec-Fetch-Dest') or '', t=t0, end=0.0,
+                   ahead='prefetch' in (h.headers.get('Sec-Purpose') or '') and h.headers.get('Sec-Fetch-Dest') == 'document')   # صفحة جهّزها المتصفح من نفسه؛ وما تطلبه الصفحة بوسم prefetch تنزيل حقيقي يُعدّ
         self.log.append(rec)
         try:
             h.wfile.write(head.encode()); rec['bytes'] = len(head)
