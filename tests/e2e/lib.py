@@ -272,7 +272,7 @@ def ls(pg, key):
 ARABIC = '''all => {
   if (document.documentElement.lang !== 'tr') return [];
   const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  const NAMES = /PDF|QR|CC BY(-SA)?|IP|iPhone|iPad|Android|Safari|Chrome|Google|WhatsApp|YouTube|Telegram|Cloudflare|GitHub|HadeethEnc\\.com/g;   // أسماء تُكتب باللاتينية في العربية أيضًا
+  const NAMES = /PDF|QR|A4|CC BY(-SA)?|IP|iPhone|iPad|Android|Safari|Chrome|Google|WhatsApp|YouTube|Telegram|Cloudflare|GitHub|HadeethEnc\\.com/g;   // أسماء تُكتب باللاتينية في العربية أيضًا
   const see = (e, s, where) => { if (/[\\u0621-\\u064a]/.test(s) && !/[A-Za-z]/.test(s.replace(NAMES, '')) && (e.closest('[lang]') || {}).lang === 'tr' && !e.closest('script, style, noscript, #hadZoom') && (all || e.checkVisibility())) out.push(`${where} «${s.trim().slice(0, 50)}»`); };
   while (w.nextNode()) { const e = w.currentNode.parentElement; see(e, w.currentNode.data, e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.getAttribute('class') ? '.' + e.getAttribute('class').split(' ')[0] : '')); }
   for (const e of document.querySelectorAll('[aria-label], [title], [placeholder], [alt]')) for (const k of ['aria-label', 'title', 'placeholder', 'alt']) see(e, e.getAttribute(k) || '', k);

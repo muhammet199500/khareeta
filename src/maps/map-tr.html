@@ -293,8 +293,11 @@ body:focus{outline:none}
   const root = mk(L.root, 0, null, 0, null);
   L.branches.forEach((b, i) => { const n = mk(b, 1, root, i < Math.ceil(L.branches.length / 2) ? 1 : -1, b.id); n.num = AR[i]; root.children.push(n); });
 
+  /* Arabic words with no Turkish among them: the screen reader reads them with an Arabic voice */
+  const arabic = s => /[\u0621-\u064a]/.test(s) && !/[a-z]/i.test(s);
   nodes.forEach(n => {
     const el = document.createElement('div');
+    if (arabic(n.label)) el.lang = 'ar';
     el.className = 'node d' + n.depth + (n.v ? ' v' : '') + (n.hot ? ' hot' : '') + (n.card ? ' hascard' : '');
     el.innerHTML = (n.depth === 1 ? '<span class="n">' + n.num + ' · </span>' : '') + n.label.replace(/</g, '&lt;')
       + (n.children.length && n.depth ? '<span class="more">▸</span>' : '');
@@ -403,7 +406,7 @@ body:focus{outline:none}
     const c = n.card; let h = '';
     if (c.tag) h += `<p class="ctag">${c.tag}</p>`;
     if (c.title) h += `<p class="ctitle">${c.title}</p>`;
-    if (c.big) h += `<p class="cbig">${c.big}</p>`;
+    if (c.big) h += `<p class="cbig"${arabic(c.big) ? ' lang="ar"' : ''}>${c.big}</p>`;
     if (c.ar) h += `<p class="car" lang="ar" dir="rtl">${c.ar}</p>`;
     if (c.meal) h += `<p class="cmeal">${c.meal}</p>`;
     if (c.quote) h += `<p class="cquote">${c.quote}</p>`;

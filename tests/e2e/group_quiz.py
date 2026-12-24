@@ -169,13 +169,16 @@ def next_in_view(t):
 
 
 
-@case('«أعد الاختبار» يبدأ والسؤال الأول ظاهر على الشاشة، ولو كانت قائمة المراجعة طويلة')
+@case('السؤال ظاهر كله تحت الشريط العلوي بعد «التالي» وبعد «أعد الاختبار»، ولو كانت قائمة المراجعة طويلة')
 def retry_in_view(t):
+    def shown(pg, what):
+        q, bar, end = pg.evaluate("() => { const r = s => document.querySelector(s).getBoundingClientRect(), q = r('#qtext'); return [[Math.round(q.top), Math.round(q.bottom)], Math.round(r('.bar').bottom), innerHeight]; }")
+        ok(bar <= q[0] and q[1] <= end, f'السؤال {what}: من {q[0]} إلى {q[1]}، والشريط ينتهي عند {bar} والشاشة عند {end}')
     for w, h in ((360, 640), (390, 844), (1280, 800)):
         pg = t.open('l2/quiz.html', w=w, h=h, mobile=w < 1000)
         play(pg, data(pg)[2]['quiz'], WRONG)
-        pg.click('#qretry')
-        r = pg.evaluate("() => { const r = document.querySelector('#qtext').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }")
-        ok(0 <= r[0] and r[1] <= r[2], f'السؤال الأول بعد الإعادة على شاشة {w}×{h}: من {r[0]} إلى {r[1]} والشاشة {r[2]}')
+        pg.click('#qretry'); shown(pg, f'الأول بعد الإعادة على {w}×{h}')
+        for i in range(4):
+            pg.locator('.qopt').first.click(); pg.click('#qnext'); shown(pg, f'{i + 2} بعد «التالي» على {w}×{h}')
 
 if __name__ == '__main__': main(__file__)

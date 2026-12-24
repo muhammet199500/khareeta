@@ -2,7 +2,7 @@
 """الخرائط: كل خطوات كل درس في اللغتين، والفروع والبطاقات، والتكبير والسحب، والقائمة على الهاتف، ولوحة المفاتيح، واختبار الخريطة، وخريطة الحفظ.
 والملخصات: ملف PDF والصورة، والطباعة في ورقة واحدة."""
 import re, urllib.request
-from lib import case, eq, ls, main, ok, tab_to, until
+from lib import arabic, case, eq, ls, main, ok, tab_to, until
 
 SHOWN = "() => document.querySelectorAll('.node.on').length"
 
@@ -31,17 +31,34 @@ def every_map(t):
             title = pg.evaluate('n => LESSONS.find(x => x.n === n).title', n)
             if title not in pg.title() or pg.inner_text('#introH1').strip() == '': bad.append(f'{lang}/{l}: العنوان {pg.title()}')
             pg.click('#start')
-            seen[lang] = pg.evaluate('''() => { const T = +document.querySelector('#count').textContent.split('/')[1], $ = s => document.querySelector(s); let cards = 0, empty = 0;
-              for (let i = 1; i < T; i++) { $('#next').click(); if ($('#card').classList.contains('open')) { cards++; if ($('#cardBody').textContent.trim().length < 3) empty++; } }
+            seen[lang] = pg.evaluate('''() => { const T = +document.querySelector('#count').textContent.split('/')[1], $ = s => document.querySelector(s); let cards = 0, empty = 0, all = '';
+              for (let i = 1; i < T; i++) { $('#next').click(); if ($('#card').classList.contains('open')) { cards++; all += $('#cardBody').innerHTML; if ($('#cardBody').textContent.trim().length < 3) empty++; } }
+              $('#cardBody').innerHTML = all;
               return { steps: T, nodes: document.querySelectorAll('.node').length, shown: document.querySelectorAll('.node.on').length, cards, empty, end: $('#close').classList.contains('show') }; }''')
             s = seen[lang]
             if not s['end'] or s['shown'] != s['nodes'] or s['empty'] or s['cards'] < 3: bad.append(f'{lang}/{l}: {s}')
+            bad += [f'{lang}/{l}: {x}' for x in arabic(pg)]        # كل البطاقات معًا
             QUIZ = 'n => LESSONS.find((x, i) => (x.n || i + 1) === n).quiz.map(q => [q.q, q.o, q.a, q.x])'
             mine = pg.evaluate(QUIZ, n); pg.goto(t.url(l + '/quiz.html', lang))
             if mine != pg.evaluate(QUIZ, n): bad.append(f'{lang}/{l}: أسئلة الخريطة غير أسئلة صفحة الاختبار')
             pg.context.close()
         if seen['ar'] != seen['tr']: bad.append(f'{l}: مختلفة بين اللغتين {seen}')
     eq(bad, [], 'الخرائط')
+
+
+@case('كل آية أو متن في بيانات الخريطة يظهر في بطاقته، في اللغتين', langs=None, known='م-٣٥: الخرائط التركية لا تعرض ٦٨ نصًّا موجودًا في ملفها (الدرس الثالث ودروس الفقه). الإصلاح جاهز، وينتظر قرار صاحب المشروع لأنه محتوى علمي')
+def every_verse(t):
+    bad = []
+    for l, n in t.lessons().items():
+        for lang in ('ar', 'tr'):
+            pg = t.open(f'map.html#l{n}', lang=lang); pg.click('#start')
+            bad += [f'{lang}/{l}: {x}' for x in pg.evaluate('''n => { const T = +document.querySelector('#count').textContent.split('/')[1], $ = s => document.querySelector(s), seen = [];
+              for (let i = 1; i < T; i++) { $('#next').click(); if ($('#card').classList.contains('open')) seen.push($('#cardBody').textContent.replace(/\\s+/g, ' ')); }
+              const plain = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\\s+/g, ' ').trim(); }, want = [];
+              (function walk(x) { if (Array.isArray(x)) return x.forEach(walk); if (!x || typeof x !== 'object') return; if (x.card) for (const k of ['ar', 'verse', 'big']) if (x.card[k]) want.push([x.id, plain(x.card[k])]); Object.values(x).forEach(walk); })(LESSONS.find((x, i) => (x.n || i + 1) === n));
+              return want.filter(([, w]) => !seen.some(c => c.includes(w))).map(([id, w]) => id + ' «' + w.slice(0, 40) + '»'); }''', n)]
+            pg.context.close()
+    ok(not bad, f'نصوص لا تظهر: {len(bad)}: ' + ' | '.join(bad[:5]))
 
 
 @case('السير في الخريطة: «ابدأ» ثم التالي والسابق، والبطاقة تُفتح وتُغلق، والموضع الظاهر داخل الشاشة')
