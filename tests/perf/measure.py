@@ -36,6 +36,7 @@ PROBE = '''(() => {
   try { localStorage.setItem('tvh_w', '{"k":"test"}'); localStorage.setItem('tvh_wknote', '%(note)s'); } catch (e) {}
   const D = Date, off = D.parse('%(day)sT10:00:00') - D.now();                      /* يوم ثابت داخل أسبوع الواجب */
   window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } };
+  let seed = %(seed)d; Math.random = () => (seed = seed * 16807 %% 2147483647) / 2147483647;                /* البطاقات والأسئلة تُخلط: الترتيب نفسه كل مرة */
   const P = window.__perf = { fcp: 0, lcp: 0, lcpEl: '', cls: 0, shifts: [], long: [], ev: [], realNow: () => D.now() };
   const ob = (type, fn, o) => { try { new PerformanceObserver(l => l.getEntries().forEach(fn)).observe(Object.assign({ type, buffered: true }, o)); } catch (e) {} };
   const nm = n => !n ? '' : (n.nodeType === 1 ? n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + (typeof n.className === 'string' && n.className ? '.' + n.className.trim().split(/\\s+/).slice(0, 2).join('.') : '') : '#text');
@@ -82,7 +83,7 @@ class Lab:
         exe = '/usr/bin/google-chrome'
         self.browser = self.pw.chromium.launch(headless=not headed, args=ARGS, **({'executable_path': exe} if os.path.exists(exe) else {}))
         self.day, first = task_day(site)
-        self.probe = PROBE % dict(day=self.day, note=f'{first}|{self.day}')
+        self.probe = PROBE % dict(day=self.day, note=f'{first}|{self.day}', seed=20261)
         self.leaks = []
 
     def close(self): self.browser.close(); self.pw.stop()

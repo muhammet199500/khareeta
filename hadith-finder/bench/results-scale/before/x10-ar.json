@@ -1,0 +1,264 @@
+{
+ "label": "before x10",
+ "lang": "ar",
+ "net": "slow4g",
+ "cpu_slowdown": 4.0,
+ "when": "2026-12-24 07:18 UTC",
+ "machine": "x86_64 4 cores",
+ "limits": "محاكاة على حاسوب، لا هاتف حقيقي",
+ "steps": {
+  "cold_query": {
+   "ms": 179963,
+   "requests": 180,
+   "kb": 26399.8,
+   "data_requests": 2,
+   "data_kb": 22140.8
+  },
+  "first_visit": {
+   "ms": 171499,
+   "requests": 180,
+   "kb": 26385.0,
+   "data_requests": 2,
+   "data_kb": 22140.8
+  },
+  "first_search": {
+   "ms": 162.4,
+   "state": "results",
+   "cards": 20,
+   "count": "938 نتيجة (يظهر 20)",
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "searches": {
+   "n": 38,
+   "p50_ms": 79.3,
+   "p95_ms": 994.2,
+   "max_ms": 1699.1,
+   "requests_p50": 0,
+   "requests_p95": 0,
+   "states": {
+    "results": 37,
+    "not-found": 1
+   },
+   "all_ms": [
+    159.8,
+    35.8,
+    38.4,
+    44.5,
+    626.2,
+    38.9,
+    121.4,
+    45.3,
+    6.9,
+    82.6,
+    90.5,
+    248.7,
+    131.3,
+    3.4,
+    79.8,
+    83.8,
+    41.5,
+    44.1,
+    6.8,
+    251,
+    117.1,
+    80.1,
+    994.2,
+    37.6,
+    41.3,
+    2.5,
+    131.2,
+    79.3,
+    38.9,
+    83.1,
+    38.1,
+    4,
+    16.2,
+    32.5,
+    875,
+    674.9,
+    1699.1,
+    35.5
+   ],
+   "all_requests": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "browse": {
+   "ms": 5111.6,
+   "requests": 1,
+   "kb": 892.6,
+   "data_requests": 1,
+   "data_kb": 892.6
+  },
+  "category_1": {
+   "ms": 43.4,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "category_2": {
+   "ms": 4.7,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "category_3": {
+   "ms": 78.7,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "category_root_all": {
+   "ms": 82.2,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "browse_all": {
+   "ms": 36.1,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "read_1": {
+   "ms": 116.7,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "read_2": {
+   "ms": 15.4,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "read_3": {
+   "ms": 45.9,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "memory": {
+   "page_heap_mb": 15.5,
+   "worker_heap_mb": 193.9,
+   "renderer_private_mb": 375,
+   "renderer_peak_mb": 756,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "background": {
+   "quiet": true,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "total_until_complete": {
+   "requests": 181,
+   "kb": 27277.6,
+   "data_requests": 3,
+   "data_kb": 23033.4
+  },
+  "return_visit": {
+   "ms": 50774,
+   "requests": 3,
+   "kb": 0.6,
+   "data_requests": 1,
+   "data_kb": 0.2
+  },
+  "return_search": {
+   "ms": 161.1,
+   "state": "results",
+   "cards": 20,
+   "count": "938 نتيجة (يظهر 20)",
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "update_visit": {
+   "ms": 140068,
+   "requests": 4,
+   "kb": 22369.2,
+   "data_requests": 2,
+   "data_kb": 22358.3
+  },
+  "update_search": {
+   "ms": 162,
+   "state": "results",
+   "cards": 20,
+   "count": "946 نتيجة (يظهر 20)",
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "update_background": {
+   "quiet": true,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "update_total": {
+   "requests": 4,
+   "kb": 22369.2,
+   "data_requests": 2,
+   "data_kb": 22358.3
+  }
+ }
+}

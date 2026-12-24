@@ -13,6 +13,12 @@ def exists(url):
     except urllib.error.HTTPError: return False
 
 
+def teaser_page(t):
+    """الرئيسية وقد وصل القارئ إلى المقطع التعريفي في أسفلها: لا يُطلب من ملفه (15 م.ب) شيء قبل ذلك."""
+    n = len(t.srv.hits(r'teaser\.mp4')); pg = t.open(''); pg.wait_for_timeout(400)
+    eq(len(t.srv.hits(r'teaser\.mp4')), n, 'لا يُطلب المقطع قبل الوصول إليه'); pg.locator('.player').scroll_into_view_if_needed(); return pg
+
+
 def tap_play(pg):
     """زر التشغيل في مشغّل المتصفح نفسه: في أقصى يسار الشريط."""
     pg.evaluate("document.querySelector('.listen').scrollIntoView({ block: 'center' })")
@@ -39,12 +45,12 @@ def sources(t):
 
 @case('فيديو التعريف في الرئيسية: صورته ومدته تظهران بلا تشغيل، ثم يعمل ويُقدَّم')
 def teaser(t):
-    pg = t.open('')
+    pg = teaser_page(t)
     V = "document.querySelector('.player video')"
     until(lambda: pg.evaluate(V + '.readyState >= 1'), 'مدة الفيديو')
     ok(pg.evaluate(f'{V}.duration > 30 && {V}.videoWidth > 600 && {V}.controls && {V}.paused'), 'لا يعمل وحده، وله أزرار')
     ok(exists(pg.evaluate(V + '.poster')), 'صورة الفيديو'); ok(not pg.locator('.player .soon').count(), 'لا «قريبًا» فوق فيديو موجود')
-    pg.locator('.player video').scroll_into_view_if_needed(); pg.locator('.player video').tap()
+    pg.locator('.player video').tap()
     pg.evaluate(V + '.play()'); until(lambda: pg.evaluate(V + '.currentTime > .3'), 'التشغيل')
     pg.evaluate(V + '.currentTime = 40'); until(lambda: pg.evaluate(f'{V}.currentTime > 40 && {V}.readyState >= 2'), 'التقديم')
     ok(t.srv.hits(r'teaser\.mp4'), 'من الخادم المحلي')
@@ -54,7 +60,7 @@ def teaser(t):
 def teaser_missing(t):
     t.allow('404 /media/teaser')
     t.srv.rule(r'teaser\.mp4$', status=404)
-    pg = t.open('')
+    pg = teaser_page(t)
     pg.wait_for_selector('.player .soon', state='attached')
     eq(pg.inner_text('.player .soon').strip(), pg.get_attribute('.player', 'data-soon'), 'النص')
     ok(not pg.is_visible('.player video'), 'المشغّل مخفي')
@@ -64,14 +70,14 @@ def teaser_missing(t):
 def teaser_connection(t):
     t.allow('ERR_')
     t.srv.rule(r'teaser\.mp4$', cut=1)
-    pg = t.open('')
+    pg = teaser_page(t)
     V = "document.querySelector('.player video')"
     until(lambda: pg.evaluate(V + '.networkState === 3'), 'فشل التحميل')
     ok(not pg.locator('.player .soon').count() and pg.locator('.player video').is_visible(), 'المشغّل يبقى')
-    pg2 = t.open(''); until(lambda: pg2.evaluate(V + '.networkState === 3'), 'فشل التحميل في الصفحة الثانية')
+    pg2 = teaser_page(t); until(lambda: pg2.evaluate(V + '.networkState === 3'), 'فشل التحميل في الصفحة الثانية')
     t.srv.rules.clear(); pg.evaluate("dispatchEvent(new Event('online'))")
     until(lambda: pg.evaluate(V + '.readyState >= 1'), 'العودة بعد الاتصال')
-    pg2.locator('.player video').scroll_into_view_if_needed(); b = pg2.locator('.player video').bounding_box()
+    b = pg2.locator('.player video').bounding_box()
     pg2.touchscreen.tap(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
     until(lambda: pg2.evaluate(V + '.readyState >= 1'), 'العودة إذا ضغط الطالب على الفيديو')
 

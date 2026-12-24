@@ -1,0 +1,263 @@
+{
+ "label": "before x1",
+ "lang": "tr",
+ "net": "slow4g",
+ "cpu_slowdown": 4.0,
+ "when": "2026-12-24 07:15 UTC",
+ "machine": "x86_64 4 cores",
+ "limits": "محاكاة على حاسوب، لا هاتف حقيقي",
+ "steps": {
+  "cold_query": {
+   "ms": 14419,
+   "requests": 46,
+   "kb": 2435.5,
+   "data_requests": 2,
+   "data_kb": 1663.2
+  },
+  "first_visit": {
+   "ms": 15148,
+   "requests": 47,
+   "kb": 2461.3,
+   "data_requests": 2,
+   "data_kb": 1663.2
+  },
+  "first_search": {
+   "ms": 125.8,
+   "state": "results",
+   "cards": 20,
+   "count": "39 sonuç (20 gösteriliyor)",
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "searches": {
+   "n": 38,
+   "p50_ms": 72.8,
+   "p95_ms": 173.6,
+   "max_ms": 236,
+   "requests_p50": 0,
+   "requests_p95": 0,
+   "states": {
+    "results": 38
+   },
+   "all_ms": [
+    173.6,
+    42.9,
+    167.7,
+    132.4,
+    49.2,
+    120.3,
+    39.2,
+    77.2,
+    44.6,
+    45.9,
+    133,
+    42.6,
+    129.1,
+    40.7,
+    33.2,
+    72.8,
+    36.2,
+    121.7,
+    171.2,
+    115.9,
+    124.7,
+    127,
+    8.9,
+    88.1,
+    7.6,
+    39.6,
+    38.1,
+    120,
+    42.4,
+    36.9,
+    4.7,
+    5,
+    2.6,
+    38.1,
+    119.9,
+    83.2,
+    236,
+    75.8
+   ],
+   "all_requests": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "requests": 15,
+   "kb": 369.6,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "browse": {
+   "ms": 653.1,
+   "requests": 2,
+   "kb": 89.0,
+   "data_requests": 1,
+   "data_kb": 72.7
+  },
+  "category_1": {
+   "ms": 36.3,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "category_2": {
+   "ms": 2.6,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "category_3": {
+   "ms": 34.5,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "category_root_all": {
+   "ms": 5.6,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "browse_all": {
+   "ms": 36.1,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "read_1": {
+   "ms": 41.9,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "read_2": {
+   "ms": 8,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "read_3": {
+   "ms": 42,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "memory": {
+   "page_heap_mb": 3.2,
+   "worker_heap_mb": 19.4,
+   "renderer_private_mb": 159,
+   "renderer_peak_mb": 330,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "background": {
+   "quiet": true,
+   "requests": 120,
+   "kb": 3088.2,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "total_until_complete": {
+   "requests": 184,
+   "kb": 6103.5,
+   "data_requests": 3,
+   "data_kb": 1735.8
+  },
+  "return_visit": {
+   "ms": 2958,
+   "requests": 2,
+   "kb": 0.4,
+   "data_requests": 1,
+   "data_kb": 0.2
+  },
+  "return_search": {
+   "ms": 79.3,
+   "state": "results",
+   "cards": 20,
+   "count": "39 sonuç (20 gösteriliyor)",
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "update_visit": {
+   "ms": 12252,
+   "requests": 3,
+   "kb": 1693.1,
+   "data_requests": 2,
+   "data_kb": 1682.4
+  },
+  "update_search": {
+   "ms": 83.4,
+   "state": "results",
+   "cards": 20,
+   "count": "40 sonuç (20 gösteriliyor)",
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "update_background": {
+   "quiet": true,
+   "requests": 0,
+   "kb": 0.0,
+   "data_requests": 0,
+   "data_kb": 0.0
+  },
+  "update_total": {
+   "requests": 3,
+   "kb": 1693.1,
+   "data_requests": 2,
+   "data_kb": 1682.4
+  }
+ }
+}
