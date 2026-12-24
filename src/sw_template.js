@@ -218,7 +218,8 @@ self.addEventListener('fetch', e => {
   });
   // Network first, but on a slow connection do not keep the student waiting:
   // after WAIT ms the saved copy is shown, and the fresh one is saved for next time.
-  // An error answer (500, 503 …) for a file of this publish is treated like no connection: the saved copy, if there is one.
+  // A server failure (500, 503 …) for a file of this publish is treated like no connection: the saved copy, if there is one.
+  // Any other answer is meant (401 asks the student to sign in, once the lessons are behind the accounts) and is shown.
   const viaNetwork = () => {
     const net = fromNetwork();
     e.waitUntil(net.catch(() => {}));
@@ -226,7 +227,7 @@ self.addEventListener('fetch', e => {
       let done = false;
       const finish = r => { if (!done) { done = true; resolve(r); } };
       const timer = setTimeout(() => saved().then(hit => { if (hit) finish(hit); }).catch(() => {}), WAIT);
-      net.then(r => { clearTimeout(timer); r.ok || !known ? finish(r) : saved().catch(() => null).then(hit => finish(hit || r)); },
+      net.then(r => { clearTimeout(timer); r.status < 500 || !known ? finish(r) : saved().catch(() => null).then(hit => finish(hit || r)); },
         () => { clearTimeout(timer); fallback().then(finish); });
     });
   };

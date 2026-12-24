@@ -185,13 +185,15 @@ def slow_server(t):
     took = ms(lambda: pg.reload(wait_until='domcontentloaded')); ok(took < 5000, f'إعادة التحميل بعد {took:.0f} مث')
 
 
-@case('خطأ في الخادم (500) عند إعادة التحميل: تظهر النسخة المحفوظة لا صفحة الخطأ')
+@case('خطأ في الخادم (500) عند إعادة التحميل: تظهر النسخة المحفوظة لا صفحة الخطأ. أما طلب الدخول (401) فيظهر كما هو')
 def server_error(t):
-    t.allow('500 /')
+    t.allow('500 /', '401 /')
     pg = device(t); go(pg, t.url('l1/')); saved(pg, t.pre + 'l1/index.html')
     t.srv.rule(r'\.html$|/$', status=500)
     eq(go(pg, t.url('l1/')), 200, 'فتح صفحة محفوظة'); pg.reload(); eq(pg.locator('.hxst').count(), 4, 'محطات الدرس بعد إعادة التحميل')
     eq(go(pg, t.url('l3/qa.html')), 500, 'صفحة غير محفوظة: رد الخادم كما هو')
+    t.srv.rules.clear(); t.srv.rule(r'\.html$|/$', status=401)   # يوم تصير الدروس خلف الحسابات: الخادم يردّ بصفحة الدخول
+    go(pg, t.url('l1/')); pg.reload(); eq(pg.locator('.hxst').count(), 0, 'صفحة الدخول لا الدرس المحفوظ')
 
 
 if __name__ == '__main__': main(__file__)
