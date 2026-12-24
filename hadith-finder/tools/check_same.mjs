@@ -4,28 +4,12 @@
 // المرجع: المحرك الذي يحمّل اللغة كاملة ويبني فهرسها (hadith-finder/src/engine.js مع النواة نفسها).
 // يقارن لكل لغة: نتائج آلاف الاستعلامات (المعرّفات والترتيب والدرجات والتظليل)، وقوائم الأبواب وأعدادها، والسابق والتالي،
 // وحديث اليوم لـ400 يوم، ونص كل حديث وفوائده حرفًا حرفًا. يخرج برمز 1 عند أول فرق.
-import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import assert from "node:assert/strict";
-import { createRequire } from "node:module"; import { fileURLToPath } from "node:url";
-const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "..", "..");
+import fs from "node:fs"; import path from "node:path"; import assert from "node:assert/strict"; import { ROOT, C, URL_ as url, open } from "./engine_node.mjs";
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const DATA = path.resolve(arg("data", path.join(ROOT, "hadith-finder", "data"))), WANT = Number(arg("n", "2500"));
-const C = createRequire(import.meta.url)(path.join(ROOT, "src", "assets", "hadith-core.js"));
-
-// ---- المحركان في Node بالملفات نفسها التي يحمّلها المتصفح، وfetch يقرأ من القرص ويعدّ الأجزاء المطلوبة
-export const asked = [];
-globalThis.fetch = async u => {
-  const f = path.join(DATA, decodeURIComponent(new URL(u).pathname)); asked.push(path.basename(f));
-  return fs.existsSync(f) ? new Response(fs.readFileSync(f)) : new Response("", { status: 404 });
-};
-function engine(file, name) {
-  vm.runInThisContext(fs.readFileSync(path.join(ROOT, file), "utf8"), { filename: file });
-  const wait = new Map(); let n = 0;
-  const E = globalThis[name](C, m => { const p = wait.get(m.id); if (!p) return; wait.delete(m.id); m.ok ? p[0](m.result) : p[1](new Error(m.error)); });
-  return (cmd, x) => new Promise((ok, no) => { wait.set(++n, [ok, no]); E.handle({ id: n, cmd, ...x }); });
-}
-const old = engine("hadith-finder/src/engine.js", "makeEngine"), now = engine("src/assets/hadith-parts.js", "makePartsEngine");
+const N = open(DATA), old = N.whole(), now = N.parts();
 let s = 20261224; const rnd = () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff, at = a => a[Math.floor(rnd() * a.length)];
-const url = "http://x/manifest.json", man = await old("init", { url }); await now("init", { url });
+const man = await old("init", { url }); await now("init", { url });
 const noMarks = t => t.replace(/[\u064B-\u0652\u0670\u0640]/g, ""), words = t => t.split(/\s+/).filter(Boolean), report = {};
 
 function queries(lang, docs) {
@@ -62,7 +46,7 @@ for (const lang of ["ar", "tr"]) {
   // النصوص والفوائد حرفًا حرفًا، وجملة ما في الأجزاء هو ما في المصدر بترتيبه
   const need = [lang], ids = src.map(d => d.id), P = man.parts.langs[lang], raw = f => fs.readFileSync(path.join(DATA, f), "utf8");
   for (const [kind, file] of [["docs", man.files[lang].file], ["more", man.files[lang].more_file]]) {
-    const whole = raw(file), body = whole.slice(whole.indexOf(',"docs":[') + 9, -2);
+    const whole = raw(file), body = whole.slice(whole.indexOf(',"docs":[') + 9, whole.lastIndexOf("]}"));
     assert.equal(P[kind].map(b => raw("parts/" + b[0]).slice(9, -2)).join(","), body, `نصوص الأجزاء (${kind}) تخالف ملف المصدر ${file}`);
   }
   for (let i = 0; i < ids.length; i += 300) assert.deepEqual((await now("docs", { ids: ids.slice(i, i + 300), need })).map(x => x[lang]), src.slice(i, i + 300));

@@ -19,8 +19,8 @@ const C = createRequire(import.meta.url)(CORE);
 // حجم الجزء قبل الضغط (ك.ب): نحو 100–170 ك.ب منقولة، فتكتمل اللغة كلها اليوم في نحو 30 طلبًا
 const SIZE = { docs: 600, words: 230, lists: 300, more: 600 };
 // لغة بياناتها أكبر من هذا الحد (م.ب، نصوصها وفوائدها قبل الضغط؛ العربية اليوم 10.4) لا تُحفظ كاملة في الهاتف:
-// تُقسَّم أجزاء أصغر، ويُحفظ منها ما فتحه القارئ فقط
-const WHOLE_MB = 30, SMALL = { docs: 64, words: 128, lists: 64, more: 64 };
+// تُقسَّم أجزاء أصغر، ويُحفظ منها ما فتحه القارئ فقط (--whole-mb للاختبارات وحدها)
+const WHOLE_MB = Number(arg("whole-mb") || 30), SMALL = { docs: 64, words: 128, lists: 64, more: 64 };
 
 const die = t => { console.error("✗ " + t); process.exit(1); };
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
@@ -130,6 +130,7 @@ function buildLists(lang, cats, rows, kb) {
   const order = [], seen = new Set(); (function walk(p) { for (const id of kids.get(p) || []) if (!seen.has(id)) { seen.add(id); order.push(id); walk(id); } })("");
   for (const c of cats.cats) if (!seen.has(c.id)) order.push(c.id);       // باب لا يصل إليه أصله
   const max = kb * 1024, out = [], inFile = new Map(); let cur = [], have = new Set(), size = 0;
+  const cost = l => l.reduce((s, p) => s + 3 + (have.has(p) ? 0 : Buffer.byteLength(JSON.stringify(rows[p]))), 0);   // العنوان يُكتب مرة واحدة في الملف
   const flush = () => {
     if (!cur.length) return;
     const at = [...have].sort((a, b) => a - b), no = new Map(at.map((p, i) => [p, i]));
@@ -139,10 +140,8 @@ function buildLists(lang, cats, rows, kb) {
   };
   for (const id of order) {
     const l = list.get(id); if (!l.length) continue;
-    const add = l.reduce((s, p) => s + 3 + (have.has(p) ? 0 : Buffer.byteLength(JSON.stringify(rows[p]))), 0);
-    if (size && size + add > max) flush();
-    const extra = l.reduce((s, p) => s + 3 + (have.has(p) ? 0 : Buffer.byteLength(JSON.stringify(rows[p]))), 0);
-    cur.push(id); l.forEach(p => have.add(p)); size += extra;
+    if (size && size + cost(l) > max) flush();
+    size += cost(l); cur.push(id); l.forEach(p => have.add(p));
   }
   flush();
   const tree = cats.cats.map(c => [c.id, c.parent || null, c.title, list.get(c.id).length, inFile.has(c.id) ? inFile.get(c.id) : -1]);
