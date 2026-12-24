@@ -417,26 +417,26 @@
   /* ---- searching inside the lessons themselves ----
      The same normalising as above, but one character at a time, keeping for each normalised character
      the place it came from. So a word is found however it is written (with the marks above the letters
-     or without them), while the snippet is still shown as the lesson writes it. */
-  const normChar = c => c.toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ٰٟـ’'ʿ‘]/g, '')
+     or without them), while the snippet is still shown as the lesson writes it.
+     Each passage is normalised once (row[4], see loadIndex) and a search only looks its words up there; the places
+     and the snippet are worked out for the hits shown, not for every passage at every key pressed. */
+  /*<search>*/                                           /* this part alone is tested in tests/unit/search.test.mjs */
+  const plainChar = c => c.toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ٰٟـ’'ʿ‘]/g, '')
     .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ı/g, 'i');
+  const seenChars = new Map();                           /* the same few hundred characters come back all the time */
+  function normChar(c) { let v = seenChars.get(c); if (v === undefined) seenChars.set(c, v = plainChar(c)); return v; }
+  /* the whole passage normalised: the letters that stay as they are (most of any text) are skipped, the others go through normChar */
+  const flat = s => s.replace(/[^ -&(-@[-~\u0621\u0627\u0628\u062a-\u063a\u0641-\u0648\u064a\u060c\u061b\u061f\u00ab\u00bb]/g, c => normChar(c));
   function normMap(s) {
     let out = '', map = [];
     for (let i = 0; i < s.length; i++) { const c = normChar(s[i]); for (const ch of c) { out += ch; map.push(i); } }
     return [out, map];
   }
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const SHOW = 8;                                        /* hits shown before «show more» */
-  let IDX = null, idxTried = false, hits = [], hshown = SHOW;
-  const inBand = $('#inBand'), hitsEl = $('#inHits'), moreB = $('#inMore'), countEl = $('#inCount');
-  async function loadIndex() {
-    if (IDX || idxTried) return IDX;
-    idxTried = true;
-    try { IDX = await (await fetch('search.json')).json(); } catch (e) { IDX = null; }
-    return IDX;
-  }
   /* A passage is a hit when every word of the query is in it, in any order.
      Each of those words is then highlighted in the piece of the passage shown. */
+  const wordsOf = t => t.split(' ').filter(w => w.length >= 2);
+  const find = (rows, words) => words.length ? rows.filter(r => words.every(w => r[4].includes(w))) : [];
   function spansOf(nt, map, words) {
     const spans = [];
     for (const w of words) {
@@ -461,22 +461,34 @@
     }
     return (from ? '…' : '') + out + esc(text.slice(at, to)) + (to < text.length ? '…' : '');
   }
+  const hitHTML = (row, title, words) => {
+    const nm = normMap(row[3]);
+    return `<li class="hit"><a href="${row[2]}"><span class="hw">${esc((title || '') + (row[1] ? ' · ' + row[1] : ''))}</span><span class="hs">${snippet(row[3], spansOf(nm[0], nm[1], words))}</span></a></li>`;
+  };
+  /*</search>*/
+  const SHOW = 8;                                        /* hits shown before «show more» */
+  let IDX = null, idxP = null, idxDone = false, hits = [], hwords = [], hshown = SHOW;
+  const inBand = $('#inBand'), hitsEl = $('#inHits'), moreB = $('#inMore'), countEl = $('#inCount');
+  /* loaded once, at the first search; then every passage is normalised, a few milliseconds at a time so typing never waits */
+  async function readIndex() {
+    try {
+      const rows = await (await fetch('search.json')).json();
+      let t = performance.now();
+      for (const r of rows) {
+        r[4] = flat(r[3]);
+        if (performance.now() - t > 8) { await new Promise(f => setTimeout(f)); t = performance.now(); }
+      }
+      IDX = rows;
+    } catch (e) {}
+    idxDone = true;
+  }
+  const loadIndex = () => idxP || (idxP = readIndex());
   function paintHits() {
-    hitsEl.innerHTML = hits.slice(0, hshown).map(h =>
-      `<li class="hit"><a href="${h.u}"><span class="hw">${esc(h.w)}</span><span class="hs">${h.s}</span></a></li>`).join('');
+    hitsEl.innerHTML = hits.slice(0, hshown).map(r => hitHTML(r, D[r[0]] && D[r[0]].t, hwords)).join('');
     moreB.hidden = hits.length <= hshown;
   }
   function searchIn(t) {
-    hits = []; hshown = SHOW;
-    const words = t.split(' ').filter(w => w.length >= 2);
-    if (IDX && words.length) {
-      for (const row of IDX) {
-        const n = row[0], where = row[1], url = row[2], text = row[3];
-        const nm = normMap(text), spans = spansOf(nm[0], nm[1], words);
-        if (!spans) continue;
-        hits.push({ u: url, w: ((D[n] && D[n].t) || '') + (where ? ' · ' + where : ''), s: snippet(text, spans) });
-      }
-    }
+    hshown = SHOW; hwords = wordsOf(t); hits = IDX ? find(IDX, hwords) : [];
     if (inBand) {
       inBand.hidden = !hits.length;
       if (hits.length) { countEl.textContent = AR ? num(hits.length) + ' موضعًا' : hits.length + ' yer'; paintHits(); }
@@ -486,6 +498,7 @@
   if (moreB) moreB.addEventListener('click', () => { hshown += SHOW * 2; paintHits(); });
   let cat = '';
   const q = $('#libQ');
+  const titles = new Map(), titleOf = e => { if (!titles.has(e)) titles.set(e, norm(e.dataset.q)); return titles.get(e); };
   /* «latest lessons» starts open; if the reader folds it, it stays folded (and opens by itself while searching) */
   const dd = $('#latestDD');
   if (dd) dd.addEventListener('toggle', () => { if (!norm(q.value || '')) dd.dataset.u = dd.open ? '1' : ''; });
@@ -501,13 +514,15 @@
     /* while searching, the results come right under the search box: the other cards step aside */
     const lib = document.querySelector('main.lib'); if (lib) lib.classList.toggle('searching', !!t);
     let shown = 0;
-    $$('.scard').forEach(c => { const ok = (!cat || c.dataset.cat === cat) && (!t || norm(c.dataset.q).includes(t)); c.hidden = !ok; if (ok) shown++; });
+    $$('.scard').forEach(c => { const ok = (!cat || c.dataset.cat === cat) && (!t || titleOf(c).includes(t)); c.hidden = !ok; if (ok) shown++; });
     let rowsShown = 0;
-    $$('#latest .lrow').forEach(r => { const ok = !t || norm(r.dataset.q).includes(t); r.hidden = !ok; if (ok) rowsShown++; });
+    $$('#latest .lrow').forEach(r => { const ok = !t || titleOf(r).includes(t); r.hidden = !ok; if (ok) rowsShown++; });
     $('#latest').hidden = !rowsShown;
     const inside = searchIn(t);
-    $('#noResult').hidden = !!(shown || rowsShown || inside);
-    if (t.length >= 2 && !IDX) loadIndex().then(ix => { if (ix && norm(q.value || '') === t) apply(); });
+    /* while the lessons' text is still on its way, «no results» would not be true yet; the search is done again when it arrives */
+    const wait = t.length >= 2 && !idxDone;
+    $('#noResult').hidden = !!(shown || rowsShown || inside || wait);
+    if (wait) loadIndex().then(() => { if (norm(q.value || '') === t) apply(); });
   }
   $$('.cats button').forEach(b => b.addEventListener('click', () => {
     cat = b.dataset.cat; $$('.cats button').forEach(x => x.classList.toggle('on', x === b)); apply();
