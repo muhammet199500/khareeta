@@ -361,7 +361,7 @@ LIB = {
  'ar': dict(title='مكتبة الدروس', hero='ما لا يسع المسلمَ جهلُهُ', nav='السلاسل',
     lead='دروس في العقيدة والفقه والحديث، مكتوبة ومرئية، مع أسئلة واختبار.',
     soonT='قريبًا إن شاء الله',
-    search='ابحث في الدروس: كلمة أو عبارة…', noResult='لا نتائج. جرّب كلمة أخرى.',
+    search='ابحث في الدروس: كلمة أو عبارة…', noResult='لا نتائج. جرّب كلمة أخرى.', noSearch='تعذّر البحث داخل الدروس الآن. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.',
     inT='نتائج داخل الدروس', inMore='عرض نتائج أكثر', inCount='{n} موضعًا',
     contT='تابع من حيث توقفت', contB='أكمِل',
     seriesT='السلاسل', seriesS='اختر سلسلة لتفتح صفحتها ودروسها.', all='الكل',
@@ -375,7 +375,7 @@ LIB = {
  'tr': dict(title='Ders Kütüphanesi', hero='Her Müslümanın Bilmesi Gerekenler', nav='Seriler',
     lead='Akide, fıkıh ve hadis dersleri: yazılı ve görüntülü, sorular ve testle.',
     soonT='Yakında inşallah',
-    search='Derslerde ara: kelime veya ifade…', noResult='Sonuç yok. Başka bir kelime deneyin.',
+    search='Derslerde ara: kelime veya ifade…', noResult='Sonuç yok. Başka bir kelime deneyin.', noSearch='Derslerin içinde şu an arama yapılamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.',
     inT='Derslerin içinden sonuçlar', inMore='Daha fazla sonuç göster', inCount='{n} yer',
     contT='Kaldığın yerden devam et', contB='Devam et',
     seriesT='Seriler', seriesS='Sayfasını ve derslerini açmak için bir seri seçin.', all='Tümü',
@@ -975,7 +975,7 @@ TS = {
  'ar': dict(nav='الواجبات', title='واجبات الأسبوع',
     sub='واجب صغير كل يوم. اضغط «أنهيتُ» حين تنتهي منه، ويصلك تذكير كل ساعتين نهارًا حتى تضغطه.',
     backHome='الرجوع إلى الصفحة الرئيسية', today='واجب اليوم', week='واجب الأسبوع', openWeek='افتح الواجب', all='كل واجبات الأسبوع', none='لا واجب اليوم.',
-    empty='لم تُنشر واجبات هذا الأسبوع بعد.', open='افتح', doneOff='أنهيتُ الواجب', doneOn='✓ أنهيتَ الواجب',
+    empty='لم تُنشر واجبات هذا الأسبوع بعد.', off='تعذّر تحميل الواجبات الآن. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.', open='افتح', doneOff='أنهيتُ الواجب', doneOn='✓ أنهيتَ الواجب',
     rT='التذكير بالواجب', rOn='فعّل التذكير', askQ='هل تريد أن نذكّرك بواجب الغد؟', askNo='لا، شكرًا', rOff='أوقف التذكير', rIsOn='✓ التذكير مفعّل على هذا الجهاز.',
     rHelp='يصلك إشعار كل ساعتين من 10 صباحًا إلى 10 ليلًا، ويتوقف في اليوم الذي تضغط فيه «أنهيتُ».',
     rIos='على iPhone: ثبّت الموقع أولًا (زر المشاركة ← «إضافة إلى الشاشة الرئيسية»)، ثم افتحه من الشاشة الرئيسية واضغط «فعّل التذكير».',
@@ -997,7 +997,7 @@ TS = {
  'tr': dict(nav='Ödevler', title='Haftanın ödevleri',
     sub='Her gün küçük bir ödev. Bitirdiğinizde «Bitirdim»e dokunun; dokunana kadar gündüz iki saatte bir hatırlatma gelir.',
     backHome='Ana sayfaya dön', today='Bugünün ödevi', week='Haftanın ödevi', openWeek='Ödevi aç', all='Haftanın bütün ödevleri', none='Bugün ödev yok.',
-    empty='Bu haftanın ödevleri henüz yayımlanmadı.', open='Aç', doneOff='Ödevi bitirdim', doneOn='✓ Ödevi bitirdiniz',
+    empty='Bu haftanın ödevleri henüz yayımlanmadı.', off='Ödevler şu an yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.', open='Aç', doneOff='Ödevi bitirdim', doneOn='✓ Ödevi bitirdiniz',
     rT='Ödev hatırlatması', rOn='Hatırlatmayı aç', askQ='Yarının ödevini sana hatırlatalım mı?', askNo='Hayır, teşekkürler', rOff='Hatırlatmayı kapat', rIsOn='✓ Bu cihazda hatırlatma açık.',
     rHelp='Sabah 10’dan gece 10’a kadar iki saatte bir bildirim gelir; «Bitirdim»e dokunduğunuz gün durur.',
     rIos='iPhone’da: Önce siteyi yükleyin (Paylaş ← «Ana Ekrana Ekle»), sonra ana ekrandan açıp «Hatırlatmayı aç»a dokunun.',
@@ -1271,7 +1271,7 @@ def page_library(lang):
   <h2>{E(lb['seriesT'])}</h2>
   <ul class="cats" aria-label="{E(lb['seriesT'])}">{cats}</ul>
   <ul class="sgrid">{''.join(cards)}</ul>
-  <p class="noresult" id="noResult" hidden>{E(lb['noResult'])}</p>
+  <p class="noresult" id="noResult" data-off="{E(lb['noSearch'])}" hidden>{E(lb['noResult'])}</p>
 </div></section>
 
 <section class="band tight" id="toolsBand"><div class="wrap">

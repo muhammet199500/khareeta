@@ -88,7 +88,7 @@ def categories(t):
     pg.locator('.cats button').first.click(); pg.fill('#libQ', ''); ok(pg.evaluate(seen) > 3, 'الكل')
 
 
-@case('والنتائج في الطريق (اتصال بطيء) لا يقال «لا نتائج»', known='pages: تظهر «لا نتائج» قبل أن يصل نص الدروس (site.js، دالة apply)؛ يُصلحه فرع pages')
+@case('والنتائج في الطريق (اتصال بطيء) لا يقال «لا نتائج»')
 def slow_index(t):
     t.srv.rule(r'search\.json$', delay=1.2)
     pg = t.open('')
@@ -97,16 +97,26 @@ def slow_index(t):
     eq(pg.evaluate('window.__no'), 0, 'ظهرت «لا نتائج» لكلمة موجودة')
 
 
-@case('فشل تحميل نص الدروس مرة: البحث يعمل إذا عاد الاتصال من غير إعادة فتح الصفحة', known='pages: بعد أول فشل لا يُعاد التحميل أبدًا، ويقول البحث «لا نتائج» لكل كلمة (site.js، دالة loadIndex)')
+@case('لم يصل نص الدروس: يُقال إن السبب الاتصال لا «لا نتائج»، والبحث يعمل إذا عاد الاتصال من غير إعادة فتح الصفحة')
 def failed_index(t):
     t.allow('search.json', 'ERR_')
     t.srv.rule(r'search\.json$', cut=1)
     pg = t.open('')
     word = t.ar('الاستنجاء', 'istincâ')
-    pg.fill('#libQ', word); until(lambda: t.srv.hits(r'search\.json$'), 'طلب نص الدروس'); pg.wait_for_timeout(300)
-    t.srv.rules.clear()
-    pg.fill('#libQ', ''); pg.fill('#libQ', word)
-    pg.wait_for_selector('#inBand:not([hidden])', timeout=3000)
+    none = pg.evaluate("document.querySelector('#noResult').textContent")
+    pg.fill('#libQ', word); pg.wait_for_selector('#noResult:not([hidden])')
+    said = pg.inner_text('#noResult'); ok(said != none and re.search(t.ar('الاتصال', 'bağlantı'), said), f'الرسالة: {said}')
+    n = len(t.srv.hits(r'search\.json$')); pg.wait_for_timeout(700); ok(len(t.srv.hits(r'search\.json$')) == n, 'لا يُعاد الطلب بلا توقف')
+    t.srv.rules.clear(); pg.evaluate("dispatchEvent(new Event('online'))")          # عاد الاتصال والكلمة مكتوبة
+    pg.wait_for_selector('#inBand:not([hidden])', timeout=3000); ok(not pg.is_visible('#noResult'), 'زالت الرسالة')
+    pg.fill('#libQ', 'zzqxw'); pg.wait_for_selector('#noResult:not([hidden])'); eq(pg.inner_text('#noResult'), none, 'كلمة لا وجود لها: «لا نتائج» كما كانت')
+
+
+@case('لم يصل نص الدروس ثم كتب الطالب كلمة أخرى وقد عاد الاتصال: تُطلب الدروس من جديد')
+def failed_then_typed(t):
+    t.allow('search.json', 'ERR_'); t.srv.rule(r'search\.json$', cut=1)
+    pg = t.open(''); pg.fill('#libQ', t.ar('الوضوء', 'abdest')); pg.wait_for_selector('#noResult:not([hidden])'); t.srv.rules.clear()
+    pg.fill('#libQ', t.ar('الاستنجاء', 'istincâ')); pg.wait_for_selector('#inBand:not([hidden])', timeout=3000)
 
 
 if __name__ == '__main__': main(__file__)

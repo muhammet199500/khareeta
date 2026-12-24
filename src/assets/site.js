@@ -453,9 +453,10 @@
   };
   /*</search>*/
   const SHOW = 8;                                        /* hits shown before «show more» */
-  let IDX = null, idxP = null, idxDone = false, hits = [], hwords = [], hshown = SHOW;
+  let IDX = null, idxP = null, hits = [], hwords = [], hshown = SHOW;
   const inBand = $('#inBand'), hitsEl = $('#inHits'), moreB = $('#inMore'), countEl = $('#inCount');
-  /* loaded once, at the first search; then every passage is normalised, a few milliseconds at a time so typing never waits */
+  /* loaded once, at the first search; then every passage is normalised, a few milliseconds at a time so typing never waits.
+     true when it is here; if it did not arrive it is asked for again at the next word typed, or when the connection returns */
   async function readIndex() {
     try {
       const rows = await (await fetch('search.json')).json();
@@ -465,8 +466,8 @@
         if (performance.now() - t > 8) { await new Promise(f => setTimeout(f)); t = performance.now(); }
       }
       IDX = rows;
-    } catch (e) {}
-    idxDone = true;
+    } catch (e) { idxP = null; }
+    return !!IDX;
   }
   const loadIndex = () => idxP || (idxP = readIndex());
   function paintHits() {
@@ -483,7 +484,7 @@
   }
   if (moreB) moreB.addEventListener('click', () => { hshown += SHOW * 2; paintHits(); });
   let cat = '';
-  const q = $('#libQ');
+  const q = $('#libQ'), noRes = $('#noResult'), noText = noRes.textContent;
   const titles = new Map(), titleOf = e => { if (!titles.has(e)) titles.set(e, norm(e.dataset.q)); return titles.get(e); };
   /* «latest lessons» starts open; if the reader folds it, it stays folded (and opens by itself while searching) */
   const dd = $('#latestDD');
@@ -506,14 +507,18 @@
     $('#latest').hidden = !rowsShown;
     const inside = searchIn(t);
     /* while the lessons' text is still on its way, «no results» would not be true yet; the search is done again when it arrives */
-    const wait = t.length >= 2 && !idxDone;
-    $('#noResult').hidden = !!(shown || rowsShown || inside || wait);
-    if (wait) loadIndex().then(() => { if (norm(q.value || '') === t) apply(); });
+    const wait = t.length >= 2 && !IDX;
+    noRes.hidden = !!(shown || rowsShown || inside || wait); noRes.textContent = noText;
+    if (wait) loadIndex().then(here => {
+      if (norm(q.value || '') !== t) return;
+      if (here) apply(); else { noRes.textContent = noRes.dataset.off; noRes.hidden = false; }
+    });
   }
   $$('.cats button').forEach(b => b.addEventListener('click', () => {
     cat = b.dataset.cat; $$('.cats button').forEach(x => x.classList.toggle('on', x === b)); apply();
   }));
   q.addEventListener('input', apply);
+  addEventListener('online', () => { if (!IDX && norm(q.value || '').length >= 2) apply(); });
   const sv = history.state || {};
   if (sv.libq || sv.libc) {
     if (sv.libc) { const b = $$('.cats button').find(x => x.dataset.cat === sv.libc); if (b) b.click(); }
@@ -868,7 +873,8 @@
     await mergeFromSW();
     if (homeWeeks.length && $('#todayBand')) homeCard(homeWeeks);   /* «finished» may have been pressed on the reminder itself */
     shade(n => ls.get(DKEY, {})[TODAY] || !n.data || n.data.date !== TODAY);
-    let data; try { data = await (await fetch(TASKS, { cache: 'no-cache' })).json(); } catch (e) { data = { weeks: [] }; }
+    let data = null; try { const r = await fetch(TASKS, { cache: 'no-cache' }); if (r.ok) data = await r.json(); } catch (e) {}
+    const came = !!data; data = data || {};
     const weeks = (data.weeks || []).filter(w => (w.days || []).length);
     /* the file holds the last two weeks. If both are still to come (several weeks published at once), the week that has
        begun and the one after it are read from their own files (data.older: the first day of each earlier week) */
@@ -885,7 +891,11 @@
     const started = weeks.filter(w => w.days.some(d => d.date <= TODAY));
     const week = weeks.find(w => w.days.some(d => d.date === TODAY)) || started[started.length - 1] || weeks[0];
     const sk = $('#wkSk'); if (sk) sk.remove();
-    if (!week) { $('#taskEmpty').hidden = false; return; }
+    if (!week) {
+      const m = $('#taskEmpty'); m.textContent = T(came ? 'empty' : 'off'); m.hidden = false;
+      if (!came) addEventListener('online', () => { m.hidden = true; load(); }, { once: true });     /* the homework comes by itself when the connection returns */
+      return;
+    }
     renderIntro(week);
     const days = week.days.slice().sort((a, b) => a.date < b.date ? -1 : 1);
     days.forEach((d, i) => list.append(renderDay(week, d, days[0], i === days.length - 1)));

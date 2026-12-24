@@ -52,7 +52,7 @@ def done_undo(t):
     b = pg.locator('.tday:visible .donebtn')
     b.click()
     eq((b.inner_text(), ls(pg, 'wt.tasks.v1')), (txt(pg, 'doneOn'), {'2027-03-03': 1}), 'بعد الضغط')
-    ok('done' in pg.locator('.daytabs .today').get_attribute('class'), 'علامة على زر اليوم')
+    until(lambda: 'done' in pg.locator('.daytabs .today').get_attribute('class'), 'علامة على زر اليوم', timeout=2)          # تُرسم بعد الضغط بلحظة
     pg.reload(); pg.wait_for_selector('.daytabs')
     eq(b.get_attribute('aria-pressed'), 'true', 'بعد إعادة التحميل')
     pg.goto(t.url()); pg.wait_for_selector('#todayBand:visible')
@@ -196,16 +196,20 @@ def no_week(t):
     ok(not pg.is_visible('#wkSk'), 'هيكل التحميل اختفى')
 
 
-@case('انقطاع الشبكة أو خطأ الخادم عند جلب الواجب: لا يُقال للطالب إن الواجب لم يُنشر', known='pages: الصفحة تقول «لم تُنشر واجبات هذا الأسبوع بعد» عند أي فشل في التحميل (site.js، دالة load)')
+@case('انقطاع الشبكة أو خطأ الخادم عند جلب الواجب: يُقال إن السبب الاتصال لا إن الواجب لم يُنشر، ويظهر الواجب وحده إذا عاد الاتصال')
 def load_failure(t):
     t.allow(r'^500 ', r'ERR_', r'Failed to load')
-    said = []
     for how in ('abort', '500', 'html'):
-        c = t.ctx(now=at('03-03'))
-        c.route('**/tasks.json', lambda r: r.abort() if how == 'abort' else r.fulfill(status=500 if how == '500' else 200, body='<h1>error</h1>', content_type='text/html'))
-        pg = c.new_page(); pg.goto(t.url('tasks.html')); pg.wait_for_load_state('networkidle')
-        if pg.is_visible('#taskEmpty') and pg.inner_text('#taskEmpty').strip() == txt(pg, 'empty'): said.append(how)
-    eq(said, [], 'حالات فشل قيل فيها «لم تُنشر واجبات هذا الأسبوع»')
+        c, on = t.ctx(now=at('03-03')), [True]
+        def answer(r):
+            if not on[0]: r.fulfill(json={'weeks': [WEEK]})
+            elif how == 'abort': r.abort()
+            else: r.fulfill(status=500 if how == '500' else 200, body='<h1>error</h1>', content_type='text/html')
+        c.route('**/tasks.json', answer)
+        pg = c.new_page(); pg.goto(t.url('tasks.html')); pg.wait_for_selector('#taskEmpty:not([hidden])')
+        said = pg.inner_text('#taskEmpty'); ok(said != txt(pg, 'empty') and re.search(t.ar('الاتصال', 'bağlantı'), said), f'{how}: {said}')
+        on[0] = False; pg.evaluate("dispatchEvent(new Event('online'))"); pg.wait_for_selector('.daytabs', timeout=4000)
+        ok(not pg.is_visible('#taskEmpty') and pg.locator('.daytabs').count() == 1, f'{how}: الواجب بعد عودة الاتصال')
 
 
 @case('تنبيه الأسبوع: يظهر مرة في اليوم، ويُغلق بزره وبـ Esc')
