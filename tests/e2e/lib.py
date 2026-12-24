@@ -283,7 +283,7 @@ ARABIC = '''all => {
 def arabic(pg, all=True):
     """نص عربي في صفحة تركية لا تصرّح الصفحة بأنه عربي (lang="ar"): إما نص نُسيت ترجمته، وإما آية يقرؤها قارئ الشاشة بصوت تركي.
     يُفحص أيضًا وحده في آخر كل اختبار، على ما يراه الطالب في الحال التي انتهت إليها الصفحة (all=False). ‏#hadZoom: حرف «أ» في زر حجم الخط."""
-    return [f'نص عربي في صفحة تركية: {s}. ترجمه، أو ضعه في <span lang="ar">…</span> إن كان آية أو متنًا' for s in dict.fromkeys(pg.evaluate(ARABIC, all))][:6]
+    return [f'نص عربي في صفحة تركية: {s}. ترجمه، أو علّمه بأنه عربي إن كان آية أو متنًا (كيف؟ في guide/lesson-production.md، «الفحص قبل النشر»)' for s in dict.fromkeys(pg.evaluate(ARABIC, all))][:6]
 
 
 def tab_to(pg, sel, most=80):
