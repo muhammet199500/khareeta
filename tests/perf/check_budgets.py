@@ -30,13 +30,15 @@ def sites(work):
 
 def visit(site, pages, spoil=None):
     """أول زيارة لكل صفحة في متصفح حقيقي، على شبكة بطيئة: طلباتها وبايتاتها وعناصرها وقفزاتها. spoil: ملفات مُفسدة عمدًا.
-       أغلفة السلاسل تُعدّ وحدها (covers): كل إصدار من المتصفح يقرر كم غلافًا قريبًا يُنزَّل مبكرًا، فلو دخلت في الحجم لاختلف الرقم بلا سبب"""
+       أغلفة السلاسل تُعدّ وحدها (covers): كل إصدار من المتصفح يقرر كم غلافًا قريبًا يُنزَّل مبكرًا، فلو دخلت في الحجم لاختلف الرقم بلا سبب.
+       ولا يُعدّ ما يطلبه المتصفح من نفسه قبل أن يضغط القارئ (speculationrules): يقرره حسب انشغال الجهاز، فيختلف من تشغيل إلى آخر"""
     lab = Lab(site, 'slow4g'); srv = Server(site, NETS['slow4g']).start(); out = {}
     if spoil: srv.overlay.update({p: f(srv.body(p)) for p, f in spoil.items()})
     try:
         for n in pages:
             ctx = lab.context(srv); page, cdp = lab.page(ctx); i = srv.mark(); lab.open(page, srv, PAGES[n]); v = lab.vitals(page, cdp, srv, i); ctx.close()
-            cov = [x['bytes'] for x in srv.log[i:] if not x['sw'] and 'assets/home/cov-' in x['path']]; v['covers'] = len(cov); v['requests'] -= len(cov); v['bytes'] -= sum(cov)
+            log = [x for x in srv.log[i:] if not x['sw']]; cov = [x for x in log if 'assets/home/cov-' in x['path']]; out_of = cov + [x for x in log if x['ahead']]
+            v['covers'] = len(cov); v['requests'] -= len(out_of); v['bytes'] -= sum(x['bytes'] for x in out_of)
             if v['errors']: raise SystemExit(f'خطأ في صفحة {n}: {v["errors"][0]}')
             out[n] = v
         assert not lab.leaks, lab.leaks[:3]
