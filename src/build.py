@@ -2496,7 +2496,8 @@ LOADER = ('<style>html.lgo{background:#F5F4EF url(/media/logo.webp) 50% 44%/120p
 # (أُلغي المزج بين الصفحتين: كان يُبقي الصفحة القديمة ثابتة حتى تجهز الجديدة ثم يمزج، فيبدو تأخيرًا بعد الضغط)
 FADE = ('<style>html.ngo::before{content:"";position:fixed;z-index:2147483646;top:0;left:0;height:3px;width:40%;background:#C9A44F;'
         'box-shadow:0 0 8px rgba(201,164,79,.7);pointer-events:none;animation:ngoB 1s ease-in-out infinite}'
-        '@keyframes ngoB{from{transform:translateX(-100%)}to{transform:translateX(260%)}}</style>'
+        '@keyframes ngoB{from{transform:translateX(-100%)}to{transform:translateX(260%)}}'
+        '@media (prefers-reduced-motion:reduce){html::before,html::after{animation:none!important}}</style>'   # الخطّان (هذا وخط تبديل اللغة) يظهران ثابتين
         '<script>(function(){var d=document.documentElement;function go(){d.classList.add("ngo");setTimeout(function(){d.classList.remove("ngo")},8000)}window.__ngo=go;'
         'document.addEventListener("click",function(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;'
         'var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;var u;try{u=new URL(a.href,location.href)}catch(x){return}'

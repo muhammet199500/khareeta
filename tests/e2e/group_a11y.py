@@ -222,19 +222,32 @@ SPY = """(() => { window.__soft = []; for (const [o, k] of [[Element.prototype, 
   window.SpeechSynthesisUtterance = function (x) { this.text = x; }; })()"""
 
 
-@case('من طلب إيقاف الحركة في جهازه: لا شيء يتحرك وحده، ولا تنزلق الصفحة بل تنتقل فورًا')
+MOVING = "() => document.getAnimations().filter(a => a.playState === 'running' && a.effect.getTiming().iterations * a.effect.getTiming().duration > 100).map(a => a.effect.target.tagName + '.' + (a.effect.target.getAttribute('class') || '') + (a.effect.pseudoElement || ''))"
+# يضغط أول رابط ظاهر يفتح صفحة أخرى، ثم يقرأ ما يتحرك قبل أن تصل: [هل ظهر خط الانتظار أعلى الشاشة؟، ما يتحرك]
+PRESS = r"""async run => { const a = [...document.querySelectorAll('a[href]')].find(a => !a.target && !a.hreflang && !a.hasAttribute('download') && a.origin === location.origin && a.pathname !== location.pathname && !/([.](pdf|jpe?g|png|webp|mp[34])|[/](index[.]html)?)$/.test(a.pathname) && a.checkVisibility());
+  a.click(); await new Promise(r => setTimeout(r, 100)); return [getComputedStyle(document.documentElement, '::before').content !== 'none', eval(run)()]; }"""
+
+
+@case('من طلب إيقاف الحركة في جهازه: لا شيء يتحرك وحده، ولو كانت الصفحة تنتظر الشبكة، ولا تنزلق بل تنتقل فورًا')
 def still(t):
     c = t.ctx(1366, 800); c.add_init_script(SPY); pg, bad = c.new_page(), []
-    run = "() => document.getAnimations().filter(a => a.playState === 'running' && a.effect.getTiming().iterations * a.effect.getTiming().duration > 100).map(a => a.effect.target.tagName + '.' + a.effect.target.getAttribute('class'))"
+    t.srv.rule(r'/tasks\.json', delay=2)   # الواجب يتأخر، فيُرى ما يظهر مكانه حتى يصل
     for p in PAGES + ('l2/text.html',):
         pg.goto('about:blank'); pg.goto(t.url(p)); pg.wait_for_function("document.readyState === 'complete'")
-        bad += [f'{p or "الرئيسية"}: يتحرك {x}' for x in pg.evaluate(run)]
+        bad += [f'{p or "الرئيسية"}: يتحرك {x}' for x in pg.evaluate(MOVING)]
         if pg.evaluate("getComputedStyle(document.documentElement).scrollBehavior") != 'auto': bad.append(f'{p}: انزلاق الصفحة')
         if p == 'tasks.html': pg.wait_for_selector('.daytabs [role=tab]'); settle(pg); pg.click('.daytabs [role=tab] >> nth=0')
         if p == 'l1/slides.html': pg.keyboard.press('End')
         if p == 'l2/text.html': pg.click('.spk .pp'); pg.wait_for_selector('.spk-on')   # الاستماع: الصفحة تتبع الجملة المقروءة
         soft = pg.evaluate('window.__soft'); bad += [f'{p}: انزلاق {x}' for x in dict.fromkeys(soft)]
     eq(bad, [], 'حركة مع أن الجهاز طلب إيقافها')
+
+
+@case('من طلب إيقاف الحركة، بعد الضغط على رابط صفحته بطيئة: يظهر الخط أعلى الشاشة فيعلم أن ضغطته وصلت، ولا يتحرك')
+def still_leaving(t):
+    for p in ('', 'l1/slides.html', 'map.html'):
+        t.srv.rules.clear(); pg = t.open(p, ctx=t.ctx(1366, 800)); t.srv.rule(r'(/|\.html)(\?.*)?$', delay=2); line, moving = pg.evaluate(PRESS, MOVING)
+        ok(line, f'{p or "الرئيسية"}: لم يظهر خط الانتظار'); eq(moving, [], f'{p or "الرئيسية"}: ما يتحرك'); pg.close()
 
 
 GROW = r"""k => { const texts = [...document.querySelectorAll('body *')].filter(e => !e.closest('#gate, svg, script, style') && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()));

@@ -293,7 +293,7 @@ dialog .dnote { padding: 10px 16px 14px; color: var(--muted); font-size: 14px; m
   .doc { display: block; }
   .prose { font-size: 12pt; }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media (max-width: 600px) and (not ((pointer: fine) and (min-width: 761px))) { .pager { grid-template-columns: minmax(0, 1fr); } .pager .nx { grid-column: auto; } }
 .quiz .review .ans { color: var(--goldl); }
 html[lang=tr] .prose blockquote .ayah { display: block; text-align: right; margin-bottom: 4px; }
