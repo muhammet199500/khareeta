@@ -26,8 +26,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: خدمة التذكير (مشتركون وهميون، بحدود الخطة المجانية)
-        run: node --test remind/worker.test.mjs
+      - name: خدمة التذكير وأجزاء الموقع (بيانات مصنوعة، بلا شبكة)
+        run: node --test remind/*.test.mjs tests/unit/*.test.mjs
 
       - name: المنشور يطابق مصدره
         run: |

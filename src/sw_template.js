@@ -303,6 +303,22 @@ self.addEventListener('push', e => {
   })());
 });
 
+/* the browser dropped this device's push address and the student allows notifications again (this also happens after
+   installing the Android app): take a new address and tell the reminder service, so the reminders do not stop silently */
+self.addEventListener('pushsubscriptionchange', e => {
+  e.waitUntil((async () => {
+    const s = await settings(); if (!s.api || !s.id) return;            // reminders are off on this device
+    const pm = self.registration.pushManager;
+    let sub = e.newSubscription || await pm.getSubscription();
+    if (!sub) {
+      const k = (await (await fetch(s.api + '/key')).json()).key.replace(/-/g, '+').replace(/_/g, '/');
+      sub = await pm.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(k), c => c.charCodeAt(0)) });
+    }
+    await fetch(s.api + '/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription: sub.toJSON(), id: s.id, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang: s.lang }) });
+  })().catch(() => {}));
+});
+
 self.addEventListener('notificationclick', e => {
   const n = e.notification;
   n.close();

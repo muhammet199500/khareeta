@@ -984,16 +984,32 @@
   const b64 = s => { const p = '='.repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
   async function current() { if (!can) return null; const reg = await navigator.serviceWorker.ready; return reg.pushManager.getSubscription(); }
   async function isOn() { return !!((await current()) && ls.get(IDKEY, null)); }
+  async function register(sub) {
+    const id = ls.get(IDKEY, null), tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const r = await post('/subscribe', { subscription: sub.toJSON(), id, tz, lang: LANG });
+    if (!r.id) throw new Error('no id');
+    if (id && !ls.get(IDKEY, null)) { post('/unsubscribe', { id }).catch(() => {}); return; }   // turned off while this was on its way: it stays off
+    ls.set(IDKEY, r.id); ls.set('wt.remind.sent', { what: sub.endpoint + ' ' + tz, at: Date.now() });
+  }
+  /* the reminder service keeps this device's push address and time zone. Tell it when either changes, and once a week
+     otherwise, so reminders come back by themselves if it lost them (every call is one write of its free daily limit).
+     If the browser dropped the address although notifications are allowed (they were blocked for a while, or the
+     Android app was installed and then allowed), take a new one */
+  async function refresh() {
+    if (!can || !ls.get(IDKEY, null)) return;                            // reminders are off
+    const sub = await current();
+    if (!sub) { if (Notification.permission === 'granted' && await enable()) paintCards(); return; }
+    const last = ls.get('wt.remind.sent', {}), what = sub.endpoint + ' ' + Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (last.what !== what || Date.now() - last.at > 7 * 864e5) await register(sub);
+  }
   async function enable() {
     if ((await Notification.requestPermission()) !== 'granted') return false;
     const reg = await navigator.serviceWorker.ready;
     const key = (await (await fetch(API + '/key')).json()).key;
     let sub = await reg.pushManager.getSubscription();
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(key) });
-    const r = await post('/subscribe', { subscription: sub.toJSON(), id: ls.get(IDKEY, null), tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang: LANG });
-    if (!r.id) throw new Error('no id');
-    ls.set(IDKEY, r.id);
-    if (ls.get(DKEY, {})[TODAY]) post('/done', { id: r.id, date: TODAY }).catch(() => {});
+    await register(sub);
+    if (ls.get(DKEY, {})[TODAY]) post('/done', { id: ls.get(IDKEY, null), date: TODAY }).catch(() => {});
     await writeSW(); return true;
   }
   async function disable() {
@@ -1052,7 +1068,7 @@
     const b = e.target.closest('#todayDone, .tday .donebtn');
     if (b) setTimeout(() => { if (b.classList.contains('on')) offerOnce(); }, 0);
   });
-  load(); paintCards(); writeSW();
+  load(); paintCards(); writeSW(); refresh().catch(() => {});
 })();
 
 /* ---- links inside the same page (contents, sections, «skip to content») move without adding to the history,
