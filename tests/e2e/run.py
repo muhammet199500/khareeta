@@ -42,8 +42,9 @@ def one(job, site, tmp):
     r = group(*job, site, tmp)
     for c in r['cases']:
         if c['status'] != 'fail': continue
-        again = [x for x in group(*job, site, tmp, c['id'])['cases'] if x['id'] == c['id']]
-        if again and again[0]['status'] == 'ok': c['status'] = 'unstable'
+        second = group(*job, site, tmp, c['id'])['cases']; again = [x for x in second if x['id'] == c['id']]
+        if not c['id'] and not again: c['status'] = 'unstable'; r['cases'] += second   # انهارت المجموعة ثم عملت: تُحسب نتائجها، ويبقى الانهيار مذكورًا
+        elif again and again[0]['status'] == 'ok': c['status'] = 'unstable'
         elif again: c['again'] = again[0].get('error', '')[:600]
     n = {s: sum(c['status'] == s for c in r['cases']) for s in ('fail', 'unstable', 'known', 'fixed', 'skip')}
     with talk: print(f"  {'✗' if n['fail'] else '~' if n['unstable'] else '✓'} {r['group']} {r['lang']}: {len(r['cases'])} اختبارًا" + ''.join(f'، {NAMES[s]} {v}' for s, v in n.items() if v) + f" · {r['seconds']} ث", flush=True)
