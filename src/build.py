@@ -954,6 +954,16 @@ def page_series(lang, X=None):
 REMIND_URL = 'https://khareeta.wtawasaw.workers.dev'
 TASKS = json.load(open(f'{ROOT}/tasks.json', encoding='utf-8'))
 HAS_TASKS = any(w.get('days') for w in TASKS.get('weeks', []))
+# ملف الواجبات المنشور لا يكبر مع الشهور: فيه آخر أسبوعين (بترتيب تواريخهما لا بيوم البناء، فالمصدر نفسه يعطي الملف نفسه دائمًا)،
+# ولكل أسبوع قبلهما ملفه tasks/<أول أيامه>.json، تطلبه الصفحة فقط إن كان الأسبوعان كلاهما لم يبدآ بعد. وsrc/tasks.json يبقى فيه كل شيء.
+week_start = lambda k: min(d['date'] for d in k['days'])
+WEEKS = sorted((k for k in TASKS.get('weeks', []) if k.get('days')), key=week_start)
+def write_weeks():
+    older = WEEKS[:-2]
+    if not older: return                                      # أسبوعان فأقل: الملف كما هو
+    if len(set(map(week_start, WEEKS))) < len(WEEKS): raise SystemExit('أسبوعان في tasks.json يبدآن في يوم واحد')
+    w('tasks.json', json.dumps({**TASKS, 'weeks': WEEKS[-2:], 'older': [week_start(k) for k in older]}, ensure_ascii=False))
+    for k in older: w(f'tasks/{week_start(k)}.json', json.dumps(k, ensure_ascii=False))
 TS = {
  'ar': dict(nav='الواجبات', title='واجبات الأسبوع',
     sub='واجب صغير كل يوم. اضغط «أنهيتُ» حين تنتهي منه، ويصلك تذكير كل ساعتين نهارًا حتى تضغطه.',
@@ -1081,13 +1091,24 @@ def page_tasks(lang):
 ''' + hx_nav(lang, depth, 2) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 def today_band(lang):
-    """card on the home page with today's task (filled by site.js); only when tasks are published"""
+    """card on the home page with today's task; only when tasks are published. The page carries the last two weeks' light data
+       (titles and task texts, not the lessons' texts) and the function that draws the card (from site.js), so the card is
+       there at the first paint and nothing below it moves. site.js draws it again if tasks.json is newer."""
     if not HAS_TASKS: return ''
     t = TS[lang]
+    pick = lambda o: o if isinstance(o, str) else (o.get(lang) or o.get('ar') or '')
+    light = lambda o, keys: {k: pick(o[k]) for k in keys if o.get(k)}
+    weeks = [{**light(k, ('title', 'sub')), **({'labels': {x: pick(v) for x, v in k['labels'].items()}} if k.get('labels') else {}),
+              'days': [{'date': d['date'], **light(d, ('segment', 'ilm', 'amal', 'tatbiq', 'href')), **({} if d.get('ilm') or d.get('amal') or d.get('tatbiq') else {lang: pick(d)})}
+                       for d in k['days']]} for k in WEEKS[-2:]]
+    js = open(f'{ROOT}/assets/site.js', encoding='utf-8').read()
+    draw = re.sub(r' */\*.*?\*/', '', js[js.index('/*<homecard>'):js.index('/*</homecard>*/')], flags=re.S)
+    data = json.dumps(weeks, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'''<section class="band" id="todayBand" hidden {tasks_attrs(lang)}><div class="wrap">
   <div class="today"><span class="ic">{I['quiz']}</span><div><p class="where" id="todayWhere">{E(t['today'])}</p><p class="tseg" id="todaySeg"></p><p class="ttext" id="todayText"></p><a class="btn tgo" href="tasks.html">{E(t['all'])}</a></div><button class="donebtn" type="button" id="todayDone"></button></div>
   <div class="rcard" data-rcard="home" hidden></div>
 </div></section>
+<script>(function () {{ const box = document.getElementById('todayBand');{draw}homeCard(window.__wk = {data}); }})()</script>
 '''
 
 SEARCH_I = '<svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></g></svg>'
@@ -2542,6 +2563,7 @@ def build():
             w(f'{pre}{sl}/text.html', page_text(lang, L))
             if n in SHARH: w(f'{pre}{sl}/sharh.html', page_sharh(lang, L))
     w('404.html', page_404())
+    write_weeks()
     # what the home-page search looks in; saved for offline use like the rest of the site
     w('search.json', json.dumps(search_index('ar'), ensure_ascii=False))
     w('tr/search.json', json.dumps(search_index('tr'), ensure_ascii=False))

@@ -526,12 +526,12 @@
 /* ---- weekly tasks: today's task, daily check-in, «I finished», and reminders that repeat until the student presses it ---- */
 (function () {
   const box = document.querySelector('[data-remind]'); if (!box) return;
+  /*<homecard> the build copies this part into the home page too, right after the card, with the homework of the last two
+     weeks (today_band in build.py): the card is complete at the first paint, and nothing moves when tasks.json arrives */
   const $ = s => document.querySelector(s);
   const AR = document.documentElement.lang === 'ar', LANG = AR ? 'ar' : 'tr';
   const TS = JSON.parse(box.dataset.ts || '{}'), T = k => TS[k] || '';
-  const API = box.dataset.remind, TASKS = new URL(box.dataset.tasks, location.href).href;
-  const ROOT = TASKS.replace(/tasks\.json$/, ''), SETTINGS = ROOT + '__wt_settings.json';
-  const DKEY = 'wt.tasks.v1', LKEY = 'wt.tasklog.v1', IDKEY = 'wt.remind.id';
+  const ROOT = new URL(box.dataset.tasks, location.href).href.replace(/tasks\.json$/, ''), DKEY = 'wt.tasks.v1';
   const pad = n => String(n).padStart(2, '0');
   const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const TODAY = iso(new Date());
@@ -539,8 +539,45 @@
   const L = o => o == null ? '' : typeof o === 'string' ? o : (o[LANG] || o.ar || '');
   const ls = { get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-  const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const fmt = new Intl.DateTimeFormat(AR ? 'ar-u-nu-latn' : 'tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dayName = s => { const [y, m, d] = s.split('-').map(Number); return fmt.format(new Date(y, m - 1, d)); };
+  const link = (href, label) => { const a = el('a', 'go', label + (AR ? ' ←' : ' →')); a.href = ROOT + (AR ? '' : 'tr/') + href; return a; };
+  /* a day may carry two homeworks: amal (practical, from al-Kaba'ir) and ilm (knowledge, from the taghut lesson) */
+  /* a week may name its own labels (week.labels[key] = {ar, tr}); otherwise the site's default labels are used */
+  const WL = (w, k) => (w && w.labels && w.labels[k]) ? L(w.labels[k]) : T(k);
+  const dayParts = (d, w) => [['ilmT', d.ilm], ['amalT', d.amal], ['tatbiqT', d.tatbiq]].filter(x => x[1]).map(x => [WL(w, x[0]), L(x[1])]);
+  /* home: today's card; with no task today it points to this week's (or the coming week's) task. Can be drawn again at any time */
+  function homeCard(weeks) {
+    const band = $('#todayBand'), has = f => weeks.find(w => w.days.some(f));
+    const week = has(d => d.date === TODAY) || has(d => d.date >= TODAY), day = week && week.days.find(d => d.date === TODAY);
+    band.hidden = !week; if (!week) return;
+    const parts = day ? dayParts(day, week) : [], text = $('#todayText'), seg = $('#todaySeg'), go = $('#todayBand .tgo'), btn = $('#todayDone');
+    $('#todayWhere').textContent = T(day ? 'today' : 'week');
+    seg.textContent = L(day ? day.segment : week.title); seg.hidden = !seg.textContent;
+    text.textContent = !day ? L(week.sub) : parts.length ? parts.map(x => x[0] + ' ' + x[1]).join('\n') : L(day);
+    band.querySelectorAll('.today .go').forEach(a => a.remove());
+    if (day && day.href) text.after(link(day.href, T('open')));
+    go.textContent = day ? T('all') : T('openWeek') + (AR ? ' ←' : ' →');
+    const done = ls.get(DKEY, {}), on = !!done[TODAY];
+    btn.hidden = !day; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.textContent = T(on ? 'doneOn' : 'doneOff');
+    /* the week's progress under the text: one dot per day (done / today / missed / to come) */
+    let prog = band.querySelector('.wkprog');
+    if (!prog) { prog = el('div', 'wkprog'); prog.setAttribute('aria-live', 'polite'); prog.append(el('span', 'dots'), el('span', 'plab')); go.before(prog); }
+    const [dots, lab] = prog.children, days = week.days.slice().sort((a, b) => a.date < b.date ? -1 : 1);
+    dots.textContent = '';
+    days.forEach(d => { const e = el('span', 'dot ' + (done[d.date] ? 'done' : d.date === TODAY ? 'now' : d.date < TODAY ? 'miss' : 'later')); e.title = dayName(d.date); dots.append(e); });
+    const n = days.filter(d => done[d.date]).length;
+    const said = days[0].date > TODAY ? T('progStart').replace('{d}', dayName(days[0].date))
+      : n === days.length ? T('progAll') : T('progDone').replace('{a}', num(n)).replace('{b}', num(days.length));
+    if (lab.textContent !== said) lab.textContent = said;
+    band.querySelector('.today').classList.toggle('isdone', on);
+  }
+  /*</homecard>*/
+  const API = box.dataset.remind, TASKS = new URL(box.dataset.tasks, location.href).href;
+  const SETTINGS = ROOT + '__wt_settings.json';
+  const LKEY = 'wt.tasklog.v1', IDKEY = 'wt.remind.id';
+  const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
 
   /* settings shared with the service worker (it cannot read localStorage) */
   async function readSW() { try { const c = await caches.open('wt-settings'); const r = await c.match(SETTINGS); return r ? await r.json() : {}; } catch (e) { return {}; } }
@@ -562,14 +599,11 @@
     if (on && date === TODAY) shade(() => true);
   }
   const log = { get: k => (ls.get(LKEY, {})[k] || {}), set(k, patch) { const all = ls.get(LKEY, {}); all[k] = Object.assign(all[k] || {}, patch); ls.set(LKEY, all); } };
-  const fmt = new Intl.DateTimeFormat(AR ? 'ar-u-nu-latn' : 'tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-  const dayName = s => { const [y, m, d] = s.split('-').map(Number); return fmt.format(new Date(y, m - 1, d)); };
   function doneBtn(btn, date) {
     const paint = () => { const on = !!ls.get(DKEY, {})[date]; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.textContent = on ? T('doneOn') : T('doneOff'); };
     btn.addEventListener('click', () => { setDone(date, !ls.get(DKEY, {})[date]); paint(); });
     paint();
   }
-  const link = (href, label) => { const a = el('a', 'go', label + (AR ? ' ←' : ' →')); a.href = ROOT + (AR ? '' : 'tr/') + href; return a; };
 
   /* yes / no pair stored in the day's log */
   function yesNo(key, field, label, onChange) {
@@ -598,17 +632,6 @@
       const d = el('details', 'wkdet'); d.append(el('summary', null, T(t)));
       const list = el(tag); items.forEach(x => list.append(el('li', null, x))); d.append(list); host.append(d);
     });
-  }
-
-  /* a day may carry two homeworks: amal (practical, from al-Kaba'ir) and ilm (knowledge, from the taghut lesson) */
-  /* a week may name its own labels (week.labels[key] = {ar, tr}); otherwise the site's default labels are used */
-  const WL = (w, k) => (w && w.labels && w.labels[k]) ? L(w.labels[k]) : T(k);
-  function dayParts(d, w) {
-    return [['ilmT', d.ilm], ['amalT', d.amal], ['tatbiqT', d.tatbiq]].filter(x => x[1]).map(x => [WL(w, x[0]), L(x[1])]);
-  }
-  function dayFlat(d) {
-    const ps = dayParts(d, d.week);
-    return ps.length ? ps.map(x => x[0] + ' ' + x[1]).join('\n') : L(d);
   }
 
   function renderDay(week, d, first, last) {
@@ -827,63 +850,34 @@
     return new Blob(parts, { type: 'application/pdf' });
   }
 
+  /* home: the «I finished» button, and tapping anywhere on the card opens the task page (its own links and the button keep their job) */
+  let homeWeeks = window.__wk || [];                     /* the weeks written in the page itself */
+  if ($('#todayBand')) {
+    const card = $('#todayBand .today'); card.classList.add('tap');
+    $('#todayDone').addEventListener('click', () => { setDone(TODAY, !ls.get(DKEY, {})[TODAY]); homeCard(homeWeeks); });
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button') || String(getSelection && getSelection())) return;
+      if (window.__ngo) window.__ngo();
+      location.href = $('#todayBand .tgo').href;
+    });
+  }
+
   async function load() {
     await mergeFromSW();
+    if (homeWeeks.length && $('#todayBand')) homeCard(homeWeeks);   /* «finished» may have been pressed on the reminder itself */
     shade(n => ls.get(DKEY, {})[TODAY] || !n.data || n.data.date !== TODAY);
     let data; try { data = await (await fetch(TASKS, { cache: 'no-cache' })).json(); } catch (e) { data = { weeks: [] }; }
     const weeks = (data.weeks || []).filter(w => (w.days || []).length);
-    const all = weeks.flatMap(w => w.days.map(d => Object.assign({ week: w }, d)));
-    const today = all.find(d => d.date === TODAY);
-    /* home: today's card */
-    if ($('#todayBand') && today) {
-      $('#todaySeg').textContent = L(today.segment); $('#todaySeg').hidden = !today.segment;
-      $('#todayText').textContent = dayFlat(today);
-      if (today.href) $('#todayText').after(link(today.href, T('open')));
-      doneBtn($('#todayDone'), TODAY); $('#todayBand').hidden = false;
-    } else if ($('#todayBand')) {
-      /* no task today: point to this week's (or the coming week's) task */
-      const next = weeks.find(w => w.days.some(d => d.date >= TODAY));
-      if (next) {
-        $('#todayWhere').textContent = T('week'); $('#todaySeg').textContent = L(next.title);
-        $('#todayText').textContent = L(next.sub) || ''; $('#todayDone').hidden = true;
-        const a = $('#todayBand .tgo'); a.textContent = T('openWeek') + (AR ? ' ←' : ' →');
-        $('#todayBand').hidden = false;
-      }
+    /* the file holds the last two weeks. If both are still to come (several weeks published at once), the week that has
+       begun and the one after it are read from their own files (data.older: the first day of each earlier week) */
+    const older = data.older || [];
+    if (older.length && weeks.every(w => w.days.every(d => d.date > TODAY))) {
+      const i = Math.max(0, older.filter(d => d <= TODAY).length - 1);
+      const got = await Promise.all(older.slice(i, i + 2).map(d => fetch(ROOT + 'tasks/' + d + '.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null)));
+      weeks.unshift(...got.filter(Boolean));
     }
-    /* home: tapping anywhere on the card opens the task page (its own links and the «done» button keep their job) */
-    const tcard = $('#todayBand:not([hidden]) .today');
-    if (tcard) {
-      tcard.classList.add('tap');
-      tcard.addEventListener('click', e => {
-        if (e.target.closest('a, button') || String(getSelection && getSelection())) return;
-        if (window.__ngo) window.__ngo();
-        location.href = $('#todayBand .tgo').href;
-      });
-    }
-    /* home: the week's progress under the card: one dot per day (done / today / missed / to come) */
-    const pw = weeks.find(w => w.days.some(d => d.date === TODAY)) || weeks.find(w => w.days.some(d => d.date >= TODAY));
-    const band = $('#todayBand');
-    if (band && pw && !band.hidden) {
-      const days = pw.days.slice().sort((a, b) => a.date < b.date ? -1 : 1);
-      const box = el('div', 'wkprog'); box.setAttribute('aria-live', 'polite');
-      const dots = el('span', 'dots'), lab = el('span', 'plab'); box.append(dots, lab);
-      const paint = () => {
-        const done = ls.get(DKEY, {}); dots.textContent = '';
-        let n = 0;
-        days.forEach(d => {
-          const st = done[d.date] ? 'done' : d.date === TODAY ? 'now' : d.date < TODAY ? 'miss' : 'later';
-          if (done[d.date]) n++;
-          const s = el('span', 'dot ' + st); s.title = dayName(d.date); dots.append(s);
-        });
-        const started = days[0].date <= TODAY;
-        lab.textContent = !started ? T('progStart').replace('{d}', dayName(days[0].date))
-          : n === days.length ? T('progAll') : T('progDone').replace('{a}', num(n)).replace('{b}', num(days.length));
-        band.querySelector('.today').classList.toggle('isdone', !!done[TODAY]);
-      };
-      paint();
-      $('#todayBand .tgo').before(box);
-      band.addEventListener('click', e => { if (e.target.closest('#todayDone')) setTimeout(paint, 0); });
-    }
+    /* home: the card is already there, from the weeks written in the page; the file may be newer */
+    if ($('#todayBand') && weeks.length) homeCard(homeWeeks = weeks);
     /* tasks page: the current week (holding today, else the latest started, else the next one) */
     const list = $('#taskList'); if (!list) return;
     const started = weeks.filter(w => w.days.some(d => d.date <= TODAY));

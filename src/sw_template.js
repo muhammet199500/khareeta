@@ -286,7 +286,11 @@ self.addEventListener('push', e => {
     const url = new URL('tasks.json', self.registration.scope).href;
     try { const r = await fetch(url, { cache: 'no-cache' }); if (r.ok) { tasks = await r.clone().json(); caches.open(FILES).then(c => keep(c, 'tasks.json', r)); } } catch (err) {}
     if (!tasks) { const hit = REV['tasks.json'] && await (await caches.open(FILES)).match(key('tasks.json')); if (hit) tasks = await hit.json(); }
-    const day = tasks && (tasks.weeks || []).flatMap(w => w.days || []).find(d => d.date === today);
+    let day = tasks && (tasks.weeks || []).flatMap(w => w.days || []).find(d => d.date === today);
+    if (!day && tasks && tasks.older) {                // several coming weeks published at once: this week is in its own file
+      const w = tasks.older.filter(d => d <= today).pop();
+      try { if (w) day = (await (await fetch(new URL('tasks/' + w + '.json', self.registration.scope).href, { cache: 'no-cache' })).json()).days.find(d => d.date === today); } catch (err) {}
+    }
     const lang = s.lang || 'ar';
     if (day && (s.done || {})[today]) return;          // already finished on this device
     const pick = o => o ? (typeof o === 'string' ? o : (o[lang] || o.ar || '')) : '';

@@ -953,6 +953,7 @@ body:focus { outline: none; }
 /* tasks page: holds the place of the week card while it loads, so the page does not jump */
 .wksk { min-height: 300px; background: var(--primary-soft); border-radius: 6px; position: relative; overflow: hidden; }
 body.hxtsk .wksk { min-height: 366px; background: var(--tkt); border: 1px solid var(--tkl); border-radius: 24px; }
+body.hxtsk .wksk { margin-bottom: 100vh; }   /* what follows starts below the screen, so nothing visible moves when the homework arrives */
 /* مكان بطاقة واجب الأسبوع قبل وصولها: نفس لون البطاقة وشكلها، وفيها خطوط باهتة مكان العنوان والفقرات */
 .wksk::before { content: ""; position: absolute; inset: 24px 22px; color: var(--ink); opacity: .08; animation: wkskP 1.4s ease-in-out infinite alternate;
   background: linear-gradient(currentColor 0 0) right 0 top 0 / 42% 20px no-repeat, linear-gradient(currentColor 0 0) right 0 top 38px / 70% 11px no-repeat,
