@@ -168,4 +168,14 @@ def next_in_view(t):
         eq(hid, [], f'أسئلة غُطّي فيها زر التالي على شاشة {w}×{h}')
 
 
+
+@case('«أعد الاختبار» يبدأ والسؤال الأول ظاهر على الشاشة، ولو كانت قائمة المراجعة طويلة')
+def retry_in_view(t):
+    for w, h in ((360, 640), (390, 844), (1280, 800)):
+        pg = t.open('l2/quiz.html', w=w, h=h, mobile=w < 1000)
+        play(pg, data(pg)[2]['quiz'], WRONG)
+        pg.click('#qretry')
+        r = pg.evaluate("() => { const r = document.querySelector('#qtext').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }")
+        ok(0 <= r[0] and r[1] <= r[2], f'السؤال الأول بعد الإعادة على شاشة {w}×{h}: من {r[0]} إلى {r[1]} والشاشة {r[2]}')
+
 if __name__ == '__main__': main(__file__)

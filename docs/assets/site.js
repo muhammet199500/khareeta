@@ -330,9 +330,9 @@
       $('#qscoreNow').textContent = (isAr() ? 'الصحيح: ' : 'Doğru: ') + dg(score);
       show(); $('#qnext').focus();
     }
-    /* keyboard and screen reader: the pressed button is gone, so stand on the new question, not at the top of the page */
-    const toQ = () => { const q = $('#qtext'); q.tabIndex = -1; q.focus({ preventScroll: true }); };
-    $('#qnext').onclick = () => { if (qi + 1 < Q.length) { qi++; done = false; chosen = -1; render(); toQ(); qz.scrollIntoView({ block: 'start' }); } else finish(true); };
+    /* the new question is on the screen; and for the keyboard and screen reader (the pressed button is gone) stand on it, not at the top of the page */
+    const toQ = () => { const q = $('#qtext'); q.tabIndex = -1; q.focus({ preventScroll: true }); qz.scrollIntoView({ block: 'start' }); };
+    $('#qnext').onclick = () => { if (qi + 1 < Q.length) { qi++; done = false; chosen = -1; render(); toQ(); } else finish(true); };
     let finished = false;
     function finish(save) {
       finished = true;
