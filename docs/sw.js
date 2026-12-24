@@ -8,11 +8,12 @@
    - every page is saved the moment it is opened (saved copy first afterwards: instant, and works without internet);
    - a few seconds after a page has loaded, the page asks for the rest of the library in ITS language to be saved
      quietly in the background, one file at a time, paused while the student moves between pages, and skipped on
-     data-saver or a 2G connection. The other language is saved only when the student opens it.
+     data-saver or a 2G connection. The other language is saved only when the student opens it. The whole library is
+     saved as long as it is small (see AUTO); when it has grown beyond that, the student's own lessons come first;
    - hadith encyclopedia data (large, versioned file names) is kept across publishes and downloaded only when the
      encyclopedia is opened.
    Videos are never saved (too large). */
-const VERSION = '1f6b70670b7e';
+const VERSION = '95dd485d04d0';
 const REV = {
 "assets/SOLAR-LICENSE.txt": "5ba0448222",
 "assets/arch.svg": "b4ecf97255",
@@ -55,8 +56,10 @@ const REV = {
 "assets/hadith-day-ar.jpg": "5b703062b5",
 "assets/hadith-day-tr.jpg": "8d68965153",
 "assets/hadith-engine.js": "4304923ba5",
+"assets/hadith-parts-worker.js": "1d50393b74",
+"assets/hadith-parts.js": "e032ce1c4f",
 "assets/hadith-worker.js": "eb31d371d1",
-"assets/hadith.js": "8f3c92691c",
+"assets/hadith.js": "feecabe7be",
 "assets/home/cov-fiqh.jpg": "fecc2a702b",
 "assets/home/cov-haqiqa.jpg": "2a88923025",
 "assets/home/cov-kabair.jpg": "4e0cfa693f",
@@ -76,87 +79,96 @@ const REV = {
 "assets/lessons/c-107.jpg": "1b58edc70d",
 "assets/lessons/c-2.jpg": "9c2af98bb5",
 "assets/lessons/c-3.jpg": "3ca0545d6d",
-"assets/site.css": "0d09e3a135",
-"assets/site.js": "6fe3428d76",
-"assets/slides.css": "cf61976d14",
-"assets/slides.js": "e5f20d9b49",
+"assets/site.css": "f69d527670",
+"assets/site.js": "460f1e4c26",
+"assets/slides.css": "175c8ebb63",
+"assets/slides.js": "bf2d91554e",
 "assets/summary.css": "1bda0e36af",
-"cards.html": "99282e5e8f",
-"credits.html": "7b63c1121c",
-"data.js": "210307c2b1",
-"f1/index.html": "0b94d2f054",
-"f1/qa.html": "7ea2fb6f72",
-"f1/quiz.html": "0c39f44093",
-"f1/sharh.html": "71a8ed38ff",
-"f1/slides.html": "4b11c4398b",
-"f1/summary.html": "0118fc6d94",
-"f1/text.html": "d6c043ec50",
-"f2/index.html": "400bd05e4f",
-"f2/qa.html": "4c04594343",
-"f2/quiz.html": "dd7a6e8eda",
-"f2/sharh.html": "7f3ce9aab2",
-"f2/slides.html": "f13c17a559",
-"f2/summary.html": "fb5b03e52f",
-"f2/text.html": "ff42f47a03",
-"f3/index.html": "90c6777c3a",
-"f3/qa.html": "0cbfbb0581",
-"f3/quiz.html": "afc38c7805",
-"f3/sharh.html": "c2ba7b6641",
-"f3/slides.html": "3c4874ffcd",
-"f3/summary.html": "3551301ccd",
-"f3/text.html": "a3f54d207d",
-"f4/index.html": "b32f0e4564",
-"f4/qa.html": "1fc5da00a8",
-"f4/quiz.html": "c50b1f7c1d",
-"f4/sharh.html": "07d49f4df4",
-"f4/slides.html": "d1d5693526",
-"f4/summary.html": "fde90b0127",
-"f4/text.html": "371ac19b1e",
-"f5/index.html": "f8c1d52482",
-"f5/qa.html": "2d7b1fee00",
-"f5/quiz.html": "f8df9586b1",
-"f5/sharh.html": "c2625b1f19",
-"f5/slides.html": "752f9ff669",
-"f5/summary.html": "2f2b42192c",
-"f5/text.html": "c3f46d5812",
-"f6/index.html": "3b20b25d43",
-"f6/qa.html": "bb5a095985",
-"f6/quiz.html": "17573a0fe2",
-"f6/sharh.html": "6c807676da",
-"f6/slides.html": "fedcd444ee",
-"f6/summary.html": "71891b0f40",
-"f6/text.html": "1a93f1cd53",
-"f7/index.html": "d4ef67afd7",
-"f7/qa.html": "946325230c",
-"f7/quiz.html": "50d770e3a0",
-"f7/sharh.html": "12e9487418",
-"f7/slides.html": "5cc1a8825c",
-"f7/summary.html": "7e4d81f4e7",
-"f7/text.html": "46d9d3e807",
-"fiqh-muyassar.html": "939feba520",
-"hadith.html": "f27796d66b",
-"index.html": "3fa8608c93",
-"l1/index.html": "7a95ecb70d",
-"l1/qa.html": "46c00363e4",
-"l1/quiz.html": "446d7f2e96",
-"l1/slides.html": "8a9935630d",
-"l1/summary.html": "8eaa929008",
-"l1/text.html": "1aedd711cb",
-"l2/index.html": "98ca5f271b",
-"l2/qa.html": "1241ca78c3",
-"l2/quiz.html": "66e8c350bb",
-"l2/slides.html": "e4ec485e4a",
-"l2/summary.html": "8b9ab4038c",
-"l2/text.html": "a95725f10d",
-"l3/index.html": "2bec07ad3b",
-"l3/qa.html": "417cadbab4",
-"l3/quiz.html": "d4f3103ab6",
-"l3/slides.html": "b89c753530",
-"l3/summary.html": "ca7c647fcf",
-"l3/text.html": "e9b8ae9c83",
-"la-ilaha.html": "368efa164c",
+"cards.html": "cf07f97aad",
+"credits.html": "38b247e6ed",
+"f1/index.html": "c36151e64a",
+"f1/map.js": "8e47824674",
+"f1/qa.html": "55396c4687",
+"f1/quiz.html": "8d9ac86b56",
+"f1/sharh.html": "b2c3d1d687",
+"f1/slides.html": "13f558d595",
+"f1/summary.html": "354767fd82",
+"f1/text.html": "e7f30677a8",
+"f2/index.html": "f87ae12206",
+"f2/map.js": "82df6e1891",
+"f2/qa.html": "82764417a2",
+"f2/quiz.html": "0ede9a5642",
+"f2/sharh.html": "7e74b73ae3",
+"f2/slides.html": "378715c68a",
+"f2/summary.html": "a8532bb61d",
+"f2/text.html": "fa88802bd7",
+"f3/index.html": "1f02dbf30e",
+"f3/map.js": "8ba83871b3",
+"f3/qa.html": "cd549031f1",
+"f3/quiz.html": "50e05f99aa",
+"f3/sharh.html": "6943997f73",
+"f3/slides.html": "065b3c314b",
+"f3/summary.html": "9924e8d2fd",
+"f3/text.html": "aaef5729b8",
+"f4/index.html": "75e0ced754",
+"f4/map.js": "5d7f98691e",
+"f4/qa.html": "1ce7bbb5cf",
+"f4/quiz.html": "d0da202923",
+"f4/sharh.html": "75c9d0c56b",
+"f4/slides.html": "9c4933cb2a",
+"f4/summary.html": "30ceda0d52",
+"f4/text.html": "c0e0d09663",
+"f5/index.html": "bd12528a75",
+"f5/map.js": "94c47328f4",
+"f5/qa.html": "c8d97310e1",
+"f5/quiz.html": "583eac3240",
+"f5/sharh.html": "af5544d734",
+"f5/slides.html": "8a850f783d",
+"f5/summary.html": "827b49aa35",
+"f5/text.html": "3904ec8dda",
+"f6/index.html": "16a53052ca",
+"f6/map.js": "c65c780f61",
+"f6/qa.html": "0a9d508904",
+"f6/quiz.html": "04cd2f6a8b",
+"f6/sharh.html": "c6ea3729df",
+"f6/slides.html": "0dc462fd0d",
+"f6/summary.html": "57335f3d1f",
+"f6/text.html": "a34aabaf32",
+"f7/index.html": "53cf9aaf13",
+"f7/map.js": "e0382a1a7c",
+"f7/qa.html": "19fe7af0d9",
+"f7/quiz.html": "03936954b5",
+"f7/sharh.html": "1ca6c02a6f",
+"f7/slides.html": "dca50a397a",
+"f7/summary.html": "fd245a21a9",
+"f7/text.html": "de3f926891",
+"fiqh-muyassar.html": "2a24cfef1e",
+"hadith.html": "521151b304",
+"index.html": "4281104ebe",
+"l1/index.html": "08c1d872ea",
+"l1/map.js": "dab322e3a5",
+"l1/qa.html": "a491677abf",
+"l1/quiz.html": "e18bb69c9b",
+"l1/slides.html": "dbb7fe01d0",
+"l1/summary.html": "fa7649da1b",
+"l1/text.html": "036251b20c",
+"l2/index.html": "0375c34a61",
+"l2/map.js": "863e0130c8",
+"l2/qa.html": "14a724ec03",
+"l2/quiz.html": "e8aab1b7e1",
+"l2/slides.html": "2a122106a7",
+"l2/summary.html": "bd3b57aa9a",
+"l2/text.html": "e940555f53",
+"l3/index.html": "b55774e61f",
+"l3/map.js": "70b2d3f9af",
+"l3/qa.html": "4e52bc7f5b",
+"l3/quiz.html": "ccf4e680de",
+"l3/slides.html": "43a6df5026",
+"l3/summary.html": "703e40f322",
+"l3/text.html": "d24040ec90",
+"la-ilaha.html": "0ae2bb4089",
 "manifest.webmanifest": "25b3c56e15",
-"map.html": "3b37d7e3d1",
+"map.html": "0236a7d809",
 "media/apple-touch-icon.png": "e6a4f4482a",
 "media/icon-192.png": "d047f00db6",
 "media/logo-160.webp": "8482e693e3",
@@ -166,91 +178,100 @@ const REV = {
 "media/poster-teaser.jpg": "8485d2c6b3",
 "media/poster1-tr.jpg": "80522245fe",
 "media/poster1.jpg": "29b769936b",
-"privacy.html": "e147dcef28",
-"quiz-all.html": "f46743218e",
+"privacy.html": "5670daf2ab",
+"quiz-all.html": "30b26048a4",
 "search.json": "59f3edd7b5",
-"tasks.html": "a66912135b",
+"tasks.html": "acd9e94cc8",
 "tasks.json": "f328298cc8",
-"tr/cards.html": "2b1aa62c65",
-"tr/credits.html": "a600f745ad",
-"tr/data_tr.js": "20fcf0c31f",
-"tr/f1/index.html": "d79d0692e1",
-"tr/f1/qa.html": "66309c7e6b",
-"tr/f1/quiz.html": "df89bb40b9",
-"tr/f1/sharh.html": "c76a64fc6c",
-"tr/f1/slides.html": "486dab5028",
-"tr/f1/summary.html": "7f261634a9",
-"tr/f1/text.html": "174a92ae5e",
-"tr/f2/index.html": "fd2dcf7aa7",
-"tr/f2/qa.html": "5ca294174a",
-"tr/f2/quiz.html": "412e361e24",
-"tr/f2/sharh.html": "de3bac91f3",
-"tr/f2/slides.html": "da5b0d2aaf",
-"tr/f2/summary.html": "fc0b391259",
-"tr/f2/text.html": "0236c59a3e",
-"tr/f3/index.html": "60e97f5786",
-"tr/f3/qa.html": "d4edfc3fc4",
-"tr/f3/quiz.html": "eed8a46a85",
-"tr/f3/sharh.html": "b538d1ced4",
-"tr/f3/slides.html": "8d28e06970",
-"tr/f3/summary.html": "79818e24a4",
-"tr/f3/text.html": "9cd58b61ae",
-"tr/f4/index.html": "920b6eb5c7",
-"tr/f4/qa.html": "7adaa43cdb",
-"tr/f4/quiz.html": "8b993a62c8",
-"tr/f4/sharh.html": "f4cac9001e",
-"tr/f4/slides.html": "e742932c32",
-"tr/f4/summary.html": "176e961e0f",
-"tr/f4/text.html": "c1d1e8c9f3",
-"tr/f5/index.html": "5a1e24a8de",
-"tr/f5/qa.html": "0a04656818",
-"tr/f5/quiz.html": "0870c8470b",
-"tr/f5/sharh.html": "75f9809058",
-"tr/f5/slides.html": "3fe57ffa7f",
-"tr/f5/summary.html": "ce8db52ea8",
-"tr/f5/text.html": "c64ac2b079",
-"tr/f6/index.html": "3e92767483",
-"tr/f6/qa.html": "b299e83262",
-"tr/f6/quiz.html": "4b9730c2ba",
-"tr/f6/sharh.html": "504dd89138",
-"tr/f6/slides.html": "1df7a992a9",
-"tr/f6/summary.html": "6a82e590cd",
-"tr/f6/text.html": "04fd74e017",
-"tr/f7/index.html": "b021380814",
-"tr/f7/qa.html": "1bfcd100df",
-"tr/f7/quiz.html": "b691781554",
-"tr/f7/sharh.html": "a19f765712",
-"tr/f7/slides.html": "d706a1260a",
-"tr/f7/summary.html": "a669ba8877",
-"tr/f7/text.html": "e101bf4db6",
-"tr/fiqh-muyassar.html": "5c62adab3f",
-"tr/hadith.html": "b796e612c3",
-"tr/index.html": "69337d1664",
-"tr/l1/index.html": "10b2a1c144",
-"tr/l1/qa.html": "ec83263241",
-"tr/l1/quiz.html": "367aef5726",
-"tr/l1/slides.html": "f820fe9123",
-"tr/l1/summary.html": "07101eef2b",
-"tr/l1/text.html": "25e36f41ad",
-"tr/l2/index.html": "0e1829cbb3",
-"tr/l2/qa.html": "ee38c8fc51",
-"tr/l2/quiz.html": "15ba450f56",
-"tr/l2/slides.html": "92d91dca52",
-"tr/l2/summary.html": "48d0650514",
-"tr/l2/text.html": "137f279974",
-"tr/l3/index.html": "96c1ec8c16",
-"tr/l3/qa.html": "199392c55d",
-"tr/l3/quiz.html": "69deceb99e",
-"tr/l3/slides.html": "33a207c500",
-"tr/l3/summary.html": "da44f46617",
-"tr/l3/text.html": "8a89129ad0",
-"tr/la-ilaha.html": "832e64374c",
+"tr/cards.html": "f180efe166",
+"tr/credits.html": "383dbe0a91",
+"tr/f1/index.html": "d3396c3f6b",
+"tr/f1/map.js": "7d7e6cf463",
+"tr/f1/qa.html": "ad8a05c616",
+"tr/f1/quiz.html": "ddb7c340e7",
+"tr/f1/sharh.html": "603261304f",
+"tr/f1/slides.html": "13a06899ce",
+"tr/f1/summary.html": "d06605d35c",
+"tr/f1/text.html": "4a10e74bbd",
+"tr/f2/index.html": "65176a1d58",
+"tr/f2/map.js": "6bb8e85bc5",
+"tr/f2/qa.html": "a12f30fefb",
+"tr/f2/quiz.html": "9c438c7118",
+"tr/f2/sharh.html": "726557788d",
+"tr/f2/slides.html": "91f4223e2b",
+"tr/f2/summary.html": "ea39f78438",
+"tr/f2/text.html": "193f4ec0a3",
+"tr/f3/index.html": "32289f01fa",
+"tr/f3/map.js": "aa7e115ad4",
+"tr/f3/qa.html": "949d9d420f",
+"tr/f3/quiz.html": "2661e3f5ec",
+"tr/f3/sharh.html": "187611b157",
+"tr/f3/slides.html": "56d524f6bd",
+"tr/f3/summary.html": "66117bc7f8",
+"tr/f3/text.html": "6bf077b50b",
+"tr/f4/index.html": "f40804065f",
+"tr/f4/map.js": "ff43328fab",
+"tr/f4/qa.html": "2435d74d77",
+"tr/f4/quiz.html": "135740cafb",
+"tr/f4/sharh.html": "8fa3a8e1d9",
+"tr/f4/slides.html": "a336b04cda",
+"tr/f4/summary.html": "51e1e5ae39",
+"tr/f4/text.html": "aa02bd7edc",
+"tr/f5/index.html": "b3eca59305",
+"tr/f5/map.js": "4feae8ec52",
+"tr/f5/qa.html": "c4d592a4a2",
+"tr/f5/quiz.html": "887fd9e621",
+"tr/f5/sharh.html": "980ea504a0",
+"tr/f5/slides.html": "4a0fc5e68b",
+"tr/f5/summary.html": "f14b184aca",
+"tr/f5/text.html": "fc345a29d2",
+"tr/f6/index.html": "b1828f934c",
+"tr/f6/map.js": "6948bbc180",
+"tr/f6/qa.html": "bba4dfc16e",
+"tr/f6/quiz.html": "7806cfd4cf",
+"tr/f6/sharh.html": "de2b6e3a82",
+"tr/f6/slides.html": "2b141e8b9e",
+"tr/f6/summary.html": "bc85f7c549",
+"tr/f6/text.html": "abb1618391",
+"tr/f7/index.html": "2dc77acb7b",
+"tr/f7/map.js": "a997c5936a",
+"tr/f7/qa.html": "228d3d04cd",
+"tr/f7/quiz.html": "d24e502fb0",
+"tr/f7/sharh.html": "4acf306154",
+"tr/f7/slides.html": "72607202ea",
+"tr/f7/summary.html": "3b0c593b8e",
+"tr/f7/text.html": "88242497fd",
+"tr/fiqh-muyassar.html": "290b64b29a",
+"tr/hadith.html": "709ccefc86",
+"tr/index.html": "5e516123be",
+"tr/l1/index.html": "99ee2693eb",
+"tr/l1/map.js": "251df9d878",
+"tr/l1/qa.html": "182b51d3fc",
+"tr/l1/quiz.html": "75f0e08ea4",
+"tr/l1/slides.html": "9d4ec76e61",
+"tr/l1/summary.html": "c492f243f6",
+"tr/l1/text.html": "24c981c3e1",
+"tr/l2/index.html": "c84c661469",
+"tr/l2/map.js": "fdd5224f70",
+"tr/l2/qa.html": "aa5653731e",
+"tr/l2/quiz.html": "8e1ac9810c",
+"tr/l2/slides.html": "6c79dc927c",
+"tr/l2/summary.html": "a8d87528f9",
+"tr/l2/text.html": "2f4e37180e",
+"tr/l3/index.html": "8ac8cf14f0",
+"tr/l3/map.js": "2edf853d44",
+"tr/l3/qa.html": "179be69002",
+"tr/l3/quiz.html": "f39e6e6fef",
+"tr/l3/slides.html": "84e42bb2a7",
+"tr/l3/summary.html": "62bcc4b978",
+"tr/l3/text.html": "09c49ab56f",
+"tr/la-ilaha.html": "e3d51a538a",
 "tr/manifest.webmanifest": "3d5832dcb8",
-"tr/map.html": "2c5d51bd1a",
-"tr/privacy.html": "e7ed4f7046",
-"tr/quiz-all.html": "e605a1d110",
+"tr/map.html": "f0093f1222",
+"tr/privacy.html": "6d1835e6f9",
+"tr/quiz-all.html": "6fee2e93ef",
 "tr/search.json": "e1c2db9ac7",
-"tr/tasks.html": "7d4c14049f"
+"tr/tasks.html": "bc16057ba9"
 };
 const CORE = ["index.html", "tr/index.html", "tasks.json", "assets/site.css", "assets/site.js", "assets/fonts.css", "media/logo-160.webp", "media/icon-192.png", "manifest.webmanifest", "tr/manifest.webmanifest"];
 const DATA = ["hadith/hadith-ar-more.v1.8.0.json", "hadith/hadith-ar.v1.8.0.json", "hadith/hadith-cats.v20261209.1833.json", "hadith/hadith-tr-more.v1.71.0.json", "hadith/hadith-tr.v1.71.0.json"];
@@ -272,7 +293,7 @@ async function fingerprint(buf) {
 /* a copy is saved ONLY when its content is exactly this publish's version. A copy that differs (a CDN still
    serving the previous publish for a few minutes, or anything on the way that changes files) is shown to the
    student as the server sent it, but never saved: saved copies of two publishes are never mixed.
-   Returns 'ok', 'stale' (the server still sends an earlier publish's copy), 'mismatch' (unknown content) or 'error'. */
+   Returns 'ok', 'stale' (the server still sends an earlier publish's copy), 'mismatch' (unknown content), 'full' (no room on the phone) or 'error'. */
 const META = () => SCOPE + '__sw_meta.json';
 const WAIT_PUBLISH = 30 * 60000;
 /* a small note per publish: when it was first seen, and which files did not match (so the background saving
@@ -309,7 +330,7 @@ async function keep(c, p, res, fromServer = true) {
       return 'mismatch';
     }
     const h = new Headers(); const ct = res.headers.get('Content-Type'); if (ct) h.set('Content-Type', ct);
-    await c.put(key(p), new Response(buf, { status: 200, headers: h }));
+    try { await c.put(key(p), new Response(buf, { status: 200, headers: h })); } catch (e) { return 'full'; }
     return 'ok';
   } catch (e) { return 'error'; }
 }
@@ -365,13 +386,12 @@ self.addEventListener('activate', e => {
     const d = await caches.open(DATAC);
     for (const req of await d.keys()) {
       const p = rel(new URL(req.url));
-      if (p && p !== 'hadith/manifest.json' && p !== '__sw_meta.json' && !DATA.includes(p)) await d.delete(req);
+      if (p && p !== 'hadith/manifest.json' && p !== '__sw_meta.json' && !DATA.includes(p) && !PART.test(p)) await d.delete(req);
     }
-    // a saved encyclopedia list that names data files no longer kept is dropped (it is fetched again next time)
+    // a saved encyclopedia list from before its division into parts is of no use to this version (it is fetched again next time)
     try {
-      const m = await d.match(SCOPE + 'hadith/manifest.json');
-      if (m) { const names = (await m.text()).match(/hadith-[^"\\/]+?\.json/g) || [];
-        if (names.some(n => !DATA.includes('hadith/' + n))) await d.delete(SCOPE + 'hadith/manifest.json'); }
+      const m = await d.match(SCOPE + LIST);
+      if (m && !/"parts":/.test(await m.text())) await d.delete(SCOPE + LIST);
     } catch (err) {}
     await self.clients.claim();
   })());
@@ -379,13 +399,36 @@ self.addEventListener('activate', e => {
 
 /* the rest of the library, saved quietly in the background (asked for by a page a few seconds after it loads) */
 let warming = false, quietUntil = 0, busy = 0;      // busy: the student's own requests still loading
-async function warm(lang) {
+/* what is saved this way: every file of the language while they are at most AUTO files (about 20 lessons, 6 MB). A larger
+   library is not poured into the phone: the general pages, then whole lessons up to that number — first the ones the student
+   studies (`first`, sent by the page: the last one opened, then those with progress), then the lessons after the last one
+   opened, then the others in order. A page the student opens is saved in any case. */
+const AUTO = 250;
+const lessonOf = p => {                             // as in the student's progress: l3/… → 3, f2/… → 102; 0: a general file
+  const m = /^(?:tr\/)?([lf])(\d+)\/|^assets\/lessons\/c-(\d+)\./.exec(p);
+  return !m ? 0 : m[3] ? +m[3] : (m[1] === 'f' ? 100 : 0) + +m[2];
+};
+function wanted(lang, first) {
+  const mine = p => lang === 'tr' ? (p.startsWith('tr/') || !/\.html$|^[lf]\d+\//.test(p)) : !p.startsWith('tr/');
+  const list = [], lessons = new Map();
+  for (const p of Object.keys(REV).filter(mine)) {
+    if (p.startsWith('tasks/')) continue;             // earlier homework weeks: saved only if a page asks for one
+    const n = lessonOf(p); if (!n) list.push(p); else if (lessons.has(n)) lessons.get(n).push(p); else lessons.set(n, [p]);
+  }
+  const all = [...lessons.keys()].sort((a, b) => a - b);
+  for (const n of new Set([...first, ...all.filter(n => n > (first[0] || 0)), ...all])) {
+    const files = lessons.get(n) || [];
+    if (list.length + files.length > AUTO) break;
+    list.push(...files);
+  }
+  return list;
+}
+async function warm(lang, first) {
   if (warming) return; warming = true;
   try {
     const c = await caches.open(FILES);
-    const mine = p => lang === 'tr' ? (p.startsWith('tr/') || !/\.html$/.test(p)) : !p.startsWith('tr/');
     const rank = p => /\.html$/.test(p) ? 0 : /\.woff2$/.test(p) ? 2 : 1;   // pages first, fonts last
-    const list = Object.keys(REV).filter(mine).sort((a, b) => rank(a) - rank(b));
+    const list = wanted(lang, first).sort((a, b) => rank(a) - rank(b));
     // a newer publish waiting to take over must never be held up by this background work: stop at once
     const newer = () => !!(self.registration.installing || self.registration.waiting);
     const miss = ((await meta()) || {}).miss || {};
@@ -394,14 +437,78 @@ async function warm(lang) {
       if (miss[p] && Date.now() - miss[p] < 6 * 3600000) continue;   // did not match recently: not downloaded again now
       if (await c.match(key(p))) continue;
       while (Date.now() < quietUntil || busy > 0) { if (newer()) return; await sleep(800); }
-      await ensure(c, p);
+      if (await ensure(c, p) === 'full') return;   // the next page tries again with one file, not with the whole library
       await sleep(120);
     }
   } finally { warming = false; }
 }
 self.addEventListener('message', e => {
   const m = e.data || {};
-  if (m.type === 'warm') e.waitUntil(warm(m.lang === 'tr' ? 'tr' : 'ar'));
+  if (m.type === 'warm') e.waitUntil(warm(m.lang === 'tr' ? 'tr' : 'ar', Array.isArray(m.first) ? m.first : []));
+});
+
+/* the hadith encyclopedia in small parts: hadith/parts/<language>-<kind>-<fingerprint>.json, listed in hadith/manifest.json
+   - a part is saved when it is first needed, and only if its content matches the fingerprint in its name: a saved part is
+     never asked for again, and after a data update only the parts that changed are downloaded;
+   - after the first use, the page asks for the rest of that language (a 'hadith' message): saved quietly, one part at a time,
+     stepping aside for the student, and continued on a later visit if interrupted. A language not marked "whole" in the list
+     (a library many times larger) is never saved completely: only the parts the student opened stay, the last OPENED of them;
+   - when all the parts of a language are here, its list is kept as well (?whole=ar). Without internet, or on a very slow
+     connection, the student gets that list, so a newer list whose parts have not all arrived never leaves gaps. Only then
+     are the parts of the previous version removed, and the large files from before the division. */
+const PART = /^hadith\/parts\/((ar|tr)-(?:docs|words|lists|tree|more)-([0-9a-f]{10})\.json)$/, LIST = 'hadith/manifest.json', OPENED = 400;
+const asJSON = body => new Response(body, { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+const coming = new Map();                           // parts on their way: the student and the background never ask for one twice
+async function hadithPart(p, again) {
+  const d = await caches.open(DATAC), hit = again ? null : await d.match(SCOPE + p);
+  if (hit) return hit;
+  let job = coming.get(p);
+  if (!job || Date.now() - job.since > 20000) {     // one that hangs is not waited for: opening the page again asks for the part again
+    job = { since: Date.now() }; coming.set(p, job);
+    job.done = (async () => {
+      const res = await fetch(SCOPE + p, again ? { cache: 'reload' } : {});
+      if (!res.ok) return res;
+      const buf = await res.arrayBuffer(), out = asJSON(buf);
+      if (await fingerprint(buf) === PART.exec(p)[3]) await d.put(SCOPE + p, out.clone()).catch(() => {});   // storage full: shown, not saved
+      return out;
+    })().finally(() => { if (coming.get(p) === job) coming.delete(p); });
+  }
+  return (await job.done).clone();
+}
+async function fillHadith(lang, more) {
+  const d = await caches.open(DATAC), saved = async () => (await d.keys()).map(r => rel(new URL(r.url)));
+  const have = await saved(), mine = p => p.startsWith('hadith/parts/' + lang + '-') || p.startsWith('hadith/hadith-' + lang);
+  if (more === undefined && !have.some(mine)) return;                       // a page outside the encyclopedia: only what was begun is continued
+  if (!more) more = have.some(p => mine(p) && p.includes(lang + '-more'));  // benefits and word meanings: only for who opened them
+  let text = await d.match(SCOPE + LIST).then(r => r ? r.text() : '');
+  if (!text.includes('"parts":')) {                                         // saved by an earlier version of the site
+    const r = await fetch(SCOPE + LIST, { cache: 'no-cache' }); text = r.ok ? await r.text() : '';
+    if (!text.includes('"parts":')) return;
+    await d.put(SCOPE + LIST, asJSON(text));
+  }
+  const names = [...new Set(text.match(/(?:ar|tr)-(?:docs|words|lists|tree|more)-[0-9a-f]{10}\.json/g))].filter(n => n.startsWith(lang + '-'));
+  const drop = async test => { for (const r of await d.keys()) if (test(rel(new URL(r.url)))) await d.delete(r); };
+  const outdated = p => { const m = PART.exec(p); return m ? m[2] === lang && !names.includes(m[1]) : p.startsWith('hadith/hadith-' + lang) || p.startsWith('hadith/hadith-cats'); };
+  if (!JSON.parse(text).parts.langs[lang].whole) {
+    await d.delete(SCOPE + LIST + '?whole=' + lang); await drop(outdated);
+    const opened = (await saved()).filter(mine); await drop(p => opened.slice(0, -OPENED).includes(p));
+    return;
+  }
+  for (const n of names) {
+    const p = 'hadith/parts/' + n;
+    if ((!more && n.includes('-more-')) || await d.match(SCOPE + p)) continue;
+    do { if (self.registration.installing || self.registration.waiting) return; await sleep(150); } while (Date.now() < quietUntil || busy > 0);
+    busy++;                                                                 // the saving of the lessons waits meanwhile
+    try { await hadithPart(p); } catch (e) { return; } finally { busy--; }
+    if (!(await d.match(SCOPE + p))) return;                                // a newer publish on the server, or storage full: next visit
+  }
+  await d.put(SCOPE + LIST + '?whole=' + lang, asJSON(text));
+  await drop(outdated);
+}
+let filling = Promise.resolve();                    // one language at a time
+self.addEventListener('message', e => {
+  const m = e.data || {}, lang = m.lang === 'tr' ? 'tr' : 'ar';
+  if (m.type === 'hadith' || m.type === 'warm') e.waitUntil(filling = filling.then(() => fillHadith(lang, m.type === 'warm' ? undefined : !!m.more)).catch(() => {}));
 });
 
 const isMedia = url => /\.(mp4|webm|mov|m4a|mp3)$/i.test(url.pathname);
@@ -420,9 +527,10 @@ self.addEventListener('fetch', e => {
 
   // hadith encyclopedia data: versioned file names, kept across publishes, saved copy first
   if (p && p.startsWith('hadith/')) {
-    quietUntil = Math.max(quietUntil, Date.now() + 20000);   // large download for the student: the background saving waits
-    if (p === 'hadith/manifest.json') {
-      const savedM = () => caches.open(DATAC).then(d => d.match(SCOPE + p));
+    quietUntil = Math.max(quietUntil, Date.now() + (DATA.includes(p) ? 20000 : 3000));   // the background saving waits for the student
+    if (PART.test(p)) { respond(hadithPart(p, req.cache === 'reload')); return; }
+    if (p === LIST) {
+      const savedM = () => caches.open(DATAC).then(d => d.match(SCOPE + p + '?whole=' + url.searchParams.get('l')).then(hit => hit || d.match(SCOPE + p)));
       const net = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(DATAC).then(d => d.put(SCOPE + p, copy))); } return res; });
       e.waitUntil(net.catch(() => {}));
       respond(new Promise(resolve => {
@@ -456,6 +564,8 @@ self.addEventListener('fetch', e => {
   });
   // Network first, but on a slow connection do not keep the student waiting:
   // after WAIT ms the saved copy is shown, and the fresh one is saved for next time.
+  // A server failure (500, 503 …) for a file of this publish is treated like no connection: the saved copy, if there is one.
+  // Any other answer is meant (401 asks the student to sign in, once the lessons are behind the accounts) and is shown.
   const viaNetwork = () => {
     const net = fromNetwork();
     e.waitUntil(net.catch(() => {}));
@@ -463,7 +573,8 @@ self.addEventListener('fetch', e => {
       let done = false;
       const finish = r => { if (!done) { done = true; resolve(r); } };
       const timer = setTimeout(() => saved().then(hit => { if (hit) finish(hit); }).catch(() => {}), WAIT);
-      net.then(r => { clearTimeout(timer); finish(r); }, () => { clearTimeout(timer); fallback().then(finish); });
+      net.then(r => { clearTimeout(timer); r.status < 500 || !known ? finish(r) : saved().catch(() => null).then(hit => finish(hit || r)); },
+        () => { clearTimeout(timer); fallback().then(finish); });
     });
   };
   const fresh = req.cache === 'no-cache' || req.cache === 'no-store' || req.cache === 'reload';
@@ -524,7 +635,11 @@ self.addEventListener('push', e => {
     const url = new URL('tasks.json', self.registration.scope).href;
     try { const r = await fetch(url, { cache: 'no-cache' }); if (r.ok) { tasks = await r.clone().json(); caches.open(FILES).then(c => keep(c, 'tasks.json', r)); } } catch (err) {}
     if (!tasks) { const hit = REV['tasks.json'] && await (await caches.open(FILES)).match(key('tasks.json')); if (hit) tasks = await hit.json(); }
-    const day = tasks && (tasks.weeks || []).flatMap(w => w.days || []).find(d => d.date === today);
+    let day = tasks && (tasks.weeks || []).flatMap(w => w.days || []).find(d => d.date === today);
+    if (!day && tasks && tasks.older) {                // several coming weeks published at once: this week is in its own file
+      const w = tasks.older.filter(d => d <= today).pop();
+      try { if (w) day = (await (await fetch(new URL('tasks/' + w + '.json', self.registration.scope).href, { cache: 'no-cache' })).json()).days.find(d => d.date === today); } catch (err) {}
+    }
     const lang = s.lang || 'ar';
     if (day && (s.done || {})[today]) return;          // already finished on this device
     const pick = o => o ? (typeof o === 'string' ? o : (o[lang] || o.ar || '')) : '';
@@ -539,6 +654,22 @@ self.addEventListener('push', e => {
       actions: [{ action: 'done', title: s.doneLabel || 'أنهيتُ' }],
     });
   })());
+});
+
+/* the browser dropped this device's push address and the student allows notifications again (this also happens after
+   installing the Android app): take a new address and tell the reminder service, so the reminders do not stop silently */
+self.addEventListener('pushsubscriptionchange', e => {
+  e.waitUntil((async () => {
+    const s = await settings(); if (!s.api || !s.id) return;            // reminders are off on this device
+    const pm = self.registration.pushManager;
+    let sub = e.newSubscription || await pm.getSubscription();
+    if (!sub) {
+      const k = (await (await fetch(s.api + '/key')).json()).key.replace(/-/g, '+').replace(/_/g, '/');
+      sub = await pm.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(k), c => c.charCodeAt(0)) });
+    }
+    await fetch(s.api + '/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription: sub.toJSON(), id: s.id, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang: s.lang }) });
+  })().catch(() => {}));
 });
 
 self.addEventListener('notificationclick', e => {
