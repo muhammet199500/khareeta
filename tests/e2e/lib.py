@@ -65,12 +65,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_POST(self):
-        """خدمة مصنوعة يرسل إليها الموقع: تحفظ ما وصلها في log (الرابع نصه)، وتردّ {} أو ما في القاعدة."""
+        """خدمة مصنوعة يرسل إليها الموقع: تحفظ ما وصلها في log (الرابع نصه)، وتردّ {} أو ما في القاعدة (body، أو reply: دالة ترى ما أُرسل)."""
         s, path = self.server, self.path.split('?')[0]
         sent = self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode('utf-8', 'replace')
         act = next((a for rx, a in list(s.rules) if rx.search(path)), {})
         if s.down or act.get('cut'): return self.cut()
-        status, body = act.get('status', 200), act.get('body', '{}').encode()
+        status, body = act.get('status', 200), (act['reply'](sent) if 'reply' in act else act.get('body', '{}')).encode()
         s.log.append(('POST', path, status, sent))
         self.send_response(status); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
 
