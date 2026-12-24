@@ -536,7 +536,7 @@ body:focus{outline:none}
   });
   addEventListener('keydown', e => {
     if ($('quiz').classList.contains('show')) { if (e.key === 'Escape') backFromQuiz(); return; }
-    if (e.target.closest && e.target.closest('button, [role=button]') && (e.key === 'Enter' || e.key === ' ')) return;
+    if (e.target.closest && e.target.closest('a, button, [role=button]') && (e.key === 'Enter' || e.key === ' ')) return;
     if ($('intro').classList.contains('show') && [' ', 'Enter', 'ArrowLeft', 'PageDown'].includes(e.key)) { e.preventDefault(); $('start').click(); return; }
     if ([' ', 'ArrowLeft', 'ArrowDown', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
     else if (['ArrowRight', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }

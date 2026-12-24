@@ -537,7 +537,8 @@
   const TODAY = iso(new Date());
   const num = n => String(n);
   const L = o => o == null ? '' : typeof o === 'string' ? o : (o[LANG] || o.ar || '');
-  const ls = { get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
+  /* a damaged value (null, or text where a list of days is expected) counts as nothing saved; f says what kind is expected */
+  const ls = { get(k, f) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null || (f !== null && typeof v !== typeof f) ? f : v; } catch (e) { return f; } },
                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1214,8 +1215,11 @@ document.addEventListener('click', e => {
   $('#cOk').addEventListener('click', () => answer(true));
   $('#cAgain').addEventListener('click', () => answer(false));
   $('#cAhead').addEventListener('click', () => start(true));
+  /* a link or button reached with the Tab key keeps its own Enter and Space */
+  let tabbed = false; addEventListener('pointerdown', () => { tabbed = false; }, true);
   addEventListener('keydown', e => {
-    if (bBox.hidden) return;
+    if (e.key === 'Tab') tabbed = true;
+    if (bBox.hidden || (tabbed && (e.key === 'Enter' || e.key === ' ') && e.target.closest('a, button'))) return;
     if (e.key === ' ' || e.key === 'Enter') { if (!$('#cShow').hidden) { e.preventDefault(); reveal(); } }
     else if (e.key === '1' && !$('#cAgain').hidden) answer(false);
     else if (e.key === '2' && !$('#cOk').hidden) answer(true);
@@ -1233,10 +1237,22 @@ document.addEventListener('click', e => {
   let rec = {}; try { rec = JSON.parse(localStorage.getItem('wt.cards.v1')) || {}; } catch (e) {}
   const started = Object.keys(rec).length;
   if (!started) return;                                  /* the band appears once the student has begun */
-  const n = Object.values(rec).filter(r => r[1] <= TODAY).length;
+  const n = Object.values(rec).filter(r => r && r[1] <= TODAY).length;
   const t = band.dataset;
   document.getElementById('cardMsg').textContent = n ? (t.due || '').replace('{n}', num(n)) : (t.none || '');
   band.hidden = false;
+})();
+
+/* ---- quiz and memory cards: a double tap counts once ----
+   after the first tap the page moves under the finger, so the second one would answer the next question,
+   judge a card before its answer is read, or open a link in the footer (and the quiz is lost). */
+(function () {
+  const box = document.querySelector('#qcard, #cBox'); if (!box) return;
+  let last = null;
+  document.addEventListener('click', e => {
+    if (last && e.detail && e.timeStamp - last.timeStamp < 500 && Math.hypot(e.clientX - last.clientX, e.clientY - last.clientY) < 24) { e.preventDefault(); e.stopPropagation(); return; }
+    last = box.contains(e.target) && e.target.closest('button') ? e : null;
+  }, true);
 })();
 
 /* press feedback: a control you really can press dips a little, so the tap is seen to land.
