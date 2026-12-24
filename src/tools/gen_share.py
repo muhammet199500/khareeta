@@ -66,7 +66,7 @@ def page(lang, L):
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(**({'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {'channel': 'msedge'} if os.name == 'nt' else {}))
+        b = await p.chromium.launch(args=['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'], **({'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {'channel': 'msedge'} if os.name == 'nt' else {}))   # لا طلب إلى خارج هذا الجهاز: زيارات التوليد لا تصل إلى عدّاد الزوار
         pg = await b.new_page(viewport={'width': 1080, 'height': 1080})
         for L in B.ALL_LIVE:
             for lang in ('ar', 'tr'):

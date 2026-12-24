@@ -58,7 +58,7 @@ def files(reqs): return sorted({u.rsplit("/", 1)[1].split("?")[0] for u in reqs}
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=A.chrome, args=["--no-sandbox"])
+    b = p.chromium.launch(executable_path=A.chrome, args=["--no-sandbox", "--no-proxy-server", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"])   # لا طلب إلى خارج هذا الجهاز
 
     # 1) الإقلاع بالعربية: ملف العربية فقط
     ctx, pg, reqs, errs = new_page(b, "ar"); ready(pg)

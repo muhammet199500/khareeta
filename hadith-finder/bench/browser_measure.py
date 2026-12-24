@@ -69,7 +69,7 @@ def med(rows, k):
 out = {"limits": ["ليس هاتفًا حقيقيًا (Chrome على خادم سحابي)", "الخادم محلي بضغط gzip، وليس ضغط GitHub Pages الفعلي", "تخنيق CPU عبر CDP قد لا يشمل خيط Worker", "الذاكرة المعروضة للخيط الرئيسي فقط"], "reps": A.reps, "runs": []}
 rates = [int(x) for x in A.rates.split(",")]
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=A.chrome, args=["--no-sandbox", "--enable-precise-memory-info"])
+    b = p.chromium.launch(executable_path=A.chrome, args=["--no-sandbox", "--enable-precise-memory-info", "--no-proxy-server", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"])   # لا طلب إلى خارج هذا الجهاز
     # عناوين النتائج الأولى المتوقعة (لانتظار الصفحة القديمة بحدث مرتبط بالنتيجة الفعلية)
     expected = {}
     for lang in ("ar", "tr"):

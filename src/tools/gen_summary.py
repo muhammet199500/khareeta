@@ -16,7 +16,7 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8765/'
 PAGES = [('l1', 'ar'), ('l2', 'ar'), ('l3', 'ar'), ('f1', 'ar'), ('f2', 'ar'), ('f3', 'ar'), ('f4', 'ar'), ('f5', 'ar'), ('f6', 'ar'), ('f7', 'ar'), ('l1', 'tr'), ('l2', 'tr'), ('l3', 'tr'), ('f1', 'tr'), ('f2', 'tr'), ('f3', 'tr'), ('f4', 'tr'), ('f5', 'tr'), ('f6', 'tr'), ('f7', 'tr')]
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(**({'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {'channel': 'msedge'} if os.name == 'nt' else {}))
+        b = await p.chromium.launch(args=['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'], **({'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {'channel': 'msedge'} if os.name == 'nt' else {}))   # لا طلب إلى خارج هذا الجهاز: زيارات التوليد لا تصل إلى عدّاد الزوار
         ctx = await b.new_context(viewport={'width': 1200, 'height': 1300}, device_scale_factor=2)
         # شاشة الدخول لا تعني هذا التوليد: نفتح الصفحات كأنّ الرمز أُدخل من قبل
         await ctx.add_init_script("try{localStorage.setItem('tvh_w',JSON.stringify({k:'gen'}))}catch(e){}")
