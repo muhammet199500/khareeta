@@ -1223,6 +1223,11 @@ body.hx .hxnav { display: none; }
   body.hx .hxnav a { height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; font-family: var(--hx-ui); font-size: 12.5px; white-space: nowrap; padding: 0 6px; color: rgba(244,241,232,0.88); text-decoration: none; }
   body.hx .hxnav a[aria-current=page] { background: var(--hx-pillOn); color: var(--hx-pillOnInk); font-weight: 600; }
   body.hx { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* whatever the page scrolls to by itself (the quiz's «next», a card's answer buttons, a focused link) stops above the bar, not under it;
+     the buttons of the quiz and the cards stop below the header, and the card's first button brings the second one with it when they are on two rows */
+  html { scroll-padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .quiz .btn { scroll-margin-top: calc(76px + env(safe-area-inset-top)); }
+  #cOk { scroll-margin-bottom: 64px; }
   body.hx.had-reading .hxnav { display: none; }
   body.hx.had-reading { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   body.hx .hadpn { position: fixed; z-index: 40; inset-inline: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: none; height: 64px; box-sizing: border-box; padding: 8px; box-shadow: 0 14px 30px var(--hx-pshadow); }
