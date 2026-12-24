@@ -2042,6 +2042,11 @@ HAD = {
 
 DORAR_SEARCH = 'https://dorar.net/hadith/search'   # النافذة الرسمية: q نص البحث، وst=w كما في كود الدرر
 
+import hadith_parts   # src/tools/hadith_parts.py
+# الملفات الكاملة والمحرك السابق تبقى منشورة إصدارًا واحدًا بعد تقسيم الموسوعة إلى أجزاء، لمن ما زالت الصفحة السابقة في متصفحه.
+# في النشر الذي يليه تُجعل False فلا تُنشر (وتبقى الملفات الكاملة في hadith-finder/data، فمنها تُولَّد الأجزاء)
+HADITH_OLD = True
+
 def hadith_version(lang):
     """رقم إصدار بيانات الموسوعة الحديثية وتاريخ تحديثه، كما سجّلهما مولّد البيانات.
 
@@ -2116,7 +2121,7 @@ def page_hadith(lang):
 </main>
 <nav class="hxnav" aria-label="{E(navl)}">{hxnav}</nav>
 """ + footer(lang, depth) + f"""<script src="{u}assets/hadith-core.js"></script>
-<script src="{u}assets/hadith-engine.js"></script>
+<script src="{u}assets/hadith-parts.js"></script>
 <script src="{u}assets/hadith.js"></script>
 <script src="{u}assets/site.js"></script>
 </body>
@@ -2492,6 +2497,8 @@ def w(path, text):
     open(p, 'w', encoding='utf-8').write(text)
 
 def build():
+    # لا يُنشر فهرس بحث قديم: يتوقف البناء هنا، قبل مسح شيء، إن لم تطابق الأجزاء بياناتها ونواة البحث
+    hadith_parts.require(os.path.join(ROOT, '..', 'hadith-finder', 'data'), f'{ROOT}/assets/hadith-core.js')
     # Clean the output, but keep docs/media: videos uploaded there directly are not in src/.
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(OUT):
@@ -2502,7 +2509,10 @@ def build():
         p = os.path.join(OUT, name)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     shutil.copytree(f'{ROOT}/assets', f'{OUT}/assets')
-    shutil.copytree(os.path.join(ROOT, '..', 'hadith-finder', 'data'), f'{OUT}/hadith')   # بيانات الباحث الحديثي
+    shutil.copytree(os.path.join(ROOT, '..', 'hadith-finder', 'data'), f'{OUT}/hadith',   # بيانات الباحث الحديثي
+                    ignore=None if HADITH_OLD else shutil.ignore_patterns('hadith-*.json'))
+    if not HADITH_OLD:
+        for f in ('hadith-engine.js', 'hadith-worker.js'): os.remove(f'{OUT}/assets/{f}')
     shutil.copy(f'{DECKS}/ar1/deck.css', f'{OUT}/assets/deck-ar.css')
     shutil.copy(f'{DECKS}/tr1/deck.css', f'{OUT}/assets/deck-tr.css')
     # Personal welcome files (media/w) are never published: skip them, remove any left in docs/media,

@@ -39,14 +39,18 @@ function makePartsEngine(C, post) {
     if (!NAME.test(String(name || ""))) return Promise.reject(new Error("اسم ملف بيانات غير متوقع"));
     var hit = mem.get(name);
     if (hit) { mem.delete(name); mem.set(name, hit); return Promise.resolve(hit.data); }
-    if (loading.has(name)) return loading.get(name);
-    var p = download(name).then(function (x) {
+    var job = loading.get(name), now = Date.now();
+    if (job && now - job.since < 20000) return job.done;    // طلب واحد يكفي الجميع. والمعلَّق لا يُنتظر: إعادة البحث تطلبه من جديد
+    job = { since: now }; loading.set(name, job);
+    function end() { if (loading.get(name) === job) loading.delete(name); }
+    job.done = download(name).then(function (x) {
       var d = open(NAME.exec(name)[2], x.data);
-      loading.delete(name); mem.set(name, { data: d, size: x.size }); used += x.size;
+      end(); if (mem.has(name)) return d;
+      mem.set(name, { data: d, size: x.size }); used += x.size;
       mem.forEach(function (v, k) { if (used > MEM && k !== name) { mem.delete(k); used -= v.size; } });
       return d;
-    }, function (e) { loading.delete(name); throw e; });
-    loading.set(name, p); return p;
+    }, function (e) { end(); throw e; });
+    return job.done;
   }
   function sums(a) { var q = 0; return a.map(function (g) { return q += g; }); }
   function open(kind, d) {
