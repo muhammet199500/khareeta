@@ -43,13 +43,14 @@ function makeKV() {
 }
 
 /* عالم كامل: مشتركون، وشبكة وهمية، وساعة */
-function world({ tasks = [DAY], answer = () => 201 } = {}) {
+function world({ tasks = [DAY], answer = () => 201, site = 'both' } = {}) {
   const kv = makeKV(), env = { REMIND: kv }, pushes = [], failed = [];
-  let external = 0, tasksCalls = 0;
+  let external = 0;
   const fetchStub = async (url, init = {}) => {
     url = String(url);
     if (++external > FREE.external) throw new Error('Too many subrequests by single Worker invocation.');
-    if (url.endsWith('/tasks.json')) { tasksCalls++; return new Response(JSON.stringify({ weeks: [{ days: tasks.map(date => ({ date })) }] })); }
+    if (url.endsWith('/task-dates.json')) return site === 'old' ? new Response('Not found', { status: 404 }) : new Response(JSON.stringify(tasks));
+    if (url.endsWith('/tasks.json')) return site === 'gated' ? new Response('Unauthorized', { status: 401 }) : new Response(JSON.stringify({ weeks: [{ days: tasks.map(date => ({ date })) }] }));
     const a = await answer(url, init);
     pushes.push({ url, auth: init.headers.Authorization, status: a });
     return new Response(null, { status: a });
@@ -71,7 +72,7 @@ function world({ tasks = [DAY], answer = () => 201 } = {}) {
     }
   };
   const real = globalThis.fetch; globalThis.fetch = fetchStub;
-  return { kv, add, hour, pushes, failed, tasksCalls: () => tasksCalls, close: () => { globalThis.fetch = real; } };
+  return { kv, add, hour, pushes, failed, close: () => { globalThis.fetch = real; } };
 }
 const id = i => 'synthetic-student-' + String((i * 7919) % 100000).padStart(5, '0');
 const times = (w, url) => w.pushes.filter(p => p.url === url).length;
@@ -196,4 +197,20 @@ test('يوم بلا واجب: لا إشعار', async t => {
   for (let i = 0; i < 60; i++) w.add(id(i));
   await w.hour(7);
   assert.deepEqual([w.failed, w.pushes.length], [[], 0]);
+});
+
+test('بعد حماية الدروس بالحسابات يبقى التذكير يعمل: التواريخ في ملف عام صغير لا نص فيه', async t => {
+  const w = world({ site: 'gated' }); t.after(w.close);
+  const urls = Array.from({ length: 60 }, (_, i) => w.add(id(i)));
+  await w.hour(7);
+  assert.deepEqual(w.failed, []);
+  assert.ok(urls.every(u => times(w, u) === 1));
+});
+
+test('موقع لم ينشر ملف التواريخ بعد: تُقرأ من ملف الواجبات كما كانت', async t => {
+  const w = world({ site: 'old' }); t.after(w.close);
+  const urls = Array.from({ length: 60 }, (_, i) => w.add(id(i)));
+  await w.hour(7);
+  assert.deepEqual(w.failed, []);
+  assert.ok(urls.every(u => times(w, u) === 1));
 });

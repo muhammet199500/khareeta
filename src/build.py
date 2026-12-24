@@ -1984,7 +1984,7 @@ def write_app_files():
             if rel.startswith('media/') and rel[6:] not in keep_media: continue
             if rel.startswith('hadith/'): continue   # بيانات الموسوعة الحديثية: كبيرة، تُحمَّل عند الحاجة لا مسبقًا
             if rel.startswith('assets/motion/'): continue   # مقاطع الحركة الزخرفية: تُجلب عند الحاجة، ولا تُحفظ للعمل بلا إنترنت
-            if rel in ('sw.js', '404.html', '.nojekyll') or rel.startswith('.'): continue
+            if rel in ('sw.js', '404.html', '.nojekyll', 'task-dates.json') or rel.startswith('.'): continue
             if os.path.basename(rel).startswith('_'): continue   # private pages (e.g. _test.html) are never listed or saved offline
             files.append(rel)
     files.sort()
@@ -2528,6 +2528,8 @@ def build():
     w('cards.html', page_cards('ar')); w('tr/cards.html', page_cards('tr'))
     w('quiz-all.html', page_quiz_all('ar')); w('tr/quiz-all.html', page_quiz_all('tr'))
     shutil.copy(f'{ROOT}/tasks.json', f'{OUT}/tasks.json')
+    # تواريخ أيام الواجب وحدها، لخدمة التذكير (remind/worker.js): تبقى عامة حين تصير الدروس خلف حسابات الطلاب
+    w('task-dates.json', json.dumps(sorted({d['date'] for k in TASKS.get('weeks', []) for d in k.get('days', [])})))
     for L in ALL_LIVE:
         n, sl = L['n'], L['slug']
         for lang, pre in (('ar', ''), ('tr', 'tr/')):

@@ -66,12 +66,15 @@ function localNow(tz, now = new Date()) {
   return { date: `${g('year')}-${g('month')}-${g('day')}`, hour: +g('hour') % 24 };
 }
 
+/* the days that have homework. task-dates.json holds the dates and nothing else, so it stays public when the lessons
+ * are behind the students' accounts (tasks.json then answers 401); a site built before it has only tasks.json */
 async function taskDates() {
-  try {
-    const r = await fetch(SITE + 'tasks.json', { cf: { cacheTtl: 300 } });
-    const d = await r.json();
-    return new Set((d.weeks || []).flatMap(w => (w.days || []).map(x => x.date)));
-  } catch (e) { return new Set(); }
+  const read = async f => { const r = await fetch(SITE + f, { cf: { cacheTtl: 300 } }); return r.ok ? r.json() : null; };
+  const list = await read('task-dates.json').catch(() => null);
+  if (Array.isArray(list)) return new Set(list);
+  const d = await read('tasks.json').catch(() => null);
+  if (!d) console.warn('remind: the homework dates could not be read; no reminders this hour');
+  return new Set(((d && d.weeks) || []).flatMap(w => (w.days || []).map(x => x.date)));
 }
 
 async function remindAll(env, now = new Date()) {
