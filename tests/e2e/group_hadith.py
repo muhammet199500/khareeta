@@ -42,6 +42,14 @@ def browse(t):
     pg.click('#hadVRead a.hadback'); pg.wait_for_url(where); ok(pg.is_visible('#hadVBrowse .hadrow'), 'القائمة')
 
 
+@case('الرجوع من الحديث إلى قائمته على الهاتف: الحديث الذي قُرئ في وسط الشاشة، لا في أول القائمة')
+def back_to_place(t):
+    pg = t.open('hadith.html#browse/c1/all'); pg.wait_for_selector('#hadVBrowse .hadrow')
+    row = pg.locator('#hadVBrowse .hadrow').nth(9); href = row.get_attribute('href'); row.click(); pg.wait_for_selector('#hadVRead h3'); pg.go_back()
+    off = lambda: pg.evaluate('''h => { const r = document.querySelector('#hadVBrowse a[href="' + h + '"]').getBoundingClientRect(); return Math.round((r.top + r.bottom - innerHeight) / 2); }''', href)
+    until(lambda: abs(off()) <= 2, 'وسط الشاشة', timeout=5)
+
+
 @case('المفضلة: تُحفظ في الجهاز وتبقى بعد إعادة الفتح، وتُحذف')
 def favourite(t):
     pg = t.open(f'hadith.html#h/{NIYYAH}/all')
