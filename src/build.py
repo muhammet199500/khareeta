@@ -414,7 +414,9 @@ I = {
 
 # ------------------------------------------------------------------ helpers
 PRELOAD = {'ar': ['readex-pro-arabic-wght-normal.woff2', 'noto-naskh-arabic-arabic-wght-normal.woff2'],
-           'tr': ['readex-pro-latin-wght-normal.woff2', 'readex-pro-latin-ext-wght-normal.woff2']}
+           'tr': ['readex-pro-latin-wght-normal.woff2', 'readex-pro-latin-ext-wght-normal.woff2'],
+           # الخريطة العربية: المسافة بين الكلمات من ملف الحروف اللاتينية، فإن تأخّر نزل أحد زرَّي البداية إلى سطر ثانٍ ثم عاد وقفزت الصفحة
+           'map': ['readex-pro-arabic-wght-normal.woff2', 'readex-pro-latin-wght-normal.woff2', 'noto-naskh-arabic-arabic-wght-normal.woff2']}
 def preload(lang, u):
     return '\n'.join(f'<link rel="preload" href="{u}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in PRELOAD[lang])
 
@@ -1888,7 +1890,7 @@ def page_map(lang):
     fu = '' if lang == 'ar' else '../'
     t = re.sub(r'<link rel="preconnect" href="https://fonts.googleapis.com">\n?', '', t)
     t = re.sub(r'<link rel="preconnect" href="https://fonts.gstatic.com"[^>]*>\n?', '', t)
-    t = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/[^"]*">', f'{preload(lang, fu)}\n<link rel="stylesheet" href="{fu}assets/fonts.css">', t)
+    t = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/[^"]*">', f'{preload("map" if lang == "ar" else lang, fu)}\n<link rel="stylesheet" href="{fu}assets/fonts.css">', t)
     assert 'googleapis' not in t
     t = t.replace('<script src="logo.js"></script>\n', '').replace('<script src="../logo.js"></script>\n', '')
     # زرّ «خريطة الحفظ» في الخريطة التفاعلية: في شاشة البداية وفي الشريط العلوي، للدروس التي وُلّد لها ملف (انظر guide/hifz-maps.md)
