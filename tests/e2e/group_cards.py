@@ -14,9 +14,9 @@ def date(day): return str(DAY0 + datetime.timedelta(days=day))
 
 
 def ids(pg):
-    """كل بطاقات الصفحة: أسئلة المراجعة، والعبارة الجامعة لكل درس منشور."""
+    """كل بطاقات الصفحة: أسئلة المراجعة، والعبارة الجامعة لكل درس منشور (j ورقم الدرس)."""
     return pg.evaluate("""() => { const d = JSON.parse(document.querySelector('#cardData').textContent);
-      return d.cards.map(c => c.id).concat(window.LESSONS.map((l, i) => l.n || i + 1).filter(n => d.lessons[n]).map(n => 'j' + n)); }""")
+      return [...new Set(d.cards.map(c => c.id).concat(Object.keys(d.lessons).map(n => 'j' + n)))]; }""")
 
 
 def only(t, *due, day=0, others=(5, FAR)):

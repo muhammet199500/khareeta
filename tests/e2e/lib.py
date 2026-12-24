@@ -22,13 +22,14 @@ ZIPPED = {'.html', '.js', '.css', '.json', '.webmanifest', '.xml', '.txt', '.svg
 # ───────────── الخادم ─────────────
 class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
     """root مجلد الموقع. down=True: الموقع لا يُوصَل إليه. rules: قواعد (نمط المسار، عمل) يطبَّق أولها موافقةً:
-    {'status': 500} · {'delay': ثوانٍ} · {'cut': 1} يقطع بلا رد · {'half': 1} يقطع في وسط الملف · {'body': نص, 'type': نوع}"""
+    {'status': 500} · {'delay': ثوانٍ} · {'cut': 1} يقطع بلا رد · {'half': 1} يقطع في وسط الملف · {'body': نص, 'type': نوع}
+    over: ملفات بدل ملفات المجلد {المسار: محتواه} (نسخة جديدة من الموقع نُشرت)."""
     daemon_threads = True
     allow_reuse_address = True
     request_queue_size = 128
 
     def __init__(self, root, port=0):
-        self.root, self.down, self.rules, self.log, self._zip = root, False, [], [], {}
+        self.root, self.down, self.rules, self.over, self.log, self._zip = root, False, [], {}, [], {}
         super().__init__(('127.0.0.1', port), Handler)
         self.base = f'http://127.0.0.1:{self.server_address[1]}/'
         threading.Thread(target=self.serve_forever, daemon=True).start()
@@ -37,7 +38,7 @@ class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
         pass   # المتصفح يقطع بعض الطلبات بنفسه: ليس خطأ
 
     def reset(self, root=None):
-        self.down, self.rules = False, []
+        self.down, self.rules, self.over = False, [], {}
         self.log.clear()
         if root: self.root = root
 
@@ -84,9 +85,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     s.log.append((self.command, path, 301))
                     self.send_response(301); self.send_header('Location', path + '/'); self.send_header('Content-Length', '0'); self.end_headers(); return
                 f = os.path.join(f, 'index.html')
-            if not os.path.isfile(f):
+            name = os.path.relpath(f, s.root).replace(os.sep, '/') if f else ''
+            if name not in s.over and not os.path.isfile(f):
                 status, f = 404, os.path.join(s.root, '404.html')
-            raw, ext = open(f, 'rb').read(), os.path.splitext(f)[1]
+            raw, ext = s.over[name] if name in s.over else open(f, 'rb').read(), os.path.splitext(f)[1]
             etag = hashlib.sha1(raw).hexdigest()[:20]
         s.log.append((self.command, path, status))
         zipped = ext in ZIPPED and 'gzip' in self.headers.get('Accept-Encoding', '')

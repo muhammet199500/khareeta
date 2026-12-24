@@ -572,7 +572,10 @@ LISTEN_CSS = """<style>
 .listen .sp button{min-height:36px;min-width:52px;border-radius:3px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
 .listen .sp button[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
 </style>"""
-LISTEN_JS = """<script>(function(){var b=document.querySelector('.listen');if(!b)return;var a=b.querySelector('audio');
+# إذا ضُغط «تشغيل» والاتصال مقطوع يعطّل المتصفح المشغّل نهائيًا؛ إعادة src ترجعه إلى حاله الأول بلا تحميل، فتعمل الضغطة التالية
+LISTEN_JS = """<script>(function(){var b=document.querySelector('.listen');if(!b)return;var a=b.querySelector('audio'),asked=0;
+a.addEventListener('play',function(){asked=1});
+a.addEventListener('error',function(){if(!asked)return;asked=0;var r=a.playbackRate,t=a.currentTime;a.src=a.src;a.playbackRate=a.defaultPlaybackRate=r;if(t)a.currentTime=t});
 b.querySelectorAll('.sp button').forEach(function(x){x.addEventListener('click',function(){a.playbackRate=+x.dataset.r;
 b.querySelectorAll('.sp button').forEach(function(y){y.setAttribute('aria-pressed',y===x)})})})})();</script>"""
 

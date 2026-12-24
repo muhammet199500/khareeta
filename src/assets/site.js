@@ -182,11 +182,12 @@
     const onErr = () => {
       check();
       if (retry) return; retry = true;           // try again when the student taps the video or the connection returns
-      const again = () => { removeEventListener('online', again); v.removeEventListener('click', again); retry = false; v.load(); };
-      addEventListener('online', again); v.addEventListener('click', again);
+      const again = () => { removeEventListener('online', again); v.removeEventListener('pointerdown', again); retry = false; if (v.error || v.networkState === 3) v.load(); };
+      addEventListener('online', again); v.addEventListener('pointerdown', again);      // a video that failed gets no «click»
     };
     v.addEventListener('error', onErr, true);
     if (src) src.addEventListener('error', onErr);
+    if (v.networkState === 3) onErr();           // no connection: it had failed before this script ran (3 = no source)
     if (v.dataset.check !== undefined) check();
   });
 
