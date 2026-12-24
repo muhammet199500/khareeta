@@ -433,18 +433,22 @@ def og_tags(lang, title, desc, image=None):
 <meta name="twitter:card" content="{'summary' if image else 'summary_large_image'}">'''
 
 def app_tags(lang, root):
-    """Installable app (manifest) and offline support (service worker) for every page."""
+    """Installable app (manifest) and offline support (service worker) for every page.
+    A few seconds after the page is ready, the rest of the library in this language is saved quietly for offline use (not on
+    data-saver or a 2G connection); this is asked for again if a new version takes over while the page is open. `first` is
+    the last lesson opened, then those with progress: they come first once the library is too large to save whole (sw_template.js)."""
     man = f'{root}manifest.webmanifest' if lang == 'ar' else f'{root}tr/manifest.webmanifest'
     return f'''<link rel="manifest" href="{man}">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="{E(S[lang]['brand'])}">
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => {{ navigator.serviceWorker.register('{root}sw.js').catch(() => {{}});
-  /* a few seconds after the page is ready, the rest of the library in this language is saved quietly for offline use
-     (not on data-saver or a 2G connection) */
-  setTimeout(() => {{ const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
-    navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({{ type: 'warm', lang: '{lang}' }})).catch(() => {{}}); }}, 6000); }});</script>'''
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => {{ const sw = navigator.serviceWorker; sw.register('{root}sw.js').catch(() => {{}});
+  const save = () => setTimeout(() => {{ const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+    const get = k => {{ try {{ return JSON.parse(localStorage.getItem(k)) || {{}}; }} catch (e) {{ return {{}}; }} }};
+    const first = [get('wt.last.{lang}').n, ...Object.keys(get('wt.progress.v1'))].map(Number).filter(Boolean);
+    sw.ready.then(r => r.active && r.active.postMessage({{ type: 'warm', lang: '{lang}', first }})).catch(() => {{}}); }}, 6000);
+  save(); sw.addEventListener('controllerchange', save); }});</script>'''
 
 # applies the student's saved day/night choice before first paint, so the page never flashes the other scheme
 THEME_BOOT = "<script>try{var t=localStorage.getItem('wt.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>"

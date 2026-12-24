@@ -8,7 +8,8 @@
    - every page is saved the moment it is opened (saved copy first afterwards: instant, and works without internet);
    - a few seconds after a page has loaded, the page asks for the rest of the library in ITS language to be saved
      quietly in the background, one file at a time, paused while the student moves between pages, and skipped on
-     data-saver or a 2G connection. The other language is saved only when the student opens it.
+     data-saver or a 2G connection. The other language is saved only when the student opens it. The whole library is
+     saved as long as it is small (see AUTO); when it has grown beyond that, the student's own lessons come first;
    - hadith encyclopedia data (large, versioned file names) is kept across publishes and downloaded only when the
      encyclopedia is opened.
    Videos are never saved (too large). */
@@ -141,13 +142,36 @@ self.addEventListener('activate', e => {
 
 /* the rest of the library, saved quietly in the background (asked for by a page a few seconds after it loads) */
 let warming = false, quietUntil = 0, busy = 0;      // busy: the student's own requests still loading
-async function warm(lang) {
+/* what is saved this way: every file of the language while they are at most AUTO files (about 20 lessons, 6 MB). A larger
+   library is not poured into the phone: the general pages, then whole lessons up to that number — first the ones the student
+   studies (`first`, sent by the page: the last one opened, then those with progress), then the lessons after the last one
+   opened, then the others in order. A page the student opens is saved in any case. */
+const AUTO = 250;
+const lessonOf = p => {                             // as in the student's progress: l3/… → 3, f2/… → 102; 0: a general file
+  const m = /^(?:tr\/)?([lf])(\d+)\/|^assets\/lessons\/c-(\d+)\./.exec(p);
+  return !m ? 0 : m[3] ? +m[3] : (m[1] === 'f' ? 100 : 0) + +m[2];
+};
+function wanted(lang, first) {
+  const mine = p => lang === 'tr' ? (p.startsWith('tr/') || !/\.html$|^[lf]\d+\//.test(p)) : !p.startsWith('tr/');
+  const list = [], lessons = new Map();
+  for (const p of Object.keys(REV).filter(mine)) {
+    if (p.startsWith('tasks/')) continue;             // earlier homework weeks: saved only if a page asks for one
+    const n = lessonOf(p); if (!n) list.push(p); else if (lessons.has(n)) lessons.get(n).push(p); else lessons.set(n, [p]);
+  }
+  const all = [...lessons.keys()].sort((a, b) => a - b);
+  for (const n of new Set([...first, ...all.filter(n => n > (first[0] || 0)), ...all])) {
+    const files = lessons.get(n) || [];
+    if (list.length + files.length > AUTO) break;
+    list.push(...files);
+  }
+  return list;
+}
+async function warm(lang, first) {
   if (warming) return; warming = true;
   try {
     const c = await caches.open(FILES);
-    const mine = p => lang === 'tr' ? (p.startsWith('tr/') || !/\.html$/.test(p)) : !p.startsWith('tr/');
     const rank = p => /\.html$/.test(p) ? 0 : /\.woff2$/.test(p) ? 2 : 1;   // pages first, fonts last
-    const list = Object.keys(REV).filter(mine).sort((a, b) => rank(a) - rank(b));
+    const list = wanted(lang, first).sort((a, b) => rank(a) - rank(b));
     // a newer publish waiting to take over must never be held up by this background work: stop at once
     const newer = () => !!(self.registration.installing || self.registration.waiting);
     const miss = ((await meta()) || {}).miss || {};
@@ -163,7 +187,7 @@ async function warm(lang) {
 }
 self.addEventListener('message', e => {
   const m = e.data || {};
-  if (m.type === 'warm') e.waitUntil(warm(m.lang === 'tr' ? 'tr' : 'ar'));
+  if (m.type === 'warm') e.waitUntil(warm(m.lang === 'tr' ? 'tr' : 'ar', Array.isArray(m.first) ? m.first : []));
 });
 
 const isMedia = url => /\.(mp4|webm|mov|m4a|mp3)$/i.test(url.pathname);
