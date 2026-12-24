@@ -64,6 +64,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_HEAD(self):
         self.do_GET()
 
+    def do_POST(self):
+        """خدمة مصنوعة يرسل إليها الموقع: تحفظ ما وصلها في log (الرابع نصه)، وتردّ {} أو ما في القاعدة."""
+        s, path = self.server, self.path.split('?')[0]
+        sent = self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode('utf-8', 'replace')
+        act = next((a for rx, a in list(s.rules) if rx.search(path)), {})
+        if s.down or act.get('cut'): return self.cut()
+        status, body = act.get('status', 200), act.get('body', '{}').encode()
+        s.log.append(('POST', path, status, sent))
+        self.send_response(status); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
+
     def do_GET(self):
         s = self.server
         path = urllib.parse.unquote(self.path.split('?')[0].split('#')[0])
@@ -144,7 +154,7 @@ IDLE = []   # صفحة فارغة: الانتظار فيها يترك المتص
 
 
 def until(fn, msg, timeout=8, step=.05):
-    """ينتظر حتى تصير fn() صحيحة ويرجع قيمتها."""
+    """ينتظر حتى تصير fn() صحيحة ويرجع قيمتها. وشرط الصفحة الذي فيه async يُنتظر به هنا: pg.wait_for_function لا ينتظره بل يمرّ فورًا."""
     end = time.time() + timeout
     while True:
         v = fn()
@@ -237,6 +247,18 @@ class T:
         with urllib.request.urlopen(self.base + 'sitemap.xml') as r: x = r.read().decode()
         found = sorted(set(re.findall(r'/([lf])(\d+)/quiz\.html</loc>', x)), key=lambda m: (m[0] == 'f', int(m[1])))
         return {a + n: int(n) + (100 if a == 'f' else 0) for a, n in found}
+
+    def publish(self, edits, late=()):
+        """نشر نسخة جديدة من الموقع: edits {ملف: دالة تغيّر نصه}. late: ملفات ما زال الخادم يرسل نسختها القديمة."""
+        text = lambda p: open(os.path.join(self.srv.root, p), encoding='utf-8').read()
+        sw, new = text('sw.js'), {}
+        for p, change in edits.items():
+            new[p] = change(text(p)).encode()
+            a, b = (f'"{p}": "{hashlib.sha256(x).hexdigest()[:10]}"' for x in (text(p).encode(), new[p]))
+            ok(sw.count(a) == 1, f'بصمة {p} في sw.js'); sw = sw.replace(a, b)
+        new['sw.js'] = re.sub(r"const VERSION = '\w+'", "const VERSION = 'e2etest00002'", sw).encode()
+        self.srv.over = {p: b for p, b in new.items() if p not in late}
+        return new
 
     def left(self):
         return [e for e in self.errors if not any(p.search(e) for p in self.ignored)]

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """العمل بلا اتصال والتثبيت على الهاتف: ما يُحفظ ومتى، وصفحة «لا اتصال»، وانقطاع الشبكة وبطؤها وخطأ الخادم،
 ووصول نسخة جديدة من الموقع من غير أن تختلط بالقديمة. الانقطاع هنا: خادم لا يردّ."""
-import hashlib, json, os, re, struct, urllib.parse, urllib.request
+import json, re, struct, urllib.parse, urllib.request
 from lib import case, eq, main, ok, until
 
 SAVED = """async () => (await (await caches.open('wt-files')).keys()).map(r => decodeURIComponent(new URL(r.url).pathname.slice(1)))"""
@@ -21,20 +21,6 @@ def saved(pg, *paths):
 def go(pg, url):
     """يفتح صفحة وقد لا يكون اتصال: صفحة «لا اتصال» ليست خطأ في الاختبار."""
     r = pg.goto(url); return r.status if r else None
-
-
-def publish(t, edits, late=()):
-    """نشر نسخة جديدة: edits {ملف: دالة تغيّر نصه}. late: ملفات ما زال الخادم يرسل نسختها القديمة."""
-    root = t.run.a.site
-    text = lambda p: open(os.path.join(root, p), encoding='utf-8').read()
-    sw, new = text('sw.js'), {}
-    for p, change in edits.items():
-        old, body = text(p).encode(), change(text(p)).encode()
-        a, b = (f'"{p}": "{hashlib.sha256(x).hexdigest()[:10]}"' for x in (old, body))
-        ok(sw.count(a) == 1, f'بصمة {p} في sw.js'); sw = sw.replace(a, b); new[p] = body
-    new['sw.js'] = re.sub(r"const VERSION = '\w+'", "const VERSION = 'e2etest00002'", sw).encode()
-    t.srv.over = {p: b for p, b in new.items() if p not in late}
-    return new
 
 
 def update(pg, url):
@@ -129,7 +115,7 @@ def homework(t):
     t.allow('ERR_', '503', '500 /')
     both = lambda s: {'ar': s, 'tr': s}
     week = {'title': both('E2E'), 'sub': both('e2e'), 'days': [{'date': f'2027-03-0{i}', 'segment': both(f'E2E {i}'), 'amal': both(f'amal {i}'), 'ilm': both(f'ilm {i}')} for i in range(1, 6)]}
-    publish(t, {'tasks.json': lambda s: json.dumps({'weeks': [week]})})
+    t.publish({'tasks.json': lambda s: json.dumps({'weeks': [week]})})
     pg = device(t, path='tasks.html', now='2027-03-03T10:00:00+03:00'); pg.reload(); pg.wait_for_selector('.daytabs'); saved(pg, 'tasks.json', t.pre + 'tasks.html')
     text = pg.inner_text('main'); t.srv.down = True; pg.reload(); pg.wait_for_selector('.daytabs')
     eq(pg.inner_text('main'), text, 'الواجبات بلا اتصال')
@@ -141,8 +127,8 @@ def homework(t):
 def new_version(t):
     page = t.pre + 'l1/text.html'
     pg = device(t); go(pg, t.url('l1/text.html')); saved(pg, page); go(pg, t.url('l1/')); saved(pg, t.pre + 'l1/index.html'); eq(pg.evaluate(WHICH), ['1', '1'], 'قبل النشر')
-    pg.wait_for_function("async () => (await navigator.serviceWorker.getRegistration()).active.state === 'activated'")
-    publish(t, {page: MARK_PAGE, 'assets/site.css': MARK_CSS}); t.srv.log.clear()
+    until(lambda: pg.evaluate("async () => (await navigator.serviceWorker.getRegistration()).active.state") == 'activated', 'النسخة الأولى')
+    t.publish({page: MARK_PAGE, 'assets/site.css': MARK_CSS}); t.srv.log.clear()
     eq(update(pg, t.url('l1/text.html')), 'activated', 'النسخة الجديدة')
     eq(pg.evaluate(WHICH), ['1', '1'], 'أول فتح بعد النشر: النسخة المحفوظة كاملة، ولا تتبدل والطالب يقرأ')
     go(pg, t.url('l1/text.html')); eq(pg.evaluate(WHICH), ['2', '2'], 'الفتح التالي: النسخة الجديدة كاملة')
@@ -156,7 +142,7 @@ def half_published(t):
     page = t.pre + 'l1/text.html'
     t.allow('ERR_')
     pg = device(t); go(pg, t.url('l1/text.html')); saved(pg, page)
-    new = publish(t, {page: MARK_PAGE, 'assets/site.css': MARK_CSS}, late=('assets/site.css', page))
+    new = t.publish({page: MARK_PAGE, 'assets/site.css': MARK_CSS}, late=('assets/site.css', page))
     for _ in range(2): eq((update(pg, t.url('l1/text.html')), pg.evaluate(WHICH)), ('redundant', ['1', '1']), 'أثناء النشر')
     t.srv.down = True; go(pg, t.url('l1/text.html')); eq(pg.evaluate(WHICH), ['1', '1'], 'والسابقة تعمل بلا اتصال'); t.srv.down = False
     t.srv.over = new
