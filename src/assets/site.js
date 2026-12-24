@@ -187,7 +187,11 @@
     };
     v.addEventListener('error', onErr, true);
     if (src) src.addEventListener('error', onErr);
-    if (v.dataset.check !== undefined) check();
+    const start = () => { if (v.dataset.near !== undefined) v.preload = 'metadata'; if (v.dataset.check !== undefined) check(); };
+    // data-near (the teaser, at the bottom of the home page): nothing of the video is downloaded until the reader comes near it
+    if (v.dataset.near === undefined || !('IntersectionObserver' in window)) { start(); return; }
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '800px' });
+    io.observe(v);
   });
 
   /* ---- summary image dialog ---- */

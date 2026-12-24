@@ -11,7 +11,7 @@ import argparse, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from server import Server                                                # noqa: E402
-from measure import Lab, wait_version                                    # noqa: E402
+from measure import Lab, REPO, wait_version                                  # noqa: E402
 
 bad = []
 def ok(name, cond, detail=''):
@@ -115,9 +115,22 @@ def check_covers(lab, srv):
     print('أغلفة السلاسل والدروس')
     for path, sel in (('index.html', '.hxcov img'), ('tr/index.html', '.hxcov img'), ('fiqh-muyassar.html', '.lth .lcov img'), ('tr/fiqh-muyassar.html', '.lth .lcov img')):
         ctx, page = fresh(lab, srv, sw=False); page.goto(srv.url + path, wait_until='load'); page.wait_for_timeout(300)
-        n = page.locator(sel).count(); early = len([x for x in loaded(page) if re.search(r'assets/(home/cov|lessons/c)-', x)])
-        ok(f'{path}: لا تُنزَّل الأغلفة البعيدة عند الفتح', n >= 7 and early < n, (n, early))
+        n = page.locator(sel).count(); lazy = page.locator(sel + '[loading=lazy]').count(); eager = page.locator('.sgrid [style*="--img"], .hxlist [style*="--img"]').count()
+        ok(f'{path}: لا تُنزَّل الأغلفة البعيدة عند الفتح', n >= 7 and lazy == n and not eager, (n, lazy, eager))
         a = drawn(page, sel); ok(f'{path}: وتظهر كلها حين يصل إليها القارئ، بلا أخطاء', a == [n, n] and clean(page), (a, page.errors, page.bad)); ctx.close()
+
+def check_teaser(lab, srv):
+    print('المقطع التعريفي أسفل الرئيسية')
+    f = f'{REPO}/docs/media/teaser.mp4'; real = os.path.exists(f); asked = lambda i: [x for x in srv.log[i:] if 'teaser.mp4' in x['path']]
+    if real: srv.overlay['media/teaser.mp4'] = open(f, 'rb').read()
+    for path in ('index.html', 'tr/index.html'):
+        ctx, page = fresh(lab, srv, sw=False); i = srv.mark(); page.goto(srv.url + path, wait_until='load'); page.wait_for_timeout(1200)
+        ok(f'{path}: لا يُنزَّل منه شيء عند الفتح', not asked(i) and page.locator('.teaser video').get_attribute('poster'), asked(i))
+        page.locator('.teaser video').scroll_into_view_if_needed(); page.wait_for_timeout(1500); v = page.evaluate('() => { const v = document.querySelector(".teaser video"); return [v.readyState, v.duration || 0, !!document.querySelector(".teaser .soon")]; }')
+        if real: ok(f'{path}: وتظهر مدته حين يصل إليه القارئ، وهو جاهز للتشغيل', v[0] >= 1 and v[1] > 10 and not v[2] and clean(page), (v, page.errors))
+        else: ok(f'{path}: والملف غير موجود: تظهر عبارة «قريبًا»', v[2], v)
+        ctx.close()
+    srv.overlay.pop('media/teaser.mp4', None)
 
 # ------------------------------------------------------------------ واجب اليوم
 def week(start, t, days=5):
@@ -222,7 +235,7 @@ def check_versions(lab, site, old):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('--site', required=True); ap.add_argument('--old', help='موقع النشر السابق (مبنيًّا)')
-    ap.add_argument('--only', default='search,quiz,cards,map,covers,homework,offline,versions'); a = ap.parse_args(); t = time.time()
+    ap.add_argument('--only', default='search,quiz,cards,map,covers,teaser,homework,offline,versions'); a = ap.parse_args(); t = time.time()
     lab = Lab(a.site, 'none', cpu=1); srv = Server(a.site).start()
     try:
         for k in a.only.split(','):
