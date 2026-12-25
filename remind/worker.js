@@ -169,9 +169,12 @@ export default {
       const s = b.subscription;
       if (!s || typeof s.endpoint !== 'string' || !pushHost(s.endpoint) || JSON.stringify(s).length > 4000) return json({ error: 'bad subscription' }, origin, 400);
       const id = validId(b.id) ? b.id : b64u(crypto.getRandomValues(new Uint8Array(18)));
-      const old = await env.REMIND.getWithMetadata('s:' + id, 'json');
-      const meta = { tz: String(b.tz || 'Europe/Istanbul').slice(0, 64), lang: b.lang === 'tr' ? 'tr' : 'ar', done: (old.metadata || {}).done || '' };
-      await env.REMIND.put('s:' + id, JSON.stringify({ endpoint: s.endpoint, keys: s.keys || {} }), { metadata: meta });
+      const old = await env.REMIND.getWithMetadata('s:' + id, 'json'), m = old.metadata || {};
+      const meta = { tz: String(b.tz || 'Europe/Istanbul').slice(0, 64), lang: b.lang === 'tr' ? 'tr' : 'ar', done: m.done || '' };
+      const value = JSON.stringify({ endpoint: s.endpoint, keys: s.keys || {} });
+      /* every device registers again once a week, and all of them on the day this version is published: a device that has
+         not changed costs a read, not one of the 1,000 free writes a day */
+      if (JSON.stringify(old.value) !== value || m.tz !== meta.tz || m.lang !== meta.lang) await env.REMIND.put('s:' + id, value, { metadata: meta });
       return json({ id }, origin);
     }
     if (url.pathname === '/test') {

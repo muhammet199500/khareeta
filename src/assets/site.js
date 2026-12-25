@@ -1005,7 +1005,7 @@
     ls.set(IDKEY, r.id); ls.set('wt.remind.sent', { what: sub.endpoint + ' ' + tz, at: Date.now() });
   }
   /* the reminder service keeps this device's push address and time zone. Tell it when either changes, and once a week
-     otherwise, so reminders come back by themselves if it lost them (every call is one write of its free daily limit).
+     otherwise, so reminders come back by themselves if it lost them (it writes only when something is different).
      If the browser dropped the address although notifications are allowed (they were blocked for a while, or the
      Android app was installed and then allowed), take a new one */
   async function refresh() {
