@@ -54,12 +54,14 @@ def save_all(t, pg):
 
 
 def arrive(t, pg):
-    """يفتح الطالب الموقع بعد النشر: تصل النسخة في الخلفية وتتولى العمل (وقد تسبق سؤال الاختبار عنها، فيُسأل عن حالها لا عن لحظة وصولها)"""
+    """يفتح الطالب الموقع بعد النشر: تصل النسخة في الخلفية وتتولى العمل (وقد تسبق سؤال الاختبار عنها، فيُسأل عن حالها لا عن لحظة وصولها).
+    ويُعرف أنها هي من علامات الملفات المحفوظة، لا من ملاحظة ‎__sw_meta.json: فقد تكتبها النسخة السابقة بعدها إن تأخر رد من الخادم"""
     pg.goto('about:blank'); pg.goto(t.url(''))
-    state = pg.evaluate("""async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); const w = r.installing || r.waiting || r.active;
+    state, saved = pg.evaluate("""async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); const w = r.installing || r.waiting || r.active;
       const end = await Promise.race([new Promise(ok => { const see = () => /activated|redundant/.test(w.state) && ok(w.state); w.addEventListener('statechange', see); see(); }), new Promise(ok => setTimeout(() => ok('بعد دقيقة: ' + w.state), 60000))]);
-      return [end, (await (await caches.match('/__sw_meta.json')).json()).version]; }""")
-    eq(state, ['activated', re.search(r"const VERSION = '(\w+)'", open(os.path.join(t.srv.root, 'sw.js'), encoding='utf-8').read()).group(1)], 'النسخة التي تولّت العمل')
+      return [end, (await (await caches.open('wt-files')).keys()).map(q => new URL(q.url)).map(u => [decodeURIComponent(u.pathname.slice(1)), u.searchParams.get('__rev')])]; }""")
+    rev = json.loads(re.search(r'const REV = (.*?);\n', open(os.path.join(t.srv.root, 'sw.js'), encoding='utf-8').read(), re.S).group(1))
+    eq(state, 'activated', 'حال النسخة'); ok(saved, 'لا ملف محفوظ'); eq([p for p, r in saved if rev.get(p) != r], [], 'محفوظ ليس من هذه النسخة، فلم تتولَّ العمل')
 
 
 def kept(pg): return {k: v for k in KEEP if (v := ls(pg, k)) is not None}
