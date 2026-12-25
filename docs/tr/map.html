@@ -791,11 +791,13 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
     if (c.tag) h += `<p class="ctag">${c.tag}</p>`;
     if (c.title) h += `<p class="ctitle">${c.title}</p>`;
     if (c.big) h += `<p class="cbig"${arabic(c.big) ? ' lang="ar"' : ''}>${c.big}</p>`;
-    if (c.ar) h += `<p class="car" lang="ar" dir="rtl">${c.ar}</p>`;
+    /* the verse or text of the card: `ar` in lessons 1 and 2, `verse` in the others, as in the Arabic map; two of them are definitions in Turkish */
+    const ar = c.ar || (arabic(c.verse || '') ? c.verse : ''), quote = c.quote || (ar ? '' : c.verse);
+    if (ar) h += `<p class="car" lang="ar" dir="rtl">${ar}</p>`;
     if (c.meal) h += `<p class="cmeal">${c.meal}</p>`;
-    if (c.quote) h += `<p class="cquote">${c.quote}</p>`;
+    if (quote) h += `<p class="cquote">${quote}</p>`;
     if (c.ref) h += `<p class="cref">${c.ref}</p>`;
-    if (c.body && (c.ar || c.big || c.quote)) h += '<div class="sep"></div>';
+    if (c.body && (ar || c.big || quote)) h += '<div class="sep"></div>';
     if (c.body) h += `<p class="cbody">${c.body}</p>`;
     $('cardBody').innerHTML = h;
     $('card').classList.add('open'); $('card').querySelector('.in').scrollTop = 0;
