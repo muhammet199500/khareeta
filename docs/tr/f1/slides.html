@@ -119,7 +119,7 @@ var lateral = (TOP.test(tp) && TOP.test(hp) && !HOME.test(hp)) ||
 (tt && ht && tt[1] === ht[1]) || !!a.closest('nav.hxpg');
 if (up || lateral) { e.preventDefault(); ngo(); N.R(u.href); location.replace(u.href); }
 });
-})();</script><style>html.ngo::before{content:"";position:fixed;z-index:2147483646;top:0;left:0;height:3px;width:40%;background:#C9A44F;box-shadow:0 0 8px rgba(201,164,79,.7);pointer-events:none;animation:ngoB 1s ease-in-out infinite}@keyframes ngoB{from{transform:translateX(-100%)}to{transform:translateX(260%)}}</style><script>(function(){var d=document.documentElement;function go(){d.classList.add("ngo");setTimeout(function(){d.classList.remove("ngo")},8000)}window.__ngo=go;document.addEventListener("click",function(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;var u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search)||/\.(pdf|mp4|mp3|jpe?g|png|webp|zip)$/i.test(u.pathname))return;setTimeout(function(){if(!e.defaultPrevented)go()},0)});addEventListener("pageshow",function(){d.classList.remove("ngo")})})()</script><script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/*/","/"]},"eagerness":"moderate"}]}</script>
+})();</script><style>html.ngo::before{content:"";position:fixed;z-index:2147483646;top:0;left:0;height:3px;width:40%;background:#C9A44F;box-shadow:0 0 8px rgba(201,164,79,.7);pointer-events:none;animation:ngoB 1s ease-in-out infinite}@keyframes ngoB{from{transform:translateX(-100%)}to{transform:translateX(260%)}}@media (prefers-reduced-motion:reduce){html::before,html::after{animation:none!important}}</style><script>(function(){var d=document.documentElement;function go(){d.classList.add("ngo");setTimeout(function(){d.classList.remove("ngo")},8000)}window.__ngo=go;document.addEventListener("click",function(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;var u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search)||/\.(pdf|mp4|mp3|jpe?g|png|webp|zip)$/i.test(u.pathname))return;setTimeout(function(){if(!e.defaultPrevented)go()},0)});addEventListener("pageshow",function(){d.classList.remove("ngo")})})()</script><script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/*/","/"]},"eagerness":"moderate"}]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sunum · Taharet ve Su Hükümleri</title>
 <meta property="og:title" content="Sunum · Taharet ve Su Hükümleri">
@@ -137,11 +137,12 @@ if (up || lateral) { e.preventDefault(); ngo(); N.R(u.href); location.replace(u.
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ve Tevâsav bi’l-Hak">
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register('../../sw.js').catch(() => {});
-  /* a few seconds after the page is ready, the rest of the library in this language is saved quietly for offline use
-     (not on data-saver or a 2G connection) */
-  setTimeout(() => { const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
-    navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ type: 'warm', lang: 'tr' })).catch(() => {}); }, 6000); });</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => { const sw = navigator.serviceWorker; sw.register('../../sw.js').catch(() => {});
+  const save = () => setTimeout(() => { const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+    const get = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+    const first = [get('wt.last.tr').n, ...Object.keys(get('wt.progress.v1'))].map(Number).filter(Boolean);
+    sw.ready.then(r => r.active && r.active.postMessage({ type: 'warm', lang: 'tr', first })).catch(() => {}); }, 6000);
+  save(); sw.addEventListener('controllerchange', save); });</script>
 <link rel="icon" href="../../media/logo.webp" type="image/webp">
 <link rel="preload" href="../../assets/fonts/readex-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/readex-pro-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -183,6 +184,7 @@ try{DV=localStorage.getItem(LD)||'';if(!DV){DV=rnd();localStorage.setItem(LD,DV)
 if(W&&W.k&&(W.g||1)===GN&&!pre)return;
 if(W&&W.k&&(W.g||1)!==GN){W=null;try{localStorage.removeItem(LW)}catch(e){}}
 d.classList.add('gated');
+addEventListener('keydown',function(e){if(d.classList.contains('gated'))e.stopImmediatePropagation()},true);
 try{if(PL==='ar'&&/^tr/i.test(navigator.language||''))L='tr'}catch(e){}
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 function der(c){return crypto.subtle.importKey('raw',enc.encode(c),'PBKDF2',false,['deriveBits']).then(function(km){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(WS+':v2'),iterations:IT},km,512)}).then(function(b){return{kid:hx(b.slice(32,48)),raw:b.slice(0,32)}})}
@@ -219,7 +221,7 @@ function fw(g){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 document.addEventListener('DOMContentLoaded',function(){var g=document.createElement('div');g.id='gate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
 g.innerHTML='<canvas aria-hidden="true"></canvas><button type="button" class="glang"></button><div class="gin"><svg viewBox="0 0 360 520" aria-hidden="true"><path d="M10 520V215C10 120 85 52 180 10C275 52 350 120 350 215V520"/><path class="i" d="M30 520V222C30 136 96 74 180 34C264 74 330 136 330 222V520"/></svg><img class="glogo" alt="" src="'+U+'media/logo.webp"><div class="gask"><h1></h1><p class="gp"></p><form autocomplete="off"><input name="c" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder=""><button type="submit"></button></form><p class="gerr" aria-live="polite"></p></div><div class="ghello" hidden><p class="gt"></p><button class="ggo" type="button"></button></div></div>';
 document.body.appendChild(g);var f=g.querySelector('form'),i=f.elements.c,er=g.querySelector('.gerr'),bt=f.querySelector('button'),go=g.querySelector('.ggo'),busy=0,lb=g.querySelector('.glang');
-function setL(l){L=l;var T=TT[l];g.lang=l;g.dir=l==='ar'?'rtl':'ltr';g.querySelector('h1').textContent=T.title;g.querySelector('.gp').textContent=T.prompt;i.placeholder=T.ph;bt.textContent=T.b;go.textContent=T.go;er.textContent='';
+function setL(l){L=l;var T=TT[l];g.lang=l;g.dir=l==='ar'?'rtl':'ltr';g.querySelector('h1').textContent=T.title;g.querySelector('.gp').textContent=T.prompt;g.setAttribute('aria-label',T.title);i.setAttribute('aria-label',T.prompt);i.placeholder=T.ph;bt.textContent=T.b;go.textContent=T.go;er.textContent='';
  var o=l==='ar'?'tr':'ar';lb.textContent=o==='tr'?'Türkçe':'العربية';lb.lang=o}
 lb.addEventListener('click',function(){setL(L==='ar'?'tr':'ar')});setL(L);
 i.value=pre;setTimeout(function(){(pre?bt:i).focus({preventScroll:true})},1800);
@@ -242,11 +244,11 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
 <body tabindex="-1">
 <div class="sv" data-lesson="101">
   <div class="sv-top">
-    <div class="g"><a href="index.html" aria-label="Ders sayfasına dön"><span aria-hidden="true">←</span> <span class="lbl">Ders 1</span></a><img src="../../media/logo.webp" alt=""></div>
+    <div class="g"><a href="index.html" aria-label="Ders sayfasına dön · Ders 1"><span aria-hidden="true">←</span> <span class="lbl">Ders 1</span></a><img src="../../media/logo.webp" alt=""></div>
     <div class="t">Taharet ve Su Hükümleri</div>
     <div class="g"><button id="svGridBtn" aria-pressed="false" aria-label="Bütün slaytlar"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M6.5 10.5C4.61438 10.5 3.67157 10.5 3.08579 9.91421C2.5 9.32843 2.5 8.38562 2.5 6.5C2.5 4.61438 2.5 3.67157 3.08579 3.08579C3.67157 2.5 4.61438 2.5 6.5 2.5C8.38562 2.5 9.32843 2.5 9.91421 3.08579C10.5 3.67157 10.5 4.61438 10.5 6.5C10.5 8.38562 10.5 9.32843 9.91421 9.91421C9.32843 10.5 8.38562 10.5 6.5 10.5Z"/><path d="M17.5 21.5C15.6144 21.5 14.6716 21.5 14.0858 20.9142C13.5 20.3284 13.5 19.3856 13.5 17.5C13.5 15.6144 13.5 14.6716 14.0858 14.0858C14.6716 13.5 15.6144 13.5 17.5 13.5C19.3856 13.5 20.3284 13.5 20.9142 14.0858C21.5 14.6716 21.5 15.6144 21.5 17.5C21.5 19.3856 21.5 20.3284 20.9142 20.9142C20.3284 21.5 19.3856 21.5 17.5 21.5Z"/><path d="M6.5 21.5C4.61438 21.5 3.67157 21.5 3.08579 20.9142C2.5 20.3284 2.5 19.3856 2.5 17.5C2.5 15.6144 2.5 14.6716 3.08579 14.0858C3.67157 13.5 4.61438 13.5 6.5 13.5C8.38562 13.5 9.32843 13.5 9.91421 14.0858C10.5 14.6716 10.5 15.6144 10.5 17.5C10.5 19.3856 10.5 20.3284 9.91421 20.9142C9.32843 21.5 8.38562 21.5 6.5 21.5Z"/><path d="M17.5 10.5C15.6144 10.5 14.6716 10.5 14.0858 9.91421C13.5 9.32843 13.5 8.38562 13.5 6.5C13.5 4.61438 13.5 3.67157 14.0858 3.08579C14.6716 2.5 15.6144 2.5 17.5 2.5C19.3856 2.5 20.3284 2.5 20.9142 3.08579C21.5 3.67157 21.5 4.61438 21.5 6.5C21.5 8.38562 21.5 9.32843 20.9142 9.91421C20.3284 10.5 19.3856 10.5 17.5 10.5Z"/></g></svg> <span class="lbl">Bütün slaytlar</span></button><button id="svFs" aria-label="Tam ekran"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 14C22 17.7712 22 19.6569 20.8284 20.8284C19.6569 22 17.7712 22 14 22"/><path d="M10 22C6.22876 22 4.34315 22 3.17157 20.8284C2 19.6569 2 17.7712 2 14"/><path d="M10 2C6.22876 2 4.34315 2 3.17157 3.17157C2 4.34315 2 6.22876 2 10"/><path d="M14 2C17.7712 2 19.6569 2 20.8284 3.17157C22 4.34315 22 6.22876 22 10"/></g></svg> <span class="lbl">Tam ekran</span></button><a lang="ar" href="../../f1/slides.html">AR</a></div>
   </div>
-  <div class="sv-stage" id="svStage">
+  <div class="sv-stage" id="svStage" role="main">
     <div class="sv-canvas" id="svCanvas">
 <section id="cover" class="dark mid glow" data-transition="fade">
 <div class="cover-body">
@@ -264,7 +266,7 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
 <h2>Fıkıh nedir?</h2>
 </div>
 <div class="row">
-<div class="card" style="--i:0"><p class="tag">Birinci anlam</p><h3>Sözlükte</h3><p class="txt">Anlamak. Âyette: <span class="ayah sm">﴿مَا نَفْقَهُ كَثِيرًا مِمَّا تَقُولُ﴾</span> «Söylediklerinin çoğunu anlamıyoruz.» [Hûd, 91]</p></div>
+<div class="card" style="--i:0"><p class="tag">Birinci anlam</p><h3>Sözlükte</h3><p class="txt">Anlamak. Âyette: <span class="ayah sm" lang="ar">﴿مَا نَفْقَهُ كَثِيرًا مِمَّا تَقُولُ﴾</span> «Söylediklerinin çoğunu anlamıyoruz.» [Hûd, 91]</p></div>
 <div class="card ink" style="--i:1"><p class="tag">İkinci anlam</p><h3>Istılahta</h3><p class="txt">Ayrıntılı delillerinden elde edilen amelî şer’î hükümleri bilmektir.</p></div>
 </div>
 <div class="row">
@@ -305,7 +307,7 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
 <div class="card ink" style="--i:0"><p class="tag">Birinci kısım</p><h3>Manevî taharet</h3><p class="txt">Kalbin şirkten, günahlardan ve onu kirleten her şeyden temizlenmesi; beden temizliğinden <b>daha önemlidir</b>.</p></div>
 <div class="card" style="--i:1"><p class="tag">İkinci kısım</p><h3>Maddî taharet</h3><p class="txt">Beden, elbise ve mekânın temizliği; bu bölümün konusudur.</p></div>
 </div>
-<p class="note">Şirk necaseti varken beden temizliği gerçekleşmez: <span class="ayah sm">﴿إِنَّمَا الْمُشْرِكُونَ نَجَسٌ﴾</span> «Müşrikler ancak bir necasettir.» [Tevbe, 28]</p>
+<p class="note">Şirk necaseti varken beden temizliği gerçekleşmez: <span class="ayah sm" lang="ar">﴿إِنَّمَا الْمُشْرِكُونَ نَجَسٌ﴾</span> «Müşrikler ancak bir necasettir.» [Tevbe, 28]</p>
 <div class="foot"><p class="ft">Taharet ve Su Hükümleri</p><div class="pn"></div></div>
 
 </section>
@@ -336,7 +338,7 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
 <div class="card" style="--i:1"><p class="tag">İkinci kaynak</p><h3>Yerde akan</h3><p class="txt">Nehir, pınar, kuyu ve deniz suyu.</p></div>
 </div>
 <div class="row">
-<div class="card ink" style="--i:2"><h3>Kitaptan delil</h3><p class="txt"><span class="ayah sm">﴿وَأَنْزَلْنَا مِنَ السَّمَاءِ مَاءً طَهُورًا﴾</span> «Gökten tertemiz bir su indirdik.» [Furkân, 48]</p></div>
+<div class="card ink" style="--i:2"><h3>Kitaptan delil</h3><p class="txt"><span class="ayah sm" lang="ar">﴿وَأَنْزَلْنَا مِنَ السَّمَاءِ مَاءً طَهُورًا﴾</span> «Gökten tertemiz bir su indirdik.» [Furkân, 48]</p></div>
 <div class="card" style="--i:3"><h3>Sünnetten delil</h3><p class="txt">Deniz hakkında: «Onun suyu temizleyicidir, ölüsü helaldir.» Ebû Dâvûd (83), Tirmizî (69): hasen sahih.</p></div>
 </div>
 <div class="foot"><p class="ft">Taharet ve Su Hükümleri</p><div class="pn"></div></div>
@@ -349,7 +351,7 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
 </div>
 <div class="row">
 <div class="card" style="--i:0"><p class="tag">Hüküm</p><h3>Taharet gerçekleşmez</h3><p class="txt">Sirke, benzin, meyve suyu, limon ve benzeri sıvılar.</p></div>
-<div class="card ink" style="--i:1"><p class="tag">Kur’ân’dan</p><h3>Delil</h3><p class="txt"><span class="ayah sm">﴿فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا صَعِيدًا طَيِّبًا﴾</span> «Su bulamazsanız temiz bir toprakla teyemmüm edin.» [Mâide, 6]</p></div>
+<div class="card ink" style="--i:1"><p class="tag">Kur’ân’dan</p><h3>Delil</h3><p class="txt"><span class="ayah sm" lang="ar">﴿فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا صَعِيدًا طَيِّبًا﴾</span> «Su bulamazsanız temiz bir toprakla teyemmüm edin.» [Mâide, 6]</p></div>
 </div>
 <div class="vbox"><p class="tag">Delil yönü</p><p class="lead">Taharet su dışındaki bir sıvıyla olsaydı, suyu bulamayan kimse ona yönlendirilirdi; toprağa yönlendirilmezdi.</p></div>
 <div class="foot"><p class="ft">Taharet ve Su Hükümleri</p><div class="pn"></div></div>
@@ -379,7 +381,7 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
 <h2>Çok suyun sınırı</h2>
 </div>
 <div class="head">
-<p class="ayah big">«إِذَا بَلَغَ الْمَاءُ قُلَّتَيْنِ لَمْ يَحْمِلِ الْخَبَثَ»</p>
+<p class="ayah big" lang="ar">«إِذَا بَلَغَ الْمَاءُ قُلَّتَيْنِ لَمْ يَحْمِلِ الْخَبَثَ»</p>
 <p class="ref">«Su iki kulleye ulaşınca pisliği taşımaz.» İbn Ömer’den · Ahmed, Ebû Dâvûd (63), Tirmizî (67), Nesâî (52), İbn Mâce (517); Hâkim ve Nevevî sahih kabul etmiştir</p>
 </div>
 <div class="row">
@@ -443,7 +445,7 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
 <div class="card" style="--i:0"><p class="tag">Temiz</p><h3>Kedi</h3><p class="txt">«O necis değildir; o, aranızda dolaşan erkek ve dişilerdendir.» Ebû Dâvûd (75), Tirmizî (92): hasen sahih.</p></div>
 <div class="card ink" style="--i:1"><p class="tag">Necis</p><h3>Köpek</h3><p class="txt">«Birinizin kabına köpek ağzını daldırırsa onun temizlenmesi, ilki toprakla olmak üzere yedi kez yıkanmasıdır.» Müttefekun aleyh; lafız Müslim’indir.</p></div>
 </div>
-<p class="note">Domuz hakkında: <span class="ayah sm">﴿فَإِنَّهُ رِجْسٌ﴾</span> «Çünkü o pistir.» [En’âm, 145]</p>
+<p class="note">Domuz hakkında: <span class="ayah sm" lang="ar">﴿فَإِنَّهُ رِجْسٌ﴾</span> «Çünkü o pistir.» [En’âm, 145]</p>
 <div class="foot"><p class="ft">Taharet ve Su Hükümleri</p><div class="pn"></div></div>
 
 </section>
@@ -515,7 +517,9 @@ der(c).then(function(D){var vp=voice(D,L).catch(function(){return null});
     <button class="sv-done" type="button" data-done="101:slides" data-off="Sunumu bitirdim" data-on="✓ Sunumu bitirdiniz" title="Geri almak için tekrar dokunun" aria-pressed="false">Sunumu bitirdim</button>
   </div>
 </div>
-<script src="../../assets/slides.js"></script>
+<template id="mapOff"><style>#mapoff{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px;text-align:center;background:var(--parch);color:var(--ink)}#mapoff h1{font-size:24px;margin:0;color:inherit}#mapoff p{font-size:17px;line-height:1.7;margin:0;max-width:420px;color:inherit;text-align:center}#mapoff button{font:inherit;font-weight:700;border:0;border-radius:3px;padding:12px 30px;background:var(--primary,var(--gold));color:var(--on-primary,var(--ongold,#fff));cursor:pointer}#mapoff a{color:inherit}</style><div id="mapoff" role="alert"><h1>İnternet bağlantısı yok</h1><p>Bu sayfa şu anda açılamadı. Bağlantınızı kontrol edip tekrar deneyin.</p><button type="button" onclick="location.reload()">Tekrar dene</button><a href="../index.html">Ders Kütüphanesi</a></div></template>
+<script>function mapOff(){document.getElementById('mapoff')||document.body.append(document.getElementById('mapOff').content.cloneNode(true))}</script>
+<script src="../../assets/slides.js" onerror="mapOff()"></script>
 <script id="langSwap">(function(){var K='wt.lang',d=document.documentElement;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang[hreflang]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{sessionStorage.setItem(K,a.getAttribute('hreflang'))}catch(x){}location.replace(a.href)});
 function back(e){if(window.__langGo)return;var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(e&&e.persisted)&&!(n&&n.type==='back_forward'))return;var w;try{w=sessionStorage.getItem(K)}catch(x){return}if(!w||w===d.lang)return;var a=document.querySelector('a.lang[hreflang="'+w+'"]');if(a&&a.href){d.classList.add('lgo');setTimeout(function(){d.classList.remove('lgo')},5000);window.__nav&&__nav.R(a.href);location.replace(a.href)}}

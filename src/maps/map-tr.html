@@ -190,7 +190,7 @@ body:focus{outline:none}
 </style>
 </head>
 <body tabindex="-1">
-<div id="stage">
+<div id="stage" role="main">
   <img class="wm" src="" data-wm="" alt="" aria-hidden="true">
   <div id="world">
     <div id="orn" aria-hidden="true"></div>
@@ -198,7 +198,7 @@ body:focus{outline:none}
   </div>
 </div>
 
-<div id="top"><div class="tl"><a class="lang" data-base="../" href="../" lang="ar" hreflang="ar" aria-label="النسخة العربية">AR</a><div id="crumb"></div></div><div id="brand"><img src="" data-logo="" alt="وتواصوا بالحق"><span id="brandT">Tâğuta İbadetin Bâtıl Olduğuna İtikad</span></div></div>
+<div id="top"><div class="tl"><a class="lang" data-base="../" href="../" lang="ar" hreflang="ar" aria-label="AR · النسخة العربية">AR</a><div id="crumb"></div></div><div id="brand"><img src="" data-logo="" alt="Ve Tevâsav bi’l-Hak"><span id="brandT">Tâğuta İbadetin Bâtıl Olduğuna İtikad</span></div></div>
 
 <div id="card" aria-live="polite"><div class="in"><button class="x" id="cardX" aria-label="Kartı kapat">×</button><div id="cardBody"></div></div></div>
 
@@ -219,8 +219,8 @@ body:focus{outline:none}
 <div id="prog"></div>
 
 <div id="intro" class="ov show"><div class="box">
-  <img class="logo" src="" data-logo="" alt="وتواصوا بالحق">
-  <div class="lrow"><a class="lang" data-base="../" href="../" lang="ar" hreflang="ar" aria-label="النسخة العربية">AR</a></div>
+  <img class="logo" src="" data-logo="" alt="Ve Tevâsav bi’l-Hak">
+  <div class="lrow"><a class="lang" data-base="../" href="../" lang="ar" hreflang="ar" aria-label="AR · النسخة العربية">AR</a></div>
   <p class="eb" id="introEb">Tâğutu inkârın keyfiyeti · Birinci husus</p>
   <h1 id="introH1">Tâğuta İbadetin Bâtıl Olduğuna İtikad</h1>
   <div class="gl"></div>
@@ -257,7 +257,7 @@ body:focus{outline:none}
 </div></div>
 
 <div id="close" class="ov"><div class="box">
-  <img class="logo" src="" data-logo="" alt="وتواصوا بالحق">
+  <img class="logo" src="" data-logo="" alt="Ve Tevâsav bi’l-Hak">
   <p class="eb">Dersin sonu</p>
   <p class="big" id="closeText"></p>
   <div class="gl"></div>
@@ -293,8 +293,11 @@ body:focus{outline:none}
   const root = mk(L.root, 0, null, 0, null);
   L.branches.forEach((b, i) => { const n = mk(b, 1, root, i < Math.ceil(L.branches.length / 2) ? 1 : -1, b.id); n.num = AR[i]; root.children.push(n); });
 
+  /* Arabic words with no Turkish among them: the screen reader reads them with an Arabic voice */
+  const arabic = s => /[\u0621-\u064a]/.test(s) && !/[a-z]/i.test(s);
   nodes.forEach(n => {
     const el = document.createElement('div');
+    if (arabic(n.label)) el.lang = 'ar';
     el.className = 'node d' + n.depth + (n.v ? ' v' : '') + (n.hot ? ' hot' : '') + (n.card ? ' hascard' : '');
     el.innerHTML = (n.depth === 1 ? '<span class="n">' + n.num + ' · </span>' : '') + n.label.replace(/</g, '&lt;')
       + (n.children.length && n.depth ? '<span class="more">▸</span>' : '');
@@ -403,12 +406,14 @@ body:focus{outline:none}
     const c = n.card; let h = '';
     if (c.tag) h += `<p class="ctag">${c.tag}</p>`;
     if (c.title) h += `<p class="ctitle">${c.title}</p>`;
-    if (c.big) h += `<p class="cbig">${c.big}</p>`;
-    if (c.ar) h += `<p class="car" lang="ar" dir="rtl">${c.ar}</p>`;
+    if (c.big) h += `<p class="cbig"${arabic(c.big) ? ' lang="ar"' : ''}>${c.big}</p>`;
+    /* the verse or text of the card: `ar` in lessons 1 and 2, `verse` in the others, as in the Arabic map; two of them are definitions in Turkish */
+    const ar = c.ar || (arabic(c.verse || '') ? c.verse : ''), quote = c.quote || (ar ? '' : c.verse);
+    if (ar) h += `<p class="car" lang="ar" dir="rtl">${ar}</p>`;
     if (c.meal) h += `<p class="cmeal">${c.meal}</p>`;
-    if (c.quote) h += `<p class="cquote">${c.quote}</p>`;
+    if (quote) h += `<p class="cquote">${quote}</p>`;
     if (c.ref) h += `<p class="cref">${c.ref}</p>`;
-    if (c.body && (c.ar || c.big || c.quote)) h += '<div class="sep"></div>';
+    if (c.body && (ar || c.big || quote)) h += '<div class="sep"></div>';
     if (c.body) h += `<p class="cbody">${c.body}</p>`;
     $('cardBody').innerHTML = h;
     $('card').classList.add('open'); $('card').querySelector('.in').scrollTop = 0;
@@ -445,13 +450,13 @@ body:focus{outline:none}
   steps.push({ reveal: [], overlay: 'close' });
 
   let cur = -1, shown = new Set(), extra = new Set();
-  function goTo(k) {
+  function goTo(k, keep) {      /* keep: شاشة تبقى فوق الخريطة، فلا تُخفى ثم تُظهر من جديد أمام الطالب */
     k = Math.max(0, Math.min(steps.length - 1, k)); const prevCur = cur; cur = k;
     const set = new Set(extra);
     for (let i = 0; i <= k; i++) steps[i].reveal.forEach(n => set.add(n));
     setShown(set);
     const s = steps[k];
-    ['intro', 'jamia', 'quiz', 'close'].forEach(id => $(id).classList.toggle('show', s.overlay === id));
+    ['intro', 'jamia', 'quiz', 'close'].forEach(id => $(id).classList.toggle('show', s.overlay === id || id === keep));
     if (s.overlay === 'quiz') { if (prevCur !== k) quizFrom = prevCur; startQuiz(); }
     setDim(s.act ? s.act.id : null);
     $('crumb').textContent = s.crumb !== undefined ? s.crumb : crumbOf(s.act);
@@ -494,7 +499,11 @@ body:focus{outline:none}
     $('crumb').textContent = 'Ders haritasının tamamı';
     moveTo({ nodes, zmax: .6 }, 900);
   }
-  function restart() { extra.clear(); goTo(0); $('intro').classList.add('show'); }
+  function restart() { extra.clear(); goTo(0, 'intro'); }
+  /* شاشة تغطي الخريطة كلها (المقدمة، والاختبار، والخاتمة): ما تحتها لا يصل إليه المؤشر ولا قارئ الشاشة حتى تُغلق */
+  const covers = ['intro', 'jamia', 'quiz', 'close'].map($), under = ['stage', 'top', 'card', 'tools', 'bar', 'moreMenu'].map($);
+  const cover = () => { const on = covers.some(c => c.classList.contains('show')); under.forEach(e => { if (e) e.inert = on; }); }, seal = new MutationObserver(cover);
+  covers.forEach(c => seal.observe(c, { attributes: true, attributeFilter: ['class'] })); cover();
 
   /* ---------- pan & zoom ---------- */
   const ptrs = new Map(); let moved = false, pinch = null, last = null;
@@ -540,7 +549,7 @@ body:focus{outline:none}
   });
   addEventListener('keydown', e => {
     if ($('quiz').classList.contains('show')) { if (e.key === 'Escape') backFromQuiz(); return; }
-    if (e.target.closest && e.target.closest('button, [role=button]') && (e.key === 'Enter' || e.key === ' ')) return;
+    if (e.target.closest && e.target.closest('a, button, [role=button]') && (e.key === 'Enter' || e.key === ' ')) return;
     if ($('intro').classList.contains('show') && [' ', 'Enter', 'ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); $('start').click(); return; }
     if ([' ', 'ArrowRight', 'ArrowDown', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
@@ -572,7 +581,9 @@ body:focus{outline:none}
     $('qfb').innerHTML = `<p class="${ok ? 'ok' : 'no'}">${ok ? U.correct : U.wrong}</p><p>${it.x}</p>`;
     $('qnext').textContent = qi + 1 < Q.length ? U.next : U.finish; $('qnext').hidden = false; $('qnext').focus();
   }
-  $('qnext').onclick = () => { if (qi + 1 < Q.length) { qi++; renderQ(); $('quiz').scrollTop = 0; } else showRes(); };
+  /* لمن يستعمل لوحة المفاتيح: الزر الذي ضغطه اختفى، فيقف على السؤال الجديد لا في أول الصفحة */
+  const toQ = () => { $('qtext').tabIndex = -1; $('qtext').focus({ preventScroll: true }); };
+  $('qnext').onclick = () => { if (qi + 1 < Q.length) { qi++; renderQ(); toQ(); $('quiz').scrollTop = 0; } else showRes(); };
   function showRes() {
     $('qcard').hidden = true; $('qres').hidden = false;
     $('qscore').textContent = U.score(U.digits(qs), U.digits(Q.length));
@@ -580,7 +591,7 @@ body:focus{outline:none}
     $('qcont').focus();
   }
   function startQuiz() { qi = 0; qs = 0; renderQ(); }
-  $('qretry').onclick = startQuiz;
+  $('qretry').onclick = () => { startQuiz(); toQ(); };
   $('qcont').onclick = () => next();
   let quizFrom = null;
   const quizIdx = () => steps.findIndex(s => s.overlay === 'quiz');
@@ -606,7 +617,7 @@ body:focus{outline:none}
   /* الصفحة مخفية خلف شاشة الدخول: لا مقاس للفروع بعد، فتُرتَّب الخريطة حين تنفتح */
   const opened = new Promise(ok => { const d = document.documentElement; if (!d.classList.contains('gated')) return ok(); new MutationObserver((m, o) => { if (!d.classList.contains('gated')) { o.disconnect(); ok(); } }).observe(d, { attributes: true, attributeFilter: ['class'] }); });
   opened.then(() => {
-    layout(); goTo(0); $('intro').classList.add('show');
+    layout(); goTo(0, 'intro');
     /* وصلت الخطوط: يُعاد القياس في مكانه، فلا يرجع من بدأ إلى الشاشة الأولى */
     if (document.fonts) document.fonts.ready.then(() => { layout(); setShown(shown); if (camSpec) moveTo(camSpec, 0); });
   });

@@ -286,14 +286,14 @@ dialog img { display: block; width: 100%; height: auto; }
 dialog .dnote { padding: 10px 16px 14px; color: var(--muted); font-size: 14px; margin: 0; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
 
 @media print {
-  .bar, body > footer, .toc, .endcta, .crumbs, .skip { display: none !important; }
+  .bar, body > footer, .toc, .endcta, .crumbs, .skip, .fs-ctl, .listen { display: none !important; }
   .phead { background: none; color: #000; padding: 0 0 10px; }
     .phead p, .phead .eb { color: #444; }
   body { background: #fff; font-size: 12pt; }
   .doc { display: block; }
   .prose { font-size: 12pt; }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media (max-width: 600px) and (not ((pointer: fine) and (min-width: 761px))) { .pager { grid-template-columns: minmax(0, 1fr); } .pager .nx { grid-column: auto; } }
 .quiz .review .ans { color: var(--goldl); }
 html[lang=tr] .prose blockquote .ayah { display: block; text-align: right; margin-bottom: 4px; }
@@ -953,6 +953,7 @@ body:focus { outline: none; }
 /* tasks page: holds the place of the week card while it loads, so the page does not jump */
 .wksk { min-height: 300px; background: var(--primary-soft); border-radius: 6px; position: relative; overflow: hidden; }
 body.hxtsk .wksk { min-height: 366px; background: var(--tkt); border: 1px solid var(--tkl); border-radius: 24px; }
+body.hxtsk .wksk { margin-bottom: 100vh; }   /* what follows starts below the screen, so nothing visible moves when the homework arrives */
 /* مكان بطاقة واجب الأسبوع قبل وصولها: نفس لون البطاقة وشكلها، وفيها خطوط باهتة مكان العنوان والفقرات */
 .wksk::before { content: ""; position: absolute; inset: 24px 22px; color: var(--ink); opacity: .08; animation: wkskP 1.4s ease-in-out infinite alternate;
   background: linear-gradient(currentColor 0 0) right 0 top 0 / 42% 20px no-repeat, linear-gradient(currentColor 0 0) right 0 top 38px / 70% 11px no-repeat,
@@ -1223,6 +1224,10 @@ body.hx .hxnav { display: none; }
   body.hx .hxnav a { height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; font-family: var(--hx-ui); font-size: 12.5px; white-space: nowrap; padding: 0 6px; color: rgba(244,241,232,0.88); text-decoration: none; }
   body.hx .hxnav a[aria-current=page] { background: var(--hx-pillOn); color: var(--hx-pillOnInk); font-weight: 600; }
   body.hx { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* when the page scrolls by itself to a button of the quiz or the cards, the button stops between the header and this bar, not under either;
+     the card's first button brings the second one with it when they are on two rows. On the buttons only: other pages scroll as before */
+  .quiz .btn { scroll-margin-top: calc(76px + env(safe-area-inset-top)); scroll-margin-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  #cOk { scroll-margin-bottom: calc(156px + env(safe-area-inset-bottom)); }
   body.hx.had-reading .hxnav { display: none; }
   body.hx.had-reading { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   body.hx .hadpn { position: fixed; z-index: 40; inset-inline: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: none; height: 64px; box-sizing: border-box; padding: 8px; box-shadow: 0 14px 30px var(--hx-pshadow); }
@@ -1313,6 +1318,7 @@ body.hxhome .sgrid { display: flex; gap: 14px; overflow-x: auto; border: 0; padd
 body.hxhome .scard { flex: none; width: 272px; scroll-snap-align: start; position: relative; display: block; border: 1px solid var(--hx-line); border-radius: 18px; overflow: hidden; background: var(--hx-card); box-shadow: 0 10px 24px rgba(40,35,20,0.14); }
 body.hxhome .scard.prep, body.hxhome .scard.soon { width: 232px; box-shadow: 0 6px 16px rgba(40,35,20,0.08); }
 body.hxhome .hxcov { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; background: var(--img) center / cover no-repeat; }
+body.hxhome .hxcov > img, body.hxser .lth .lcov > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 body.hxhome .scard.prep .hxcov, body.hxhome .scard.soon .hxcov { filter: saturate(0.55) contrast(0.93) brightness(1.04); }
 body.hxhome .hxcov > span { position: absolute; left: 50%; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; line-height: 1.25; }
 body.hxhome .hxcov .c { color: #DCC28F; font-weight: 600; line-height: 1; }
@@ -1543,6 +1549,7 @@ body.hxless .hxpg .pv b { font-size: 16px; font-weight: 600; }
 @media (max-width: 760px) {
   body.hxless .bar { position: absolute; inset-inline: 0; top: 0; z-index: 5; background: transparent; box-shadow: none; }
   body.hxless .brand { display: none; }
+  body.hxless .bar .wrap { justify-content: flex-end; }   /* بلا اسم الموقع كان زر الوضع الليلي يقع تحت سهم الرجوع تمامًا؛ وهذا موضعه في بقية الصفحات */
   body.hxless .bar nav a.lang, body.hxless .bar nav .tbtn { width: 44px; height: 44px; min-width: 44px; padding: 0; justify-content: center; border: 0; border-radius: 50%; background: rgba(35,30,22,0.5); color: #fff; backdrop-filter: blur(6px); }
   body.hxless .bar nav a.lang { font-size: 13px; font-weight: 600; }
   body.hxless .hxcr { display: none; }
@@ -1552,7 +1559,9 @@ body.hxless .hxpg .pv b { font-size: 16px; font-weight: 600; }
   body.hxless .hxback svg { width: 18px; height: 18px; }
   html[dir=ltr] body.hxless .hxback svg { transform: scaleX(-1); }
   body.hxless .hxtx { padding: 0 20px; margin-top: -14px; position: relative; z-index: 1; }
-  body.hxless .hxtx .eb, body.hxless .hxtx h1 { display: none; }
+  body.hxless .hxtx .eb { display: none; }
+  /* the title is drawn inside the cover here; the heading stays for screen readers, unseen */
+  body.hxless .hxtx h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   body.hxless .hxtx .lead { font-size: 16px; line-height: 1.9; max-width: none; margin-bottom: 8px; }
   body.hxless .hxj .top { display: none; }
   body.hxless .hxgo { display: flex; width: 100%; box-sizing: border-box; }
@@ -1925,6 +1934,10 @@ body.hxqz .quiz .qlang { margin: 0 0 12px; justify-content: flex-start; }
 body.hxqz .quiz .qlang button { min-height: 40px; padding: 0 18px; border-radius: 20px; border: 1.5px solid var(--hx-line); background: var(--hx-bg); color: var(--hx-ink); }
 /* البطاقات */
 body.hxqz .cstat { font-family: var(--hx-ui); font-size: 13.5px; color: var(--hx-mu); margin: 0 0 12px; }
+/* cards, until the script draws them: the line above the card keeps its place, and the empty card has the usual height of a full one */
+body.hxqz .cstat[hidden] { display: block !important; visibility: hidden; }
+body.hxqz .cstat[hidden]::before { content: "\00a0"; }
+body.hxqz .cstat[hidden] + #cards { min-height: 302px; }
 body.hxqz .quiz .ctag { font-family: var(--hx-ui); font-size: 13px; font-weight: 700; color: var(--tk); margin: 0 0 8px; }
 body.hxqz #cards .ca, body.hxqz #cards .ca .ayah { color: var(--tksi); }
 body.hxqz .quiz .ca { font-family: var(--hx-ui); font-size: 16px; line-height: 2; color: var(--tksi); background: var(--tks); border-radius: 18px; padding: 14px 16px; margin: 0 0 4px; }

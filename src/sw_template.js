@@ -8,7 +8,8 @@
    - every page is saved the moment it is opened (saved copy first afterwards: instant, and works without internet);
    - a few seconds after a page has loaded, the page asks for the rest of the library in ITS language to be saved
      quietly in the background, one file at a time, paused while the student moves between pages, and skipped on
-     data-saver or a 2G connection. The other language is saved only when the student opens it.
+     data-saver or a 2G connection. The other language is saved only when the student opens it. The whole library is
+     saved as long as it is small (see AUTO); when it has grown beyond that, the student's own lessons come first;
    - hadith encyclopedia data (large, versioned file names) is kept across publishes and downloaded only when the
      encyclopedia is opened.
    Videos are never saved (too large). */
@@ -34,7 +35,7 @@ async function fingerprint(buf) {
 /* a copy is saved ONLY when its content is exactly this publish's version. A copy that differs (a CDN still
    serving the previous publish for a few minutes, or anything on the way that changes files) is shown to the
    student as the server sent it, but never saved: saved copies of two publishes are never mixed.
-   Returns 'ok', 'stale' (the server still sends an earlier publish's copy), 'mismatch' (unknown content) or 'error'. */
+   Returns 'ok', 'stale' (the server still sends an earlier publish's copy), 'mismatch' (unknown content), 'full' (no room on the phone) or 'error'. */
 const META = () => SCOPE + '__sw_meta.json';
 const WAIT_PUBLISH = 30 * 60000;
 /* a small note per publish: when it was first seen, and which files did not match (so the background saving
@@ -71,7 +72,7 @@ async function keep(c, p, res, fromServer = true) {
       return 'mismatch';
     }
     const h = new Headers(); const ct = res.headers.get('Content-Type'); if (ct) h.set('Content-Type', ct);
-    await c.put(key(p), new Response(buf, { status: 200, headers: h }));
+    try { await c.put(key(p), new Response(buf, { status: 200, headers: h })); } catch (e) { return 'full'; }
     return 'ok';
   } catch (e) { return 'error'; }
 }
@@ -127,13 +128,12 @@ self.addEventListener('activate', e => {
     const d = await caches.open(DATAC);
     for (const req of await d.keys()) {
       const p = rel(new URL(req.url));
-      if (p && p !== 'hadith/manifest.json' && p !== '__sw_meta.json' && !DATA.includes(p)) await d.delete(req);
+      if (p && p !== 'hadith/manifest.json' && p !== '__sw_meta.json' && !DATA.includes(p) && !PART.test(p)) await d.delete(req);
     }
-    // a saved encyclopedia list that names data files no longer kept is dropped (it is fetched again next time)
+    // a saved encyclopedia list from before its division into parts is of no use to this version (it is fetched again next time)
     try {
-      const m = await d.match(SCOPE + 'hadith/manifest.json');
-      if (m) { const names = (await m.text()).match(/hadith-[^"\\/]+?\.json/g) || [];
-        if (names.some(n => !DATA.includes('hadith/' + n))) await d.delete(SCOPE + 'hadith/manifest.json'); }
+      const m = await d.match(SCOPE + LIST);
+      if (m && !/"parts":/.test(await m.text())) await d.delete(SCOPE + LIST);
     } catch (err) {}
     await self.clients.claim();
   })());
@@ -141,13 +141,36 @@ self.addEventListener('activate', e => {
 
 /* the rest of the library, saved quietly in the background (asked for by a page a few seconds after it loads) */
 let warming = false, quietUntil = 0, busy = 0;      // busy: the student's own requests still loading
-async function warm(lang) {
+/* what is saved this way: every file of the language while they are at most AUTO files (about 20 lessons, 6 MB). A larger
+   library is not poured into the phone: the general pages, then whole lessons up to that number — first the ones the student
+   studies (`first`, sent by the page: the last one opened, then those with progress), then the lessons after the last one
+   opened, then the others in order. A page the student opens is saved in any case. */
+const AUTO = 250;
+const lessonOf = p => {                             // as in the student's progress: l3/… → 3, f2/… → 102; 0: a general file
+  const m = /^(?:tr\/)?([lf])(\d+)\/|^assets\/lessons\/c-(\d+)\./.exec(p);
+  return !m ? 0 : m[3] ? +m[3] : (m[1] === 'f' ? 100 : 0) + +m[2];
+};
+function wanted(lang, first) {
+  const mine = p => lang === 'tr' ? (p.startsWith('tr/') || !/\.html$|^[lf]\d+\//.test(p)) : !p.startsWith('tr/');
+  const list = [], lessons = new Map();
+  for (const p of Object.keys(REV).filter(mine)) {
+    if (p.startsWith('tasks/')) continue;             // earlier homework weeks: saved only if a page asks for one
+    const n = lessonOf(p); if (!n) list.push(p); else if (lessons.has(n)) lessons.get(n).push(p); else lessons.set(n, [p]);
+  }
+  const all = [...lessons.keys()].sort((a, b) => a - b);
+  for (const n of new Set([...first, ...all.filter(n => n > (first[0] || 0)), ...all])) {
+    const files = lessons.get(n) || [];
+    if (list.length + files.length > AUTO) break;
+    list.push(...files);
+  }
+  return list;
+}
+async function warm(lang, first) {
   if (warming) return; warming = true;
   try {
     const c = await caches.open(FILES);
-    const mine = p => lang === 'tr' ? (p.startsWith('tr/') || !/\.html$/.test(p)) : !p.startsWith('tr/');
     const rank = p => /\.html$/.test(p) ? 0 : /\.woff2$/.test(p) ? 2 : 1;   // pages first, fonts last
-    const list = Object.keys(REV).filter(mine).sort((a, b) => rank(a) - rank(b));
+    const list = wanted(lang, first).sort((a, b) => rank(a) - rank(b));
     // a newer publish waiting to take over must never be held up by this background work: stop at once
     const newer = () => !!(self.registration.installing || self.registration.waiting);
     const miss = ((await meta()) || {}).miss || {};
@@ -156,14 +179,78 @@ async function warm(lang) {
       if (miss[p] && Date.now() - miss[p] < 6 * 3600000) continue;   // did not match recently: not downloaded again now
       if (await c.match(key(p))) continue;
       while (Date.now() < quietUntil || busy > 0) { if (newer()) return; await sleep(800); }
-      await ensure(c, p);
+      if (await ensure(c, p) === 'full') return;   // the next page tries again with one file, not with the whole library
       await sleep(120);
     }
   } finally { warming = false; }
 }
 self.addEventListener('message', e => {
   const m = e.data || {};
-  if (m.type === 'warm') e.waitUntil(warm(m.lang === 'tr' ? 'tr' : 'ar'));
+  if (m.type === 'warm') e.waitUntil(warm(m.lang === 'tr' ? 'tr' : 'ar', Array.isArray(m.first) ? m.first : []));
+});
+
+/* the hadith encyclopedia in small parts: hadith/parts/<language>-<kind>-<fingerprint>.json, listed in hadith/manifest.json
+   - a part is saved when it is first needed, and only if its content matches the fingerprint in its name: a saved part is
+     never asked for again, and after a data update only the parts that changed are downloaded;
+   - after the first use, the page asks for the rest of that language (a 'hadith' message): saved quietly, one part at a time,
+     stepping aside for the student, and continued on a later visit if interrupted. A language not marked "whole" in the list
+     (a library many times larger) is never saved completely: only the parts the student opened stay, the last OPENED of them;
+   - when all the parts of a language are here, its list is kept as well (?whole=ar). Without internet, or on a very slow
+     connection, the student gets that list, so a newer list whose parts have not all arrived never leaves gaps. Only then
+     are the parts of the previous version removed, and the large files from before the division. */
+const PART = /^hadith\/parts\/((ar|tr)-(?:docs|words|lists|tree|more)-([0-9a-f]{10})\.json)$/, LIST = 'hadith/manifest.json', OPENED = 400;
+const asJSON = body => new Response(body, { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+const coming = new Map();                           // parts on their way: the student and the background never ask for one twice
+async function hadithPart(p, again) {
+  const d = await caches.open(DATAC), hit = again ? null : await d.match(SCOPE + p);
+  if (hit) return hit;
+  let job = coming.get(p);
+  if (!job || Date.now() - job.since > 20000) {     // one that hangs is not waited for: opening the page again asks for the part again
+    job = { since: Date.now() }; coming.set(p, job);
+    job.done = (async () => {
+      const res = await fetch(SCOPE + p, again ? { cache: 'reload' } : {});
+      if (!res.ok) return res;
+      const buf = await res.arrayBuffer(), out = asJSON(buf);
+      if (await fingerprint(buf) === PART.exec(p)[3]) await d.put(SCOPE + p, out.clone()).catch(() => {});   // storage full: shown, not saved
+      return out;
+    })().finally(() => { if (coming.get(p) === job) coming.delete(p); });
+  }
+  return (await job.done).clone();
+}
+async function fillHadith(lang, more) {
+  const d = await caches.open(DATAC), saved = async () => (await d.keys()).map(r => rel(new URL(r.url)));
+  const have = await saved(), mine = p => p.startsWith('hadith/parts/' + lang + '-') || p.startsWith('hadith/hadith-' + lang);
+  if (more === undefined && !have.some(mine)) return;                       // a page outside the encyclopedia: only what was begun is continued
+  if (!more) more = have.some(p => mine(p) && p.includes(lang + '-more'));  // benefits and word meanings: only for who opened them
+  let text = await d.match(SCOPE + LIST).then(r => r ? r.text() : '');
+  if (!text.includes('"parts":')) {                                         // saved by an earlier version of the site
+    const r = await fetch(SCOPE + LIST, { cache: 'no-cache' }); text = r.ok ? await r.text() : '';
+    if (!text.includes('"parts":')) return;
+    await d.put(SCOPE + LIST, asJSON(text));
+  }
+  const names = [...new Set(text.match(/(?:ar|tr)-(?:docs|words|lists|tree|more)-[0-9a-f]{10}\.json/g))].filter(n => n.startsWith(lang + '-'));
+  const drop = async test => { for (const r of await d.keys()) if (test(rel(new URL(r.url)))) await d.delete(r); };
+  const outdated = p => { const m = PART.exec(p); return m ? m[2] === lang && !names.includes(m[1]) : p.startsWith('hadith/hadith-' + lang) || p.startsWith('hadith/hadith-cats'); };
+  if (!JSON.parse(text).parts.langs[lang].whole) {
+    await d.delete(SCOPE + LIST + '?whole=' + lang); await drop(outdated);
+    const opened = (await saved()).filter(mine); await drop(p => opened.slice(0, -OPENED).includes(p));
+    return;
+  }
+  for (const n of names) {
+    const p = 'hadith/parts/' + n;
+    if ((!more && n.includes('-more-')) || await d.match(SCOPE + p)) continue;
+    do { if (self.registration.installing || self.registration.waiting) return; await sleep(150); } while (Date.now() < quietUntil || busy > 0);
+    busy++;                                                                 // the saving of the lessons waits meanwhile
+    try { await hadithPart(p); } catch (e) { return; } finally { busy--; }
+    if (!(await d.match(SCOPE + p))) return;                                // a newer publish on the server, or storage full: next visit
+  }
+  await d.put(SCOPE + LIST + '?whole=' + lang, asJSON(text));
+  await drop(outdated);
+}
+let filling = Promise.resolve();                    // one language at a time
+self.addEventListener('message', e => {
+  const m = e.data || {}, lang = m.lang === 'tr' ? 'tr' : 'ar';
+  if (m.type === 'hadith' || m.type === 'warm') e.waitUntil(filling = filling.then(() => fillHadith(lang, m.type === 'warm' ? undefined : !!m.more)).catch(() => {}));
 });
 
 const isMedia = url => /\.(mp4|webm|mov|m4a|mp3)$/i.test(url.pathname);
@@ -182,9 +269,12 @@ self.addEventListener('fetch', e => {
 
   // hadith encyclopedia data: versioned file names, kept across publishes, saved copy first
   if (p && p.startsWith('hadith/')) {
-    quietUntil = Math.max(quietUntil, Date.now() + 20000);   // large download for the student: the background saving waits
-    if (p === 'hadith/manifest.json') {
-      const savedM = () => caches.open(DATAC).then(d => d.match(SCOPE + p));
+    // the background saving waits for the student: counted from the request, and again from its arrival (on a slow network
+    // one part takes longer than that, and the search is about to ask for the next)
+    const aside = () => { quietUntil = Math.max(quietUntil, Date.now() + (DATA.includes(p) ? 20000 : 3000)); }; aside();
+    if (PART.test(p)) { respond(hadithPart(p, req.cache === 'reload').finally(aside)); return; }
+    if (p === LIST) {
+      const savedM = () => caches.open(DATAC).then(d => d.match(SCOPE + p + '?whole=' + url.searchParams.get('l')).then(hit => hit || d.match(SCOPE + p)));
       const net = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(DATAC).then(d => d.put(SCOPE + p, copy))); } return res; });
       e.waitUntil(net.catch(() => {}));
       respond(new Promise(resolve => {
@@ -218,6 +308,8 @@ self.addEventListener('fetch', e => {
   });
   // Network first, but on a slow connection do not keep the student waiting:
   // after WAIT ms the saved copy is shown, and the fresh one is saved for next time.
+  // A server failure (500, 503 …) for a file of this publish is treated like no connection: the saved copy, if there is one.
+  // Any other answer is meant (401 asks the student to sign in, once the lessons are behind the accounts) and is shown.
   const viaNetwork = () => {
     const net = fromNetwork();
     e.waitUntil(net.catch(() => {}));
@@ -225,7 +317,8 @@ self.addEventListener('fetch', e => {
       let done = false;
       const finish = r => { if (!done) { done = true; resolve(r); } };
       const timer = setTimeout(() => saved().then(hit => { if (hit) finish(hit); }).catch(() => {}), WAIT);
-      net.then(r => { clearTimeout(timer); finish(r); }, () => { clearTimeout(timer); fallback().then(finish); });
+      net.then(r => { clearTimeout(timer); r.status < 500 || !known ? finish(r) : saved().catch(() => null).then(hit => finish(hit || r)); },
+        () => { clearTimeout(timer); fallback().then(finish); });
     });
   };
   const fresh = req.cache === 'no-cache' || req.cache === 'no-store' || req.cache === 'reload';
@@ -286,7 +379,11 @@ self.addEventListener('push', e => {
     const url = new URL('tasks.json', self.registration.scope).href;
     try { const r = await fetch(url, { cache: 'no-cache' }); if (r.ok) { tasks = await r.clone().json(); caches.open(FILES).then(c => keep(c, 'tasks.json', r)); } } catch (err) {}
     if (!tasks) { const hit = REV['tasks.json'] && await (await caches.open(FILES)).match(key('tasks.json')); if (hit) tasks = await hit.json(); }
-    const day = tasks && (tasks.weeks || []).flatMap(w => w.days || []).find(d => d.date === today);
+    let day = tasks && (tasks.weeks || []).flatMap(w => w.days || []).find(d => d.date === today);
+    if (!day && tasks && tasks.older) {                // several coming weeks published at once: this week is in its own file
+      const w = tasks.older.filter(d => d <= today).pop();
+      try { if (w) day = (await (await fetch(new URL('tasks/' + w + '.json', self.registration.scope).href, { cache: 'no-cache' })).json()).days.find(d => d.date === today); } catch (err) {}
+    }
     const lang = s.lang || 'ar';
     if (day && (s.done || {})[today]) return;          // already finished on this device
     const pick = o => o ? (typeof o === 'string' ? o : (o[lang] || o.ar || '')) : '';
@@ -301,6 +398,22 @@ self.addEventListener('push', e => {
       actions: [{ action: 'done', title: s.doneLabel || 'أنهيتُ' }],
     });
   })());
+});
+
+/* the browser dropped this device's push address and the student allows notifications again (this also happens after
+   installing the Android app): take a new address and tell the reminder service, so the reminders do not stop silently */
+self.addEventListener('pushsubscriptionchange', e => {
+  e.waitUntil((async () => {
+    const s = await settings(); if (!s.api || !s.id) return;            // reminders are off on this device
+    const pm = self.registration.pushManager;
+    let sub = e.newSubscription || await pm.getSubscription();
+    if (!sub) {
+      const k = (await (await fetch(s.api + '/key')).json()).key.replace(/-/g, '+').replace(/_/g, '/');
+      sub = await pm.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(k), c => c.charCodeAt(0)) });
+    }
+    await fetch(s.api + '/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription: sub.toJSON(), id: s.id, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang: s.lang }) });
+  })().catch(() => {}));
 });
 
 self.addEventListener('notificationclick', e => {

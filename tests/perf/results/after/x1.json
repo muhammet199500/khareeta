@@ -1,0 +1,513 @@
+{
+ "site": {
+  "factor": 1,
+  "lessons": 10,
+  "realLessons": 10,
+  "syntheticSeries": 0,
+  "weeks": 2
+ },
+ "conditions": {
+  "net": "slow4g",
+  "cpu": 4,
+  "runs": 3,
+  "viewport": "390x844@2",
+  "note": "محاكاة في Chromium لا هاتف حقيقي"
+ },
+ "static": {
+  "files": {
+   "index.html": {
+    "raw": 83777,
+    "gz": 26834
+   },
+   "tr/index.html": {
+    "raw": 78844,
+    "gz": 26301
+   },
+   "search.json": {
+    "raw": 210661,
+    "gz": 46539
+   },
+   "tr/search.json": {
+    "raw": 194521,
+    "gz": 51282
+   },
+   "tasks.json": {
+    "raw": 93288,
+    "gz": 33806
+   },
+   "data.js": {
+    "raw": 209782,
+    "gz": 41716
+   },
+   "tr/data_tr.js": {
+    "raw": 189006,
+    "gz": 44095
+   },
+   "map.html": {
+    "raw": 98912,
+    "gz": 30842
+   },
+   "cards.html": {
+    "raw": 91481,
+    "gz": 30440
+   },
+   "quiz-all.html": {
+    "raw": 81423,
+    "gz": 29005
+   },
+   "tasks.html": {
+    "raw": 46175,
+    "gz": 16771
+   },
+   "sw.js": {
+    "raw": 39632,
+    "gz": 13999
+   },
+   "l1/index.html": {
+    "raw": 56608,
+    "gz": 20338
+   },
+   "l1/text.html": {
+    "raw": 77282,
+    "gz": 25564
+   },
+   "l1/slides.html": {
+    "raw": 65999,
+    "gz": 20675
+   },
+   "l1/qa.html": {
+    "raw": 50473,
+    "gz": 17910
+   },
+   "l1/quiz.html": {
+    "raw": 57713,
+    "gz": 21629
+   },
+   "l1/map.js": {
+    "raw": 30263,
+    "gz": 7601
+   },
+   "assets/site.js": {
+    "raw": 89258,
+    "gz": 30173
+   },
+   "assets/site.css": {
+    "raw": 202697,
+    "gz": 38731
+   }
+  },
+  "library": {},
+  "fileCount": 409
+ },
+ "sw": {
+  "ar": {
+   "lang": "ar",
+   "install": {
+    "requests": 11,
+    "bytes": 231330
+   },
+   "background": {
+    "requests": 160,
+    "bytes": 4282159,
+    "pages": 76,
+    "minutes": 0.4
+   },
+   "again": 0,
+   "savedFiles": 170,
+   "storageBytes": 8182292,
+   "knownFiles": 257
+  },
+  "tr": {
+   "lang": "tr",
+   "install": {
+    "requests": 11,
+    "bytes": 231330
+   },
+   "background": {
+    "requests": 161,
+    "bytes": 4365762,
+    "pages": 76,
+    "minutes": 0.4
+   },
+   "again": 0,
+   "savedFiles": 171,
+   "storageBytes": 8321347,
+   "knownFiles": 257
+  }
+ },
+ "first": {
+  "home": {
+   "fcp": 1820,
+   "lcp": 3572,
+   "lcpEl": "section.hero.hxhero",
+   "cls": 0.0017,
+   "shifts": [
+    {
+     "t": 2631,
+     "v": 0.0017,
+     "who": [
+      "#text"
+     ]
+    }
+   ],
+   "load": 3525,
+   "longTasks": 1,
+   "longMs": 55,
+   "blockMs": 0,
+   "dom": 449,
+   "requests": 19,
+   "bytes": 685853,
+   "swRequests": 11,
+   "swBytes": 86628,
+   "heap": 1485768,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    3564,
+    3584
+   ]
+  },
+  "text": {
+   "fcp": 1668,
+   "lcp": 1668,
+   "lcpEl": "p",
+   "cls": 0,
+   "shifts": [],
+   "load": 2269,
+   "longTasks": 3,
+   "longMs": 563,
+   "blockMs": 37,
+   "dom": 509,
+   "requests": 11,
+   "bytes": 343564,
+   "swRequests": 11,
+   "swBytes": 147370,
+   "heap": 1316376,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    1644,
+    1700
+   ]
+  },
+  "quiz": {
+   "fcp": 1352,
+   "lcp": 1352,
+   "lcpEl": "p#qtext.qtext",
+   "cls": 0,
+   "shifts": [],
+   "load": 1664,
+   "longTasks": 0,
+   "longMs": 0,
+   "blockMs": 0,
+   "dom": 182,
+   "requests": 9,
+   "bytes": 274053,
+   "swRequests": 11,
+   "swBytes": 147370,
+   "heap": 1313084,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    1348,
+    1356
+   ]
+  },
+  "map": {
+   "fcp": 736,
+   "lcp": 1056,
+   "lcpEl": "p#introLead.lead",
+   "cls": 0.0047,
+   "shifts": [
+    {
+     "t": 1204,
+     "v": 0.0016,
+     "who": [
+      "#text"
+     ]
+    },
+    {
+     "t": 1959,
+     "v": 0.0031,
+     "who": [
+      "div.node.d0"
+     ]
+    }
+   ],
+   "load": 2167,
+   "longTasks": 3,
+   "longMs": 300,
+   "blockMs": 150,
+   "dom": 335,
+   "requests": 10,
+   "bytes": 389205,
+   "swRequests": 11,
+   "swBytes": 228730,
+   "heap": 1538040,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    1036,
+    1084
+   ]
+  },
+  "cards": {
+   "fcp": 1316,
+   "lcp": 1316,
+   "lcpEl": "p",
+   "cls": 0,
+   "shifts": [],
+   "load": 1671,
+   "longTasks": 1,
+   "longMs": 113,
+   "blockMs": 0,
+   "dom": 161,
+   "requests": 9,
+   "bytes": 282864,
+   "swRequests": 11,
+   "swBytes": 147370,
+   "heap": 1375588,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    1300,
+    1328
+   ]
+  },
+  "quizAll": {
+   "fcp": 1360,
+   "lcp": 1360,
+   "lcpEl": "p",
+   "cls": 0,
+   "shifts": [],
+   "load": 1659,
+   "longTasks": 0,
+   "longMs": 0,
+   "blockMs": 0,
+   "dom": 174,
+   "requests": 9,
+   "bytes": 281429,
+   "swRequests": 11,
+   "swBytes": 147370,
+   "heap": 1352772,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    1320,
+    1380
+   ]
+  },
+  "tasks": {
+   "fcp": 1312,
+   "lcp": 1964,
+   "lcpEl": "p.wkp",
+   "cls": 0,
+   "shifts": [],
+   "load": 1794,
+   "longTasks": 1,
+   "longMs": 56,
+   "blockMs": 0,
+   "dom": 596,
+   "requests": 10,
+   "bytes": 303245,
+   "swRequests": 11,
+   "swBytes": 113513,
+   "heap": 1551740,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    1960,
+    1976
+   ]
+  }
+ },
+ "repeat": {
+  "home": {
+   "fcp": 388,
+   "lcp": 388,
+   "lcpEl": "section.hero.hxhero",
+   "cls": 0,
+   "shifts": [],
+   "load": 565,
+   "longTasks": 1,
+   "longMs": 56,
+   "blockMs": 0,
+   "dom": 449,
+   "requests": 0,
+   "bytes": 0,
+   "swRequests": 2,
+   "swBytes": 392,
+   "heap": 1545860,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    324,
+    464
+   ]
+  },
+  "text": {
+   "fcp": 416,
+   "lcp": 416,
+   "lcpEl": "p",
+   "cls": 0,
+   "shifts": [],
+   "load": 635,
+   "longTasks": 1,
+   "longMs": 137,
+   "blockMs": 87,
+   "dom": 509,
+   "requests": 0,
+   "bytes": 0,
+   "swRequests": 0,
+   "swBytes": 0,
+   "heap": 1045576,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    396,
+    472
+   ]
+  },
+  "quiz": {
+   "fcp": 272,
+   "lcp": 272,
+   "lcpEl": "p#qtext.qtext",
+   "cls": 0,
+   "shifts": [],
+   "load": 259,
+   "longTasks": 0,
+   "longMs": 0,
+   "blockMs": 0,
+   "dom": 182,
+   "requests": 0,
+   "bytes": 0,
+   "swRequests": 0,
+   "swBytes": 0,
+   "heap": 1042416,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    244,
+    292
+   ]
+  },
+  "map": {
+   "fcp": 276,
+   "lcp": 480,
+   "lcpEl": "p#introLead.lead",
+   "cls": 0,
+   "shifts": [],
+   "load": 451,
+   "longTasks": 1,
+   "longMs": 174,
+   "blockMs": 67,
+   "dom": 335,
+   "requests": 0,
+   "bytes": 0,
+   "swRequests": 0,
+   "swBytes": 0,
+   "heap": 1268688,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    464,
+    512
+   ]
+  },
+  "tasks": {
+   "fcp": 296,
+   "lcp": 664,
+   "lcpEl": "p.wkp",
+   "cls": 0,
+   "shifts": [],
+   "load": 281,
+   "longTasks": 1,
+   "longMs": 63,
+   "blockMs": 0,
+   "dom": 596,
+   "requests": 0,
+   "bytes": 0,
+   "swRequests": 2,
+   "swBytes": 392,
+   "heap": 1614772,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    372,
+    692
+   ]
+  }
+ },
+ "nav": {
+  "home→series": 729,
+  "series→lesson": 448,
+  "lesson→text": 506,
+  "text→quiz": 487,
+  "runs": 3
+ },
+ "search": {
+  "ar": {
+   "indexBytes": 46783,
+   "indexRequests": 1,
+   "firstResultsMs": 604,
+   "loadLongestTask": 0,
+   "keyMedian": 16,
+   "keyP98": 40,
+   "keyMax": 40,
+   "heapBefore": 1402368,
+   "heapAfter": 3287820,
+   "hits": {
+    "الطاغوت": "36 موضعًا",
+    "عبادة الله": "49 موضعًا",
+    "الوضوء من": "39 موضعًا",
+    "ما": "198 موضعًا",
+    "لا يوجد هذا": ""
+   },
+   "errors": [],
+   "runs": 3
+  },
+  "tr": {
+   "indexBytes": 51526,
+   "indexRequests": 1,
+   "firstResultsMs": 659,
+   "loadLongestTask": 0,
+   "keyMedian": 32.0,
+   "keyP98": 64,
+   "keyMax": 64,
+   "heapBefore": 1404812,
+   "heapAfter": 3463520,
+   "hits": {
+    "İbadet": "73 yer",
+    "abdest alma": "24 yer",
+    "su": "171 yer"
+   },
+   "errors": [],
+   "runs": 3
+  }
+ },
+ "update": {
+  "newVersionTookOver": true,
+  "afterMs": 1675,
+  "requests": 1,
+  "bytes": 14251,
+  "full": 1,
+  "files": [
+   "l1/text.html",
+   "sw.js"
+  ],
+  "withPage": {
+   "requests": 2,
+   "bytes": 40065,
+   "full": 2
+  },
+  "newContentShown": true
+ },
+ "warm": {
+  "requests": 159,
+  "bytes": 3747749,
+  "savedFiles": 170,
+  "storageUsed": 8254279,
+  "seconds": 25,
+  "offlineOpens": true
+ }
+}

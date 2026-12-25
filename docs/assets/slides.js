@@ -44,13 +44,18 @@
     const left = f.length - step, fb = $('#svFrag');
     fb.hidden = !left; if (left) fb.textContent = AR ? ('اضغط «التالي» لإظهار الجواب (' + num(left) + ')') : ('Cevap için «Sonraki»e basın (' + left + ')');
     try { history.replaceState(history.state, '', '#' + (i + 1)); } catch (e) {}
+    const other = $('.sv-top a[lang]'); if (other) other.hash = '#' + (i + 1);   /* the other language opens at the same slide */
   }
   function next() { const f = frags(slides[cur]); if (step < f.length) { step++; f[step - 1].classList.add('visible'); show(cur, step); } else if (cur < N - 1) show(cur + 1, 0); }
   function prev() { if (step > 0) show(cur, step - 1); else if (cur > 0) show(cur - 1, 0, true); }
 
   $('#svNext').onclick = next; $('#svPrev').onclick = prev;
   stage.addEventListener('click', e => { if (grid.hidden && !e.target.closest('a,button')) { const r = stage.getBoundingClientRect(); const x = e.clientX - r.left; (AR ? x < r.width * .35 : x > r.width * .65) ? next() : (AR ? x > r.width * .65 : x < r.width * .35) ? prev() : next(); } });
+  /* a button or link reached with the Tab key keeps its own Enter and Space; after a mouse click these keys go on turning the slides */
+  let tabbed = false; addEventListener('pointerdown', () => { tabbed = false; }, true);
   addEventListener('keydown', e => {
+    if (e.key === 'Tab') tabbed = true;
+    if (tabbed && (e.key === 'Enter' || e.key === ' ') && e.target.closest('a, button')) return;
     if (!grid.hidden) { if (e.key === 'Escape') toggleGrid(false); return; }
     const fwd = AR ? ['ArrowLeft', 'ArrowDown', 'PageDown', ' ', 'Enter'] : ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'];
     const back = AR ? ['ArrowRight', 'ArrowUp', 'PageUp', 'Backspace'] : ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'];

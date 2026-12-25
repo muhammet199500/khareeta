@@ -13,6 +13,7 @@ from sharh import SHARH, GLOSS, GLOSS_TR_SRC, BOOK
 import sozluk, gate
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
 import check_private
+import functools, lesson_data
 import io, segno
 SITE = 'https://tevhidim.com/'
 
@@ -360,7 +361,7 @@ LIB = {
  'ar': dict(title='مكتبة الدروس', hero='ما لا يسع المسلمَ جهلُهُ', nav='السلاسل',
     lead='دروس في العقيدة والفقه والحديث، مكتوبة ومرئية، مع أسئلة واختبار.',
     soonT='قريبًا إن شاء الله',
-    search='ابحث في الدروس: كلمة أو عبارة…', noResult='لا نتائج. جرّب كلمة أخرى.',
+    search='ابحث في الدروس: كلمة أو عبارة…', noResult='لا نتائج. جرّب كلمة أخرى.', noSearch='تعذّر البحث داخل الدروس الآن. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.',
     inT='نتائج داخل الدروس', inMore='عرض نتائج أكثر', inCount='{n} موضعًا',
     contT='تابع من حيث توقفت', contB='أكمِل',
     seriesT='السلاسل', seriesS='اختر سلسلة لتفتح صفحتها ودروسها.', all='الكل',
@@ -374,7 +375,7 @@ LIB = {
  'tr': dict(title='Ders Kütüphanesi', hero='Her Müslümanın Bilmesi Gerekenler', nav='Seriler',
     lead='Akide, fıkıh ve hadis dersleri: yazılı ve görüntülü, sorular ve testle.',
     soonT='Yakında inşallah',
-    search='Derslerde ara: kelime veya ifade…', noResult='Sonuç yok. Başka bir kelime deneyin.',
+    search='Derslerde ara: kelime veya ifade…', noResult='Sonuç yok. Başka bir kelime deneyin.', noSearch='Derslerin içinde şu an arama yapılamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.',
     inT='Derslerin içinden sonuçlar', inMore='Daha fazla sonuç göster', inCount='{n} yer',
     contT='Kaldığın yerden devam et', contB='Devam et',
     seriesT='Seriler', seriesS='Sayfasını ve derslerini açmak için bir seri seçin.', all='Tümü',
@@ -413,7 +414,9 @@ I = {
 
 # ------------------------------------------------------------------ helpers
 PRELOAD = {'ar': ['readex-pro-arabic-wght-normal.woff2', 'noto-naskh-arabic-arabic-wght-normal.woff2'],
-           'tr': ['readex-pro-latin-wght-normal.woff2', 'readex-pro-latin-ext-wght-normal.woff2']}
+           'tr': ['readex-pro-latin-wght-normal.woff2', 'readex-pro-latin-ext-wght-normal.woff2'],
+           # الخريطة العربية: المسافة بين الكلمات من ملف الحروف اللاتينية، فإن تأخّر نزل أحد زرَّي البداية إلى سطر ثانٍ ثم عاد وقفزت الصفحة
+           'map': ['readex-pro-arabic-wght-normal.woff2', 'readex-pro-latin-wght-normal.woff2', 'noto-naskh-arabic-arabic-wght-normal.woff2']}
 def preload(lang, u):
     return '\n'.join(f'<link rel="preload" href="{u}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in PRELOAD[lang])
 
@@ -432,18 +435,22 @@ def og_tags(lang, title, desc, image=None):
 <meta name="twitter:card" content="{'summary' if image else 'summary_large_image'}">'''
 
 def app_tags(lang, root):
-    """Installable app (manifest) and offline support (service worker) for every page."""
+    """Installable app (manifest) and offline support (service worker) for every page.
+    A few seconds after the page is ready, the rest of the library in this language is saved quietly for offline use (not on
+    data-saver or a 2G connection); this is asked for again if a new version takes over while the page is open. `first` is
+    the last lesson opened, then those with progress: they come first once the library is too large to save whole (sw_template.js)."""
     man = f'{root}manifest.webmanifest' if lang == 'ar' else f'{root}tr/manifest.webmanifest'
     return f'''<link rel="manifest" href="{man}">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="{E(S[lang]['brand'])}">
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => {{ navigator.serviceWorker.register('{root}sw.js').catch(() => {{}});
-  /* a few seconds after the page is ready, the rest of the library in this language is saved quietly for offline use
-     (not on data-saver or a 2G connection) */
-  setTimeout(() => {{ const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
-    navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({{ type: 'warm', lang: '{lang}' }})).catch(() => {{}}); }}, 6000); }});</script>'''
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => {{ const sw = navigator.serviceWorker; sw.register('{root}sw.js').catch(() => {{}});
+  const save = () => setTimeout(() => {{ const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+    const get = k => {{ try {{ return JSON.parse(localStorage.getItem(k)) || {{}}; }} catch (e) {{ return {{}}; }} }};
+    const first = [get('wt.last.{lang}').n, ...Object.keys(get('wt.progress.v1'))].map(Number).filter(Boolean);
+    sw.ready.then(r => r.active && r.active.postMessage({{ type: 'warm', lang: '{lang}', first }})).catch(() => {{}}); }}, 6000);
+  save(); sw.addEventListener('controllerchange', save); }});</script>'''
 
 # applies the student's saved day/night choice before first paint, so the page never flashes the other scheme
 THEME_BOOT = "<script>try{var t=localStorage.getItem('wt.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>"
@@ -490,6 +497,9 @@ def head(lang, title, depth, desc='', extra='', image=None):
 <a class="skip" href="#main">{S[lang]['skip']}</a>
 '''
 
+CRUMBS = {'ar': 'مسار الصفحة', 'tr': 'Sayfa yolu'}   # أسماء لا تظهر: يقرؤها قارئ الشاشة بلغة الصفحة
+CLOSE = {'ar': 'إغلاق', 'tr': 'Kapat'}
+
 def bar(lang, depth, other, active=-1):
     """other: href to the same page in the other language (relative to this page).
     active: the current section, numbered as in hx_nav (0 home, 1 series, 2 tasks, 3 hadith; -1 none)."""
@@ -500,7 +510,7 @@ def bar(lang, depth, other, active=-1):
     olong = 'Türkçe sürüm' if lang == 'ar' else 'النسخة العربية'
     return f'''<header class="bar"><div class="wrap">
   <a class="brand" href="{home_of(lang, depth)}"><img src="{root_up(lang, depth)}media/logo-160.webp" alt="{E(s['brand'])}" width="160" height="148"><span>{E(s['brand'])}</span></a>
-  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}"{cur(0)}>{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series"{cur(1)}>{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth, cur(2))}{hadith_link(lang, depth, cur(3))}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}" aria-label="{olong}" title="{olong}">{olabel}</a></nav>
+  <nav aria-label="{E(s['home'])}"><a class="hide-s" href="{home_of(lang, depth)}"{cur(0)}>{E(s['home'])}</a><a class="hide-s" href="{home_of(lang, depth)}#series"{cur(1)}>{E(LIB[lang]['nav'])}</a>{tasks_link(lang, depth, cur(2))}{hadith_link(lang, depth, cur(3))}{theme_btn(lang)}<a class="lang" lang="{olang}" hreflang="{olang}" href="{other}" aria-label="{olabel} · {olong}" title="{olong}">{olabel}</a></nav>
 </div></header>
 '''
 
@@ -543,7 +553,7 @@ def ios_dialog(lang):
     steps = ''.join(f'<li><span class="ic">{IOS_I[i]}</span><span>{E(s[k])}</span></li>'
                     for i, k in (('share', 'ios1'), ('add', 'ios2'), ('ok', 'ios3')))
     return f'''<dialog id="iosDlg" aria-labelledby="iosDlgT">
-  <div class="dbar"><span id="iosDlgT">{E(s['iosT'])}</span><button id="iosDlgX" aria-label="×">×</button></div>
+  <div class="dbar"><span id="iosDlgT">{E(s['iosT'])}</span><button id="iosDlgX" aria-label="{CLOSE[lang]}">×</button></div>
   <div class="ios-in"><p>{E(s['iosIntro'])}</p><ol class="ios-steps">{steps}</ol><p class="ios-note">{E(s['iosSafari'])}</p></div>
 </dialog>
 '''
@@ -551,7 +561,7 @@ def ios_dialog(lang):
 def dialog(lang):
     s = S[lang]
     return f'''<dialog id="dlg" aria-labelledby="dlgT">
-  <div class="dbar"><span id="dlgT"></span><button id="dlgX" aria-label="×">×</button></div>
+  <div class="dbar"><span id="dlgT"></span><button id="dlgX" aria-label="{CLOSE[lang]}">×</button></div>
   <img id="dlgImg" alt="">
   <p class="dnote"><span>{E(s['sumNote'])}</span><a class="btn line" id="dlgDl" href="#" download>{E(s['download'])}</a></p>
 </dialog>
@@ -572,7 +582,10 @@ LISTEN_CSS = """<style>
 .listen .sp button{min-height:36px;min-width:52px;border-radius:3px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
 .listen .sp button[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
 </style>"""
-LISTEN_JS = """<script>(function(){var b=document.querySelector('.listen');if(!b)return;var a=b.querySelector('audio');
+# إذا ضُغط «تشغيل» والاتصال مقطوع يعطّل المتصفح المشغّل نهائيًا؛ إعادة src ترجعه إلى حاله الأول بلا تحميل، فتعمل الضغطة التالية
+LISTEN_JS = """<script>(function(){var b=document.querySelector('.listen');if(!b)return;var a=b.querySelector('audio'),asked=0;
+a.addEventListener('play',function(){asked=1});
+a.addEventListener('error',function(){if(!asked)return;asked=0;var r=a.playbackRate,t=a.currentTime;a.src=a.src;a.playbackRate=a.defaultPlaybackRate=r;if(t)a.currentTime=t});
 b.querySelectorAll('.sp button').forEach(function(x){x.addEventListener('click',function(){a.playbackRate=+x.dataset.r;
 b.querySelectorAll('.sp button').forEach(function(y){y.setAttribute('aria-pressed',y===x)})})})})();</script>"""
 
@@ -614,7 +627,7 @@ function cut(s){var o=[];while(s.length>260){var j=Math.max(s.lastIndexOf('،',2
 function chunks(t){var o=[];t.split('\u0001').forEach(function(p,k){if(k)o.push(null);(p.match(/[^.!?؟؛]+[.!?؟؛]*|[.!?؟؛]+/g)||[]).forEach(function(x){x=x.trim();if(/[A-Za-zÀ-ɏء-ي0-90-9]/.test(x))o=o.concat(cut(x))})});return o}
 function pick(){var v=S.getVoices(),m=v.filter(function(x){return (x.lang||'').toLowerCase().indexOf(LG)===0});
 voice=m.filter(function(x){return x.localService})[0]||m[0]||null;return v.length>0&&m.length===0}
-function mark(i){if(cur)cur.classList.remove('spk-on');cur=U[i]||null;if(cur){cur.classList.add('spk-on');cur.scrollIntoView({block:'center',behavior:'smooth'})}}
+function mark(i){if(cur)cur.classList.remove('spk-on');cur=U[i]||null;if(cur){cur.classList.add('spk-on');cur.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 var fab=B.querySelector('.spk-fab');document.body.appendChild(fab);fab.addEventListener('click',function(){stop(false)});
 function ui(){pb.setAttribute('aria-pressed',on);lb.textContent=on?B.dataset.pause:B.dataset.play;fab.classList.toggle('on',on)}
 function stop(end){tok++;on=false;try{S.cancel()}catch(e){}if(end){qi=0;mark(-1)}ui()}
@@ -892,7 +905,7 @@ def page_series(lang, X=None):
                      (I['qa'], s['chipQA'], f'{b}qa.html'), (I['quiz'], s['chipQuiz'], f'{b}quiz.html')]
             if (L['n'], lang) in SUM: chips.append((I['sum'], s['chipSum'], f'{b}summary.html'))
             ch = ''.join(f'<a class="chip" href="{h}">{ic}{E(t)}</a>' for ic, t, h in chips)
-            rows.append(f'<li class="lrow live"><a class="lth" href="{b}index.html" tabindex="-1" aria-hidden="true">{hx_lcover(L, lang, u)}</a><div class="lb"><p class="no">{E(s["lesson"])} {n}</p>'
+            rows.append(f'<li class="lrow live"><a class="lth" href="{b}index.html" tabindex="-1" aria-hidden="true">{hx_lcover(L, lang, u, lazy=True)}</a><div class="lb"><p class="no">{E(s["lesson"])} {n}</p>'
                         f'<h3><a href="{b}index.html">{E(L[lang])}</a></h3><p class="ds">{E(desc(L))}</p><div class="chips">{ch}</div><p class="lprog" data-lesson="{L["n"]}" hidden></p></div>'
                         f'<a class="pill" href="{b}index.html">{E(s["open"])}</a></li>')
         else:
@@ -919,7 +932,7 @@ def page_series(lang, X=None):
     head_ = head_.replace('<body tabindex="-1">', f'<body tabindex="-1" class="hx hxser" style="--ser:{acc};--serD:{accD};--serB:{btn};--serT:{tint}">', 1)
     chev = CHEV
     return head_ + bar(lang, depth, other, 1) + f'''<main id="main">
-<nav class="crumbs hxcr" aria-label="breadcrumb"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><a href="index.html#series">{E(cat)}</a><span class="sep">›</span><span>{E(X[lang])}</span></nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}"><a href="index.html">{E(s['home'])}</a><span class="sep">›</span><a href="index.html#series">{E(cat)}</a><span class="sep">›</span><span>{E(X[lang])}</span></nav>
 <section class="hxsh1"><div class="wrap">
   <div class="hxscv"><a class="hxback" href="index.html#series" aria-label="{E(y['back'])}">{chev}</a>{cov}</div>
   <div class="hxstx">
@@ -953,11 +966,21 @@ def page_series(lang, X=None):
 REMIND_URL = 'https://khareeta.wtawasaw.workers.dev'
 TASKS = json.load(open(f'{ROOT}/tasks.json', encoding='utf-8'))
 HAS_TASKS = any(w.get('days') for w in TASKS.get('weeks', []))
+# ملف الواجبات المنشور لا يكبر مع الشهور: فيه آخر أسبوعين (بترتيب تواريخهما لا بيوم البناء، فالمصدر نفسه يعطي الملف نفسه دائمًا)،
+# ولكل أسبوع قبلهما ملفه tasks/<أول أيامه>.json، تطلبه الصفحة فقط إن كان الأسبوعان كلاهما لم يبدآ بعد. وsrc/tasks.json يبقى فيه كل شيء.
+week_start = lambda k: min(d['date'] for d in k['days'])
+WEEKS = sorted((k for k in TASKS.get('weeks', []) if k.get('days')), key=week_start)
+def write_weeks():
+    older = WEEKS[:-2]
+    if not older: return                                      # أسبوعان فأقل: الملف كما هو
+    if len(set(map(week_start, WEEKS))) < len(WEEKS): raise SystemExit('أسبوعان في tasks.json يبدآن في يوم واحد')
+    w('tasks.json', json.dumps({**TASKS, 'weeks': WEEKS[-2:], 'older': [week_start(k) for k in older]}, ensure_ascii=False))
+    for k in older: w(f'tasks/{week_start(k)}.json', json.dumps(k, ensure_ascii=False))
 TS = {
  'ar': dict(nav='الواجبات', title='واجبات الأسبوع',
     sub='واجب صغير كل يوم. اضغط «أنهيتُ» حين تنتهي منه، ويصلك تذكير كل ساعتين نهارًا حتى تضغطه.',
     backHome='الرجوع إلى الصفحة الرئيسية', today='واجب اليوم', week='واجب الأسبوع', openWeek='افتح الواجب', all='كل واجبات الأسبوع', none='لا واجب اليوم.',
-    empty='لم تُنشر واجبات هذا الأسبوع بعد.', open='افتح', doneOff='أنهيتُ الواجب', doneOn='✓ أنهيتَ الواجب',
+    empty='لم تُنشر واجبات هذا الأسبوع بعد.', off='تعذّر تحميل الواجبات الآن. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.', open='افتح', doneOff='أنهيتُ الواجب', doneOn='✓ أنهيتَ الواجب',
     rT='التذكير بالواجب', rOn='فعّل التذكير', askQ='هل تريد أن نذكّرك بواجب الغد؟', askNo='لا، شكرًا', rOff='أوقف التذكير', rIsOn='✓ التذكير مفعّل على هذا الجهاز.',
     rHelp='يصلك إشعار كل ساعتين من 10 صباحًا إلى 10 ليلًا، ويتوقف في اليوم الذي تضغط فيه «أنهيتُ».',
     rIos='على iPhone: ثبّت الموقع أولًا (زر المشاركة ← «إضافة إلى الشاشة الرئيسية»)، ثم افتحه من الشاشة الرئيسية واضغط «فعّل التذكير».',
@@ -979,7 +1002,7 @@ TS = {
  'tr': dict(nav='Ödevler', title='Haftanın ödevleri',
     sub='Her gün küçük bir ödev. Bitirdiğinizde «Bitirdim»e dokunun; dokunana kadar gündüz iki saatte bir hatırlatma gelir.',
     backHome='Ana sayfaya dön', today='Bugünün ödevi', week='Haftanın ödevi', openWeek='Ödevi aç', all='Haftanın bütün ödevleri', none='Bugün ödev yok.',
-    empty='Bu haftanın ödevleri henüz yayımlanmadı.', open='Aç', doneOff='Ödevi bitirdim', doneOn='✓ Ödevi bitirdiniz',
+    empty='Bu haftanın ödevleri henüz yayımlanmadı.', off='Ödevler şu an yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.', open='Aç', doneOff='Ödevi bitirdim', doneOn='✓ Ödevi bitirdiniz',
     rT='Ödev hatırlatması', rOn='Hatırlatmayı aç', askQ='Yarının ödevini sana hatırlatalım mı?', askNo='Hayır, teşekkürler', rOff='Hatırlatmayı kapat', rIsOn='✓ Bu cihazda hatırlatma açık.',
     rHelp='Sabah 10’dan gece 10’a kadar iki saatte bir bildirim gelir; «Bitirdim»e dokunduğunuz gün durur.',
     rIos='iPhone’da: Önce siteyi yükleyin (Paylaş ← «Ana Ekrana Ekle»), sonra ana ekrandan açıp «Hatırlatmayı aç»a dokunun.',
@@ -1062,7 +1085,7 @@ def page_tasks(lang):
     head_ = head(lang, f'{t["title"]} · {s["brand"]}', depth, t['sub'])
     head_ = head_.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxtsk">', 1)
     return head_ + bar(lang, depth, other, 2) + f'''<main id="main" class="tasks-page" {tasks_attrs(lang)}>
-<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{crumbs}</nav>
 <section class="hxth"><div class="wrap">
   <h1>{E(t['title'])}</h1><p>{E(t['sub'])}</p>
 </div></section>
@@ -1080,13 +1103,24 @@ def page_tasks(lang):
 ''' + hx_nav(lang, depth, 2) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
 def today_band(lang):
-    """card on the home page with today's task (filled by site.js); only when tasks are published"""
+    """card on the home page with today's task; only when tasks are published. The page carries the last two weeks' light data
+       (titles and task texts, not the lessons' texts) and the function that draws the card (from site.js), so the card is
+       there at the first paint and nothing below it moves. site.js draws it again if tasks.json is newer."""
     if not HAS_TASKS: return ''
     t = TS[lang]
+    pick = lambda o: o if isinstance(o, str) else (o.get(lang) or o.get('ar') or '')
+    light = lambda o, keys: {k: pick(o[k]) for k in keys if o.get(k)}
+    weeks = [{**light(k, ('title', 'sub')), **({'labels': {x: pick(v) for x, v in k['labels'].items()}} if k.get('labels') else {}),
+              'days': [{'date': d['date'], **light(d, ('segment', 'ilm', 'amal', 'tatbiq', 'href')), **({} if d.get('ilm') or d.get('amal') or d.get('tatbiq') else {lang: pick(d)})}
+                       for d in k['days']]} for k in WEEKS[-2:]]
+    js = open(f'{ROOT}/assets/site.js', encoding='utf-8').read()
+    draw = re.sub(r' */\*.*?\*/', '', js[js.index('/*<homecard>'):js.index('/*</homecard>*/')], flags=re.S)
+    data = json.dumps(weeks, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'''<section class="band" id="todayBand" hidden {tasks_attrs(lang)}><div class="wrap">
   <div class="today"><span class="ic">{I['quiz']}</span><div><p class="where" id="todayWhere">{E(t['today'])}</p><p class="tseg" id="todaySeg"></p><p class="ttext" id="todayText"></p><a class="btn tgo" href="tasks.html">{E(t['all'])}</a></div><button class="donebtn" type="button" id="todayDone"></button></div>
   <div class="rcard" data-rcard="home" hidden></div>
 </div></section>
+<script>(function () {{ const box = document.getElementById('todayBand');{draw}homeCard(window.__wk = {data}); }})()</script>
 '''
 
 SEARCH_I = '<svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></g></svg>'
@@ -1127,7 +1161,7 @@ def page_credits(lang):
                     for who, f, pl in COV_PHOTOS)
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(C["title"])}</span>'
     return hx_body(head(lang, f'{C["title"]} · {s["brand"]}', depth, C['sub']), ' hxtxt hxpg') + bar(lang, depth, other) + f'''<main id="main">
-<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{crumbs}</nav>
 <section class="hxth"><div class="wrap">
   <h1>{E(C['title'])}</h1><p>{E(C['sub'])}</p>
 </div></section>
@@ -1138,15 +1172,17 @@ def page_credits(lang):
 </main>
 ''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{u}assets/site.js"></script>\n</body>\n</html>\n'
 
-def hx_cover(slug, lang, u):
-    """غلاف السلسلة بالتصميم الجديد: الصورة، وفوقها نصّها في مواضعه المعتمدة (الصورة بلا كتابة)"""
+def hx_cover(slug, lang, u, lazy=False):
+    """غلاف السلسلة بالتصميم الجديد: الصورة، وفوقها نصّها في مواضعه المعتمدة (الصورة بلا كتابة).
+       lazy (الرئيسية): لا تُنزَّل الصورة إلا حين يقترب القارئ منها، فلا يثقل فتح الرئيسية بكثرة السلاسل"""
     k = COVKEY.get(slug)
     if not k: return ''
     g = COVERS[lang][k]
     # العنوان وسطره داخل الإطار الذهبي للرقّ، بحجم واحد لكل السلاسل؛ السطر الطويل ينقسم سطرين متوازنين ولا يخرج من الإطار
     t = ''.join(f'<span>{E(l["t"])}</span>' for l in g['lines'])
-    return (f'<span class="hxcov" aria-hidden="true" style="--img:url(home/cov-{k}.jpg)">'
-            f'<span class="c" style="top:22.8%;--fs:{g["catSize"]}">{E(g["cat"])}</span>'
+    return ((f'<span class="hxcov" aria-hidden="true"><img src="{u}assets/home/cov-{k}.jpg" alt="" loading="lazy" decoding="async">' if lazy else
+             f'<span class="hxcov" aria-hidden="true" style="--img:url(home/cov-{k}.jpg)">')
+            + f'<span class="c" style="top:22.8%;--fs:{g["catSize"]}">{E(g["cat"])}</span>'
             f'<span class="fr"><span class="t">{t}</span><span class="s">{E(g["sub"])}</span></span></span>')
 
 def hx_nav(lang, depth, active):
@@ -1170,8 +1206,8 @@ def page_library(lang):
     other = 'tr/index.html' if lang == 'ar' else '../index.html'
     catname = dict((c, ar if lang == 'ar' else tr) for c, ar, tr in CATS)
     counts = {c: sum(1 for x in SERIES if x['cat'] == c) for c, _, _ in CATS}
-    cats = f'<li><button type="button" class="on" data-cat="">{E(lb["all"])}<span>{DIG(lang, len(SERIES))}</span></button></li>'
-    cats += ''.join(f'<li><button type="button" data-cat="{c}">{E(catname[c])}<span>{DIG(lang, counts[c])}</span></button></li>' for c, _, _ in CATS if counts[c])
+    cats = f'<li><button type="button" class="on" aria-pressed="true" data-cat="">{E(lb["all"])}<span>{DIG(lang, len(SERIES))}</span></button></li>'
+    cats += ''.join(f'<li><button type="button" aria-pressed="false" data-cat="{c}">{E(catname[c])}<span>{DIG(lang, counts[c])}</span></button></li>' for c, _, _ in CATS if counts[c])
     cards, soon = [], []
     # ready series first, then the ones in preparation, then «soon»; the order inside each group stays as in SERIES
     for x in sorted(SERIES, key=lambda x: ('live', 'prep', 'soon').index(x['status'])):
@@ -1187,9 +1223,9 @@ def page_library(lang):
             title = f'<a href="{x["page"]}">{E(x[lang])}</a>'
         else:
             # not available yet: one short card (title + state), so the student reaches the lessons sooner
-            cards.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u)}<div class="cover"><div class="top"><p class="tag">{E(catname[x['cat']])}</p><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div><h3>{E(x[lang])}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div></li>''')
+            cards.append(f'''<li class="scard mini {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u, lazy=True)}<div class="cover"><div class="top"><p class="tag">{E(catname[x['cat']])}</p><span class="spill {x["status"]}">{E(lb["st"][x["status"]])}</span></div><h3>{E(x[lang])}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div></li>''')
             continue
-        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u)}<div class="cover"><p class="tag">{E(catname[x['cat']])}</p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div>
+        cards.append(f'''<li class="scard {x['cat']} {x['status']}" data-cat="{x['cat']}" data-q="{E(q)}">{hx_cover(x['slug'], lang, u, lazy=True)}<div class="cover"><p class="tag">{E(catname[x['cat']])}</p><h3>{title}</h3>{f'<p class="by">{E(by)}</p>' if by else ''}</div>
 <div class="bd">{body}</div></li>''')
     # latest lessons, newest first, from every live series
     rows, cont = [], {}
@@ -1240,7 +1276,7 @@ def page_library(lang):
   <h2>{E(lb['seriesT'])}</h2>
   <ul class="cats" aria-label="{E(lb['seriesT'])}">{cats}</ul>
   <ul class="sgrid">{''.join(cards)}</ul>
-  <p class="noresult" id="noResult" hidden>{E(lb['noResult'])}</p>
+  <p class="noresult" id="noResult" data-off="{E(lb['noSearch'])}" hidden>{E(lb['noResult'])}</p>
 </div></section>
 
 <section class="band tight" id="toolsBand"><div class="wrap">
@@ -1250,7 +1286,7 @@ def page_library(lang):
 
 <section class="band tight" id="teaserBand"><div class="wrap">
   <div class="teaser">
-    <div class="vbox player" data-soon="{E(s['tzSoon'])}" data-logo="{u}media/logo.webp"><video controls preload="metadata" playsinline poster="{u}media/poster-teaser.jpg" data-check><source src="{u}media/teaser.mp4" type="video/mp4"></video></div>
+    <div class="vbox player" data-soon="{E(s['tzSoon'])}" data-logo="{u}media/logo.webp"><video controls preload="none" playsinline poster="{u}media/poster-teaser.jpg" data-check data-near><source src="{u}media/teaser.mp4" type="video/mp4"></video></div>
     <div><h2>{E(s['tzT'])}</h2><p>{E(s['tzD'])}</p></div>
   </div>
 </div></section>
@@ -1280,7 +1316,7 @@ def phead(lang, L, title, sub, crumbs_extra=None):
     else:
         cr += f'<span>{E(s["lesson"])} {DIG(lang, k)}</span>'
     return f'''<section class="phead">{ORN}<div class="wrap">
-  <nav class="crumbs" aria-label="breadcrumb">{cr}</nav>
+  <nav class="crumbs" aria-label="{CRUMBS[lang]}">{cr}</nav>
   <p class="eb">{E(eb)}</p><h1>{E(title)}</h1>{f'<p>{E(sub)}</p>' if sub else ''}
 </div></section>
 '''
@@ -1291,7 +1327,7 @@ def hx_ihead(lang, L, title, sub, crumb):
     cr = (f'<a href="../index.html">{E(s["home"])}</a><span class="sep">›</span><a href="../{X["page"]}#{SEC["key"]}">{E(X[lang])}</a><span class="sep">›</span>'
           f'<a href="index.html">{E(s["lesson"])} {DIG(lang, k)}</a><span class="sep">›</span><span>{E(crumb)}</span>')
     bk = f'<a class="hxbk" href="index.html">{CHEV}<span>{E(s["lesson"])} {DIG(lang, k)} · {E(L[lang])}</span></a>'
-    return (f'<nav class="crumbs hxcr" aria-label="breadcrumb">{cr}</nav>\n'
+    return (f'<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{cr}</nav>\n'
             f'<section class="hxth"><div class="wrap">{bk}<h1>{E(title)}</h1>' + (f'<p>{E(sub)}</p>' if sub else '') + '</div></section>\n')
 
 def hx_body(page, extra=''):
@@ -1325,8 +1361,8 @@ def hx_verse(ar, tr=''):
     ar = ar if ar.startswith('<') else f'<span lang="ar" dir="rtl">{E(ar)}</span>'
     return f'<div class="hxq"><p class="a">{ar}</p>' + (f'<p class="m">{E(tr)}</p>' if tr else '') + '</div>'
 
-def hx_lcover(L, lang, base):
-    """غلاف الدرس بالتصميم الجديد: الصورة بلا كتابة، وفوقها النص في مواضعه المعتمدة"""
+def hx_lcover(L, lang, base, lazy=False):
+    """غلاف الدرس بالتصميم الجديد: الصورة بلا كتابة، وفوقها النص في مواضعه المعتمدة. lazy (صفحة السلسلة): كما في hx_cover"""
     g = LCOV[lang].get(str(L['n']))
     if not g: return ''
     cx = g['cx']
@@ -1335,7 +1371,8 @@ def hx_lcover(L, lang, base):
     def div(top):
         return f'<span class="dv" style="top:{top};left:{cx};width:{g["divW"]}"><i></i></span>'
     t = ''.join(at(l['top'], 't', l['t'], g['tSize']) for l in g['lines'])
-    return (f'<div class="lcov" aria-hidden="true" style="--img:url(lessons/{g["img"]}.jpg)">'
+    return ((f'<div class="lcov" aria-hidden="true"><img src="{base}assets/lessons/{g["img"]}.jpg" alt="" loading="lazy" decoding="async">' if lazy else
+             f'<div class="lcov" aria-hidden="true" style="--img:url(lessons/{g["img"]}.jpg)">')
             + at(g['catTop'], 'c', g['cat'], g['catSize']) + div(g['d1']) + t + div(g['d2']) + at(g['subTop'], 's', g['sub'], g['subSize']) + '</div>')
 
 def page_hub(lang, L):
@@ -1389,7 +1426,7 @@ def page_hub(lang, L):
     assert page.count('<body tabindex="-1">') == 1, 'وسم body تغيّر: أنماط الهوية الجديدة (hx) لن تُطبَّق'
     page = page.replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxless">', 1)
     return page + bar(lang, depth, P['other']('index.html'), 1) + f'''<main id="main" data-lesson="{n}">
-<nav class="crumbs hxcr" aria-label="breadcrumb">{cr}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{cr}</nav>
 <section class="hxlh"><div class="wrap">
   <div class="hxcvw">{back}{cov}</div>
   <div class="hxtx">
@@ -1584,6 +1621,7 @@ SHARH_CSS = """<style>
 .sh-fn{margin:8px 4px 0;font-size:.9em}
 .sh-fn summary{cursor:pointer;color:var(--primary);font-family:var(--uf);font-weight:600}
 .sh-fn ol{list-style:none;margin:6px 0 0;padding:0;font-family:var(--af);direction:rtl;text-align:right;line-height:1.9;color:var(--body)}
+html[lang=tr] .sh-fn ol[lang]{font-size:1em;line-height:1.9}
 .sh-note{margin:8px 4px 0;padding:8px 12px;border-inline-start:3px solid var(--primary);background:var(--primary-soft);border-radius:3px;font-size:.92em}
 .sh-sharh{margin:12px 4px 0}
 .sh-sharh .lbl{font-family:var(--uf);font-weight:700;color:var(--primary)}
@@ -1628,7 +1666,7 @@ def page_sharh(lang, L):
             if p.get('audio') and p['audio'].get(lang):
                 h += f'<audio class="sh-audio" controls preload="none" src="{P["media"]}{p["audio"][lang]}"></audio>'
             if p['fn']:
-                h += f'<details class="sh-fn"><summary>{E(s["sharhFn"])}</summary><ol>' + ''.join(f'<li>{E(x)}</li>' for x in p['fn']) + '</ol></details>'
+                h += f'<details class="sh-fn"><summary>{E(s["sharhFn"])}</summary><ol lang="ar">' + ''.join(f'<li>{E(x)}</li>' for x in p['fn']) + '</ol></details>'
             out.append(h + '</div>')
     gdata = {}
     for k in dict.fromkeys(used):
@@ -1678,7 +1716,6 @@ def page_qa(lang, L):
 
 def page_quiz(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
-    data = '../data.js' if lang == 'ar' else '../data_tr.js'
     return hx_body(head(lang, f'{s["quizT"]} · {L[lang]}', depth, image=share_img(lang, L))) + bar(lang, depth, P['other']('quiz.html'), 1) + f'<main id="main" data-lesson="{L["n"]}" data-page="quiz">\n' + hx_ihead(lang, L, s['quizT'], f'{L[lang]} · ' + s['quizS'], s['quizT']) + f'''<section class="hxtb"><div class="wrap">
   <div class="quiz" id="quiz" data-lesson="{L['n']}"{quiz_lang(lang)[0]} aria-live="polite">
     {quiz_lang(lang)[1]}<div id="qcard">
@@ -1700,7 +1737,7 @@ def page_quiz(lang, L):
   </div>
 </div></section>
 </main>
-''' + hx_nav(lang, depth, 1) + footer(lang, depth) + f'<script src="{data}"></script>\n<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, 1) + footer(lang, depth) + lesson_data.quiz_script(lang, [L['n']]) + f'\n<script src="{P["assets"]}site.js"></script>\n</body>\n</html>\n'
 
 def page_slides(lang, L):
     s = S[lang]; P = lesson_paths(lang, L); depth = 1 if lang == 'ar' else 2
@@ -1712,6 +1749,7 @@ def page_slides(lang, L):
         t = re.sub(r'src="/_blob/[0-9a-f]+"', f'src="{P["media"]}logo.webp"', t)
         t = re.sub(r'<aside>.*?</aside>', '', t, flags=re.S)
         t = t.replace('>تنبيه للمعلم<', '>تنبيه<').replace('>Öğretmene not<', '>Not<')
+        if lang == 'tr': t = re.sub(r'<(p|span)( class="[^"]*")?>(?=[^<A-Za-z]*[ء-ي])', r'<\1\2 lang="ar">', t)   # ليقرأ قارئ الشاشة الآية بصوت عربي
         secs.append(t)
     # خطوط الشرائح هي خطوط الموقع نفسها: Readex Pro للنص، وNoto Naskh Arabic / EB Garamond للعناوين
     hf = "'Noto Naskh Arabic', 'Amiri', serif" if lang == 'ar' else "'EB Garamond', Georgia, serif"
@@ -1736,11 +1774,11 @@ def page_slides(lang, L):
 <body tabindex="-1">
 <div class="sv" data-lesson="{L['n']}">
   <div class="sv-top">
-    <div class="g"><a href="index.html" aria-label="{E(s['backLesson'])}"><span aria-hidden="true">{'→' if lang == 'ar' else '←'}</span> <span class="lbl">{E(s['lesson'])} {DIG(lang, L['num'])}</span></a><img src="{P['media']}logo.webp" alt=""></div>
+    <div class="g"><a href="index.html" aria-label="{E(s['backLesson'])} · {E(s['lesson'])} {DIG(lang, L['num'])}"><span aria-hidden="true">{'→' if lang == 'ar' else '←'}</span> <span class="lbl">{E(s['lesson'])} {DIG(lang, L['num'])}</span></a><img src="{P['media']}logo.webp" alt=""></div>
     <div class="t">{E(L[lang])}</div>
     <div class="g"><button id="svGridBtn" aria-pressed="false" aria-label="{E(s['grid'])}"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M6.5 10.5C4.61438 10.5 3.67157 10.5 3.08579 9.91421C2.5 9.32843 2.5 8.38562 2.5 6.5C2.5 4.61438 2.5 3.67157 3.08579 3.08579C3.67157 2.5 4.61438 2.5 6.5 2.5C8.38562 2.5 9.32843 2.5 9.91421 3.08579C10.5 3.67157 10.5 4.61438 10.5 6.5C10.5 8.38562 10.5 9.32843 9.91421 9.91421C9.32843 10.5 8.38562 10.5 6.5 10.5Z"/><path d="M17.5 21.5C15.6144 21.5 14.6716 21.5 14.0858 20.9142C13.5 20.3284 13.5 19.3856 13.5 17.5C13.5 15.6144 13.5 14.6716 14.0858 14.0858C14.6716 13.5 15.6144 13.5 17.5 13.5C19.3856 13.5 20.3284 13.5 20.9142 14.0858C21.5 14.6716 21.5 15.6144 21.5 17.5C21.5 19.3856 21.5 20.3284 20.9142 20.9142C20.3284 21.5 19.3856 21.5 17.5 21.5Z"/><path d="M6.5 21.5C4.61438 21.5 3.67157 21.5 3.08579 20.9142C2.5 20.3284 2.5 19.3856 2.5 17.5C2.5 15.6144 2.5 14.6716 3.08579 14.0858C3.67157 13.5 4.61438 13.5 6.5 13.5C8.38562 13.5 9.32843 13.5 9.91421 14.0858C10.5 14.6716 10.5 15.6144 10.5 17.5C10.5 19.3856 10.5 20.3284 9.91421 20.9142C9.32843 21.5 8.38562 21.5 6.5 21.5Z"/><path d="M17.5 10.5C15.6144 10.5 14.6716 10.5 14.0858 9.91421C13.5 9.32843 13.5 8.38562 13.5 6.5C13.5 4.61438 13.5 3.67157 14.0858 3.08579C14.6716 2.5 15.6144 2.5 17.5 2.5C19.3856 2.5 20.3284 2.5 20.9142 3.08579C21.5 3.67157 21.5 4.61438 21.5 6.5C21.5 8.38562 21.5 9.32843 20.9142 9.91421C20.3284 10.5 19.3856 10.5 17.5 10.5Z"/></g></svg> <span class="lbl">{E(s['grid'])}</span></button><button id="svFs" aria-label="{E(s['fs'])}"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 14C22 17.7712 22 19.6569 20.8284 20.8284C19.6569 22 17.7712 22 14 22"/><path d="M10 22C6.22876 22 4.34315 22 3.17157 20.8284C2 19.6569 2 17.7712 2 14"/><path d="M10 2C6.22876 2 4.34315 2 3.17157 3.17157C2 4.34315 2 6.22876 2 10"/><path d="M14 2C17.7712 2 19.6569 2 20.8284 3.17157C22 4.34315 22 6.22876 22 10"/></g></svg> <span class="lbl">{E(s['fs'])}</span></button><a lang="{'tr' if lang == 'ar' else 'ar'}" href="{P['other']('slides.html')}">{'TR' if lang == 'ar' else 'AR'}</a></div>
   </div>
-  <div class="sv-stage" id="svStage">
+  <div class="sv-stage" id="svStage" role="main">
     <div class="sv-canvas" id="svCanvas">
 {chr(10).join(secs)}
     </div>
@@ -1819,35 +1857,29 @@ def page_summary(lang, L):
 
 # ------------------------------------------------------------------ map pages
 # tap-a-word meanings inside the map's cards: the same glossary (sozluk.py) as the written lessons.
-# data.js stays as it is (other pages read it too); the map page gets, right after it, a small table
-# «original card text → the same text with the glossary words marked», applied before the map is drawn.
+# Each lesson's map has its own small file (l1/map.js …, cut from maps/data.js by lesson_data.py) with those words
+# already marked, so opening one map does not load the others.
 _MAP_DOCS = {'LESSON': 'lesson1', 'LESSON2': 'lesson2', 'LESSON3': 'lesson3', **{f'FIQH{i}': f'fiqh{i}' for i in range(1, 8)}}
-def map_gloss(lang):
-    src = open(f'{ROOT}/maps/' + ('data.js' if lang == 'ar' else 'data_tr.js'), encoding='utf-8').read()
-    parts = re.split(r'^window\.([A-Z0-9]+) = \{', src, flags=re.M)
-    marks, gdata = {}, {}
-    for i in range(1, len(parts), 2):
-        doc = _MAP_DOCS.get(parts[i])
-        if not doc: continue
-        m = marks.setdefault(parts[i], {})
-        for f in re.finditer(r'\b(?:body|big): ("(?:[^"\\]|\\.)*")', parts[i + 1]):
-            txt = json.loads(f.group(1))
-            out, gd = gloss_mark(txt, lang, doc)
-            if out != txt: m[txt] = out; gdata.update(gd)
-    marks = {k: v for k, v in marks.items() if v}
-    if not marks: return ''
+@functools.lru_cache(None)
+def map_files(lang):
+    """({lesson number: text of its map.js}, what the map page needs for the meanings)"""
+    gdata, out = {}, {}
+    for n, x in lesson_data.lessons(lang)[0].items():
+        doc = _MAP_DOCS.get(x['var'])
+        def mark(txt):
+            m, gd = gloss_mark(txt, lang, doc)
+            if m != txt: gdata.update(gd)
+            return m
+        out[n] = lesson_data.map_js(lang, n, mark if doc else lambda t: t)
+    if not gdata: return out, ''
     j = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
-    patch = ('<script>(function(){var M=' + j(marks) + ';Object.keys(M).forEach(function(v){var o=window[v],m=M[v];if(!o)return;'
-             '(function walk(x){if(!x||typeof x!=="object")return;if(Array.isArray(x)){x.forEach(walk);return}'
-             'if(x.card){["body","big"].forEach(function(k){var s=x.card[k];if(s&&m[s])x.card[k]=m[s]})}'
-             'walk(x.root);walk(x.branches);walk(x.children)})(o)})})();</script>')
     font = "'Amiri',serif" if lang == 'ar' else "system-ui,-apple-system,'Segoe UI',sans-serif"
     css = (GL_CSS[:-len('</style>')] + f'\n.glpop{{position:absolute;z-index:60;font:500 16px/1.8 {font};--onband3:#646C71}}'
            f".glpop b{{font-family:'Amiri',serif}}.glpop .ar2{{font-family:'Amiri',serif}}</style>")
     # close the meaning when the card scrolls or another node is tapped (map nodes stop their clicks from reaching the page)
     close = ('<script>(function(){function c(){if(document.querySelector(".glpop"))document.body.click()}addEventListener("scroll",c,true);'
              'addEventListener("click",function(e){var t=e.target;if(t===document.body||(t.closest&&(t.closest(".gl")||t.closest(".glpop"))))return;c()},true)})()</script>')
-    return patch, css + '<script type="application/json" id="glData">' + j(gdata) + '</script>' + SHARH_JS + close
+    return out, css + '<script type="application/json" id="glData">' + j(gdata) + '</script>' + SHARH_JS + close
 
 def page_map(lang):
     src = f'{ROOT}/maps/map-{lang}.html'
@@ -1858,7 +1890,7 @@ def page_map(lang):
     fu = '' if lang == 'ar' else '../'
     t = re.sub(r'<link rel="preconnect" href="https://fonts.googleapis.com">\n?', '', t)
     t = re.sub(r'<link rel="preconnect" href="https://fonts.gstatic.com"[^>]*>\n?', '', t)
-    t = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/[^"]*">', f'{preload(lang, fu)}\n<link rel="stylesheet" href="{fu}assets/fonts.css">', t)
+    t = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/[^"]*">', f'{preload("map" if lang == "ar" else lang, fu)}\n<link rel="stylesheet" href="{fu}assets/fonts.css">', t)
     assert 'googleapis' not in t
     t = t.replace('<script src="logo.js"></script>\n', '').replace('<script src="../logo.js"></script>\n', '')
     # زرّ «خريطة الحفظ» في الخريطة التفاعلية: في شاشة البداية وفي الشريط العلوي، للدروس التي وُلّد لها ملف (انظر guide/hifz-maps.md)
@@ -1921,7 +1953,14 @@ html[lang=ar] body {{ word-spacing: .14em; }}
   const mm = $('moreMenu'), mb = $('more');
   mb.onclick = e => { e.stopPropagation(); mm.hidden = !mm.hidden; mb.setAttribute('aria-expanded', !mm.hidden); };
   mm.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mm.hidden = true; mb.setAttribute('aria-expanded', false); $(b.dataset.m).click(); });
-  addEventListener('click', e => { if (!mm.hidden && !e.target.closest('#moreMenu')) { mm.hidden = true; mb.setAttribute('aria-expanded', false); } });
+  /* capture: a tap on a branch closes the menu too, although the branch keeps the click to itself */
+  addEventListener('click', e => { if (!mm.hidden && !e.target.closest('#moreMenu, #more')) { mm.hidden = true; mb.setAttribute('aria-expanded', false); } }, true);
+  /* the quiz: a double tap counts once, so it does not answer the next question before it is read (as in site.js) */
+  let lastTap = null;
+  addEventListener('click', e => {
+    if (lastTap && e.detail && e.timeStamp - lastTap.timeStamp < 500 && Math.hypot(e.clientX - lastTap.clientX, e.clientY - lastTap.clientY) < 24) { e.preventDefault(); e.stopPropagation(); return; }
+    lastTap = e.target.closest('#qcard button') ? e : null;
+  }, true);
   let tt; const toast = () => { if (!narrow()) return; const t = $('toast'); t.hidden = false; t.style.opacity = 1; clearTimeout(tt); tt = setTimeout(() => { t.style.opacity = 0; setTimeout(() => { t.hidden = true; }, 400); }, 3200); };
   $('all').addEventListener('click', toast); $('explore').addEventListener('click', toast);
   if (L.home) document.querySelectorAll('#brand, #moreMenu a, .ov .acts a.home').forEach(a => { a.href = L.home; });
@@ -1951,12 +1990,26 @@ html[lang=ar] body {{ word-spacing: .14em; }}
 const bs=[...document.querySelectorAll('.mthm')];const label=()=>bs.forEach(b=>{const x=cur()==='dark'?b.dataset.light:b.dataset.dark;b.setAttribute('aria-label',x);b.title=x});
 bs.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('wt.theme',n)}catch(x){}label()}));
 if(mq.addEventListener)mq.addEventListener('change',label);label()})();</script>\n</body>""", 1)
-    mg = map_gloss(lang)
-    if mg:
-        dsrc = '<script src="data.js"></script>' if lang == 'ar' else '<script src="data_tr.js"></script>'
-        assert t.count(dsrc) == 1
-        t = t.replace(dsrc, dsrc + '\n' + mg[0], 1).replace('</body>', mg[1] + '\n</body>', 1)
-    return t
+    # only the data of the lesson named in the address (#l101); an unknown number opens the first lesson, as before
+    files, meanings = map_files(lang)
+    assert all(L['slug'] == lesson_data.slug(L['n']) for L in ALL_LIVE)
+    dsrc = '<script src="data.js"></script>' if lang == 'ar' else '<script src="data_tr.js"></script>'
+    assert t.count(dsrc) == 1
+    # and if it cannot be fetched (no connection, and this map was never saved): off_note
+    t = t.replace(dsrc, off_note(lang, 'index.html') + f'''
+<script>(function(){{var A={json.dumps(list(files), separators=(',', ':'))},m=/^#l(\\d+)/.exec(location.hash),n=m&&A.indexOf(+m[1])>-1?+m[1]:A[0];document.write('<script src="'+(n>100?'f'+(n-100):'l'+n)+'/map.js" onerror="mapOff()"><\\/script>')}})()</script>''', 1)
+    return t.replace('</body>', meanings + '\n</body>', 1) if meanings else t
+
+def off_note(lang, home):
+    """ملف لا تعمل الصفحة بدونه لم يصل (اتصال ضعيف، ولم تُحفظ من قبل): كلام صفحة «لا اتصال» نفسه (sw_template.js) بدل صفحة فارغة. تستدعيها onerror للملف."""
+    oh, op, ob, ol = (('لا يوجد اتصال بالإنترنت', 'تعذّر فتح هذه الصفحة الآن. تأكّد من اتصالك ثم حاول مرة أخرى.', 'حاول مرة أخرى', 'مكتبة الدروس') if lang == 'ar' else
+                      ('İnternet bağlantısı yok', 'Bu sayfa şu anda açılamadı. Bağlantınızı kontrol edip tekrar deneyin.', 'Tekrar dene', 'Ders Kütüphanesi'))
+    btn = 'background:var(--primary,var(--gold));color:var(--on-primary,var(--ongold,#fff))'   # ألوان الموقع، أو ألوان الخريطة
+    return f'''<template id="mapOff"><style>#mapoff{{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px;text-align:center;background:var(--parch);color:var(--ink)}}#mapoff h1{{font-size:24px;margin:0;color:inherit}}#mapoff p{{font-size:17px;line-height:1.7;margin:0;max-width:420px;color:inherit;text-align:center}}#mapoff button{{font:inherit;font-weight:700;border:0;border-radius:3px;padding:12px 30px;{btn};cursor:pointer}}#mapoff a{{color:inherit}}</style><div id="mapoff" role="alert"><h1>{oh}</h1><p>{op}</p><button type="button" onclick="location.reload()">{ob}</button><a href="{home}">{ol}</a></div></template>
+<script>function mapOff(){{document.getElementById('mapoff')||document.body.append(document.getElementById('mapOff').content.cloneNode(true))}}</script>'''
+
+# صفحات لا تعمل بلا ملفها البرمجي: علامة الصفحة، وملفها
+NEEDS = (('id="quiz"', 'site'), ('id="cards"', 'site'), ('id="taskList"', 'site'), ('id="svStage"', 'slides'), ('id="hadQ"', r'hadith[\w-]*'))
 
 def write_app_files():
     """manifest for each language, and the service worker with the list of files saved for offline use."""
@@ -1984,8 +2037,9 @@ def write_app_files():
             if rel.startswith('media/') and rel[6:] not in keep_media: continue
             if rel.startswith('hadith/'): continue   # بيانات الموسوعة الحديثية: كبيرة، تُحمَّل عند الحاجة لا مسبقًا
             if rel.startswith('assets/motion/'): continue   # مقاطع الحركة الزخرفية: تُجلب عند الحاجة، ولا تُحفظ للعمل بلا إنترنت
-            if rel in ('sw.js', '404.html', '.nojekyll') or rel.startswith('.'): continue
+            if rel in ('sw.js', '404.html', '.nojekyll', 'task-dates.json') or rel.startswith('.'): continue
             if os.path.basename(rel).startswith('_'): continue   # private pages (e.g. _test.html) are never listed or saved offline
+            if rel in ('data.js', 'tr/data_tr.js'): continue   # لا تطلبهما صفحة من هذا النشر (انظر build)
             files.append(rel)
     files.sort()
     # كل ملف ببصمة محتواه: النشر الجديد لا يُنزِّل على أجهزة الطلاب إلا ما تغيّر فعلًا
@@ -2041,6 +2095,11 @@ HAD = {
 }
 
 DORAR_SEARCH = 'https://dorar.net/hadith/search'   # النافذة الرسمية: q نص البحث، وst=w كما في كود الدرر
+
+import hadith_parts   # src/tools/hadith_parts.py
+# الملفات الكاملة والمحرك السابق تبقى منشورة إصدارًا واحدًا بعد تقسيم الموسوعة إلى أجزاء، لمن ما زالت الصفحة السابقة في متصفحه.
+# في النشر الذي يليه تُجعل False فلا تُنشر (وتبقى الملفات الكاملة في hadith-finder/data، فمنها تُولَّد الأجزاء)
+HADITH_OLD = True
 
 def hadith_version(lang):
     """رقم إصدار بيانات الموسوعة الحديثية وتاريخ تحديثه، كما سجّلهما مولّد البيانات.
@@ -2116,7 +2175,7 @@ def page_hadith(lang):
 </main>
 <nav class="hxnav" aria-label="{E(navl)}">{hxnav}</nav>
 """ + footer(lang, depth) + f"""<script src="{u}assets/hadith-core.js"></script>
-<script src="{u}assets/hadith-engine.js"></script>
+<script src="{u}assets/hadith-parts.js"></script>
 <script src="{u}assets/hadith.js"></script>
 <script src="{u}assets/site.js"></script>
 </body>
@@ -2129,7 +2188,7 @@ def page_privacy(lang):
     body = ''.join(f'<h2>{E(h)}</h2>' + ''.join(f'<p>{E(x)}</p>' for x in paras) for h, paras in P['body'])
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(P["title"])}</span>'
     return hx_body(head(lang, f'{P["title"]} · {s["brand"]}', depth, P['sub']), ' hxtxt hxpg') + bar(lang, depth, other) + f'''<main id="main">
-<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{crumbs}</nav>
 <section class="hxth"><div class="wrap">
   <h1>{E(P['title'])}</h1><p>{E(P['sub'])}</p>
 </div></section>
@@ -2149,7 +2208,7 @@ def page_404():
 </div></section>
 <section class="hxtb"><div class="wrap"><div class="acts404"><a class="btn" href="index.html">الصفحة الرئيسية</a><a class="btn line" lang="tr" href="tr/index.html">Ana sayfa</a></div></div></section>
 </main>
-''' + hx_nav('ar', 0, 0) + footer('ar', 0) + '</body>\n</html>\n'
+''' + hx_nav('ar', 0, 0) + footer('ar', 0) + '<script src="assets/site.js"></script>\n</body>\n</html>\n'
 
 # ------------------------------------------------------------------ memory cards, and the section's whole-quiz
 # بطاقات الحفظ: كل بطاقة سؤال ووجهه الآخر جوابه. ما يذكره الطالب يبتعد موعده، وما ينساه يعود قريبًا.
@@ -2188,8 +2247,7 @@ QALL = {
 }
 
 def card_data(lang):
-    """The cards built at build time: the review questions of every published lesson.
-       The lesson's gathering sentence is added in the page itself, from the map's data file."""
+    """The cards, built at build time: the review questions of every published lesson, then each lesson's gathering sentence."""
     DQ = DOCQA if lang == 'ar' else DOCQA_TR
     fx = (lambda h: arabify(ayahify(h))) if lang == 'tr' else ayahify
     out = []
@@ -2197,6 +2255,8 @@ def card_data(lang):
         n = L['n']
         for k, (q, a, _tf) in enumerate(DQ.get(n, [])):
             out.append(dict(id=f'q{n}-{k}', n=n, q=fx(q), a=fx(a)))
+    live = {L['n'] for L in ALL_LIVE}
+    out += [dict(id=f'j{n}', n=n, q=CARDS[lang]['jamiaQ'], a=x['jamia'], j=1) for n, x in lesson_data.lessons(lang)[0].items() if n in live]
     return out
 
 def page_cards(lang):
@@ -2208,7 +2268,7 @@ def page_cards(lang):
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><span>{E(c["title"])}</span>'
     head_ = head(lang, f'{c["title"]} · {s["brand"]}', depth, c['sub']).replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxqz">', 1)
     return head_ + bar(lang, depth, other) + f'''<main id="main">
-<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{crumbs}</nav>
 <section class="hxth"><div class="wrap">
   <h1>{E(c['title'])}</h1><p>{E(c['sub'])}</p>
 </div></section>
@@ -2237,7 +2297,7 @@ def page_cards(lang):
 </div></section>
 </main>
 <script type="application/json" id="cardData">{data}</script>
-''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
 def quiz_lang(lang):
     """the in-quiz language switch: a button for the other language, and both languages' result-screen labels"""
@@ -2251,7 +2311,7 @@ def page_quiz_all(lang):
     crumbs = f'<a href="index.html">{E(s["home"])}</a><span class="sep">›</span><a href="{MAIN_PAGE}#taghut">{E(MAIN[lang])}</a><span class="sep">›</span><span>{E(qa["title"])}</span>'
     head_ = head(lang, f'{qa["title"]} · {s["brand"]}', depth, qa['sub']).replace('<body tabindex="-1">', '<body tabindex="-1" class="hx hxqz">', 1)
     return head_ + bar(lang, depth, other) + f'''<main id="main">
-<nav class="crumbs hxcr" aria-label="breadcrumb">{crumbs}</nav>
+<nav class="crumbs hxcr" aria-label="{CRUMBS[lang]}">{crumbs}</nav>
 <section class="hxth"><div class="wrap">
   <h1>{E(qa['title'])}</h1><p>{E(qa['sub'])}</p>
 </div></section>
@@ -2276,10 +2336,11 @@ def page_quiz_all(lang):
   </div>
 </div></section>
 </main>
-''' + hx_nav(lang, depth, -1) + footer(lang, depth) + f'<script src="{"data.js" if lang == "ar" else "data_tr.js"}"></script>\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
+''' + hx_nav(lang, depth, -1) + footer(lang, depth) + lesson_data.quiz_script(lang, [n for n, x in lesson_data.lessons(lang)[0].items() if x['series'] == 'taghut']) + f'\n<script src="{up(depth)}assets/site.js"></script>\n</body>\n</html>\n'
 
-# بصمة SHA-256 لمفتاح توقيع تطبيق Google Play، مثل '14:6D:E9:...' — تُستخرج كما في guide/android-play.md
-PLAY_SHA256 = ''
+# بصمتا SHA-256 لتطبيق Google Play، مثل ('14:6D:E9:...', 'A0:3F:...'): مفتاح الرفع الذي عندنا، ومفتاح التوقيع الذي عند Google.
+# نسخة المتجر يوقّعها Google بمفتاحه هو، فمفتاح الرفع وحده يُظهر شريط المتصفح لكل من نزّل التطبيق من المتجر. الطريقة في guide/android-play.md
+PLAY_SHA256 = ()
 
 # ------------------------------------------------------------------ write
 # Cloudflare Web Analytics: visit counts for the teacher only; no cookies, no tracking of individual students
@@ -2439,7 +2500,8 @@ LOADER = ('<style>html.lgo{background:#F5F4EF url(/media/logo.webp) 50% 44%/120p
 # (أُلغي المزج بين الصفحتين: كان يُبقي الصفحة القديمة ثابتة حتى تجهز الجديدة ثم يمزج، فيبدو تأخيرًا بعد الضغط)
 FADE = ('<style>html.ngo::before{content:"";position:fixed;z-index:2147483646;top:0;left:0;height:3px;width:40%;background:#C9A44F;'
         'box-shadow:0 0 8px rgba(201,164,79,.7);pointer-events:none;animation:ngoB 1s ease-in-out infinite}'
-        '@keyframes ngoB{from{transform:translateX(-100%)}to{transform:translateX(260%)}}</style>'
+        '@keyframes ngoB{from{transform:translateX(-100%)}to{transform:translateX(260%)}}'
+        '@media (prefers-reduced-motion:reduce){html::before,html::after{animation:none!important}}</style>'   # الخطّان (هذا وخط تبديل اللغة) يظهران ثابتين
         '<script>(function(){var d=document.documentElement;function go(){d.classList.add("ngo");setTimeout(function(){d.classList.remove("ngo")},8000)}window.__ngo=go;'
         'document.addEventListener("click",function(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;'
         'var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download"))return;var u;try{u=new URL(a.href,location.href)}catch(x){return}'
@@ -2486,12 +2548,19 @@ def w(path, text):
             lang = 'tr' if path.startswith('tr/') else 'ar'
             seen = bool(NEWS_PAGE) and path in (NEWS_PAGE, 'tr/' + NEWS_PAGE)
             text = text.replace('</body>', (NEWS_SEEN if seen else news_tag(lang, '../' * path.count('/')) + '\n' + feat_tag(lang, '../' * path.count('/')).replace('id="newsPop"', 'id="featPop"', 1)) + '\n</body>', 1)
+        need = next((f for mark, f in NEEDS if mark in text), None)
+        tag = rf'(<script src="[^"]*assets/{need}\.js")'; at = need and re.search(tag, text)
+        if at:
+            lang = 'tr' if path.startswith('tr/') else 'ar'
+            text = text[:at.start()] + off_note(lang, home_of(lang, path.count('/'))) + '\n' + re.sub(tag, r'\1 onerror="mapOff()"', text[at.start():])
     if path.endswith('.html') and '</head>' in text and 'cloudflareinsights' not in text:
         text = text.replace('</head>', ANALYTICS + '\n</head>', 1)
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(text)
 
 def build():
+    # لا يُنشر فهرس بحث قديم: يتوقف البناء هنا، قبل مسح شيء، إن لم تطابق الأجزاء بياناتها ونواة البحث
+    hadith_parts.require(os.path.join(ROOT, '..', 'hadith-finder', 'data'), f'{ROOT}/assets/hadith-core.js')
     # Clean the output, but keep docs/media: videos uploaded there directly are not in src/.
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(OUT):
@@ -2502,7 +2571,10 @@ def build():
         p = os.path.join(OUT, name)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     shutil.copytree(f'{ROOT}/assets', f'{OUT}/assets')
-    shutil.copytree(os.path.join(ROOT, '..', 'hadith-finder', 'data'), f'{OUT}/hadith')   # بيانات الباحث الحديثي
+    shutil.copytree(os.path.join(ROOT, '..', 'hadith-finder', 'data'), f'{OUT}/hadith',   # بيانات الباحث الحديثي
+                    ignore=None if HADITH_OLD else shutil.ignore_patterns('hadith-*.json'))
+    if not HADITH_OLD:
+        for f in ('hadith-engine.js', 'hadith-worker.js'): os.remove(f'{OUT}/assets/{f}')
     shutil.copy(f'{DECKS}/ar1/deck.css', f'{OUT}/assets/deck-ar.css')
     shutil.copy(f'{DECKS}/tr1/deck.css', f'{OUT}/assets/deck-tr.css')
     # Personal welcome files (media/w) are never published: skip them, remove any left in docs/media,
@@ -2513,10 +2585,11 @@ def build():
     leaked = [os.path.join(dp, f) for dp, _, fs in os.walk(f'{OUT}/media') for f in fs if f.endswith('.bin')]
     if leaked: raise SystemExit('Personal welcome files must not be published: ' + ', '.join(leaked[:5]))
     # الفحص الشامل يجري في آخر البناء، بعد كتابة كل الملفات (tools/check_private.py)
-    w('data.js', open(f'{ROOT}/maps/data.js', encoding='utf-8').read().replace('tag: "تنبيه للمعلم"', 'tag: "تنبيه"'))
-    os.makedirs(f'{OUT}/tr', exist_ok=True)
-    w('tr/data_tr.js', open(f'{ROOT}/maps/data_tr.js', encoding='utf-8').read().replace('tag: "Öğretmene not"', 'tag: "Not"'))
-    w('map.html', page_map('ar')); w('tr/map.html', page_map('tr'))
+    # الصفحات لا تطلب هذين الملفين الآن (لكل درس ملفه map.js)؛ يبقيان لصفحة قديمة محفوظة في هاتف طالب تطلبهما، ويجوز حذفهما بعد ثلاثة أشهر من نشر هذا التغيير
+    w('data.js', lesson_data.source('ar')); w('tr/data_tr.js', lesson_data.source('tr'))
+    for lang, pre in (('ar', ''), ('tr', 'tr/')):
+        w(pre + 'map.html', page_map(lang))
+        for n, js in map_files(lang)[0].items(): w(f'{pre}{lesson_data.slug(n)}/map.js', js)
     w('index.html', page_library('ar')); w('tr/index.html', page_library('tr'))
     for X in SERIES:
         if X['status'] == 'live': w(X['page'], page_series('ar', X)); w('tr/' + X['page'], page_series('tr', X))
@@ -2528,6 +2601,8 @@ def build():
     w('cards.html', page_cards('ar')); w('tr/cards.html', page_cards('tr'))
     w('quiz-all.html', page_quiz_all('ar')); w('tr/quiz-all.html', page_quiz_all('tr'))
     shutil.copy(f'{ROOT}/tasks.json', f'{OUT}/tasks.json')
+    # تواريخ أيام الواجب وحدها، لخدمة التذكير (remind/worker.js): تبقى عامة حين تصير الدروس خلف حسابات الطلاب
+    w('task-dates.json', json.dumps(sorted({d['date'] for k in TASKS.get('weeks', []) for d in k.get('days', [])})))
     for L in ALL_LIVE:
         n, sl = L['n'], L['slug']
         for lang, pre in (('ar', ''), ('tr', 'tr/')):
@@ -2539,6 +2614,7 @@ def build():
             w(f'{pre}{sl}/text.html', page_text(lang, L))
             if n in SHARH: w(f'{pre}{sl}/sharh.html', page_sharh(lang, L))
     w('404.html', page_404())
+    write_weeks()
     # what the home-page search looks in; saved for offline use like the rest of the site
     w('search.json', json.dumps(search_index('ar'), ensure_ascii=False))
     w('tr/search.json', json.dumps(search_index('tr'), ensure_ascii=False))
@@ -2546,12 +2622,12 @@ def build():
     w('.nojekyll', '')
     # custom domain for GitHub Pages, and files for search engines
     w('CNAME', 'tevhidim.com\n')
-    # تطبيق Google Play: بعد إنشاء مفتاح التوقيع (الدليل في guide/android-play.md) توضع بصمته في PLAY_SHA256
+    # تطبيق Google Play: بعد إنشاء مفتاح التوقيع (الدليل في guide/android-play.md) توضع البصمتان في PLAY_SHA256
     # فيُنشر الملف الذي يثبت أن التطبيق لهذا الموقع، ويفتح التطبيق بلا شريط متصفح
     if PLAY_SHA256:
-        w('.well-known/assetlinks.json', '[{"relation": ["delegate_permission/common.handle_all_urls"], '
-          '"target": {"namespace": "android_app", "package_name": "com.tevhidim.app", '
-          '"sha256_cert_fingerprints": ["' + PLAY_SHA256 + '"]}}]\n')
+        if any(not re.fullmatch('[0-9A-F]{2}(:[0-9A-F]{2}){31}', f) for f in PLAY_SHA256): raise SystemExit('PLAY_SHA256: كل بصمة ٣٢ زوجًا من الأرقام والحروف الكبيرة بينها نقطتان، والبصمات بين قوسين () تفصلها فاصلة.')
+        w('.well-known/assetlinks.json', json.dumps([{'relation': ['delegate_permission/common.handle_all_urls'], 'target': {
+          'namespace': 'android_app', 'package_name': 'com.tevhidim.app', 'sha256_cert_fingerprints': list(PLAY_SHA256)}}]) + '\n')
     pages = sorted(os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, '/') for dp, dn, fn in os.walk(OUT) for f in fn if f.endswith('.html') and f not in ('404.html',) and not f.startswith('_'))
     urls = ''.join(f'  <url><loc>{SITE}{p[:-10] if p.endswith("index.html") else p}</loc></url>\n' for p in pages)
     w('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')

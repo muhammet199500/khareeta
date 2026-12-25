@@ -60,3 +60,5 @@ body { font-family: var(--sv-bf); }
 @media (max-width: 420px) { .sv-bot { flex-wrap: wrap; } .sv-bot .sv-done:not([hidden]) { flex: 1 1 100%; order: 5; } }
 /* أيقونات «كل الشرائح» و«ملء الشاشة» بالرسم بدل الرموز النصية التي تختلف من جهاز لجهاز */
 .sv-top button svg { width: 17px; height: 17px; flex: none; }
+/* the reader asked the device for no motion: slides change at once */
+@media (prefers-reduced-motion: reduce) { .sv * { animation-duration: .01s !important; transition: none !important; } }

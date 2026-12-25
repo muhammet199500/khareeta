@@ -64,6 +64,7 @@ CSS = """<style>html.gated body>*:not(#gate){display:none!important}html.gated,h
 @keyframes gLogo{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes gW{to{opacity:1;filter:none;transform:none}}
 @media (prefers-reduced-motion:reduce){#gate,#gate *{animation-duration:.01s!important;animation-delay:0s!important}}</style>"""
 
+# While the gate is up the keyboard is the gate's alone: the map, slides and cards listen on window, and took Enter and Backspace from the code box.
 JS = r"""<script>(function(){var A=%(api)s,AK=%(anon)s,WS=%(ws)s,IT=%(it)s,U=%(u)s,TT=%(t)s,PL=%(pl)s,GN=%(gen)s,LW='tvh_w',LD='tvh_d',d=document.documentElement,pre='',W=null,DV='',L=PL;
 try{var q=new URL(location.href);pre=(q.searchParams.get('c')||'').slice(0,20);if(pre){q.searchParams.delete('c');history.replaceState(history.state,'',q.pathname+q.search+q.hash)}}catch(e){}
 var enc=new TextEncoder();function hx(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
@@ -73,6 +74,7 @@ try{DV=localStorage.getItem(LD)||'';if(!DV){DV=rnd();localStorage.setItem(LD,DV)
 if(W&&W.k&&(W.g||1)===GN&&!pre)return;
 if(W&&W.k&&(W.g||1)!==GN){W=null;try{localStorage.removeItem(LW)}catch(e){}}
 d.classList.add('gated');
+addEventListener('keydown',function(e){if(d.classList.contains('gated'))e.stopImmediatePropagation()},true);
 try{if(PL==='ar'&&/^tr/i.test(navigator.language||''))L='tr'}catch(e){}
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 function der(c){return crypto.subtle.importKey('raw',enc.encode(c),'PBKDF2',false,['deriveBits']).then(function(km){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(WS+':v2'),iterations:IT},km,512)}).then(function(b){return{kid:hx(b.slice(32,48)),raw:b.slice(0,32)}})}
@@ -109,7 +111,7 @@ function fw(g){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 document.addEventListener('DOMContentLoaded',function(){var g=document.createElement('div');g.id='gate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
 g.innerHTML='<canvas aria-hidden="true"></canvas><button type="button" class="glang"></button><div class="gin"><svg viewBox="0 0 360 520" aria-hidden="true"><path d="M10 520V215C10 120 85 52 180 10C275 52 350 120 350 215V520"/><path class="i" d="M30 520V222C30 136 96 74 180 34C264 74 330 136 330 222V520"/></svg><img class="glogo" alt="" src="'+U+'media/logo.webp"><div class="gask"><h1></h1><p class="gp"></p><form autocomplete="off"><input name="c" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder=""><button type="submit"></button></form><p class="gerr" aria-live="polite"></p></div><div class="ghello" hidden><p class="gt"></p><button class="ggo" type="button"></button></div></div>';
 document.body.appendChild(g);var f=g.querySelector('form'),i=f.elements.c,er=g.querySelector('.gerr'),bt=f.querySelector('button'),go=g.querySelector('.ggo'),busy=0,lb=g.querySelector('.glang');
-function setL(l){L=l;var T=TT[l];g.lang=l;g.dir=l==='ar'?'rtl':'ltr';g.querySelector('h1').textContent=T.title;g.querySelector('.gp').textContent=T.prompt;i.placeholder=T.ph;bt.textContent=T.b;go.textContent=T.go;er.textContent='';
+function setL(l){L=l;var T=TT[l];g.lang=l;g.dir=l==='ar'?'rtl':'ltr';g.querySelector('h1').textContent=T.title;g.querySelector('.gp').textContent=T.prompt;g.setAttribute('aria-label',T.title);i.setAttribute('aria-label',T.prompt);i.placeholder=T.ph;bt.textContent=T.b;go.textContent=T.go;er.textContent='';
  var o=l==='ar'?'tr':'ar';lb.textContent=o==='tr'?'Türkçe':'العربية';lb.lang=o}
 lb.addEventListener('click',function(){setL(L==='ar'?'tr':'ar')});setL(L);
 i.value=pre;setTimeout(function(){(pre?bt:i).focus({preventScroll:true})},1800);
