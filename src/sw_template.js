@@ -269,8 +269,10 @@ self.addEventListener('fetch', e => {
 
   // hadith encyclopedia data: versioned file names, kept across publishes, saved copy first
   if (p && p.startsWith('hadith/')) {
-    quietUntil = Math.max(quietUntil, Date.now() + (DATA.includes(p) ? 20000 : 3000));   // the background saving waits for the student
-    if (PART.test(p)) { respond(hadithPart(p, req.cache === 'reload')); return; }
+    // the background saving waits for the student: counted from the request, and again from its arrival (on a slow network
+    // one part takes longer than that, and the search is about to ask for the next)
+    const aside = () => { quietUntil = Math.max(quietUntil, Date.now() + (DATA.includes(p) ? 20000 : 3000)); }; aside();
+    if (PART.test(p)) { respond(hadithPart(p, req.cache === 'reload').finally(aside)); return; }
     if (p === LIST) {
       const savedM = () => caches.open(DATAC).then(d => d.match(SCOPE + p + '?whole=' + url.searchParams.get('l')).then(hit => hit || d.match(SCOPE + p)));
       const net = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(DATAC).then(d => d.put(SCOPE + p, copy))); } return res; });

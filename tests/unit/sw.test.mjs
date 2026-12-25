@@ -140,3 +140,15 @@ test('إشعار الواجب: نص يوم الطالب، ولو كان أسبو
   s.put('tasks.json', JSON.stringify({ weeks: [{ days: [day('2026-12-24', 'اليوم')] }] })); assert.equal(await push(), 'اليوم');
   s.down = true; assert.equal(await push(), 'افتح واجب اليوم.');
 });
+
+test('شبكة بطيئة: حفظ الموسوعة في الخلفية لا يزاحم بحث الطالب، ثم يكتمل بعد أن يهدأ', async () => {
+  const files = site(3), part = (kind, i) => { const t = JSON.stringify([kind, i]), n = `ar-${kind}-${fp(t)}.json`; files['hadith/parts/' + n] = Buffer.from(t); return n; };
+  const words = [1, 2, 3].map(i => part('words', i)), docs = [1, 2, 3, 4].map(i => part('docs', i));
+  files['hadith/manifest.json'] = Buffer.from(JSON.stringify({ parts: { langs: { ar: { whole: true, words: words.map(n => [n]), docs: docs.map(n => [n]) } } } }));
+  const { s, b } = await start(files); await b.get('hadith/manifest.json'); const i = s.mark(), asked = () => s.since(i).paths.map(p => p.split('/').pop());
+  const { settled } = b.fire(b.active, 'message', { data: { type: 'hadith', lang: 'ar' } });
+  s.late = 5000;                                                     // ملف الكلمات يصل بعد ٥ ثوانٍ، ثم يقرؤه الهاتف ويعرف أي ملفات النصوص يحتاج
+  await b.get('hadith/parts/' + words[2]); await b.wait(1200); await b.get('hadith/parts/' + docs[3]); await b.wait(1200);
+  assert.deepEqual(asked(), [words[2], docs[3]], 'لم يُطلب أثناء البحث إلا ما يحتاجه البحث');
+  await b.run(settled()); assert.deepEqual([...asked()].sort(), [...words, ...docs].sort(), 'ثم حُفظ الباقي، كل ملف مرة واحدة');
+});

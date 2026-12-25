@@ -182,6 +182,17 @@ def done(t):
     ok(pg.inner_text('#introH1') != title, 'العنوان مترجم')
 
 
+@case('شبكة بطيئة: مقدمة الخريطة تظهر مرة واحدة، ولا تومض حين تصل بيانات الدرس')
+def steady(t):
+    t.srv.rule(r'l1/map\.js', delay=1.2)
+    c = t.ctx(motion=True); c.add_init_script("window.__shows = 0; document.addEventListener('animationstart', e => { if (e.target.id === 'intro') window.__shows++; }, true)")
+    pg = t.open('map.html#l1', ctx=c)
+    until(lambda: pg.locator('.node').count() > 20, 'وصول بيانات الدرس'); pg.wait_for_timeout(700)
+    eq(pg.evaluate('window.__shows'), 1, 'مرات ظهور المقدمة')
+    ok(pg.is_visible('#intro') and pg.evaluate("document.querySelector('#bar').inert"), 'المقدمة ظاهرة، وما تحتها محجوب')
+    pg.click('#start'); ok(not pg.is_visible('#intro') and not pg.evaluate("document.querySelector('#bar').inert"), '«ابدأ» يفتح الخريطة')
+
+
 @case('ضغطة مزدوجة على «التالي» في اختبار الخريطة لا تجيب عن السؤال الذي بعده')
 def quiz_double_tap(t):
     pg = t.open('map.html#l1', w=360, h=640); explore(pg)

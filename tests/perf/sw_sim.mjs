@@ -15,7 +15,7 @@ const HEAD = 230;                                   // بايتات رأس ال�
 
 /* ---- الخادم: ملفات من مجلد أو من الذاكرة، ويمكن قطعه أو جعله يرسل نسخة قديمة ---- */
 export class SimServer {
-  constructor(root, files = {}) { this.root = root; this.files = new Map(Object.entries(files)); this.log = []; this.down = false; this.fail = null; this.gz = new Map(); }
+  constructor(root, files = {}) { this.root = root; this.files = new Map(Object.entries(files)); this.log = []; this.down = false; this.fail = null; this.late = 0; this.gz = new Map(); }   // late: كم يتأخر كل ملف، بالمللي ثانية
   read(p) {
     if (this.files.has(p)) return this.files.get(p);
     if (!this.root) return null;
@@ -87,7 +87,7 @@ export class SimBrowser {
       const b = this.server.read(p);
       this.server.log.push({ path: p, bytes: b ? this.server.wire(p, b) : HEAD, from });
       ok(new Res(b || 'not found', { status: b ? 200 : 404, type: 'basic', url: u.href, headers: { 'Content-Type': /\.html$/.test(p) ? 'text/html' : 'application/octet-stream' } }));
-    }, 40));
+    }, this.server.late || 40));
   }
 
   worker(code) {

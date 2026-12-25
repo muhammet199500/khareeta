@@ -83,6 +83,16 @@ def offline(t):
     enter(pg, CODE); pg.wait_for_selector('.ghello:not([hidden])', timeout=15000)
 
 
+@case('لوحة المفاتيح عند الباب للباب وحده: زر المسح يمسح رقمًا، وEnter يُدخل الطالب، والصفحة بعدها تعمل')
+def keyboard(t):
+    pages = ('map.html', 'l1/slides.html', 'cards.html', 'l1/quiz.html'); door(t, *pages)
+    for p in pages:
+        t.first = None; pg = t.open(p, gate=False); pg.click('#gate input'); pg.keyboard.type(CODE + '9'); pg.keyboard.press('Backspace')
+        eq(pg.input_value('#gate input'), CODE, f'الخانة بعد زر المسح في {p}'); pg.keyboard.press('Enter'); pg.wait_for_selector('.ghello:not([hidden]) .ggo', timeout=15000); pg.click('.ggo')
+        until(lambda: not pg.locator('#gate').count(), f'فتح الباب في {p}'); pg.wait_for_timeout(300); ok('NaN' not in pg.evaluate('document.body.innerHTML'), f'موضع الصفحة ضاع في {p}')
+        if p == 'map.html': pg.click('#start'); until(lambda: pg.locator('.node.show, .node.on, .node').first.is_visible(), 'الخريطة بعد «ابدأ»')
+
+
 @case('زر اللغة عند الباب يقلب النص والاتجاه، ومن دخل بعده فُتحت له الصفحة نفسها بتلك اللغة')
 def language(t):
     door(t, 'l1/quiz.html'); pg = t.open('l1/quiz.html', gate=False); was = pg.inner_text('#gate h1')

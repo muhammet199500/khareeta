@@ -441,13 +441,13 @@ body:focus{outline:none}
   steps.push({ reveal: [], overlay: 'close' });
 
   let cur = -1, shown = new Set(), extra = new Set();
-  function goTo(k) {
+  function goTo(k, keep) {      /* keep: شاشة تبقى فوق الخريطة، فلا تُخفى ثم تُظهر من جديد أمام الطالب */
     k = Math.max(0, Math.min(steps.length - 1, k)); const prevCur = cur; cur = k;
     const set = new Set(extra);
     for (let i = 0; i <= k; i++) steps[i].reveal.forEach(n => set.add(n));
     setShown(set);
     const s = steps[k];
-    ['intro', 'jamia', 'quiz', 'close'].forEach(id => $(id).classList.toggle('show', s.overlay === id));
+    ['intro', 'jamia', 'quiz', 'close'].forEach(id => $(id).classList.toggle('show', s.overlay === id || id === keep));
     if (s.overlay === 'quiz') { if (prevCur !== k) quizFrom = prevCur; startQuiz(); }
     setDim(s.act ? s.act.id : null);
     $('crumb').textContent = s.crumb !== undefined ? s.crumb : crumbOf(s.act);
@@ -490,11 +490,11 @@ body:focus{outline:none}
     $('crumb').textContent = 'خريطة الدرس كاملة';
     moveTo({ nodes, zmax: .6 }, 900);
   }
-  function restart() { extra.clear(); goTo(0); $('intro').classList.add('show'); }
+  function restart() { extra.clear(); goTo(0, 'intro'); }
   /* شاشة تغطي الخريطة كلها (المقدمة، والاختبار، والخاتمة): ما تحتها لا يصل إليه المؤشر ولا قارئ الشاشة حتى تُغلق */
   const covers = ['intro', 'jamia', 'quiz', 'close'].map($), under = ['stage', 'top', 'card', 'tools', 'bar', 'moreMenu'].map($);
-  const seal = new MutationObserver(() => { const on = covers.some(c => c.classList.contains('show')); under.forEach(e => { if (e) e.inert = on; }); });
-  covers.forEach(c => seal.observe(c, { attributes: true, attributeFilter: ['class'] }));
+  const cover = () => { const on = covers.some(c => c.classList.contains('show')); under.forEach(e => { if (e) e.inert = on; }); }, seal = new MutationObserver(cover);
+  covers.forEach(c => seal.observe(c, { attributes: true, attributeFilter: ['class'] })); cover();
 
   /* ---------- pan & zoom ---------- */
   const ptrs = new Map(); let moved = false, pinch = null, last = null;
@@ -607,7 +607,7 @@ body:focus{outline:none}
   /* الصفحة مخفية خلف شاشة الدخول: لا مقاس للفروع بعد، فتُرتَّب الخريطة حين تنفتح */
   const opened = new Promise(ok => { const d = document.documentElement; if (!d.classList.contains('gated')) return ok(); new MutationObserver((m, o) => { if (!d.classList.contains('gated')) { o.disconnect(); ok(); } }).observe(d, { attributes: true, attributeFilter: ['class'] }); });
   opened.then(() => {
-    layout(); goTo(0); $('intro').classList.add('show');
+    layout(); goTo(0, 'intro');
     /* وصلت الخطوط: يُعاد القياس في مكانه، فلا يرجع من بدأ إلى الشاشة الأولى */
     if (document.fonts) document.fonts.ready.then(() => { layout(); setShown(shown); if (camSpec) moveTo(camSpec, 0); });
   });
