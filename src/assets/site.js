@@ -1118,8 +1118,9 @@ document.addEventListener('click', e => {
 
 /* ---- memory cards: every card comes back at its own time ----
    Leitner boxes: a card the student remembers moves up a box and comes back later;
-   one they forget drops to the first box and comes back today. Everything is kept on
-   the student's own device, like the rest of their progress: no account, nothing sent. */
+   one they forget drops to the first box and comes back today; a new one they forget has not
+   reached that box yet (0), so once remembered it comes back tomorrow, like any new card.
+   Everything is kept on the student's own device, like the rest of their progress: no account, nothing sent. */
 (function () {
   const el = document.getElementById('cardData'); if (!el) return;
   const $ = s => document.querySelector(s);
@@ -1148,7 +1149,7 @@ document.addEventListener('click', e => {
   function stats() {
     const rec = ls.get();
     let nw = 0, learn = 0, known = 0;
-    all.forEach(c => { const b = (rec[c.id] || [0])[0]; if (!b) nw++; else if (b < 3) learn++; else known++; });
+    all.forEach(c => { const r = rec[c.id]; if (!r) nw++; else if (r[0] < 3) learn++; else known++; });
     bStat.hidden = false;
     bStat.textContent = `${T.statKnown}: ${dg(known)} · ${T.statLearn}: ${dg(learn)} · ${T.statNew}: ${dg(nw)}`;
   }
@@ -1182,7 +1183,7 @@ document.addEventListener('click', e => {
   function answer(ok) {
     const c = queue.shift(), rec = ls.get(), b = (rec[c.id] || [0])[0];
     if (ok) { const nb = Math.min(b + 1, 5); rec[c.id] = [nb, plus(DAYS[nb])]; seen++; }
-    else { rec[c.id] = [1, TODAY]; queue.push(c); }      /* forgotten: comes back at the end of this round */
+    else { rec[c.id] = [b ? 1 : 0, TODAY]; queue.push(c); }      /* forgotten: comes back at the end of this round */
     ls.set(rec); stats();
     if (!queue.length) { finish(false); $('#cDoneT').tabIndex = -1; $('#cDoneT').focus({ preventScroll: true }); } else render();
   }

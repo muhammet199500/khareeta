@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """بطاقات الحفظ: المستحق اليوم، و«أذكرها» و«لم أذكرها»، ومواعيد الصناديق على أيام متتابعة (الساعة مثبَّتة)،
 وشاشات النهاية، والمراجعة قبل الموعد، وتبديل اللغة، ولوحة المفاتيح، وبطاقة المراجعة في الرئيسية."""
-import datetime, json
+import datetime, json, re
 from lib import case, eq, ls, main, ok, press, tab_to, until
 
 KEY = 'wt.cards.v1'
@@ -80,11 +80,27 @@ def forgotten_old(t):
     ok(boxes[0][1] <= date(3), f'المنسية تعود قريبًا: {boxes[0]}')
 
 
-@case('بطاقة جديدة نسيها ثم ذكرها في الجولة نفسها لا يتأخر موعدها عن بطاقة ذكرها من أول مرة', known='قرار للمالك: المنسية تعود بعد 3 أيام والمحفوظة من أول مرة بعد يوم واحد (site.js، answer: ‎[1, TODAY] بدل ‎[0, TODAY])')
+@case('بطاقة جديدة نسيها ثم ذكرها في الجولة نفسها: تعود غدًا كالتي ذكرها من أول مرة، ولو نسيها مرارًا أو أغلق الصفحة بينهما')
 def forgotten_new(t):
-    pg = only(t, 'q1-0')
-    know(pg, False); know(pg)
-    eq(ls(pg, KEY)['q1-0'][1], date(1), 'موعد البطاقة التي نسيها أولًا (الصفحة تَعِد: ما نسيتَه يعود قريبًا)')
+    learning = lambda pg: int(re.findall(r'\d+', pg.inner_text('#cStat'))[1])
+    for forgets, leave in ((1, False), (3, False), (1, True)):
+        pg, how = only(t, 'q1-0'), f'نسيها {forgets}' + (' ثم أغلق الصفحة وعاد' if leave else '')
+        for _ in range(forgets): know(pg, False)
+        eq(learning(pg), 1, f'المنسية تُعدّ «قيد الحفظ» لا جديدة ({how})')
+        if leave: pg.reload(); eq((pg.inner_text('#cProg'), learning(pg)), ('1 / 1', 1), 'بعد العودة: ما زالت مستحقة اليوم، وقيد الحفظ')
+        know(pg)
+        eq(ls(pg, KEY)['q1-0'], [1, date(1)], f'الصندوق والموعد ({how})')
+        ok(pg.is_visible('#cDone'), 'نهاية الجولة'); pg.context.close()
+
+
+@case('المنسية التي لم تكن جديدة: موعدها كما كان، ومن نسي بطاقة جديدة ولم يعد إلا بعد أيام بدأها من أولها')
+def forgotten_others(t):
+    pg = only(t, ('q1-0', [4, date(0)])); know(pg, False)
+    eq(ls(pg, KEY)['q1-0'], [1, date(0)], 'القديمة بعد نسيانها')
+    know(pg); eq(ls(pg, KEY)['q1-0'], [2, date(3)], 'القديمة بعد تذكّرها')
+    pg = only(t, 'q1-0'); know(pg, False)
+    pg.context.clock.set_fixed_time(at(4)); pg.reload(); know(pg)
+    eq(ls(pg, KEY)['q1-0'], [1, date(5)], 'الجديدة المنسية بعد أربعة أيام')
 
 
 @case('نهاية الجولة، ثم «لا بطاقات مستحقة» عند العودة في اليوم نفسه، ثم المراجعة قبل الموعد')
@@ -102,7 +118,6 @@ def end_screens(t):
 @case('الإحصاء: جديدة وقيد الحفظ وراسخة، والمجموع كل البطاقات')
 def stats(t):
     pg = only(t, 'q1-0', ('q1-1', [1, date(0)]), ('q1-2', [2, date(5)]), ('q1-3', [3, date(5)]))
-    import re
     known, learn, new = map(int, re.findall(r'\d+', pg.inner_text('#cStat')))
     eq((known, learn, new), (len(ids(pg)) - 3, 2, 1), 'راسخة، قيد الحفظ، جديدة')
 
@@ -131,7 +146,7 @@ def keyboard(t):
     pg.keyboard.press('2'); pg.keyboard.press('Enter')
     ok(pg.is_visible('#cA'), 'Enter يُظهر الجواب')
     pg.keyboard.press('1')
-    eq(sorted(v[0] for k, v in ls(pg, KEY).items() if k in ('q1-0', 'q1-1')), sorted([1, ls(pg, KEY)['q1-0'][0] if ls(pg, KEY)['q1-0'][1] == date(0) else ls(pg, KEY)['q1-1'][0]]), 'الصندوقان')
+    eq(sorted(v for k, v in ls(pg, KEY).items() if k in ('q1-0', 'q1-1')), [[0, date(0)], [1, date(1)]], 'المنسية مستحقة اليوم، والتي ذكرها غدًا')
     ok(pg.is_visible('#cBox'), 'المنسية عادت في الجولة')
 
 

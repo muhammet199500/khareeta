@@ -4,7 +4,7 @@
 النسخة المنشورة تُبنى من git: ‏origin/main، فإن كانت هي هذه النسخة نفسها فالتي قبلها. ولاختيار نسخة أخرى: BEFORE=<نسخة>."""
 import atexit, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from lib import Skip, case, eq, ls, main, ok, until
+from lib import Skip, case, eq, ls, main, ok, press, until
 from sites import ROOT, build_ref
 
 NIYYAH = '4560'
@@ -103,6 +103,19 @@ def publish_and_back(t):
                 ok(reader.inner_text('#qscore').strip(), 'نتيجة الاختبار الذي كان مفتوحًا'); reader.close(); mine = kept(pg)
             save_all(t, pg); t.srv.down = True; visit(t, pg, root, *pages); eq(favourite(t, pg), title, 'المفضلة بلا اتصال'); search(t, pg); t.srv.down = False
         except AssertionError as e: raise AssertionError(f'{name}: {e}') from e
+
+
+@case('بطاقة جديدة نسيها الطالب على هذه النسخة ثم رُجع عنها: النسخة السابقة تعرضها اليوم، وتعود غدًا بعد تذكّرها')
+def forgotten_card_after_rollback(t):
+    new = t.run.a.site; old = before(new); t.srv.root = new
+    pg = t.open('cards.html', now='2026-12-22T10:00:00+03:00')
+    pg.evaluate("""() => { const d = JSON.parse(document.querySelector('#cardData').textContent), o = {};
+      d.cards.forEach(c => { if (c.id !== 'q1-0') o[c.id] = [5, '2027-12-31']; }); localStorage.setItem('wt.cards.v1', JSON.stringify(o)); }"""); pg.reload()
+    press(pg, '#cShow'); press(pg, '#cAgain')
+    t.srv.root = old; pg.reload()
+    eq(pg.inner_text('#cProg'), '1 / 1', 'المستحق في النسخة السابقة')
+    press(pg, '#cShow'); press(pg, '#cOk')
+    eq(ls(pg, 'wt.cards.v1')['q1-0'], [1, '2026-12-23'], 'الموعد بعد تذكّرها')
 
 
 if __name__ == '__main__': main(__file__)
