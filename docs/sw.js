@@ -13,7 +13,7 @@
    - hadith encyclopedia data (large, versioned file names) is kept across publishes and downloaded only when the
      encyclopedia is opened.
    Videos are never saved (too large). */
-const VERSION = '466e36018df1';
+const VERSION = 'dd58e444085f';
 const REV = {
 "assets/SOLAR-LICENSE.txt": "5ba0448222",
 "assets/arch.svg": "b4ecf97255",
@@ -79,7 +79,7 @@ const REV = {
 "assets/lessons/c-107.jpg": "1b58edc70d",
 "assets/lessons/c-2.jpg": "9c2af98bb5",
 "assets/lessons/c-3.jpg": "3ca0545d6d",
-"assets/site.css": "f69d527670",
+"assets/site.css": "5dea2bafe4",
 "assets/site.js": "d481218020",
 "assets/slides.css": "175c8ebb63",
 "assets/slides.js": "bf2d91554e",

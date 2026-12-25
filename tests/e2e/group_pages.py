@@ -137,6 +137,24 @@ def dark_theme(t):
     eq(pg.evaluate('getComputedStyle(document.body).backgroundColor'), light, 'لون الخلفية بعد الرجوع إلى الوضع الفاتح')
 
 
+@case('الهاتف: أزرار الشريط العلوي (الوضع الليلي، واللغة، وسهم الرجوع) لا يغطي أحدها الآخر، وزر الوضع الليلي يعمل في كل نوع من الصفحات')
+def phone_buttons(t):
+    c, bad = t.ctx(), []
+    c.add_init_script('HTMLDialogElement.prototype.showModal = () => {}')   # تنبيه الواجبات يفتح بعد التحميل فيغطي الصفحة كلها، وله اختباره
+    pg = c.new_page()
+    for path in KINDS:
+        if path in ('l1/text.html', 'f1/sharh.html', 'l1/slides.html', 'map.html'): continue   # بلا شريط علوي على الهاتف (تصميم معتمد)
+        pg.goto(t.url(path)); name = path or 'الرئيسية'
+        for w in (320, 390, 412, 760):
+            pg.set_viewport_size({'width': w, 'height': 844})
+            bad += [f'{name} ({w}): {x}' for x in pg.evaluate("""() => [['زر الوضع الليلي', '#themeBtn'], ['زر اللغة', '.bar nav a.lang'], ['سهم الرجوع', '.hxback']].filter(([n, s]) => {
+              const e = document.querySelector(s); if (!e || !e.checkVisibility()) return s === '#themeBtn';
+              const r = e.getBoundingClientRect(); return [.2, .5, .8].some(x => !e.contains(document.elementFromPoint(r.x + r.width * x, r.y + r.height / 2))); }).map(([n]) => n)""")]
+        was = pg.evaluate('document.documentElement.dataset.theme')
+        if not bad: pg.click('#themeBtn'); eq(pg.evaluate('document.documentElement.dataset.theme'), 'light' if was == 'dark' else 'dark', f'الوضع بعد الضغط في {name}')
+    eq(bad, [], 'أزرار لا تُرى أو يغطيها غيرها')
+
+
 @case('عنوان غير موجود: صفحة «غير موجودة» باللغتين، وفيها طريق إلى الرئيسية')
 def not_found(t):
     t.allow(r'^404 ')
