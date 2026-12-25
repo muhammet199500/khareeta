@@ -165,7 +165,7 @@ test('هاتف يعيد تسجيل نفسه ولم يتغير فيه شيء: ل�
   const w = world(); t.after(w.close);
   const sub = n => ({ endpoint: 'https://fcm.googleapis.com/fcm/send/' + n, expirationTime: null, keys: { p256dh: 'k', auth: 'a' } });
   const send = (path, body) => worker.fetch(new Request('https://x.test' + path, { method: 'POST', body: JSON.stringify({ id: id(1), ...body }) }), { REMIND: w.kv }).then(r => r.json());
-  const register = (n, tz = 'Europe/Istanbul') => send('/subscribe', { subscription: sub(n), tz, lang: 'ar' });
+  const register = (n, tz = 'Europe/Istanbul', lang = 'ar') => send('/subscribe', { subscription: sub(n), tz, lang });
   const saved = () => { const e = w.kv.m.get('s:' + id(1)); return [JSON.parse(e.value).endpoint.split('/').at(-1), e.metadata.tz, e.metadata.done]; };
   await register('one'); await send('/done', { date: DAY });
   w.kv.n.writes = 0;
@@ -174,6 +174,7 @@ test('هاتف يعيد تسجيل نفسه ولم يتغير فيه شيء: ل�
   assert.deepEqual(saved(), ['one', 'Europe/Istanbul', DAY]);
   await register('two'); assert.deepEqual(saved(), ['two', 'Europe/Istanbul', DAY]);                    // عنوان جديد
   await register('two', 'Asia/Riyadh'); assert.deepEqual(saved(), ['two', 'Asia/Riyadh', DAY]);         // بلد جديد
+  await register('two', 'Asia/Riyadh', 'tr'); assert.equal(w.kv.m.get('s:' + id(1)).metadata.lang, 'tr');   // لغة جديدة
   w.kv.m.delete('s:' + id(1)); await register('two', 'Asia/Riyadh'); assert.deepEqual(saved(), ['two', 'Asia/Riyadh', '']);   // سجل ضاع
 });
 

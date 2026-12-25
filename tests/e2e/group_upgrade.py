@@ -28,12 +28,17 @@ def same(root, path, text):
     return hashlib.sha256(open(os.path.join(root, path), 'rb').read()).hexdigest() == hashlib.sha256(text.encode()).hexdigest()
 
 
+FILES = """async () => Promise.all([...document.querySelectorAll('script[src], link[rel=stylesheet]')].map(e => new URL(e.src || e.href)).filter(u => u.origin === location.origin)
+  .map(async u => [decodeURIComponent(u.pathname.slice(1)), await (await fetch(u)).text()]))"""
+
+
 def visit(t, pg, root, *paths):
-    """تفتح كل صفحة كاملة من النسخة root نفسها، وبلا خطأ."""
+    """تفتح كل صفحة كاملة من النسخة root نفسها، هي وبرامجها وأنماطها، وبلا خطأ."""
     for p in paths:
         pg.goto('about:blank'); pg.goto(t.url(p))
         f = t.pre + p.split('#')[0]; f += 'index.html' if f == '' or f.endswith('/') else ''
         ok(same(root, f, pg.evaluate('async () => (await fetch(location.pathname)).text()')), f'{f} ليست من النسخة المتوقعة')
+        eq([n for n, x in pg.evaluate(FILES) if not same(root, n, x)], [], f'ملفات في {f} ليست من النسخة المتوقعة')
         if 'quiz' in p: pg.wait_for_function("document.querySelector('#qtext').textContent.trim().length > 5")
         if 'map' in p: pg.wait_for_function("document.querySelectorAll('.node').length > 20")
         if 'cards' in p: pg.wait_for_function("document.querySelector('#cQ').textContent.trim().length > 5")
@@ -112,7 +117,8 @@ def forgotten_card_after_rollback(t):
     pg.evaluate("""() => { const d = JSON.parse(document.querySelector('#cardData').textContent), o = {};
       d.cards.forEach(c => { if (c.id !== 'q1-0') o[c.id] = [5, '2027-12-31']; }); localStorage.setItem('wt.cards.v1', JSON.stringify(o)); }"""); pg.reload()
     press(pg, '#cShow'); press(pg, '#cAgain')
-    t.srv.root = old; pg.reload()
+    saved = ls(pg, 'wt.cards.v1'); t.srv.root = old   # متصفح جديد بالمحفوظ نفسه: إعادة التحميل وحدها تأخذ site.js من ذاكرة المتصفح، فتبقى النسخة الجديدة هي التي تعمل
+    pg = t.open('cards.html', now='2026-12-22T10:00:00+03:00', store={'wt.cards.v1': saved})
     eq(pg.inner_text('#cProg'), '1 / 1', 'المستحق في النسخة السابقة')
     press(pg, '#cShow'); press(pg, '#cOk')
     eq(ls(pg, 'wt.cards.v1')['q1-0'], [1, '2026-12-23'], 'الموعد بعد تذكّرها')
