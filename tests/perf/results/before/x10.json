@@ -133,85 +133,108 @@
  },
  "first": {
   "home": {
-   "fcp": 1808,
-   "lcp": 3944,
+   "fcp": 1712,
+   "lcp": 3912,
    "lcpEl": "section.hero.hxhero",
    "cls": 0.0908,
    "shifts": [
     {
-     "t": 2782,
-     "v": 0.0034,
+     "t": 2760,
+     "v": 0.0022,
      "who": [
-      "#text",
-      "#text",
       "#text",
       "#text",
       "span.cnt"
      ]
     },
     {
-     "t": 3816,
+     "t": 3116,
+     "v": 0.0002,
+     "who": [
+      "#text",
+      "#text"
+     ]
+    },
+    {
+     "t": 3832,
      "v": 0.0883,
      "who": [
       "section#latest.band.tight"
      ]
     }
    ],
-   "load": 4691,
-   "longTasks": 2,
-   "longMs": 133,
-   "blockMs": 33,
+   "load": 4709,
+   "longTasks": 1,
+   "longMs": 63,
+   "blockMs": 13,
    "dom": 517,
    "requests": 27,
    "bytes": 924284,
    "swRequests": 11,
    "swBytes": 96484,
-   "heap": 1459036,
+   "heap": 1459052,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    3876,
-    3984
+    3892,
+    3928
    ]
   },
   "text": {
-   "fcp": 1364,
-   "lcp": 1364,
+   "fcp": 1576,
+   "lcp": 1576,
    "lcpEl": "p",
-   "cls": 0,
-   "shifts": [],
-   "load": 2035,
-   "longTasks": 2,
-   "longMs": 249,
-   "blockMs": 11,
+   "cls": 0.0002,
+   "shifts": [
+    {
+     "t": 2109,
+     "v": 0.0002,
+     "who": [
+      "#text",
+      "button.gl"
+     ]
+    }
+   ],
+   "load": 2225,
+   "longTasks": 3,
+   "longMs": 500,
+   "blockMs": 32,
    "dom": 509,
    "requests": 11,
    "bytes": 340796,
    "swRequests": 11,
    "swBytes": 157529,
-   "heap": 1311300,
+   "heap": 1321024,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    1364,
-    1388
+    1572,
+    1584
    ]
   },
   "quiz": {
-   "fcp": 1524,
-   "lcp": 3640,
+   "fcp": 1500,
+   "lcp": 3596,
    "lcpEl": "p#qtext.qtext",
    "cls": 0.0864,
    "shifts": [
     {
-     "t": 3629,
+     "t": 2003,
+     "v": 0.001,
+     "who": [
+      "#text",
+      "#text"
+     ]
+    },
+    {
+     "t": 3580,
      "v": 0.0864,
      "who": [
       "footer"
      ]
     }
    ],
-   "load": 3642,
+   "load": 3593,
    "longTasks": 0,
    "longMs": 0,
    "blockMs": 0,
@@ -220,53 +243,60 @@
    "bytes": 642058,
    "swRequests": 11,
    "swBytes": 157529,
-   "heap": 2843884,
+   "heap": 2844336,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    3616,
-    3640
+    3588,
+    3600
    ]
   },
   "map": {
-   "fcp": 716,
-   "lcp": 900,
-   "lcpEl": "h1#introH1",
+   "fcp": 680,
+   "lcp": 812,
+   "lcpEl": "p#introLead.lead",
    "cls": 0.0027,
    "shifts": [
     {
-     "t": 3502,
+     "t": 1324,
+     "v": 0.0016,
+     "who": [
+      "#text"
+     ]
+    },
+    {
+     "t": 3560,
      "v": 0.0027,
      "who": [
       "div#bar"
      ]
     }
    ],
-   "load": 4425,
+   "load": 4355,
    "longTasks": 1,
-   "longMs": 178,
-   "blockMs": 128,
+   "longMs": 146,
+   "blockMs": 96,
    "dom": 332,
    "requests": 10,
    "bytes": 760289,
    "swRequests": 11,
    "swBytes": 236272,
-   "heap": 3053384,
+   "heap": 3053836,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    824,
-    1436
+    764,
+    856
    ]
   },
   "cards": {
-   "fcp": 1344,
-   "lcp": 1480,
-   "lcpEl": "p#cQ.qtext",
-   "cls": 0.2574,
+   "fcp": 1368,
+   "lcp": 1368,
+   "lcpEl": "p",
+   "cls": 0.2257,
    "shifts": [
     {
-     "t": 1844,
+     "t": 1850,
      "v": 0.001,
      "who": [
       "#text",
@@ -274,8 +304,8 @@
      ]
     },
     {
-     "t": 4020,
-     "v": 0.2871,
+     "t": 4043,
+     "v": 0.2257,
      "who": [
       "div#cards.quiz",
       "footer",
@@ -283,31 +313,31 @@
      ]
     }
    ],
-   "load": 4024,
-   "longTasks": 0,
-   "longMs": 0,
-   "blockMs": 0,
+   "load": 4057,
+   "longTasks": 1,
+   "longMs": 57,
+   "blockMs": 7,
    "dom": 160,
    "requests": 10,
    "bytes": 757730,
    "swRequests": 11,
    "swBytes": 157529,
-   "heap": 3456912,
+   "heap": 3458952,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    1344,
-    4028
+    1336,
+    1368
    ]
   },
   "quizAll": {
-   "fcp": 1484,
-   "lcp": 3588,
-   "lcpEl": "p#qtext.qtext",
-   "cls": 0.1124,
+   "fcp": 1504,
+   "lcp": 1504,
+   "lcpEl": "p",
+   "cls": 0.1184,
    "shifts": [
     {
-     "t": 2002,
+     "t": 1999,
      "v": 0.001,
      "who": [
       "#text",
@@ -315,14 +345,14 @@
      ]
     },
     {
-     "t": 3647,
-     "v": 0.1124,
+     "t": 3578,
+     "v": 0.1184,
      "who": [
       "footer"
      ]
     }
    ],
-   "load": 3584,
+   "load": 3585,
    "longTasks": 0,
    "longMs": 0,
    "blockMs": 0,
@@ -331,22 +361,22 @@
    "bytes": 641652,
    "swRequests": 11,
    "swBytes": 157529,
-   "heap": 2846984,
+   "heap": 2848060,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    1456,
-    3664
+    1468,
+    1504
    ]
   },
   "tasks": {
-   "fcp": 1268,
-   "lcp": 1908,
+   "fcp": 1296,
+   "lcp": 1944,
    "lcpEl": "p.wkp",
    "cls": 0.2049,
    "shifts": [
     {
-     "t": 1875,
+     "t": 1909,
      "v": 0.2049,
      "who": [
       "footer",
@@ -354,78 +384,78 @@
      ]
     }
    ],
-   "load": 1774,
-   "longTasks": 0,
-   "longMs": 0,
+   "load": 1773,
+   "longTasks": 1,
+   "longMs": 53,
    "blockMs": 0,
    "dom": 594,
    "requests": 10,
    "bytes": 300135,
    "swRequests": 11,
    "swBytes": 123672,
-   "heap": 1545472,
+   "heap": 1547172,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    1892,
-    1916
+    1928,
+    1944
    ]
   }
  },
  "repeat": {
   "home": {
-   "fcp": 424,
-   "lcp": 424,
+   "fcp": 356,
+   "lcp": 356,
    "lcpEl": "section.hero.hxhero",
    "cls": 0,
    "shifts": [],
-   "load": 733,
+   "load": 591,
    "longTasks": 2,
    "longMs": 145,
-   "blockMs": 30,
+   "blockMs": 45,
    "dom": 517,
    "requests": 2,
    "bytes": 349,
    "swRequests": 2,
    "swBytes": 392,
-   "heap": 1517380,
+   "heap": 1517856,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    332,
-    484
+    348,
+    408
    ]
   },
   "text": {
-   "fcp": 452,
-   "lcp": 452,
+   "fcp": 468,
+   "lcp": 468,
    "lcpEl": "p",
    "cls": 0,
    "shifts": [],
-   "load": 562,
+   "load": 604,
    "longTasks": 2,
-   "longMs": 325,
-   "blockMs": 0,
+   "longMs": 343,
+   "blockMs": 51,
    "dom": 509,
    "requests": 0,
    "bytes": 0,
    "swRequests": 1,
    "swBytes": 199,
-   "heap": 1044688,
+   "heap": 1044816,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    376,
-    524
+    420,
+    480
    ]
   },
   "quiz": {
-   "fcp": 288,
-   "lcp": 324,
+   "fcp": 248,
+   "lcp": 248,
    "lcpEl": "p#qtext.qtext",
    "cls": 0,
    "shifts": [],
-   "load": 296,
+   "load": 231,
    "longTasks": 0,
    "longMs": 0,
    "blockMs": 0,
@@ -434,79 +464,79 @@
    "bytes": 0,
    "swRequests": 0,
    "swBytes": 0,
-   "heap": 2563196,
+   "heap": 2564176,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    284,
-    328
+    248,
+    272
    ]
   },
   "map": {
-   "fcp": 292,
-   "lcp": 292,
+   "fcp": 268,
+   "lcp": 268,
    "lcpEl": "img.wm",
    "cls": 0,
    "shifts": [],
-   "load": 513,
-   "longTasks": 2,
-   "longMs": 165,
-   "blockMs": 114,
+   "load": 457,
+   "longTasks": 1,
+   "longMs": 166,
+   "blockMs": 101,
    "dom": 332,
    "requests": 0,
    "bytes": 0,
    "swRequests": 0,
    "swBytes": 0,
-   "heap": 2784308,
+   "heap": 2784748,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    276,
-    308
+    260,
+    420
    ]
   },
   "tasks": {
-   "fcp": 280,
-   "lcp": 620,
+   "fcp": 252,
+   "lcp": 624,
    "lcpEl": "p.wkp",
    "cls": 0,
    "shifts": [],
-   "load": 247,
-   "longTasks": 0,
-   "longMs": 0,
+   "load": 246,
+   "longTasks": 1,
+   "longMs": 55,
    "blockMs": 0,
    "dom": 594,
    "requests": 0,
    "bytes": 0,
    "swRequests": 2,
    "swBytes": 392,
-   "heap": 1607812,
+   "heap": 1609512,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    300,
-    768
+    312,
+    688
    ]
   }
  },
  "nav": {
-  "home→series": 559,
-  "series→lesson": 376,
-  "lesson→text": 394,
-  "text→quiz": 395,
+  "home→series": 694,
+  "series→lesson": 428,
+  "lesson→text": 488,
+  "text→quiz": 437,
   "runs": 3
  },
  "search": {
   "ar": {
    "indexBytes": 504924,
    "indexRequests": 1,
-   "firstResultsMs": 4123,
-   "loadLongestTask": 1102,
-   "keyMedian": 936,
-   "keyP98": 1040,
-   "keyMax": 1040,
-   "heapBefore": 1376716,
-   "heapAfter": 5045028,
+   "firstResultsMs": 4386,
+   "loadLongestTask": 1337,
+   "keyMedian": 1192.0,
+   "keyP98": 1224,
+   "keyMax": 1224,
+   "heapBefore": 1377156,
+   "heapAfter": 5045076,
    "hits": {
     "الطاغوت": "36 موضعًا",
     "عبادة الله": "49 موضعًا",
@@ -518,15 +548,15 @@
    "runs": 1
   },
   "tr": {
-   "indexBytes": 761204,
-   "indexRequests": 4,
-   "firstResultsMs": 4984,
-   "loadLongestTask": 1485,
-   "keyMedian": 1288,
-   "keyP98": 1736,
-   "keyMax": 1736,
-   "heapBefore": 1366448,
-   "heapAfter": 6387976,
+   "indexBytes": 593556,
+   "indexRequests": 1,
+   "firstResultsMs": 5132,
+   "loadLongestTask": 1673,
+   "keyMedian": 1568.0,
+   "keyP98": 1672,
+   "keyMax": 1672,
+   "heapBefore": 1368172,
+   "heapAfter": 6388352,
    "hits": {
     "İbadet": "73 yer",
     "abdest alma": "24 yer",
@@ -538,7 +568,7 @@
  },
  "update": {
   "newVersionTookOver": true,
-  "afterMs": 1643,
+  "afterMs": 1655,
   "requests": 1,
   "bytes": 23675,
   "full": 1,

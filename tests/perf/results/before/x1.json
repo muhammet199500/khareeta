@@ -133,14 +133,14 @@
  },
  "first": {
   "home": {
-   "fcp": 1680,
-   "lcp": 3892,
+   "fcp": 1724,
+   "lcp": 3908,
    "lcpEl": "section.hero.hxhero",
    "cls": 0.0883,
    "shifts": [
     {
-     "t": 2812,
-     "v": 0.0024,
+     "t": 2713,
+     "v": 0.0022,
      "who": [
       "#text",
       "#text",
@@ -148,60 +148,60 @@
      ]
     },
     {
-     "t": 3754,
+     "t": 3848,
      "v": 0.0883,
      "who": [
       "section#latest.band.tight"
      ]
     }
    ],
-   "load": 4357,
+   "load": 4359,
    "longTasks": 1,
-   "longMs": 58,
-   "blockMs": 8,
+   "longMs": 64,
+   "blockMs": 14,
    "dom": 441,
    "requests": 24,
    "bytes": 863417,
    "swRequests": 11,
    "swBytes": 79146,
-   "heap": 1439072,
+   "heap": 1442396,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    3856,
-    3896
+    3900,
+    3928
    ]
   },
   "text": {
-   "fcp": 1420,
-   "lcp": 1420,
+   "fcp": 1532,
+   "lcp": 1532,
    "lcpEl": "p",
    "cls": 0,
    "shifts": [],
-   "load": 2107,
-   "longTasks": 2,
-   "longMs": 286,
-   "blockMs": 15,
+   "load": 2190,
+   "longTasks": 3,
+   "longMs": 436,
+   "blockMs": 22,
    "dom": 509,
    "requests": 11,
    "bytes": 340796,
    "swRequests": 11,
    "swBytes": 135280,
-   "heap": 1315128,
+   "heap": 1315580,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    1360,
-    1480
+    1528,
+    1576
    ]
   },
   "quiz": {
-   "fcp": 1464,
-   "lcp": 1464,
+   "fcp": 1472,
+   "lcp": 1472,
    "lcpEl": "p#qtext.qtext",
    "cls": 0,
    "shifts": [],
-   "load": 1835,
+   "load": 1840,
    "longTasks": 0,
    "longMs": 0,
    "blockMs": 0,
@@ -210,82 +210,82 @@
    "bytes": 307194,
    "swRequests": 11,
    "swBytes": 135280,
-   "heap": 1507088,
+   "heap": 1507540,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    1456,
-    1472
+    1464,
+    1476
    ]
   },
   "map": {
-   "fcp": 616,
-   "lcp": 816,
+   "fcp": 688,
+   "lcp": 796,
    "lcpEl": "p#introLead.lead",
    "cls": 0.0044,
    "shifts": [
     {
-     "t": 1253,
+     "t": 1292,
      "v": 0.0016,
      "who": [
       "#text"
      ]
     },
     {
-     "t": 1492,
+     "t": 1586,
      "v": 0.0027,
      "who": [
       "div#bar"
      ]
     }
    ],
-   "load": 2335,
-   "longTasks": 1,
-   "longMs": 133,
-   "blockMs": 83,
+   "load": 2351,
+   "longTasks": 2,
+   "longMs": 203,
+   "blockMs": 107,
    "dom": 332,
    "requests": 10,
    "bytes": 425425,
    "swRequests": 11,
    "swBytes": 214023,
-   "heap": 1717964,
+   "heap": 1718424,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    760,
-    816
+    784,
+    808
    ]
   },
   "cards": {
-   "fcp": 1512,
-   "lcp": 1512,
-   "lcpEl": "p#cQ.qtext",
+   "fcp": 1492,
+   "lcp": 1492,
+   "lcpEl": "p",
    "cls": 0,
    "shifts": [],
-   "load": 1869,
+   "load": 1876,
    "longTasks": 1,
-   "longMs": 88,
+   "longMs": 102,
    "blockMs": 0,
    "dom": 160,
    "requests": 10,
    "bytes": 320545,
    "swRequests": 11,
    "swBytes": 135280,
-   "heap": 1648164,
+   "heap": 1649184,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    1460,
-    1584
+    1488,
+    1492
    ]
   },
   "quizAll": {
-   "fcp": 1496,
-   "lcp": 1496,
-   "lcpEl": "p#qtext.qtext",
+   "fcp": 1468,
+   "lcp": 1468,
+   "lcpEl": "p",
    "cls": 0,
    "shifts": [],
-   "load": 1836,
+   "load": 1837,
    "longTasks": 0,
    "longMs": 0,
    "blockMs": 0,
@@ -294,22 +294,22 @@
    "bytes": 306788,
    "swRequests": 11,
    "swBytes": 135280,
-   "heap": 1510204,
+   "heap": 1511256,
    "errors": [],
    "runs": 3,
    "lcpRange": [
     1456,
-    1512
+    1476
    ]
   },
   "tasks": {
-   "fcp": 1256,
-   "lcp": 1908,
+   "fcp": 1276,
+   "lcp": 1948,
    "lcpEl": "p.wkp",
    "cls": 0.2049,
    "shifts": [
     {
-     "t": 1879,
+     "t": 1925,
      "v": 0.2049,
      "who": [
       "footer",
@@ -317,78 +317,78 @@
      ]
     }
    ],
-   "load": 1770,
-   "longTasks": 0,
-   "longMs": 0,
+   "load": 1730,
+   "longTasks": 1,
+   "longMs": 58,
    "blockMs": 0,
    "dom": 594,
    "requests": 10,
    "bytes": 300135,
    "swRequests": 11,
    "swBytes": 101423,
-   "heap": 1545472,
+   "heap": 1547172,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    1900,
-    1912
+    1928,
+    1956
    ]
   }
  },
  "repeat": {
   "home": {
-   "fcp": 300,
-   "lcp": 300,
+   "fcp": 356,
+   "lcp": 356,
    "lcpEl": "section.hero.hxhero",
    "cls": 0,
    "shifts": [],
-   "load": 478,
-   "longTasks": 1,
-   "longMs": 60,
-   "blockMs": 0,
+   "load": 570,
+   "longTasks": 2,
+   "longMs": 159,
+   "blockMs": 59,
    "dom": 441,
    "requests": 2,
    "bytes": 349,
    "swRequests": 2,
    "swBytes": 392,
-   "heap": 1500688,
-   "errors": [],
-   "runs": 3,
-   "lcpRange": [
-    288,
-    316
-   ]
-  },
-  "text": {
-   "fcp": 360,
-   "lcp": 360,
-   "lcpEl": "h1",
-   "cls": 0,
-   "shifts": [],
-   "load": 492,
-   "longTasks": 2,
-   "longMs": 304,
-   "blockMs": 45,
-   "dom": 509,
-   "requests": 0,
-   "bytes": 0,
-   "swRequests": 0,
-   "swBytes": 0,
-   "heap": 1044364,
+   "heap": 1499320,
    "errors": [],
    "runs": 3,
    "lcpRange": [
     340,
-    464
+    356
+   ]
+  },
+  "text": {
+   "fcp": 372,
+   "lcp": 372,
+   "lcpEl": "p",
+   "cls": 0,
+   "shifts": [],
+   "load": 582,
+   "longTasks": 1,
+   "longMs": 160,
+   "blockMs": 110,
+   "dom": 509,
+   "requests": 0,
+   "bytes": 0,
+   "swRequests": 1,
+   "swBytes": 199,
+   "heap": 1044816,
+   "errors": [],
+   "runs": 3,
+   "lcpRange": [
+    328,
+    388
    ]
   },
   "quiz": {
-   "fcp": 292,
-   "lcp": 292,
+   "fcp": 256,
+   "lcp": 256,
    "lcpEl": "p#qtext.qtext",
    "cls": 0,
    "shifts": [],
-   "load": 193,
+   "load": 243,
    "longTasks": 0,
    "longMs": 0,
    "blockMs": 0,
@@ -397,79 +397,79 @@
    "bytes": 0,
    "swRequests": 0,
    "swBytes": 0,
-   "heap": 1235888,
+   "heap": 1236340,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    200,
-    308
+    256,
+    316
    ]
   },
   "map": {
-   "fcp": 388,
-   "lcp": 388,
+   "fcp": 428,
+   "lcp": 428,
    "lcpEl": "img.wm",
    "cls": 0,
    "shifts": [],
-   "load": 360,
-   "longTasks": 1,
-   "longMs": 198,
-   "blockMs": 0,
+   "load": 413,
+   "longTasks": 3,
+   "longMs": 337,
+   "blockMs": 8,
    "dom": 332,
    "requests": 0,
    "bytes": 0,
    "swRequests": 0,
    "swBytes": 0,
-   "heap": 1447792,
+   "heap": 1447632,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    168,
+    424,
     432
    ]
   },
   "tasks": {
-   "fcp": 268,
-   "lcp": 616,
+   "fcp": 244,
+   "lcp": 592,
    "lcpEl": "p.wkp",
    "cls": 0,
    "shifts": [],
-   "load": 259,
+   "load": 238,
    "longTasks": 1,
-   "longMs": 53,
+   "longMs": 57,
    "blockMs": 0,
    "dom": 594,
    "requests": 0,
    "bytes": 0,
    "swRequests": 2,
    "swBytes": 392,
-   "heap": 1609060,
+   "heap": 1609512,
    "errors": [],
    "runs": 3,
    "lcpRange": [
-    332,
-    652
+    292,
+    624
    ]
   }
  },
  "nav": {
-  "home→series": 640,
-  "series→lesson": 492,
-  "lesson→text": 551,
-  "text→quiz": 508,
+  "home→series": 673,
+  "series→lesson": 428,
+  "lesson→text": 346,
+  "text→quiz": 397,
   "runs": 3
  },
  "search": {
   "ar": {
    "indexBytes": 46569,
    "indexRequests": 1,
-   "firstResultsMs": 731,
-   "loadLongestTask": 171,
-   "keyMedian": 120,
-   "keyP98": 160,
-   "keyMax": 160,
-   "heapBefore": 1353368,
-   "heapAfter": 3020748,
+   "firstResultsMs": 736,
+   "loadLongestTask": 177,
+   "keyMedian": 160.0,
+   "keyP98": 184,
+   "keyMax": 184,
+   "heapBefore": 1353796,
+   "heapAfter": 3020904,
    "hits": {
     "الطاغوت": "36 موضعًا",
     "عبادة الله": "49 موضعًا",
@@ -483,13 +483,13 @@
   "tr": {
    "indexBytes": 51256,
    "indexRequests": 1,
-   "firstResultsMs": 747,
-   "loadLongestTask": 176,
-   "keyMedian": 160,
+   "firstResultsMs": 788,
+   "loadLongestTask": 208,
+   "keyMedian": 200,
    "keyP98": 224,
    "keyMax": 224,
-   "heapBefore": 1353956,
-   "heapAfter": 3161912,
+   "heapBefore": 1354468,
+   "heapAfter": 3162460,
    "hits": {
     "İbadet": "73 yer",
     "abdest alma": "24 yer",
@@ -501,7 +501,7 @@
  },
  "update": {
   "newVersionTookOver": true,
-  "afterMs": 1645,
+  "afterMs": 1633,
   "requests": 1,
   "bytes": 11173,
   "full": 1,
